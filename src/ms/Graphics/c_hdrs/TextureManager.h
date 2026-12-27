@@ -222,7 +222,7 @@ int FUN_0040b460(int a);
 void FUN_0040b560(char* a, char* b, int c, int d, int e, int f, int g, struct sUnk0040b460* h, char* i);
 HRESULT CALLBACK FUN_0040c010(LPDIRECTDRAWSURFACE7 surface, LPDDSURFACEDESC2 desc, LPVOID context);
 void FUN_0040c0c0(struct sUnk0040c0c0* a, char** b, char* c);
-unsigned char FUN_0040c210(unsigned char* a, int b, int c);
+int FUN_0040c210(unsigned char* a, int b, int c);
 char* FUN_0040c2d0(struct sUnk0040c0c0* a, char* b, int* c);
 void FUN_0040c650(struct sUnk0040c0c0* a, char* b, char* c, int d);
 char FUN_0040c760(char* a, class cUnk887040* b);

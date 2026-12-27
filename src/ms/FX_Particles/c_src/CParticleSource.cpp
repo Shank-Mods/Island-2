@@ -614,32 +614,37 @@ bool cUnk436d20::FUN_00438cf0(class cUnk43b4e0* a, struct Matrix4* b, struct Vec
 	return true;
 }
 
+// The products are in parentheses, which shows macros.
+#define DOT_PRODUCT(a, b) (((a).x * (b).x) + ((a).y * (b).y) + ((a).z * (b).z))
+#define CROSS_PRODUCT(to, a, b) \
+	(to).x = ((a).y * (b).z) - ((a).z * (b).y); \
+	(to).y = ((a).z * (b).x) - ((a).x * (b).z); \
+	(to).z = ((a).x * (b).y) - ((a).y * (b).x)
+
 // Makes a matrix that looks along a direction.
-// Not matched yet: the order of two products and the registers that hold the results.
-// STUB: ISLAND2 0x00438fd0
+// FUNCTION: ISLAND2 0x00438fd0
 void cUnk436d20::FUN_00438fd0(struct Vector3* a, struct Matrix4* b)
 {
-	struct Vector3 direction = *a;
+	struct Vector3 direction;
 	struct Vector3 up = {0.0f, 1.0f, 0.0f};
 	struct Vector3 side = {1.0f, 0.0f, 0.0f};
 	struct Vector3 v;
 	struct Vector3* p = &up;
 	float dot;
 
+	direction = *a;
 	b->m[2][0] = direction.x;
 	b->m[2][1] = direction.y;
 	b->m[2][2] = direction.z;
 	b->m[2][3] = 0.0f;
 	if (direction.y == 1.0 || direction.y == -1.0)
 		p = &side;
-	dot = p->x * direction.x + p->y * direction.y + p->z * direction.z;
+	dot = DOT_PRODUCT(*p, direction);
 	v.x = p->x - dot * direction.x;
 	v.y = p->y - dot * direction.y;
 	v.z = p->z - dot * direction.z;
 	FUN_00881810(&v);
-	up.x = v.y * direction.z - v.z * direction.y;
-	up.y = v.z * direction.x - v.x * direction.z;
-	up.z = v.x * direction.y - v.y * direction.x;
+	CROSS_PRODUCT(up, v, direction);
 	b->m[1][0] = v.x;
 	b->m[1][1] = v.y;
 	b->m[1][2] = v.z;

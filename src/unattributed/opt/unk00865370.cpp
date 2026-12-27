@@ -63,7 +63,7 @@ void cUnk8620c0::FUN_00865bf0()
 }
 
 // FUNCTION: ISLAND2 0x00865cf0
-void FUN_00865cf0()
+void cUnk8620c0::FUN_00865cf0()
 {
 	struct Matrix4 m;
 

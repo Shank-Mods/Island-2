@@ -943,13 +943,12 @@ void FUN_0042a3d0(char* a)
 	g_unk0x008a47c0 = -1;
 }
 
-// Not matched yet: three operands of the second inner loop add index and base the other way round
-// STUB: ISLAND2 0x0042a410
+// FUNCTION: ISLAND2 0x0042a410
 void* FUN_0042a410(int a, void* b)
 {
 	struct sUnk0042a410* p;
 	int before;
-	int i, j;
+	int i, j, n;
 
 	if (!g_unk0x009d27c0)
 		return (void*) NOT_SET;
@@ -966,29 +965,28 @@ void* FUN_0042a410(int a, void* b)
 	p->unk0x0c = 0;
 	p->unk0x10 = 0;
 	p->unk0x04 = &g_unk0x008a40d0[a];
-	while (g_unk0x008a40d0[a].unk0x00 > 0) {
-		if (!g_unk0x008a40d0[a].unk0x14) {
-			for (i = 0; i < g_unk0x008a40d0[a].unk0x00; i++) {
-				if (g_unk0x008a40d0[a].unk0x04[i].unk0x08) {
-					for (j = 0; j < g_unk0x008a40d0[a].unk0x04[i].unk0x04; j++)
-						g_unk0x008a40d0[a].unk0x04[i].unk0x08[j] -= g_unk0x008a47c0;
-					g_unk0x008a40d0[a].unk0x04[i].unk0x00 = FUN_0042b490(g_unk0x008a40d0[a].unk0x04[i].unk0x04, g_unk0x008a40d0[a].unk0x04[i].unk0x08);
+	for (n = a; g_unk0x008a40d0[n].unk0x00 > 0; n++) {
+		if (!g_unk0x008a40d0[n].unk0x14) {
+			for (i = 0; i < g_unk0x008a40d0[n].unk0x00; i++) {
+				if (g_unk0x008a40d0[n].unk0x04[i].unk0x08) {
+					for (j = 0; j < g_unk0x008a40d0[n].unk0x04[i].unk0x04; j++)
+						g_unk0x008a40d0[n].unk0x04[i].unk0x08[j] -= g_unk0x008a47c0;
+					g_unk0x008a40d0[n].unk0x04[i].unk0x00 = FUN_0042b490(g_unk0x008a40d0[n].unk0x04[i].unk0x04, g_unk0x008a40d0[n].unk0x04[i].unk0x08);
 				}
 				else {
-					g_unk0x008a40d0[a].unk0x04[i].unk0x00 = FUN_00425b30((struct sUnk00425a90*) b, i);
+					g_unk0x008a40d0[n].unk0x04[i].unk0x00 = FUN_00425b30((struct sUnk00425a90*) b, i);
 				}
 			}
-			for (i = 0; i < g_unk0x008a40d0[a].unk0x08; i++) {
-				if (!g_unk0x008a40d0[a].unk0x10[i].unk0x08) {
-					for (j = 0; j < g_unk0x008a40d0[a].unk0x0c; j++)
-						g_unk0x008a40d0[a].unk0x10[i].unk0x04[j] -= g_unk0x008a47c0;
-					g_unk0x008a40d0[a].unk0x10[i].unk0x08 = 1;
+			for (i = 0; i < g_unk0x008a40d0[n].unk0x08; i++) {
+				if (!g_unk0x008a40d0[n].unk0x10[i].unk0x08) {
+					for (j = 0; j < g_unk0x008a40d0[n].unk0x0c; j++)
+						g_unk0x008a40d0[n].unk0x10[i].unk0x04[j] -= g_unk0x008a47c0;
+					g_unk0x008a40d0[n].unk0x10[i].unk0x08 = 1;
 				}
 			}
-			g_unk0x008a40d0[a].unk0x14 = 1;
+			g_unk0x008a40d0[n].unk0x14 = 1;
 		}
 		p->unk0x00++;
-		a++;
 	}
 	return p;
 }

@@ -24,6 +24,12 @@ public:
 	int unk0x10;
 };
 
+// The buffer that FUN_0040f8e0 makes for another format of the vertices.
+struct sUnk0040f8e0 {
+	int unk0x00;			// the number of vertices
+	LPDIRECT3DVERTEXBUFFER7 unk0x04;
+};
+
 #define NUM_COLOURS 11
 #define NUM_PLANES 6
 
@@ -108,7 +114,7 @@ void FUN_00411090(struct Matrix4* a);
 int FUN_004111d0(struct Vector3* a, struct Vector3* b, float* c);
 int FUN_0040ebc0(char* a);
 void FUN_0040ed70(unsigned int a, float b, int c);
-void FUN_0040ee10(int a, int b, char* c, ...);
+int FUN_0040ee10(int a, int b, char* c, ...);
 void FUN_0040f5e0(int* a, int* b, int c, char* d, ...);
 int FUN_0040f6d0(int a);
 void FUN_0040f720();

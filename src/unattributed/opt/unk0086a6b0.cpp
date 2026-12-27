@@ -43,8 +43,7 @@ cUnk8620c0::~cUnk8620c0()
 		FUN_0041c050(unk0x30);
 	if (unk0x3c)
 		FUN_0041c050(unk0x3c);
-	if (unk0x0c)
-		delete unk0x0c;
+	delete unk0x0c;
 	if (unk0x2c) {
 		for (i = 0; i < unk0x24; i++)
 			FUN_0041c050(unk0x2c[i].unk0x04);
@@ -122,6 +121,7 @@ void cUnk8620c0::FUN_0086a900(void* a, int b)
 	int kinds[2];
 	struct sUnk0086a6b0* bone = unk0x2c;
 	struct sUnk008620c0* part;
+	void* vertices;
 	LPDIRECT3DVERTEXBUFFER7 buffer;
 	int current;
 	int hidden;
@@ -184,7 +184,8 @@ void cUnk8620c0::FUN_0086a900(void* a, int b)
 			break;
 		}
 	} else {
-		FUN_00865bb0(((int (*)(void*, int, int)) unk0x8c)(unk0x0c->FUN_0040f8a0(0), unk0x04, 0));
+		vertices = unk0x0c->FUN_0040f8a0(0);
+		FUN_00865bb0(((int (*)(void*, int, int)) unk0x8c)(vertices, unk0x04, 0));
 		unk0x0c->FUN_0040f8d0();
 	}
 	memset(unk0x68, 0, unk0x24 * sizeof(int));
@@ -218,8 +219,8 @@ void cUnk8620c0::FUN_0086a900(void* a, int b)
 								FUN_004225e5(&matrix, &world, &unk0x80[bone->unk0x0c - 1]);
 								FUN_00410e00(&matrix);
 							}
-							current = bone->unk0x0c;
 						}
+						current = bone->unk0x0c;
 					}
 					FUN_0040a8f0(g_unk0x00976078->DrawIndexedPrimitiveVB(D3DPT_TRIANGLELIST, buffer, part->unk0x08, part->unk0x0c, part->unk0x10, part->unk0x04, 0));
 				}
@@ -242,6 +243,7 @@ void cUnk8620c0::FUN_0086ac40(void* a, int b)
 	int hidden[MAX_MESHES];
 	class cUnk8620c0* mesh;
 	struct sUnk008620c0* part;
+	void* vertices;
 	LPDIRECT3DVERTEXBUFFER7 buffer;
 	int i;
 	int j;
@@ -259,7 +261,8 @@ void cUnk8620c0::FUN_0086ac40(void* a, int b)
 				if (!mesh->unk0x60) {
 					mesh->unk0x60 = 1;
 					mesh->FUN_0086a860();
-				}
+				} else
+					FUN_00407ba0(3);
 				break;
 			case 1:
 				mesh->FUN_0086a860();
@@ -279,7 +282,8 @@ void cUnk8620c0::FUN_0086ac40(void* a, int b)
 				break;
 			}
 		} else {
-			FUN_00865bb0(((int (*)(void*, int, int)) unk0x8c)(mesh->unk0x0c->FUN_0040f8a0(0), unk0x04, 0));
+			vertices = mesh->unk0x0c->FUN_0040f8a0(0);
+			FUN_00865bb0(((int (*)(void*, int, int)) unk0x8c)(vertices, unk0x04, 0));
 			mesh->unk0x0c->FUN_0040f8d0();
 		}
 	}
@@ -350,8 +354,8 @@ void cUnk8620c0::FUN_0086ae40(int a, int b)
 						FUN_004225e5(&matrix, &world, &unk0x80[bone->unk0x0c - 1]);
 						FUN_00410e00(&matrix);
 					}
-					current = bone->unk0x0c;
 				}
+				current = bone->unk0x0c;
 			}
 			FUN_0040a8f0(g_unk0x00976078->DrawIndexedPrimitiveVB(D3DPT_TRIANGLELIST, buffer, part->unk0x08, part->unk0x0c, part->unk0x10, part->unk0x04, 0));
 		}
@@ -408,11 +412,12 @@ void cUnk8620c0::FUN_0086b0e0(struct Matrix4* a)
 	struct Vector3* fromNormal;
 	struct sUnk0086b0e0* bone;
 	struct sUnk0086b870* further;
+	struct Matrix4* matrix;
 	int i;
 
 	if (!g_unk0x00979c98) {
-		buffer = unk0x0c->unk0x04;
 		part = unk0x28;
+		buffer = unk0x0c->unk0x04;
 		FUN_00410ff0(&world);
 		g_unk0x05d51bc8[0]->FUN_00866c00(&world);
 		if (unk0x00) {
@@ -420,8 +425,8 @@ void cUnk8620c0::FUN_0086b0e0(struct Matrix4* a)
 			vertex = vertices;
 			from = unk0x08;
 			toNormal = (struct Vector3*) unk0x18;
-			fromNormal = unk0x1c;
 			bone = unk0x30;
+			fromNormal = unk0x1c;
 			for (i = 0; i < unk0x34; i++) {
 				if (bone->unk0x00 != NOT_SET) {
 					FUN_00422772((struct Vector3*) vertex, &a[bone->unk0x00], (struct Vector3*) from);
@@ -435,18 +440,19 @@ void cUnk8620c0::FUN_0086b0e0(struct Matrix4* a)
 					*toNormal = *fromNormal;
 				}
 				bone++;
-				vertex++;
 				from++;
-				toNormal++;
+				vertex++;
 				fromNormal++;
+				toNormal++;
 			}
 			further = unk0x3c;
 			for (i = 0; i < unk0x38; i++) {
 				if (further->unk0x10 != NOT_SET) {
 					vertex = &vertices[further->unk0x0c];
+					matrix = &a[further->unk0x10];
 					toNormal = &((struct Vector3*) unk0x18)[further->unk0x0c];
-					FUN_00422772(&position, &a[further->unk0x10], &further->unk0x00);
-					FUN_004227e6(&normal, &a[further->unk0x10], &unk0x1c[further->unk0x0c]);
+					FUN_00422772(&position, matrix, &further->unk0x00);
+					FUN_004227e6(&normal, matrix, &unk0x1c[further->unk0x0c]);
 					if (further->unk0x14 != 1.0f) {
 						SCALE_VECTOR(position, further->unk0x14)
 						SCALE_VECTOR(normal, further->unk0x14)
@@ -461,11 +467,11 @@ void cUnk8620c0::FUN_0086b0e0(struct Matrix4* a)
 			unk0x0c->FUN_0040f8d0();
 		}
 		for (i = 0; i < unk0x24; i++) {
-			if (part->unk0x0c) {
+			if (part->unk0x0c)
 				g_unk0x0097a0f8.FUN_0040def0(0, i);
-				FUN_00407ba0(3);
-				FUN_0040a8f0(g_unk0x00976078->DrawIndexedPrimitiveVB(D3DPT_TRIANGLELIST, buffer, part->unk0x08, part->unk0x0c, part->unk0x10, part->unk0x04, 0));
-			}
+			FUN_00407ba0(3);
+			FUN_0040a8f0(g_unk0x00976078->DrawIndexedPrimitiveVB(D3DPT_TRIANGLELIST, buffer, part->unk0x08, part->unk0x0c, part->unk0x10, part->unk0x04, 0));
+
 			part++;
 		}
 	}

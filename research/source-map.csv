@@ -447,7 +447,8 @@ start,end,functions,file,basis
 008638c0,00864df5,1,ms\Graphics\c_src\Carve.c,assert
 00864e00,008651e5,7,ms\Graphics\c_src\Carve.c; ms\Graphics\c_src\ModelMess.cpp,undecided
 008651f0,00865362,1,ms\Graphics\c_src\ModelMess.cpp,assert
-00865370,0086614d,13,ms\Graphics\c_src\ModelMess.cpp; ms\Graphics\c_src\Lights.cpp,undecided
+00865370,00865dd1,5,ms\Graphics\c_src\ModelMess.cpp,undecided
+00865de0,0086614d,8,ms\Graphics\c_src\Lights.cpp,undecided
 00866150,008678ff,15,ms\Graphics\c_src\Lights.cpp,assert
 00867900,00867989,2,ms\Graphics\c_src\Lights.cpp; ms\Graphics\c_src\Effects.c,undecided
 00867990,008681cb,9,ms\Graphics\c_src\Effects.c,assert

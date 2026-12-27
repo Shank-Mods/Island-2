@@ -404,8 +404,7 @@ void FUN_004088c0(HWND window)
 	g_unk0x009765d4 = 1;
 }
 
-// Not matched yet: the registers ecx and edx are exchanged from the call of GetAttachedSurface to the size of formats.
-// STUB: ISLAND2 0x00408ef0
+// FUNCTION: ISLAND2 0x00408ef0
 int FUN_00408ef0(HWND window)
 {
 	int width;
@@ -445,59 +444,62 @@ int FUN_00408ef0(HWND window)
 	g_unk0x009765e8.ddsCaps.dwCaps = DDSCAPS_3DDEVICE | DDSCAPS_VIDEOMEMORY | DDSCAPS_PRIMARYSURFACE | DDSCAPS_FLIP | DDSCAPS_COMPLEX;
 	g_unk0x009765e8.dwBackBufferCount = 1;
 	FUN_0040a8f0(g_unk0x00976070->CreateSurface(&g_unk0x009765e8, &g_unk0x0097607c, NULL));
-	if (g_unk0x0097607c) {
-		caps.dwCaps = DDSCAPS_BACKBUFFER;
-		caps.dwCaps2 = 0;
-		caps.dwCaps3 = 0;
-		caps.dwCaps4 = 0;
-		FUN_0040a8f0(g_unk0x0097607c->GetAttachedSurface(&caps, &g_unk0x0097608c));
-		FUN_0040a8f0(g_unk0x00976070->QueryInterface(IID_IDirect3D7, (void**) &g_unk0x00976074));
-		g_unk0x009765e8.dwSize = sizeof(g_unk0x009765e8);
-		g_unk0x0097608c->GetSurfaceDesc(&g_unk0x009765e8);
-		formats = (DDPIXELFORMAT*) FUN_0041c028(device->unk0x14.unk0x00 * sizeof(DDPIXELFORMAT), 1, FILE_NAME, 0x16c);
-		count = 0;
-		for (i = 0; i < device->unk0x14.unk0x00; i++) {
-			if (device->unk0x14.unk0x04[i].dwZBufferBitDepth == 32)
-				memcpy(&formats[count++], &device->unk0x14.unk0x04[i], sizeof(DDPIXELFORMAT));
-		}
-		for (i = 0; i < device->unk0x14.unk0x00; i++) {
-			if (device->unk0x14.unk0x04[i].dwZBufferBitDepth == 24)
-				memcpy(&formats[count++], &device->unk0x14.unk0x04[i], sizeof(DDPIXELFORMAT));
-		}
-		for (i = 0; i < device->unk0x14.unk0x00; i++) {
-			if (device->unk0x14.unk0x04[i].dwZBufferBitDepth == 16)
-				memcpy(&formats[count++], &device->unk0x14.unk0x04[i], sizeof(DDPIXELFORMAT));
-		}
-		for (i = 0; i < count; i++) {
-			memset(&g_unk0x009765e8, 0, sizeof(g_unk0x009765e8));
-			g_unk0x009765e8.dwSize = sizeof(g_unk0x009765e8);
-			g_unk0x009765e8.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_PIXELFORMAT;
-			g_unk0x009765e8.ddsCaps.dwCaps = DDSCAPS_ZBUFFER;
-			g_unk0x009765e8.dwWidth = width;
-			g_unk0x009765e8.dwHeight = height;
-			g_unk0x009765e8.ddpfPixelFormat = formats[i];
-			g_unk0x009765e8.ddsCaps.dwCaps |= DDSCAPS_VIDEOMEMORY;
-			FUN_0040a8f0(g_unk0x00976070->CreateSurface(&g_unk0x009765e8, &g_unk0x00976084, NULL));
-			if (g_unk0x00976084) {
-				if (g_unk0x0097608c->AddAttachedSurface(g_unk0x00976084) == DD_OK) {
-					FUN_0040a8f0(g_unk0x00976070->CreateClipper(0, &g_unk0x0097674c, NULL));
-					FUN_0040a8f0(g_unk0x0097674c->SetHWnd(0, window));
-					FUN_0040a8f0(g_unk0x0097607c->SetClipper(g_unk0x0097674c));
-					FUN_0040a8f0(g_unk0x00976070->QueryInterface(IID_IDirect3D7, (void**) &g_unk0x00976074));
-					if (g_unk0x00976074->CreateDevice(guid, g_unk0x0097608c, &g_unk0x00976078) == D3D_OK) {
-						created = 1;
-						g_unk0x00976308 = formats[i].dwZBufferBitDepth;
-						break;
-					}
-					SAFE_RELEASE(g_unk0x00976084);
-					SAFE_RELEASE(g_unk0x00976074);
-				}
-				else
-					g_unk0x00976084->Release();
-			}
-		}
-		FUN_0041c050(formats);
+	if (!g_unk0x0097607c) {
+		FUN_0040a8f0(g_unk0x00976070->SetCooperativeLevel(window, DDSCL_NORMAL));
+		FUN_0040a8f0(g_unk0x00976070->Release());
+		return 0;
 	}
+	caps.dwCaps = DDSCAPS_BACKBUFFER;
+	caps.dwCaps2 = 0;
+	caps.dwCaps3 = 0;
+	caps.dwCaps4 = 0;
+	FUN_0040a8f0(g_unk0x0097607c->GetAttachedSurface(&caps, &g_unk0x0097608c));
+	FUN_0040a8f0(g_unk0x00976070->QueryInterface(IID_IDirect3D7, (void**) &g_unk0x00976074));
+	g_unk0x009765e8.dwSize = sizeof(g_unk0x009765e8);
+	g_unk0x0097608c->GetSurfaceDesc(&g_unk0x009765e8);
+	formats = (DDPIXELFORMAT*) FUN_0041c028(device->unk0x14.unk0x00 * sizeof(DDPIXELFORMAT), 1, FILE_NAME, 0x16c);
+	count = 0;
+	for (i = 0; i < device->unk0x14.unk0x00; i++) {
+		if (device->unk0x14.unk0x04[i].dwZBufferBitDepth == 32)
+			memcpy(&formats[count++], &device->unk0x14.unk0x04[i], sizeof(DDPIXELFORMAT));
+	}
+	for (i = 0; i < device->unk0x14.unk0x00; i++) {
+		if (device->unk0x14.unk0x04[i].dwZBufferBitDepth == 24)
+			memcpy(&formats[count++], &device->unk0x14.unk0x04[i], sizeof(DDPIXELFORMAT));
+	}
+	for (i = 0; i < device->unk0x14.unk0x00; i++) {
+		if (device->unk0x14.unk0x04[i].dwZBufferBitDepth == 16)
+			memcpy(&formats[count++], &device->unk0x14.unk0x04[i], sizeof(DDPIXELFORMAT));
+	}
+	for (i = 0; i < count; i++) {
+		memset(&g_unk0x009765e8, 0, sizeof(g_unk0x009765e8));
+		g_unk0x009765e8.dwSize = sizeof(g_unk0x009765e8);
+		g_unk0x009765e8.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_PIXELFORMAT;
+		g_unk0x009765e8.ddsCaps.dwCaps = DDSCAPS_ZBUFFER;
+		g_unk0x009765e8.dwWidth = width;
+		g_unk0x009765e8.dwHeight = height;
+		g_unk0x009765e8.ddpfPixelFormat = formats[i];
+		g_unk0x009765e8.ddsCaps.dwCaps |= DDSCAPS_VIDEOMEMORY;
+		FUN_0040a8f0(g_unk0x00976070->CreateSurface(&g_unk0x009765e8, &g_unk0x00976084, NULL));
+		if (g_unk0x00976084) {
+			if (g_unk0x0097608c->AddAttachedSurface(g_unk0x00976084) == DD_OK) {
+				FUN_0040a8f0(g_unk0x00976070->CreateClipper(0, &g_unk0x0097674c, NULL));
+				FUN_0040a8f0(g_unk0x0097674c->SetHWnd(0, window));
+				FUN_0040a8f0(g_unk0x0097607c->SetClipper(g_unk0x0097674c));
+				FUN_0040a8f0(g_unk0x00976070->QueryInterface(IID_IDirect3D7, (void**) &g_unk0x00976074));
+				if (g_unk0x00976074->CreateDevice(guid, g_unk0x0097608c, &g_unk0x00976078) == D3D_OK) {
+					created = 1;
+					g_unk0x00976308 = formats[i].dwZBufferBitDepth;
+					break;
+				}
+				SAFE_RELEASE(g_unk0x00976084);
+				SAFE_RELEASE(g_unk0x00976074);
+			}
+			else
+				g_unk0x00976084->Release();
+		}
+	}
+	FUN_0041c050(formats);
 	if (!created) {
 		FUN_0040a8f0(g_unk0x00976070->SetCooperativeLevel(window, DDSCL_NORMAL));
 		FUN_0040a8f0(g_unk0x00976070->Release());
@@ -680,14 +682,16 @@ int FUN_00409700(HWND window, struct sUnk004095c0* setup)
 	return depth;
 }
 
-// Not matched yet: three loads of the mode are [eax + ecx] in the original and [ecx + eax] here.
-// STUB: ISLAND2 0x00409ba0
+// Unproven: the pointers adapter and depths; FUN_004095c0 keeps the same three pointers in its structure.
+// FUNCTION: ISLAND2 0x00409ba0
 int FUN_00409ba0(HWND window)
 {
 	int width;
 	int height;
 	int bpp;
+	struct sUnk00405300* adapter;
 	struct sUnk00405fd0* device;
+	struct sUnk004053d0* depths;
 	DDPIXELFORMAT* formats;
 	int count;
 	int i;
@@ -707,7 +711,9 @@ int FUN_00409ba0(HWND window)
 	g_unk0x0097673c = height;
 	bpp = g_unk0x00976058.unk0x04[g_unk0x00976710.unk0x00].unk0x114.unk0x04[g_unk0x00976710.unk0x08].unk0x08;
 	g_unk0x00976740 = bpp;
-	device = &g_unk0x00976058.unk0x04[g_unk0x00976710.unk0x00].unk0x11c.unk0x04[g_unk0x00976710.unk0x04];
+	adapter = &g_unk0x00976058.unk0x04[g_unk0x00976710.unk0x00];
+	device = &adapter->unk0x11c.unk0x04[g_unk0x00976710.unk0x04];
+	depths = &device->unk0x14;
 	g_unk0x009760a0 = g_unk0x00976058.unk0x04[g_unk0x00976710.unk0x00].unk0x11c.unk0x04[g_unk0x00976710.unk0x04].unk0x11c;
 	guid = g_unk0x00976058.unk0x04[g_unk0x00976710.unk0x00].unk0x11c.unk0x04[g_unk0x00976710.unk0x04].unk0x04;
 	sprintf(text, "Setting Mode %dx%dx%d\n", width, height, bpp);
@@ -729,19 +735,19 @@ int FUN_00409ba0(HWND window)
 	FUN_0040a8f0(g_unk0x00976070->QueryInterface(IID_IDirect3D7, (void**) &g_unk0x00976074));
 	g_unk0x009765e8.dwSize = sizeof(g_unk0x009765e8);
 	g_unk0x0097608c->GetSurfaceDesc(&g_unk0x009765e8);
-	formats = (DDPIXELFORMAT*) FUN_0041c028(device->unk0x14.unk0x00 * sizeof(DDPIXELFORMAT), 1, FILE_NAME, 0x2a9);
+	formats = (DDPIXELFORMAT*) FUN_0041c028(depths->unk0x00 * sizeof(DDPIXELFORMAT), 1, FILE_NAME, 0x2a9);
 	count = 0;
-	for (i = 0; i < device->unk0x14.unk0x00; i++) {
-		if (device->unk0x14.unk0x04[i].dwZBufferBitDepth == 32)
-			memcpy(&formats[count++], &device->unk0x14.unk0x04[i], sizeof(DDPIXELFORMAT));
+	for (i = 0; i < depths->unk0x00; i++) {
+		if (depths->unk0x04[i].dwZBufferBitDepth == 32)
+			memcpy(&formats[count++], &depths->unk0x04[i], sizeof(DDPIXELFORMAT));
 	}
-	for (i = 0; i < device->unk0x14.unk0x00; i++) {
-		if (device->unk0x14.unk0x04[i].dwZBufferBitDepth == 24)
-			memcpy(&formats[count++], &device->unk0x14.unk0x04[i], sizeof(DDPIXELFORMAT));
+	for (i = 0; i < depths->unk0x00; i++) {
+		if (depths->unk0x04[i].dwZBufferBitDepth == 24)
+			memcpy(&formats[count++], &depths->unk0x04[i], sizeof(DDPIXELFORMAT));
 	}
-	for (i = 0; i < device->unk0x14.unk0x00; i++) {
-		if (device->unk0x14.unk0x04[i].dwZBufferBitDepth == 16)
-			memcpy(&formats[count++], &device->unk0x14.unk0x04[i], sizeof(DDPIXELFORMAT));
+	for (i = 0; i < depths->unk0x00; i++) {
+		if (depths->unk0x04[i].dwZBufferBitDepth == 16)
+			memcpy(&formats[count++], &depths->unk0x04[i], sizeof(DDPIXELFORMAT));
 	}
 	for (i = 0; i < count; i++) {
 		memset(&g_unk0x009765e8, 0, sizeof(g_unk0x009765e8));

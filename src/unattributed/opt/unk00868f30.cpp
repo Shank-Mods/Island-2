@@ -8,7 +8,6 @@
 // The vertex where an edge leaves the screen.
 struct sUnk00868f30 g_unk0x05de1c50;
 
-
 // Cuts a rectangle off at the edges of the screen; gives how many vertices are left. The second array is for the steps between.
 // FUNCTION: ISLAND2 0x00868f30
 int FUN_00868f30(struct sUnk00868f30* a, struct sUnk00868f30* b)

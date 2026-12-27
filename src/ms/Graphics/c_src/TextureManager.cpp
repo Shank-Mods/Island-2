@@ -432,7 +432,7 @@ void FUN_0040c0c0(struct sUnk0040c0c0* a, char** b, char* c)
 }
 
 // FUNCTION: ISLAND2 0x0040c210
-unsigned char FUN_0040c210(unsigned char* a, int b, int c)
+int FUN_0040c210(unsigned char* a, int b, int c)
 {
 	int count = 0;
 	int same = 1;
@@ -462,9 +462,97 @@ unsigned char FUN_0040c210(unsigned char* a, int b, int c)
 	return count;
 }
 
-// STUB: ISLAND2 0x0040c2d0
-void FUN_0040c2d0()
+// FUNCTION: ISLAND2 0x0040c2d0
+char* FUN_0040c2d0(struct sUnk0040c0c0* a, char* b, int* c)
 {
+	int size = a->unk0x12 >> 3;
+	unsigned char count = 0;
+	unsigned char run;
+	char name[128];
+	char* out;
+	char* line;
+	char* row;
+	char* p;
+	FILE* fp;
+	int x;
+	int y;
+
+	if (a->unk0x02 & 8)
+		return NULL;
+	out = (char*) FUN_0041c028((a->unk0x10 * size + 1) * a->unk0x0e, 1, FILE_NAME, 596);
+	line = (char*) FUN_0041c028(a->unk0x0e * size + 1, 1, FILE_NAME, 597);
+	p = out;
+	for (y = 0; y < a->unk0x10; y++) {
+		x = 0;
+		row = b + a->unk0x0e * y * size;
+		while (x < a->unk0x0e) {
+			run = FUN_0040c210((unsigned char*) row + x, size, a->unk0x0e - x);
+			if (run) {
+				if (count) {
+					*p++ = count;
+					memcpy(p, line, count * size);
+					count = 0;
+				}
+				run |= 0x80;
+				*p = run;
+				if (size == 3) {
+					p[1] = row[x];
+					p[2] = row[x + 1];
+					p[3] = row[x + 2];
+					p += 4;
+					x += (run & 0x7f) + 1;
+				} else {
+					p[1] = row[x];
+					p[2] = row[x + 1];
+					p[3] = row[x + 2];
+					p[4] = row[x + 3];
+					p += 5;
+					x += (run & 0x7f) + 1;
+				}
+			} else {
+				if (size == 3) {
+					line[count * 3] = row[x * 3];
+					line[count * 3 + 1] = row[x * 3 + 1];
+					line[count * 3 + 2] = row[x * 3 + 2];
+					count++;
+					x++;
+				} else {
+					line[count * 4] = row[x * 4];
+					line[count * 4 + 1] = row[x * 4 + 1];
+					line[count * 4 + 2] = row[x * 4 + 2];
+					line[count * 4 + 3] = row[x * 4 + 3];
+					count++;
+					x++;
+				}
+				if (count == a->unk0x0e) {
+					*p++ = count;
+					memcpy(p, line, count * size);
+					count = 0;
+				}
+			}
+		}
+	}
+	a->unk0x02 |= 8;
+	FUN_0041c050(line);
+	*c = p - out;
+	sprintf(name, "c:\\testdata\\%d.tga", g_unk0x0097a1fc);
+	g_unk0x0097a1fc++;
+	fp = fopen(name, "wb");
+	fwrite(&a->unk0x00, 1, sizeof(a->unk0x00), fp);
+	fwrite(&a->unk0x01, 1, sizeof(a->unk0x01), fp);
+	fwrite(&a->unk0x02, 1, sizeof(a->unk0x02), fp);
+	fwrite(&a->unk0x04, 1, sizeof(a->unk0x04), fp);
+	fwrite(&a->unk0x06, 1, sizeof(a->unk0x06), fp);
+	fwrite(&a->unk0x08, 1, sizeof(a->unk0x08), fp);
+	fwrite(&a->unk0x0a, 1, sizeof(a->unk0x0a), fp);
+	fwrite(&a->unk0x0c, 1, sizeof(a->unk0x0c), fp);
+	fwrite(&a->unk0x0e, 1, sizeof(a->unk0x0e), fp);
+	fwrite(&a->unk0x10, 1, sizeof(a->unk0x10), fp);
+	fwrite(&a->unk0x12, 1, sizeof(a->unk0x12), fp);
+	fwrite(&a->unk0x13, 1, sizeof(a->unk0x13), fp);
+	fwrite(out, 1, *c, fp);
+	fclose(fp);
+	return out;
 }
 
 // FUNCTION: ISLAND2 0x0040c650
@@ -473,49 +561,107 @@ void FUN_0040c650(struct sUnk0040c0c0* a, char* b, char* c, int d)
 	int bytes = a->unk0x12 >> 3;
 	int size = a->unk0x10 * a->unk0x0e * bytes;
 	int done = 0;
+	char* in = c;
+	char* out = b;
 	int n;
 	int i;
 
 	while (done < size) {
-		if (*c & 0x80) {
-			n = (*c & 0x7f) + 1;
-			c++;
+		if (*in & 0x80) {
+			n = (*in & 0x7f) + 1;
+			in++;
 			if (bytes == 4) {
-				int colour = *(int*) c;
+				int colour = *(int*) in;
 
 				for (i = 0; i < n; i++) {
-					*(int*) b = colour;
-					b += 4;
+					*(int*) out = colour;
+					out += 4;
 					done += 4;
 				}
-				c += 4;
+				in += 4;
 			} else {
-				int colour = *(int*) c;
+				int colour = *(int*) in;
 				char red = colour >> 16;
 				char green = colour >> 8;
 
 				for (i = 0; i < n; i++) {
-					*b++ = colour;
-					*b++ = green;
-					*b++ = red;
+					*out++ = colour;
+					*out++ = green;
+					*out++ = red;
 					done += 3;
 				}
-				c += bytes;
+				in += bytes;
 			}
 		} else {
-			n = ((unsigned char) *c + 1) * bytes;
-			c++;
-			memcpy(b, c, n);
-			b += n;
-			c += n;
+			n = (unsigned char) *in + 1;
+			in++;
+			n *= bytes;
+			memcpy(out, in, n);
+			in += n;
+			out += n;
 			done += n;
 		}
 	}
 }
 
-// STUB: ISLAND2 0x0040c760
-void FUN_0040c760()
+// FUNCTION: ISLAND2 0x0040c760
+char FUN_0040c760(char* a, class cUnk887040* b)
 {
+	unsigned char head;
+	char pixel[4];
+	FILE* fp;
+	int count;
+	int i;
+	int j;
+
+	fp = fopen(a, "rb");
+	if (!fp)
+		return 0;
+	fread(&b->unk0x04.unk0x00, 1, sizeof(b->unk0x04.unk0x00), fp);
+	fread(&b->unk0x04.unk0x01, 1, sizeof(b->unk0x04.unk0x01), fp);
+	fread(&b->unk0x04.unk0x02, 1, sizeof(b->unk0x04.unk0x02), fp);
+	fread(&b->unk0x04.unk0x04, 1, sizeof(b->unk0x04.unk0x04), fp);
+	fread(&b->unk0x04.unk0x06, 1, sizeof(b->unk0x04.unk0x06), fp);
+	fread(&b->unk0x04.unk0x08, 1, sizeof(b->unk0x04.unk0x08), fp);
+	fread(&b->unk0x04.unk0x0a, 1, sizeof(b->unk0x04.unk0x0a), fp);
+	fread(&b->unk0x04.unk0x0c, 1, sizeof(b->unk0x04.unk0x0c), fp);
+	fread(&b->unk0x04.unk0x0e, 1, sizeof(b->unk0x04.unk0x0e), fp);
+	fread(&b->unk0x04.unk0x10, 1, sizeof(b->unk0x04.unk0x10), fp);
+	fread(&b->unk0x04.unk0x12, 1, sizeof(b->unk0x04.unk0x12), fp);
+	fread(&b->unk0x04.unk0x13, 1, sizeof(b->unk0x04.unk0x13), fp);
+	fseek(fp, b->unk0x04.unk0x00, SEEK_CUR);
+	b->unk0x04.unk0x00 = 0;
+	if (b->unk0x04.unk0x01) {
+		b->unk0x1c = new (FILE_NAME, 773) char[(b->unk0x04.unk0x08 >> 3) * b->unk0x04.unk0x06];
+		fread(b->unk0x1c, b->unk0x04.unk0x08 >> 3, b->unk0x04.unk0x06, fp);
+	}
+	b->unk0x18 = new (FILE_NAME, 777) char[(b->unk0x04.unk0x12 >> 3) * b->unk0x04.unk0x10 * b->unk0x04.unk0x0e];
+	if (b->unk0x04.unk0x02 & 8) {
+		b->unk0x04.unk0x02 &= 7;
+		count = 0;
+		while (count < (b->unk0x04.unk0x12 >> 3) * b->unk0x04.unk0x10 * b->unk0x04.unk0x0e) {
+			fread(&head, 1, sizeof(head), fp);
+			if (head & 0x80) {
+				head = (head & 0x7f) + 1;
+				fread(pixel, 1, b->unk0x04.unk0x12 >> 3, fp);
+				for (i = 0; i < head; i++) {
+					for (j = 0; j < b->unk0x04.unk0x12 >> 3; j++)
+						b->unk0x18[count++] = pixel[j];
+				}
+			} else {
+				head++;
+				for (i = 0; i < head; i++) {
+					fread(pixel, 1, b->unk0x04.unk0x12 >> 3, fp);
+					for (j = 0; j < b->unk0x04.unk0x12 >> 3; j++)
+						b->unk0x18[count++] = pixel[j];
+				}
+			}
+		}
+	} else {
+		fread(b->unk0x18, b->unk0x04.unk0x10 * b->unk0x04.unk0x0e, b->unk0x04.unk0x12 >> 3, fp);
+	}
+	fclose(fp);
+	return 1;
 }
 
 // STUB: ISLAND2 0x0040ca40

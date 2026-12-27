@@ -44,8 +44,7 @@ void FUN_007a8750(int* a)
 // FUNCTION: ISLAND2 0x007a8755
 int FUN_007a8755(int* a)
 {
-	// SGPauseM.h declares the first parameter as int; this caller passes a pointer.
-	return FUN_0086cacd((int) a, 0);
+	return FUN_0086cacd(a, 0);
 }
 
 // Reads the buttons.

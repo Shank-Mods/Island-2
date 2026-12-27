@@ -73,7 +73,7 @@ int FUN_0086c026(char* a);
 int FUN_0086c1b4(int a, int b, int c);
 int FUN_0086c665(int a, int b, int c, int d);
 void FUN_0086c855();
-int FUN_0086cacd(int a, int b);
+int FUN_0086cacd(int* a, int b);
 void FUN_0086cebc(struct sUnk0086ce26* a);
 struct sUnk0086ce26* FUN_0086ce26(int a, int b, struct sUnk00421226* c, int d);
 

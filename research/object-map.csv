@@ -381,7 +381,8 @@ start,end,functions,build,files
 0085b4c0,0085b500,2,od,
 0085b500,0085b700,11,od,
 0085b700,008619c0,27,od,ms\AIT2BIN\c_src\AIT2BFile.c
-008619c0,0086baa0,133,opt,ms\Graphics\c_src\SDGLIB_Interface.cpp; ms\Graphics\c_src\Faces.c; ms\Graphics\c_src\Carve.c; ms\Graphics\c_src\ModelMess.cpp; ms\Graphics\c_src\Lights.cpp; ms\Graphics\c_src\Effects.c; ms\Graphics\c_src\ModelIni.cpp
+008619c0,00865de0,69,opt,ms\Graphics\c_src\SDGLIB_Interface.cpp; ms\Graphics\c_src\Faces.c; ms\Graphics\c_src\Carve.c; ms\Graphics\c_src\ModelMess.cpp
+00865de0,0086baa0,64,opt,ms\Graphics\c_src\Lights.cpp; ms\Graphics\c_src\Effects.c; ms\Graphics\c_src\ModelIni.cpp
 0086baa0,0086cef0,27,od,Common\SGGen\c_src\SGPauseM.c
 0086cef0,0086dc30,24,od,Common\SGGen\c_src\SGGen.c
 0086dc30,0086e6a0,31,od,Common\SGGen\c_src\seabed.c

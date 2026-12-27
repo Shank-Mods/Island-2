@@ -5,7 +5,14 @@
 
 // A letter of a font.
 struct sUnk0040e990Letter {
-	char unk0x00[32];
+	float unk0x00;			// u of its left side
+	float unk0x04;			// v of its top
+	float unk0x08;			// u of its right side
+	float unk0x0c;			// v of its bottom
+	int unk0x10;			// width
+	int unk0x14;			// height
+	int unk0x18;			// distance from the left
+	int unk0x1c;			// distance from the top
 };
 
 // A font, as FUN_0040e990 reads it from its file.

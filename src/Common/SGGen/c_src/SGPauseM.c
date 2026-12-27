@@ -994,7 +994,7 @@ int FUN_0086c9bc(int* a, int b, int c)
 }
 
 // FUNCTION: ISLAND2 0x0086cacd
-int FUN_0086cacd(int a, int b)
+int FUN_0086cacd(int* a, int b)
 {
 	int event;
 	int sel;

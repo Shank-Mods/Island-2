@@ -146,3 +146,6 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - `[a+b]` and `[b+a]` can change places through something elsewhere in the function: one more used local, or loops that share a counter.
 - Dot and cross products need each product in parentheses. Copying a vector member by member changes the order of later operands.
 - `push edx; push eax; ... pop eax; pop edx` round one copy of a number, or `fistp` for a conversion, is inline assembly: leave an empty stub.
+- `x = f(); x += 0.01;` is scheduled otherwise than `x = f() + 0.01`; an index with `count++` otherwise than `*out++`.
+- `if (p) delete p;` instead of `delete p;` changes the order of operands in later array accesses.
+- A colour built by statements in a local gives `add 0xff00`, the same in one expression `sub 0x100`.
