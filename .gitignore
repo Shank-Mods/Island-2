@@ -1,0 +1,23 @@
+# Game files, Microsoft tools and frozen reference copies never belong in this repository.
+/original/
+/.tools/
+/reference/
+/build/
+# Raw lists from the exe. The approved map is research/object-map.csv.
+/data/
+# Notes for this computer only.
+/HANDOFF.md
+/handoff-tools/
+/handoff/
+/.venv/
+/reccmp-user.yml
+/reccmp-build.yml
+__pycache__/
+*.pyc
+*.exe
+*.dll
+*.obj
+*.lib
+*.pdb
+*.iso
+*.bin

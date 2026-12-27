@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Check src/ and include/ against docs/source-rules.md, as far as a program can. Lists unproven matches. usage: audit_source.py"""
+from collections import defaultdict
+import re
+
+import settings as s
+
+RULES = {
+    "inline assembly": r"\b(__asm|_asm|_emit|__emit|__declspec\s*\(\s*naked)",
+    "address as a number": r"\(\s*(?:const\s+)?(?:unsigned\s+|struct\s+)*\w+\s*\*+\s*\)\s*0x[0-9a-fA-F]{5,8}\b",
+    "offset in place of a member": r"\(\s*(?:unsigned\s+)?char\s*\*\s*\)\s*\(?\s*&?\w+\s*\+\s*0x[0-9a-fA-F]+",
+    "vtable stored by hand": r"\bvf?t(?:able|bl|r)?\s*=\s*&",
+    "steering the optimiser": r"#\s*pragma\s+optimize|\bvolatile\b",
+}
+
+
+def main():
+    problems, unproven = [], 0
+    types, globals_ = defaultdict(set), defaultdict(list)
+    for path in sorted(p for root in (s.SRC, s.INCLUDE) for p in root.rglob("*") if p.suffix.lower() in (".c", ".cpp", ".h")):
+        name = path.relative_to(s.ROOT).as_posix()
+        text = path.read_text(encoding="latin1")
+        unproven += len(re.findall(r"// Unproven:", text))
+        lines = text.splitlines()
+        for n, line in enumerate(lines, 1):
+            code = re.sub(r"//.*", "", line)
+            evidence = n > 1 and "// Evidence:" in lines[n - 2]
+            for rule, pattern in RULES.items():
+                if re.search(pattern, code) and not evidence:
+                    problems.append(f"{name}:{n}: {rule}")
+            if path.suffix.lower() != ".h" and re.match(r"\s*extern\b(?!\s*\"C\")", code):
+                problems.append(f"{name}:{n}: extern in a source file; declare it in the header of its owner")
+            m = re.match(r"\s*(?:typedef\s+)?(?:struct|class|union)\s+(\w+)[^;()]*\{?\s*$", code)
+            if m and ("{" in code or n < len(lines) and lines[n].strip() == "{"):
+                types[m[1]].add(name)
+            m = re.search(rf"// GLOBAL: {s.TARGET} 0x([0-9a-fA-F]+)", line)
+            if m:
+                globals_[int(m[1], 16)].append(f"{name}:{n}")
+    problems += [f"type {t} is defined in {', '.join(sorted(f))}" for t, f in types.items() if len(f) > 1]
+    problems += [f"global 0x{a:08x} is annotated at {', '.join(w)}" for a, w in globals_.items() if len(w) > 1]
+    print("\n".join(problems) or "no problems")
+    print(f"{unproven} unproven matches")
+    raise SystemExit(bool(problems))
+
+
+if __name__ == "__main__":
+    main()

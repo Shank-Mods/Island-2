@@ -1,0 +1,6 @@
+targets:
+  ISLAND2:
+    filename: LEGO Island 2.exe
+    source-root: src
+    hash:
+      sha256: 117c111d8de6ce6179c70b2ff88f74766a3417b9997e83b186e1c56fca873198
