@@ -1032,8 +1032,8 @@ char FUN_0040c760(char* a, class cUnk887040* b)
 	return 1;
 }
 
-// Not matched yet: the arguments of FUN_0040b560 are loaded into other registers, and in another order; everything else is the same.
-// STUB: ISLAND2 0x0040ca40
+// Unproven: the empty if. The registers show a test between reading the format and the last call of FUN_0040b560; what it tested is lost.
+// FUNCTION: ISLAND2 0x0040ca40
 void cUnk40dae0::FUN_0040ca40(char* a, struct sUnk0040ca40* b, char c)
 {
 	struct sUnk0040c0c0 head;
@@ -1056,6 +1056,7 @@ void cUnk40dae0::FUN_0040ca40(char* a, struct sUnk0040ca40* b, char c)
 	int y;
 	DWORD newWidth;
 	DWORD newHeight;
+	struct sUnk0040b460* target;
 
 	fp = FUN_0041db33(a, "rb", FILE_NAME, 841);
 	if (!fp) {
@@ -1263,7 +1264,10 @@ void cUnk40dae0::FUN_0040ca40(char* a, struct sUnk0040ca40* b, char c)
 	FUN_0040a8f0(g_unk0x00976070->CreateSurface(&desc, &b->unk0xb8, NULL));
 	desc.dwSize = sizeof(desc);
 	FUN_0040a8f0(b->unk0xb8->Lock(NULL, &desc, DDLOCK_WAIT, NULL));
-	FUN_0040b560(out, (char*) desc.lpSurface, width, height, 32, newWidth, newHeight, b->unk0xd0, palette);
+	target = b->unk0xd0;
+	if (!target) {
+	}
+	FUN_0040b560(out, (char*) desc.lpSurface, width, height, 32, newWidth, newHeight, target, palette);
 	b->unk0xa0 = newWidth;
 	b->unk0xa4 = newHeight;
 	FUN_0040a8f0(b->unk0xb8->Unlock(NULL));

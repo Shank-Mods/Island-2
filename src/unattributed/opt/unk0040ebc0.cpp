@@ -70,11 +70,11 @@
 	(to).z = (a).z - (b).z
 
 #define CROSS(to, a, b) \
-	(to).x = (a).y * (b).z - (a).z * (b).y; \
-	(to).y = (a).z * (b).x - (a).x * (b).z; \
-	(to).z = (a).x * (b).y - (a).y * (b).x
+	(to).x = ((a).y * (b).z) - ((a).z * (b).y); \
+	(to).y = ((a).z * (b).x) - ((a).x * (b).z); \
+	(to).z = ((a).x * (b).y) - ((a).y * (b).x)
 
-#define DOT(a, b) ((a).x * (b).x + (a).y * (b).y + (a).z * (b).z)
+#define DOT(a, b) (((a).x * (b).x) + ((a).y * (b).y) + ((a).z * (b).z))
 
 // The plane through three corners, a from b and c. Carve.c has the same.
 #define SET_PLANE(plane, a, b, c, d) \
@@ -616,17 +616,16 @@ struct sUnk0097a300 g_unk0x0097a300[NUM_PLANES];
 // SYNTHETIC: ISLAND2 0x0040ff30
 // $E4
 
-// Not matched yet: the original reads the first parameter again before the loop, and the loop shares no register with it.
-// STUB: ISLAND2 0x0040ff40
-void FUN_0040ff40(struct Vector3* a, struct Vector3* b)
+// FUNCTION: ISLAND2 0x0040ff40
+void FUN_0040ff40(struct Vector3* a, struct Vector3* b, struct Vector3* c)
 {
-	FILE* fp = fopen("c:\\Debug.obj", "w");
+	FILE* fp = fopen("c:\\Debug.obj", "wt");
 	int i;
 
 	fprintf(fp, "v %f %f %f\n", a->x, a->y, a->z);
 	fprintf(fp, "\n");
 	for (i = 1; i < 5; i++)
-		fprintf(fp, "v %f %f %f\n", a[i].x, a[i].y, a[i].z);
+		fprintf(fp, "v %f %f %f\n", c[i].x, c[i].y, c[i].z);
 	fprintf(fp, "v %f %f %f\n", b->x, b->y, b->z);
 	fprintf(fp, "v %f %f %f\n", b->x, b->y, b->z + 1.0f);
 	fprintf(fp, "\n");
@@ -649,16 +648,15 @@ int FUN_004100b0()
 	return (int) g_unk0x0097a250;
 }
 
-// Not matched yet: only the places of the local vectors on the stack (the original has 12 bytes more), and where five arguments are pushed.
-// STUB: ISLAND2 0x004100c0
+// The first corner is the eye, as in the object file that FUN_0040ff40 writes.
+// FUNCTION: ISLAND2 0x004100c0
 void FUN_004100c0(struct Vector3* a, struct Vector3* b, struct Matrix4* c)
 {
-	struct Vector3 eye;
 	struct Vector3 view;
 	struct Vector3 right;
 	struct Vector3 up;
 	struct Vector3 center;
-	struct Vector3 corners[4];
+	struct Vector3 corners[5];
 	struct Vector3 move;
 	struct Vector3 corner1;
 	struct Vector3 corner2;
@@ -666,7 +664,7 @@ void FUN_004100c0(struct Vector3* a, struct Vector3* b, struct Matrix4* c)
 	float scale;
 
 	g_unk0x0097a2c0 = *c;
-	eye = *a;
+	corners[0] = *a;
 	view.x = c->m[0][2];
 	view.y = c->m[1][2];
 	view.z = c->m[2][2];
@@ -685,36 +683,36 @@ void FUN_004100c0(struct Vector3* a, struct Vector3* b, struct Matrix4* c)
 	up.x *= 0.7f;
 	up.y *= 0.7f;
 	up.z *= 0.7f;
-	ADD(corners[0], center, up);
-	SUBTRACT(corners[0], corners[0], right);
 	ADD(corners[1], center, up);
-	ADD(corners[1], corners[1], right);
-	SUBTRACT(corners[2], center, up);
+	SUBTRACT(corners[1], corners[1], right);
+	ADD(corners[2], center, up);
 	ADD(corners[2], corners[2], right);
 	SUBTRACT(corners[3], center, up);
-	SUBTRACT(corners[3], corners[3], right);
-	memcpy(g_unk0x0097a250, corners, sizeof(corners));
-	SET_PLANE(g_unk0x0097a300[0], corners[0], eye, corners[1], eye);
-	SET_PLANE(g_unk0x0097a300[1], corners[1], eye, corners[2], eye);
-	SET_PLANE(g_unk0x0097a300[2], corners[2], eye, corners[3], eye);
-	SET_PLANE(g_unk0x0097a300[3], corners[3], eye, corners[0], eye);
+	ADD(corners[3], corners[3], right);
+	SUBTRACT(corners[4], center, up);
+	SUBTRACT(corners[4], corners[4], right);
+	memcpy(g_unk0x0097a250, &corners[1], sizeof(g_unk0x0097a250));
+	SET_PLANE(g_unk0x0097a300[0], corners[1], corners[0], corners[2], corners[0]);
+	SET_PLANE(g_unk0x0097a300[1], corners[2], corners[0], corners[3], corners[0]);
+	SET_PLANE(g_unk0x0097a300[2], corners[3], corners[0], corners[4], corners[0]);
+	SET_PLANE(g_unk0x0097a300[3], corners[4], corners[0], corners[1], corners[0]);
 
 	scale = g_unk0x008929b0 - 1.0f;
 	move.x = view.x * scale;
 	move.y = view.y * scale;
 	move.z = view.z * scale;
-	ADD(corner1, move, corners[0]);
-	ADD(corner2, move, corners[1]);
-	ADD(corner3, move, corners[2]);
+	ADD(corner1, move, corners[1]);
+	ADD(corner2, move, corners[2]);
+	ADD(corner3, move, corners[3]);
 	SET_PLANE(g_unk0x0097a300[4], corner1, corner2, corner3, corner2);
 
 	scale = g_unk0x008929ac - 1.0f;
 	move.x = view.x * scale;
 	move.y = view.y * scale;
 	move.z = view.z * scale;
-	ADD(corner1, move, corners[0]);
-	ADD(corner2, move, corners[1]);
-	ADD(corner3, move, corners[2]);
+	ADD(corner1, move, corners[1]);
+	ADD(corner2, move, corners[2]);
+	ADD(corner3, move, corners[3]);
 	SET_PLANE(g_unk0x0097a300[5], corner3, corner2, corner1, corner2);
 }
 

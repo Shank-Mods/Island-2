@@ -32,7 +32,10 @@ start,end,functions,build,files
 00423e60,00424c90,56,od,ms\Sdlib\c_src\SD2d.c
 00424c90,00424d80,5,od,
 00424d80,00425810,10,od,
-00425810,0043d520,478,opt,ms\GSMS\c_src\GSMS_MI.c; ms\GSMS\c_src\Collision.c; ms\GSMS\c_src\SwapText.c; ms\GSMS\c_src\GSMS_TXT.c; ms\FX_Bricks\c_src\BrickFX_Manager.c; ms\FX_Bricks\c_src\Bricks.c; ms\FX_Bricks\c_src\TBrick.c; ms\FX_Bricks\c_src\TBrickModel.c; ms\FX_Bricks\c_src\BrickRead.c; ms\FX_Particles\c_src\FX_Particle.c; ms\FX_Particles\c_src\CParticleManager.cpp; ms\FX_Particles\c_src\ParticleEngine_File.cpp; ms\FX_Particles\c_src\CParticleSwirl.cpp; ms\FX_Particles\c_src\CParticleSource.cpp; ms\FX_Particles\c_src\CParticleActionManager.cpp; ms\FX_Particles\c_src\CParticleArray.cpp; ms\FX_Particles\c_src\CParticleCollList.cpp; ms\FX_Particles\c_src\CParticleAction.cpp
+00425810,00436260,376,opt,ms\GSMS\c_src\GSMS_MI.c; ms\GSMS\c_src\Collision.c; ms\GSMS\c_src\SwapText.c; ms\GSMS\c_src\GSMS_TXT.c; ms\FX_Bricks\c_src\BrickFX_Manager.c; ms\FX_Bricks\c_src\Bricks.c; ms\FX_Bricks\c_src\TBrick.c; ms\FX_Bricks\c_src\TBrickModel.c; ms\FX_Bricks\c_src\BrickRead.c; ms\FX_Particles\c_src\FX_Particle.c; ms\FX_Particles\c_src\CParticleManager.cpp; ms\FX_Particles\c_src\ParticleEngine_File.cpp
+00436260,00436d20,10,opt,ms\FX_Particles\c_src\CParticleSwirl.cpp
+00436d20,0043c060,57,opt,ms\FX_Particles\c_src\CParticleSource.cpp; ms\FX_Particles\c_src\CParticleActionManager.cpp; ms\FX_Particles\c_src\CParticleArray.cpp; ms\FX_Particles\c_src\CParticleCollList.cpp
+0043c060,0043d520,35,opt,ms\FX_Particles\c_src\CParticleAction.cpp
 0043d520,00440bf0,42,od,COMMON\CSM\c_src\Manager.c; COMMON\CSM\c_src\Convert.c
 00440bf0,00440fe0,8,od,COMMON\CSM\c_src\TDict.c
 00440fe0,00441140,10,od,

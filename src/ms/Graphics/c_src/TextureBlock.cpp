@@ -43,3 +43,9 @@ cUnk411420::cUnk411420(int a, struct sUnk00411420* b)
 		unk0x04[i].unk0x04 = b[i].unk0x04;
 	}
 }
+
+// FUNCTION: ISLAND2 0x00411480
+cUnk411420::~cUnk411420()
+{
+	FUN_0041c050(unk0x04);
+}

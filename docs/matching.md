@@ -154,3 +154,6 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - An initialised local that is declared last can reuse the slot of a parameter. `return count;` in every branch differs from one at the end.
 - An `inline` helper of the SDK's headers changes the inlining in the whole function.
 - The percentage of `match.py` counts the distances of jumps, so one extra instruction can cost a lot of it: read the difference itself.
+- The first function of a file can compile differently (its common end copied into every case, more equal code merged). If a stub is the first function of
+  its file, try it with the function before it: it may prove a file border (0x43cc50).
+- The budget for inlining grows with the size of the caller. Nested inline calls count too, and a small call can still fit after a larger one was refused.

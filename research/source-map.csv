@@ -77,10 +77,10 @@ start,end,functions,file,basis
 004347d0,00434afc,11,ms\FX_Particles\c_src\ParticleEngine_File.cpp,data
 00434b00,00435ebb,18,ms\FX_Particles\c_src\ParticleEngine_File.cpp,assert
 00435ec0,00435f75,1,ms\FX_Particles\c_src\ParticleEngine_File.cpp,data
-00435f80,004362ce,5,ms\FX_Particles\c_src\ParticleEngine_File.cpp; ms\FX_Particles\c_src\CParticleSwirl.cpp,undecided
+00435f80,00436256,3,ms\FX_Particles\c_src\ParticleEngine_File.cpp,undecided
+00436260,004362ce,2,ms\FX_Particles\c_src\CParticleSwirl.cpp,undecided
 004362d0,00436424,1,ms\FX_Particles\c_src\CParticleSwirl.cpp,assert
-00436430,0043696a,2,ms\FX_Particles\c_src\CParticleSwirl.cpp; ms\FX_Particles\c_src\CParticleSource.cpp,undecided
-00436970,00436d15,5,ms\FX_Particles\c_src\CParticleSource.cpp,data
+00436430,00436d15,7,ms\FX_Particles\c_src\CParticleSwirl.cpp,undecided
 00436d20,00438fc4,14,ms\FX_Particles\c_src\CParticleSource.cpp,assert
 00438fd0,0043919a,2,ms\FX_Particles\c_src\CParticleSource.cpp,data
 004391a0,0043a41e,14,ms\FX_Particles\c_src\CParticleSource.cpp; ms\FX_Particles\c_src\CParticleActionManager.cpp,undecided
@@ -89,7 +89,8 @@ start,end,functions,file,basis
 0043b650,0043b687,1,ms\FX_Particles\c_src\CParticleArray.cpp,assert
 0043b690,0043b759,5,ms\FX_Particles\c_src\CParticleArray.cpp; ms\FX_Particles\c_src\CParticleCollList.cpp,undecided
 0043b760,0043b78c,1,ms\FX_Particles\c_src\CParticleCollList.cpp,assert
-0043b790,0043cc48,43,ms\FX_Particles\c_src\CParticleCollList.cpp; ms\FX_Particles\c_src\CParticleAction.cpp,undecided
+0043b790,0043c052,9,ms\FX_Particles\c_src\CParticleCollList.cpp,undecided
+0043c060,0043cc48,34,ms\FX_Particles\c_src\CParticleAction.cpp,undecided
 0043cc50,0043d518,1,ms\FX_Particles\c_src\CParticleAction.cpp,assert
 0043d520,0043d828,3,COMMON\CSM\c_src\Manager.c,assert
 0043d828,0043e4e6,17,COMMON\CSM\c_src\Manager.c,data

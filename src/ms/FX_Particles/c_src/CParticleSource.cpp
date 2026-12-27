@@ -7,7 +7,6 @@
 #include "CParticleActionManager.h"
 #include "CParticleManager.h"
 #include "CParticleSource.h"
-#include "CParticleSwirl.h"
 #include "FX_Particle.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -116,7 +115,9 @@ void cUnk436d20::FUN_00436f80()
 	(v).y *= (scale); \
 	(v).z *= (scale)
 
-// Not matched yet: the original calls FUN_00437ef0, FUN_00438030 and FUN_00436970, this gets them inline. With calls 94% is the same.
+// Not matched yet: the original calls FUN_00437ef0, FUN_00438030 and FUN_00436970, this gets them inline. The compiler refuses exactly those three when
+// about ten parts of this function are inline functions of their own (the switch, the steps of colour, alpha and size, the place, the detail, the start
+// of a particle with its nested calls and so on), but which ones cannot be seen. Then only the store of unk0x534 and the load of unk0x618 are swapped.
 // STUB: ISLAND2 0x00436fd0
 void cUnk436d20::FUN_00436fd0()
 {
@@ -263,8 +264,7 @@ void cUnk436d20::FUN_00436fd0()
 				app->FUN_00438030(p->unk0x2f8);
 				app->FUN_00436970();
 				p->unk0xf8.unk0x137 = 1;
-				j = p->unk0x08 * unk0x068;
-				p->unk0x304 = &unk0x070[j];
+				p->unk0x304 = &unk0x070[p->unk0x08 * unk0x068];
 				for (j = 0; j < unk0x068; j++) {
 					p->unk0x304[j].unk0x248 = unk0x074[j].unk0x248;
 					p->unk0x304[j].unk0x104 = unk0x074[j].unk0x104;
@@ -283,7 +283,7 @@ void cUnk436d20::FUN_00436fd0()
 				FUN_00422772((struct Vector3*) &mov->unk0xac.x, &unk0x57c, &v);
 				v = mov->unk0x110;
 				FUN_004227e6(&mov->unk0x110, &unk0x57c, &v);
-				force = RANDOM_OF(emi->unk0x6c) + emi->unk0x68;
+				force = emi->unk0x6c * NEXT_RANDOM() + emi->unk0x68;
 				mov->unk0xf8.x = mov->unk0x110.x * force;
 				mov->unk0xf8.y = mov->unk0x110.y * force;
 				mov->unk0xf8.z = mov->unk0x110.z * force;
@@ -299,12 +299,9 @@ void cUnk436d20::FUN_00436fd0()
 				v.y = unk0x5fc.y * force;
 				v.z = unk0x5fc.z * force;
 				ADD_VECTOR(mov->unk0xac, v);
-				force = RANDOM_OF(mov->unk0x68);
-				mov->unk0x64 += force;
-				force = RANDOM_OF(mov->unk0x60);
-				mov->unk0x5c += force;
-				force = RANDOM_OF(mov->unk0x58);
-				mov->unk0x54 += force;
+				mov->unk0x64 += RANDOM_OF(mov->unk0x68);
+				mov->unk0x5c += RANDOM_OF(mov->unk0x60);
+				mov->unk0x54 += RANDOM_OF(mov->unk0x58);
 				v.x = mov->unk0x128.x * NEXT_RANDOM();
 				v.y = mov->unk0x128.y * NEXT_RANDOM();
 				v.z = mov->unk0x128.z * NEXT_RANDOM();

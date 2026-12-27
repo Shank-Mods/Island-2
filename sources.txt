@@ -18,7 +18,6 @@ src/unattributed/opt/unk0040e1c0.cpp
 src/ms/Graphics/c_src/NewFont.c
 src/unattributed/opt/unk0040ebc0.cpp
 src/ms/Graphics/c_src/TextureBlock.cpp
-src/unattributed/opt/unk00411480.cpp
 src/ms/Sdlib/c_src/unk00411490.c
 src/ms/Sdlib/c_src/unk004118b0.c
 src/ms/Sdlib/c_src/unk00412d60.c
@@ -66,7 +65,6 @@ src/unattributed/opt/unk00434190.cpp
 src/ms/FX_Particles/c_src/ParticleEngine_File.cpp
 src/unattributed/opt/unk00435f80.cpp
 src/ms/FX_Particles/c_src/CParticleSwirl.cpp
-src/unattributed/opt/unk00436430.cpp
 src/ms/FX_Particles/c_src/CParticleSource.cpp
 src/unattributed/opt/unk004391a0.cpp
 src/ms/FX_Particles/c_src/CParticleActionManager.cpp
@@ -458,5 +456,4 @@ src/unattributed/opt/unk00882470.cpp
 src/ms/GSMS/c_src/Track.c
 src/unattributed/opt/unk008825b0.cpp
 src/ms/GSMS/c_src/SplineBase.cpp
-src/unattributed/opt/unk00884240.cpp
 src/Common/WayPt/c_src/Load.c

@@ -73,6 +73,9 @@ FILE_STARTS = {
     0x4CB050: "MeetPepp.c: its table of functions begins with this one; the function before frees a node, the last thing in a behaviour file",
     0x62E650: "a file without a name: called only by Z14OSD's PEPPSW.c",
     0x62EB70: "Z16PYA's GameLoop.c: called only by it, the same functions in the same order as at the start of z36CNT's GameLoop.c",
+    0x436260: "CParticleSwirl.cpp: the methods of the swirl class begin here",
+    0x436D20: "CParticleSource.cpp: its constructor is on line 18, and the functions of 0x436970 are called, not inlined, from here on",
+    0x43C060: "CParticleAction.cpp: 0x43cc50 matches only with these constructors above it in the same file",
     0x865DE0: "Lights.cpp: 0x8676f0 makes the object of the constructor 0x865de0 without an exception frame, so the constructor stood above it",
     0x41BB00: "SDMem2.cpp: the functions before it move a camera and use none of the memory manager's variables",
 }

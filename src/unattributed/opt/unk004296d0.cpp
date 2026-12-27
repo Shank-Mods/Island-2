@@ -214,11 +214,12 @@ void FUN_004299f0(int a, struct sUnk00401b8e* b)
 	FUN_00433820(a, (int) b);
 }
 
-// Not matched yet: the second parameter of the second FUN_00428ab0 call is pushed earlier; the rest agrees.
-// STUB: ISLAND2 0x00429a10
+// Unproven: x and z. The order of the pushes further on needs two more values before it, as FUN_0042c180 also has.
+// FUNCTION: ISLAND2 0x00429a10
 int FUN_00429a10(struct sUnk00401b8e* a, struct sUnk00401b8e* b, float c, float d, struct Vector3* e, int f)
 {
 	struct Vector3 hit, from, normal;
+	float x, z;
 	float angle, size, angle0, angle2, angle3, angle4;
 
 	COPY_POSITION(from, a);
@@ -228,7 +229,9 @@ int FUN_00429a10(struct sUnk00401b8e* a, struct sUnk00401b8e* b, float c, float 
 	g_unk0x008a0c48.unk0x00 = &from;
 	g_unk0x008a0c48.unk0x04 = &g_unk0x008a0c38;
 	if (FUN_00428ab0(b, &g_unk0x008a0c48, 0)) {
-		angle = (float) atan2(a->unk0x0c.m[2][0], a->unk0x0c.m[2][2]);
+		x = a->unk0x0c.m[2][0];
+		z = a->unk0x0c.m[2][2];
+		angle = (float) atan2(x, z);
 		e[1] = hit;
 		angle0 = angle + 2.356f;
 		size = c * 8.0f;
