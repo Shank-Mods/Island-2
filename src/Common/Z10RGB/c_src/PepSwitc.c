@@ -47,12 +47,12 @@ struct sUnk005351a7* g_unk0x05d4c888;
 // FUNCTION: ISLAND2 0x00533a60
 void FUN_00533a60(struct sUnk00533b55* a)
 {
-	int loop;
+	int emitter;
 
-	loop = FUN_00429900("dust", &g_unk0x00975e44[135].unk0x0c, 0.0f, 0.0f, 4.0f, -0.33f, 0.0f, 0.0f, 253, 1, 1);
-	loop = FUN_00429900("dust", &g_unk0x00975e44[136].unk0x0c, 0.0f, 0.0f, 4.0f, -0.33f, 0.0f, 0.0f, 253, 2, 2);
-	loop = FUN_00429900("dust", &g_unk0x00975e44[137].unk0x0c, 0.0f, 0.0f, 4.0f, -0.33f, 0.0f, 0.0f, 253, 4, 4);
-	loop = FUN_00429900("dust", &g_unk0x00975e44[138].unk0x0c, 0.0f, 0.0f, 4.0f, -0.33f, 0.0f, 0.0f, 253, 8, 8);
+	emitter = FUN_00429900("dust", &g_unk0x00975e44[135].unk0x0c, 0.0f, 0.0f, 4.0f, -0.33f, 0.0f, 0.0f, 253, 1, 1);
+	emitter = FUN_00429900("dust", &g_unk0x00975e44[136].unk0x0c, 0.0f, 0.0f, 4.0f, -0.33f, 0.0f, 0.0f, 253, 2, 2);
+	emitter = FUN_00429900("dust", &g_unk0x00975e44[137].unk0x0c, 0.0f, 0.0f, 4.0f, -0.33f, 0.0f, 0.0f, 253, 4, 4);
+	emitter = FUN_00429900("dust", &g_unk0x00975e44[138].unk0x0c, 0.0f, 0.0f, 4.0f, -0.33f, 0.0f, 0.0f, 253, 8, 8);
 }
 
 // FUNCTION: ISLAND2 0x00533b55
@@ -196,6 +196,7 @@ int FUN_00534068(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x005340a4
 struct sUnk0041abfe* FUN_005340a4(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
 {
@@ -206,10 +207,10 @@ struct sUnk0041abfe* FUN_005340a4(struct sUnk00401b8e* a, void* b, struct sUnk00
 	int* texList;
 	int j;
 	float z;
-	float h;
+	float h2;
 	char text[256];
 	int loop;
-	float xScreen;
+	float w2;
 	int first;
 
 	if (!c) {
@@ -245,11 +246,11 @@ struct sUnk0041abfe* FUN_005340a4(struct sUnk00401b8e* a, void* b, struct sUnk00
 	pThis->unk0x70[3].unk0x00->unk0x50 = 1.515f;
 	pThis->unk0x70[3].unk0x00->unk0x54 = -0.12f;
 	FUN_0040a6b0(&fov, &fov, &pThis->unk0x6c);
-	FUN_0040a6b0(&xScreen, &h, &z);
+	FUN_0040a6b0(&w2, &h2, &z);
 	g_unk0x05d4c878.unk0x00 = 0;
 	g_unk0x05d4c878.unk0x04 = 0;
-	g_unk0x05d4c878.unk0x08 = (int) xScreen;
-	g_unk0x05d4c878.unk0x0c = (int) h;
+	g_unk0x05d4c878.unk0x08 = (int) w2;
+	g_unk0x05d4c878.unk0x0c = (int) h2;
 	first = FUN_0042b6c0();
 	sprintf(text, "%sz10rgb/barrel/", g_unk0x00975d38);
 	FUN_0042b4d0(text, "Text.opt");
@@ -324,19 +325,19 @@ void FUN_005346db(struct sUnk00533b55* a)
 // FUNCTION: ISLAND2 0x00534869
 void FUN_00534869(struct sUnk00533b55* a)
 {
-	short n;
-	unsigned char found;
-	struct Vector3 vMove;
-	struct Vector3 dir;
-	int k;
+	short bit;
+	unsigned char held;
+	struct Vector3 there;
+	struct Vector3 point;
+	int rnd;
 	int j;
-	int i;
-	int loop;
+	int stickHoriz;
+	int vert;
 
-	found = 0;
+	held = 0;
 	j = g_unk0x00975e88.unk0x00;
-	i = g_unk0x00975e88.unk0x04;
-	loop = g_unk0x00975e88.unk0x08;
+	stickHoriz = g_unk0x00975e88.unk0x04;
+	vert = g_unk0x00975e88.unk0x08;
 	FUN_0040a700(g_unk0x008c7c20);
 	g_unk0x05d4c888->unk0x00->unk0x0c.y = 16.0f;
 	if (g_unk0x05d4c888->unk0x38) {
@@ -352,37 +353,37 @@ void FUN_00534869(struct sUnk00533b55* a)
 			g_unk0x05d4c888->unk0x00->unk0x4c -= PER_FRAME(0.0025f);
 			g_unk0x05d4c888->unk0x00->unk0x4c = (g_unk0x05d4c888->unk0x00->unk0x4c < -0.5f ? -0.5f : (g_unk0x05d4c888->unk0x00->unk0x4c));
 			FUN_0042a1a0(g_unk0x05d4c954);
-			found = 1;
+			held = 1;
 		}
 		else if (g_unk0x00975e7c & 4) {
 			g_unk0x05d4c888->unk0x00->unk0x4c += PER_FRAME(0.0025f);
 			g_unk0x05d4c888->unk0x00->unk0x4c = (g_unk0x05d4c888->unk0x00->unk0x4c > 0.3f ? 0.3f : (g_unk0x05d4c888->unk0x00->unk0x4c));
 			FUN_0042a1a0(g_unk0x05d4c954);
-			found = 1;
+			held = 1;
 		}
-		else if (loop < -20) {
+		else if (vert < -20) {
 			g_unk0x05d4c888->unk0x00->unk0x4c += PER_FRAME(0.0025f);
 			g_unk0x05d4c888->unk0x00->unk0x4c = (g_unk0x05d4c888->unk0x00->unk0x4c > 0.3f ? 0.3f : (g_unk0x05d4c888->unk0x00->unk0x4c));
 			FUN_0042a1a0(g_unk0x05d4c954);
-			found = 1;
+			held = 1;
 		}
-		else if (loop > 20) {
+		else if (vert > 20) {
 			g_unk0x05d4c888->unk0x00->unk0x4c -= PER_FRAME(0.0025f);
 			g_unk0x05d4c888->unk0x00->unk0x4c = (g_unk0x05d4c888->unk0x00->unk0x4c < -0.5f ? -0.5f : (g_unk0x05d4c888->unk0x00->unk0x4c));
 			FUN_0042a1a0(g_unk0x05d4c954);
-			found = 1;
+			held = 1;
 		}
-		if (g_unk0x00975e7c & 2 || i > 20) {
+		if (g_unk0x00975e7c & 2 || stickHoriz > 20) {
 			FUN_0042a1a0(g_unk0x05d4c9a0);
-			found = 1;
+			held = 1;
 			g_unk0x05d4c888->unk0x00->unk0x50 -= PER_FRAME(0.0025f);
 		}
-		else if (g_unk0x00975e7c & 1 || i < -20) {
+		else if (g_unk0x00975e7c & 1 || stickHoriz < -20) {
 			FUN_0042a1a0(g_unk0x05d4c9a0);
-			found = 1;
+			held = 1;
 			g_unk0x05d4c888->unk0x00->unk0x50 += PER_FRAME(0.0025f);
 		}
-		if (!found) {
+		if (!held) {
 			FUN_0042a1b0(g_unk0x05d4c9a0);
 			FUN_0042a1b0(g_unk0x05d4c954);
 		}
@@ -411,35 +412,35 @@ void FUN_00534869(struct sUnk00533b55* a)
 		g_unk0x009ccb18.unk0x00 = g_unk0x05d4c888->unk0x04;
 		g_unk0x009ccb18.unk0x0c = g_unk0x05d4c888->unk0x10;
 		if (a->unk0x160 && a->unk0x160->unk0x44) {
-			n = 0;
+			bit = 0;
 			if (a->unk0x160->unk0x44 == &g_unk0x00975e44[104] && g_unk0x00975e44[104].unk0x60 & 2 || a->unk0x160->unk0x44 == &g_unk0x00975e44[105] && g_unk0x00975e44[105].unk0x60 & 2 || a->unk0x160->unk0x44 == &g_unk0x00975e44[106] && g_unk0x00975e44[106].unk0x60 & 2 || a->unk0x160->unk0x44 == &g_unk0x00975e44[107] && g_unk0x00975e44[107].unk0x60 & 2 || a->unk0x160->unk0x44 == &g_unk0x00975e44[108] && g_unk0x00975e44[108].unk0x60 & 2 || a->unk0x160->unk0x44 == &g_unk0x00975e44[109] && g_unk0x00975e44[109].unk0x60 & 2 || a->unk0x160->unk0x44 == &g_unk0x00975e44[110] && g_unk0x00975e44[110].unk0x60 & 2 || a->unk0x160->unk0x44 == &g_unk0x00975e44[111] && g_unk0x00975e44[111].unk0x60 & 2 || a->unk0x160->unk0x44 == &g_unk0x00975e44[112] && g_unk0x00975e44[112].unk0x60 & 2) {
-				COPY_POSITION(vMove, a->unk0x160->unk0x44);
-				COPY_VECTOR(dir, g_unk0x00975e44[22].unk0x0c);
-				FUN_00429ff0(g_unk0x05d4c968, &vMove.x);
-				k = (int) FUN_004209ae(100.0f);
-				if (k >= 50)
-					FUN_00429ff0(g_unk0x05d4c964, &dir.x);
+				COPY_POSITION(there, a->unk0x160->unk0x44);
+				COPY_VECTOR(point, g_unk0x00975e44[22].unk0x0c);
+				FUN_00429ff0(g_unk0x05d4c968, &there.x);
+				rnd = (int) FUN_004209ae(100.0f);
+				if (rnd >= 50)
+					FUN_00429ff0(g_unk0x05d4c964, &point.x);
 				else
-					FUN_00429ff0(g_unk0x05d4c960, &dir.x);
+					FUN_00429ff0(g_unk0x05d4c960, &point.x);
 				if (a->unk0x160->unk0x44 == &g_unk0x00975e44[104])
-					n = 1;
+					bit = 1;
 				else if (a->unk0x160->unk0x44 == &g_unk0x00975e44[105])
-					n = 2;
+					bit = 2;
 				else if (a->unk0x160->unk0x44 == &g_unk0x00975e44[106])
-					n = 4;
+					bit = 4;
 				else if (a->unk0x160->unk0x44 == &g_unk0x00975e44[107])
-					n = 8;
+					bit = 8;
 				else if (a->unk0x160->unk0x44 == &g_unk0x00975e44[108])
-					n = 16;
+					bit = 16;
 				else if (a->unk0x160->unk0x44 == &g_unk0x00975e44[109])
-					n = 32;
+					bit = 32;
 				else if (a->unk0x160->unk0x44 == &g_unk0x00975e44[110])
-					n = 64;
+					bit = 64;
 				else if (a->unk0x160->unk0x44 == &g_unk0x00975e44[111])
-					n = 128;
+					bit = 128;
 				else if (a->unk0x160->unk0x44 == &g_unk0x00975e44[112])
-					n = 256;
-				FUN_004114b7(254, n);
+					bit = 256;
+				FUN_004114b7(254, bit);
 				a->unk0x160->unk0x44->unk0x60 &= ~2;
 				g_unk0x008c7d1c--;
 				g_unk0x008c7d28 += 500;
@@ -454,23 +455,23 @@ void FUN_00534869(struct sUnk00533b55* a)
 // FUNCTION: ISLAND2 0x005351a7
 void FUN_005351a7(struct sUnk00533b55* a)
 {
-	float distSq;
-	float delta;
+	float distSquared;
+	float limit;
 	int i;
-	struct Vector3 to;
+	struct Vector3 diff;
 
-	delta = 72.0f;
+	limit = 72.0f;
 	g_unk0x05d4c888 = 0;
 	for (i = 0; i < 4; i++) {
 		if ((a->unk0x70[i].unk0x00->unk0x60 & 2) != 2)
 			continue;
-		to.x = a->unk0x70[i].unk0x00->unk0x0c.x - g_unk0x00975e44[146].unk0x0c.x;
-		to.y = a->unk0x70[i].unk0x00->unk0x0c.y - g_unk0x00975e44[146].unk0x0c.y;
-		to.z = a->unk0x70[i].unk0x00->unk0x0c.z - g_unk0x00975e44[146].unk0x0c.z;
-		distSq = to.x * to.x + to.y * to.y + to.z * to.z;
-		if (distSq < delta) {
+		diff.x = a->unk0x70[i].unk0x00->unk0x0c.x - g_unk0x00975e44[146].unk0x0c.x;
+		diff.y = a->unk0x70[i].unk0x00->unk0x0c.y - g_unk0x00975e44[146].unk0x0c.y;
+		diff.z = a->unk0x70[i].unk0x00->unk0x0c.z - g_unk0x00975e44[146].unk0x0c.z;
+		distSquared = diff.x * diff.x + diff.y * diff.y + diff.z * diff.z;
+		if (distSquared < limit) {
 			g_unk0x05d4c888 = &a->unk0x70[i];
-			delta = distSq;
+			limit = distSquared;
 		}
 	}
 }

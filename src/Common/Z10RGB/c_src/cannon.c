@@ -42,22 +42,22 @@ void FUN_00558d40(struct sUnk00401b8e* a)
 // FUNCTION: ISLAND2 0x00558db0
 void FUN_00558db0(struct sUnk005591fa* a)
 {
-	struct Matrix4 matrix;
+	struct Matrix4 rot;
 	struct Matrix4 mat;
 
 	FUN_004221e4(&mat, 0.0f, 0.0f, 0.0f, 0.0f, 4.8f, 11.2f);
-	FUN_004225e5(&matrix, a->unk0x14, &mat);
-	a->unk0x58 = *(struct Vector3*) &matrix.x;
+	FUN_004225e5(&rot, a->unk0x14, &mat);
+	a->unk0x58 = *(struct Vector3*) &rot.x;
 }
 
 // FUNCTION: ISLAND2 0x00558e27
 void FUN_00558e27(struct sUnk00401b8e* a, struct sUnk005591fa* b, struct Vector3* c, struct Vector3* d, float e)
 {
-	float distSq;
-	struct Vector3 from;
+	float yaw;
+	struct Vector3 diff;
 
-	distSq = FUN_0087ea40(a, c, &from);
-	a->unk0x50 -= distSq;
+	yaw = FUN_0087ea40(a, c, &diff);
+	a->unk0x50 -= yaw;
 	if (a->unk0x50 < -PI)
 		a->unk0x50 += 2 * PI;
 	else if (a->unk0x50 > PI)
@@ -75,14 +75,14 @@ void FUN_00558e27(struct sUnk00401b8e* a, struct sUnk005591fa* b, struct Vector3
 // FUNCTION: ISLAND2 0x00558f4f
 void FUN_00558f4f(struct sUnk00401b8e* a, struct sUnk005591fa* b, struct Vector3* c, struct Vector3* d, float e)
 {
-	float distSq;
+	float height;
 	float yaw;
-	struct Vector3 from;
+	struct Vector3 z;
 	struct Matrix4 mat;
 
-	distSq = FUN_0087ea40(a, c, &from);
+	height = FUN_0087ea40(a, c, &z);
 	yaw = a->unk0x50;
-	yaw -= distSq;
+	yaw -= height;
 	if (yaw < -PI)
 		yaw += 2 * PI;
 	else if (yaw > PI)
@@ -100,25 +100,25 @@ void FUN_00558f4f(struct sUnk00401b8e* a, struct sUnk005591fa* b, struct Vector3
 // FUNCTION: ISLAND2 0x00559059
 int FUN_00559059(struct sUnk00401b8e* a, struct sUnk005591fa* b, float* c, float* d)
 {
-	float rnd;
-	struct Vector3 from;
-	struct Vector3 to;
+	float part;
+	struct Vector3 offset;
+	struct Vector3 dest;
 
 	switch (g_unk0x05d4c908) {
 	case 1:
-		from.x = g_unk0x05d4c8f0.x - g_unk0x00975e44[146].unk0x0c.x;
-		from.y = g_unk0x05d4c8f0.y - g_unk0x00975e44[146].unk0x0c.y;
-		from.z = g_unk0x05d4c8f0.z - g_unk0x00975e44[146].unk0x0c.z;
-		rnd = FUN_004209ae(1.0f);
-		from.x *= rnd;
-		from.y *= rnd;
-		from.z *= rnd;
-		to.x = from.x + g_unk0x05d4c8e0.x;
-		to.y = from.y + g_unk0x05d4c8e0.y;
-		to.z = from.z + g_unk0x05d4c8e0.z;
-		FUN_00558e27(a, b, &to, &b->unk0x64, g_unk0x008c7d18);
+		offset.x = g_unk0x05d4c8f0.x - g_unk0x00975e44[146].unk0x0c.x;
+		offset.y = g_unk0x05d4c8f0.y - g_unk0x00975e44[146].unk0x0c.y;
+		offset.z = g_unk0x05d4c8f0.z - g_unk0x00975e44[146].unk0x0c.z;
+		part = FUN_004209ae(1.0f);
+		offset.x *= part;
+		offset.y *= part;
+		offset.z *= part;
+		dest.x = offset.x + g_unk0x05d4c8e0.x;
+		dest.y = offset.y + g_unk0x05d4c8e0.y;
+		dest.z = offset.z + g_unk0x05d4c8e0.z;
+		FUN_00558e27(a, b, &dest, &b->unk0x64, g_unk0x008c7d18);
 		FUN_00558db0(b);
-		return FUN_00537971(&b->unk0x58, &to, b->unk0x64.y, c, d);
+		return FUN_00537971(&b->unk0x58, &dest, b->unk0x64.y, c, d);
 	case 3:
 		if (g_unk0x05d4c90c && a == g_unk0x05d4c900) {
 			g_unk0x05d4c90c = 0;
@@ -135,9 +135,9 @@ int FUN_00559059(struct sUnk00401b8e* a, struct sUnk005591fa* b, float* c, float
 int FUN_005591fa(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
 	struct sUnk005591fa* pThis = (struct sUnk005591fa*) b;
-	float pitch;
-	float swing;
-	struct Vector3 vec;
+	float low;
+	float tan2;
+	struct Vector3 move;
 	float angle;
 
 	pThis->unk0x18++;
@@ -153,7 +153,7 @@ int FUN_005591fa(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 		break;
 	case 1:
-		if (pThis->unk0x18 > pThis->unk0x1c && FUN_00559059(a, pThis, &pitch, &swing)) {
+		if (pThis->unk0x18 > pThis->unk0x1c && FUN_00559059(a, pThis, &low, &tan2)) {
 			pThis->unk0x54 = FUN_00537327();
 			if (pThis->unk0x54) {
 				FUN_004299e0(pThis->unk0x74);
@@ -167,12 +167,12 @@ int FUN_005591fa(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				pThis->unk0x54->unk0x08 = pThis->unk0x64;
 				if (g_unk0x05d4c908 == 1) {
 					if (!(int) FUN_004209ae(2.0f))
-						angle = atan2(swing, 1.0);
+						angle = atan2(tan2, 1.0);
 					else
-						angle = atan2(pitch, 1.0);
+						angle = atan2(low, 1.0);
 				}
 				else
-					angle = atan2(pitch, 1.0);
+					angle = atan2(low, 1.0);
 				FUN_00537aed(pThis->unk0x54, a, angle, g_unk0x008c7d18);
 				pThis->unk0x20 = 2;
 				pThis->unk0x50->unk0x04 = 2;
@@ -181,11 +181,11 @@ int FUN_005591fa(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 		break;
 	case 2:
-		vec = pThis->unk0x34;
-		FUN_004227e6(&vec, &a->unk0x0c, &pThis->unk0x34);
-		pThis->unk0x14->x += vec.x;
-		pThis->unk0x14->y += vec.y;
-		pThis->unk0x14->z += vec.z;
+		move = pThis->unk0x34;
+		FUN_004227e6(&move, &a->unk0x0c, &pThis->unk0x34);
+		pThis->unk0x14->x += move.x;
+		pThis->unk0x14->y += move.y;
+		pThis->unk0x14->z += move.z;
 		if (a->unk0x0c.y <= pThis->unk0x4c) {
 			a->unk0x0c.y = pThis->unk0x4c;
 			pThis->unk0x34.y *= -0.4f;
@@ -308,9 +308,9 @@ int FUN_00559895(struct sUnk00401b8e* a)
 // FUNCTION: ISLAND2 0x005598e3
 struct sUnk005598e3* FUN_005598e3(struct sUnk00401b8e* a)
 {
-	int loop;
+	int count;
 
-	loop = 13;
+	count = 13;
 	g_unk0x05d4d138[g_unk0x05d4d1e0].unk0x00 = a;
 	g_unk0x05d4d138[g_unk0x05d4d1e0].unk0x04 = 0;
 	return &g_unk0x05d4d138[g_unk0x05d4d1e0++];

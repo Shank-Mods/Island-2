@@ -8,6 +8,7 @@
 #include "Common/Z27TRX/c_hdrs/logs.h"
 #include "Common/Z27TRX/c_hdrs/trex.h"
 #include "Common/Z27TRX/c_hdrs/unk006a4140.h"
+#include "CParticleManager.h"
 #include "DrawHUD.h"
 #include "Manager.h"
 #include "SDAnim.h"
@@ -49,9 +50,9 @@ struct Vector3 g_unk0x008fe1a0 = {0.0f, 0.1f, 1.07f};
 struct Vector3 g_unk0x008fe1b0 = {0.0f, 4.0f, 0.0f};
 struct sUnk00428ab0 g_unk0x008fe1c0 = {0, 0, 0, 0, 3, 0.01f, 0.0f};
 int g_unk0x008fe1dc[4] = {19, 21, 24, 25};
+struct sUnk0041af55 g_unk0x008fe1f0 = {FUN_006a847b, FUN_006a8dee, 0, FUN_006a8e08, FUN_006a8e69, FUN_006a8e44};
 int g_unk0x05d4e1bc;
 int g_unk0x05d4e1c0;
-struct sUnk0041af55 g_unk0x008fe1f0 = {FUN_006a847b, FUN_006a8dee, 0, FUN_006a8e08, FUN_006a8e69, FUN_006a8e44};
 
 // Evidence: the two gotos leave a jump to the same place behind the return, which an if with && does not.
 // Unproven: the block around target.
@@ -1083,7 +1084,7 @@ struct sUnk0041abfe* FUN_006a8ea5(struct sUnk00401b8e* a, void* b, struct sUnk00
 {
 	struct sUnk006a8ea5* pData = (struct sUnk006a8ea5*) b;
 	struct sUnk006a847b* pThis;
-	struct Matrix4* pos;
+	struct Vector3* pos;
 
 	if (!c) {
 		float intensity;
@@ -1133,7 +1134,7 @@ struct sUnk0041abfe* FUN_006a8ea5(struct sUnk00401b8e* a, void* b, struct sUnk00
 	pThis->unk0xc0 = 0;
 	pThis->unk0xbc = 0.0f;
 	pThis->unk0xb8 = 0;
-	pos = &g_unk0x00975e44[335].unk0x0c;
+	pos = (struct Vector3*) &g_unk0x00975e44[335].unk0x0c.x;
 	pThis->unk0xc8 = 0;
 	pThis->unk0xcc = 0.0f;
 	pThis->unk0xd0 = 0;

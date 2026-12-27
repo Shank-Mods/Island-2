@@ -39,9 +39,9 @@
 int g_unk0x05d4e070;
 int g_unk0x05d4e074;
 int g_unk0x05d4e078;
-int g_unk0x05d4e098;
 float g_unk0x05d4e07c;
 float g_unk0x05d4e094;
+int g_unk0x05d4e098;
 
 // FUNCTION: ISLAND2 0x006a3440
 void FUN_006a3440()

@@ -7,16 +7,6 @@
 // GLOBAL: ISLAND2 0x05d290e8
 extern int g_unk0x05d290e8;
 
-// Three distances in units of 8.0f, at which particle sources are drawn with less detail. The constructor of cUnk887150 and Z27TRX set them.
-// GLOBAL: ISLAND2 0x05d29130
-extern float g_unk0x05d29130;
-// GLOBAL: ISLAND2 0x05d29134
-extern float g_unk0x05d29134;
-// GLOBAL: ISLAND2 0x05d29138
-extern float g_unk0x05d29138;
-// GLOBAL: ISLAND2 0x05d2d160
-extern int g_unk0x05d2d160;
-
 void FUN_004338a0(int a, int b, void* c);
 int FUN_004335f0(char* name, struct Matrix4* b, float c, float d, float e, float f, float g, float h, int i, int j, int k);
 int FUN_00433660(char* name, struct Matrix4* b, float c, float d, float e, float f, float g, float h, int i, int j, int k);

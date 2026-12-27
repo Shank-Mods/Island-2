@@ -11,8 +11,8 @@
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z27TRX\\c_src\\volcano.c"
 
-struct sUnk00401b8e* g_unk0x05d4e1b4;
 struct sUnk0041af55 g_unk0x008fdfd0 = {FUN_006a584f, FUN_006a5a30, 0, 0, FUN_006a5a89, FUN_006a5a64};
+struct sUnk00401b8e* g_unk0x05d4e1b4;
 
 // FUNCTION: ISLAND2 0x006a5840
 void FUN_006a5840()

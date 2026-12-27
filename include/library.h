@@ -85,6 +85,8 @@
 // _c_dfDIJoystick2
 // LIBRARY: ISLAND2 0x00842ca0
 // __chkstk
+// LIBRARY: ISLAND2 0x00842d50
+// _fmod
 // GLOBAL: ISLAND2 0x0088926c
 // _CLSID_DirectMusicSegment
 // GLOBAL: ISLAND2 0x00888e4c

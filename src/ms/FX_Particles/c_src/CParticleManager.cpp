@@ -1,3 +1,10 @@
+#include "CParticleManager.h"
+
+float g_unk0x05d29130;
+float g_unk0x05d29134;
+float g_unk0x05d29138;
+int g_unk0x05d2d160;
+
 // STUB: ISLAND2 0x00433930
 void FUN_00433930()
 {

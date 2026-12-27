@@ -3,6 +3,16 @@
 
 #include "vector.h"
 
+// Three distances in units of 8.0f, at which particle sources are drawn with less detail. The constructor of cUnk887150 and Z27TRX set them.
+// GLOBAL: ISLAND2 0x05d29130
+extern float g_unk0x05d29130;
+// GLOBAL: ISLAND2 0x05d29134
+extern float g_unk0x05d29134;
+// GLOBAL: ISLAND2 0x05d29138
+extern float g_unk0x05d29138;
+// GLOBAL: ISLAND2 0x05d2d160
+extern int g_unk0x05d2d160;
+
 // Keeps the particle sources and draws them. FUN_00433530 makes the only one; its vtable is at 0x887150.
 class cUnk887150 {
 public:

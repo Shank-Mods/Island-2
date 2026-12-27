@@ -29,6 +29,7 @@
 
 // Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
 #define SQUARE(value) ((value) * (value))
+#define SCALED(value, factor) ((value) * (factor))
 
 float g_unk0x008dea98 = 0.0075f;
 int g_unk0x05d4d634;
@@ -85,33 +86,33 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct sUnk005cd486* pThis = (struct sUnk005cd486*) b;
 	int n;
 	int bEnd;
-	struct Vector3 vMove;
-	float height;
 	struct Vector3 dir;
-	int index;
-	float distSq;
-	int k;
-	struct Vector3 from;
-	int bHit;
-	int frame;
+	float wobble;
+	struct Vector3 vPos;
+	int rnd;
+	float frame;
 	int i;
-	struct sUnk008deec0* pActor;
-	float length;
-	struct Vector3 to;
-	float rate;
-	int state;
-	int loop;
-	float angle;
-	int count;
+	struct Vector3 ahead;
+	int stick;
+	int x;
+	int moveY;
+	struct sUnk008deec0* pPlace;
+	float savedRange;
+	struct Vector3 diff;
+	float time;
+	int line;
+	int input;
+	float scale;
+	int result;
 
-	loop = g_unk0x00975e7c;
-	bHit = g_unk0x00975e88.unk0x00;
-	frame = g_unk0x00975e88.unk0x04;
-	i = g_unk0x00975e88.unk0x08;
-	index = (int) FUN_004209ae(200.0f);
-	if (index >= 199)
+	input = g_unk0x00975e7c;
+	stick = g_unk0x00975e88.unk0x00;
+	x = g_unk0x00975e88.unk0x04;
+	moveY = g_unk0x00975e88.unk0x08;
+	rnd = (int) FUN_004209ae(200.0f);
+	if (rnd >= 199)
 		FUN_0042a1a0(g_unk0x05d4d864);
-	else if (index <= 1)
+	else if (rnd <= 1)
 		FUN_0042a1a0(g_unk0x05d4d868);
 	FUN_0042a1a0(g_unk0x05d4d894);
 	switch (g_unk0x05d4d840->unk0x4c) {
@@ -128,10 +129,10 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 		break;
 	case 2:
-		rate = (int) FUN_0042333f(g_unk0x00975e44[23].unk0x08);
+		time = (int) FUN_0042333f(g_unk0x00975e44[23].unk0x08);
 		bEnd = FUN_0042336a(g_unk0x00975e44[23].unk0x08, 1.0f);
 		bEnd = FUN_0042336a(g_unk0x00975e44[24].unk0x08, 1.0f);
-		if (rate >= 40.0f && rate <= 50.0f)
+		if (time >= 40.0f && time <= 50.0f)
 			FUN_0042a1a0(g_unk0x05d4d84c);
 		FUN_005cd3d4(pThis->unk0x60, pThis->unk0x78);
 		if (bEnd) {
@@ -158,7 +159,10 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				FUN_005f2be6(g_unk0x05d4da1c, 8);
 			}
 			else
-				g_unk0x05d4d840->unk0x118 = g_unk0x05d4d840->unk0x4c = 4;
+				{
+				g_unk0x05d4d840->unk0x4c = 4;
+				g_unk0x05d4d840->unk0x118 = g_unk0x05d4d840->unk0x4c;
+			}
 		}
 		else {
 			if (g_unk0x05d4d840->unk0xd0) {
@@ -171,24 +175,24 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				g_unk0x05d4d840->unk0xd0 = 1;
 				g_unk0x05d4d840->unk0xc8 += g_unk0x05d4d840->unk0xd4;
 			}
-			g_unk0x05d4d840->unk0xd8 = g_unk0x05d4d840->unk0xc8 * g_unk0x008dea98;
+			g_unk0x05d4d840->unk0xd8 = SCALED(g_unk0x05d4d840->unk0xc8, g_unk0x008dea98);
 			g_unk0x05d4d840->unk0xc8 -= PER_FRAME(g_unk0x05d4d840->unk0xd8);
 			if (g_unk0x05d4d840->unk0xc8 < 0.0f)
 				g_unk0x05d4d840->unk0xc8 = 0.0f;
 			if (g_unk0x05d4d840->unk0xc8 > 60.0f)
 				g_unk0x05d4d840->unk0xc8 = 60.0f;
 			g_unk0x05d3fde0.unk0x3a8.unk0x80 = g_unk0x05d4d840->unk0xc8;
-			FUN_005f2cf8(&distSq, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 0);
+			FUN_005f2cf8(&frame, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 0);
 			g_unk0x05d4d840->unk0xc4 = g_unk0x05d4d840->unk0xc8 * 0.03125f;
 			FUN_005d0c9c(g_unk0x05d4d840);
 		}
 		break;
 	case 4:
 		g_unk0x05d4d840->unk0x51 = 0;
-		FUN_005f2cf8(&distSq, g_unk0x05d4da1c, -g_unk0x05d4d840->unk0xc4, 0);
-		g_unk0x05d3fde0.unk0x3a8.unk0x80 = distSq;
-		if (distSq <= 0.0f) {
-			FUN_005f2e9b(&distSq, g_unk0x05d4da1c, 0.0f);
+		FUN_005f2cf8(&frame, g_unk0x05d4da1c, -g_unk0x05d4d840->unk0xc4, 0);
+		g_unk0x05d3fde0.unk0x3a8.unk0x80 = frame;
+		if (frame <= 0.0f) {
+			FUN_005f2e9b(&frame, g_unk0x05d4da1c, 0.0f);
 			FUN_004232a3(g_unk0x00975e44[11].unk0x08, 94, 0.0f);
 			FUN_00425910(g_unk0x00975e44[11].unk0x04, 7);
 			FUN_00425910(g_unk0x00975e44[11].unk0x04, 9);
@@ -197,59 +201,59 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 		break;
 	case 5:
-		COPY_VECTOR(dir, g_unk0x00975e44[11].unk0x0c);
-		COPY_VECTOR(to, g_unk0x00975e44[12].unk0x0c);
-		dir.x -= PER_FRAME(1.0f);
-		COPY_VECTOR(g_unk0x00975e44[11].unk0x0c, dir);
+		COPY_VECTOR(vPos, g_unk0x00975e44[11].unk0x0c);
+		COPY_VECTOR(diff, g_unk0x00975e44[12].unk0x0c);
+		vPos.x -= PER_FRAME(1.0f);
+		COPY_VECTOR(g_unk0x00975e44[11].unk0x0c, vPos);
 		FUN_005d0a36(&g_unk0x00975e44[11]);
-		if (to.x + 3.7f < dir.x)
+		if (diff.x + 3.7f < vPos.x)
 			bEnd = FUN_0042336a(g_unk0x00975e44[11].unk0x08, 1.0f);
 		else {
-			dir.x = to.x + 3.7f;
-			dir.z = to.z + 3.75f;
+			vPos.x = diff.x + 3.7f;
+			vPos.z = diff.z + 3.75f;
 			FUN_004232a3(g_unk0x00975e44[11].unk0x08, 190, 0.0f);
 			FUN_005f2be6(g_unk0x05d4da1c, 10);
 			g_unk0x05d4d840->unk0x4c = 6;
 		}
 		break;
 	case 6:
-		COPY_VECTOR(dir, g_unk0x00975e44[11].unk0x0c);
-		COPY_VECTOR(to, g_unk0x00975e44[12].unk0x0c);
+		COPY_VECTOR(vPos, g_unk0x00975e44[11].unk0x0c);
+		COPY_VECTOR(diff, g_unk0x00975e44[12].unk0x0c);
 		bEnd = FUN_0042336a(g_unk0x00975e44[11].unk0x08, 1.0f);
-		if (FUN_005f2cf8(&distSq, g_unk0x05d4da1c, 1.0f, 0) == 2) {
+		if (FUN_005f2cf8(&frame, g_unk0x05d4da1c, 1.0f, 0) == 2) {
 			FUN_0042324d(g_unk0x05d4da1c->unk0x50[3]->unk0x08, FUN_00423353(g_unk0x05d4da1c->unk0x50[3]->unk0x08) - 1.0f);
 			FUN_00433730(pThis->unk0x18, 1, 1, 1);
 			g_unk0x05d4d840->unk0x4c = 7;
 			FUN_0042a1a0(g_unk0x05d4d880);
 		}
-		if (distSq > 5.0f && distSq < 20.0f) {
-			to.z += 3.75f;
-			if (dir.z > to.z)
-				dir.z -= PER_FRAME(0.12f);
+		if (frame > 5.0f && frame < 20.0f) {
+			diff.z += 3.75f;
+			if (vPos.z > diff.z)
+				vPos.z -= PER_FRAME(0.12f);
 			else
-				dir.z = to.z;
-			COPY_VECTOR(g_unk0x00975e44[11].unk0x0c, dir);
+				vPos.z = diff.z;
+			COPY_VECTOR(g_unk0x00975e44[11].unk0x0c, vPos);
 		}
-		if ((int) distSq == 27)
+		if ((int) frame == 27)
 			FUN_0042a1a0(g_unk0x05d4d8a4);
-		if ((int) distSq == 70)
+		if ((int) frame == 70)
 			FUN_0042a1a0(g_unk0x05d4d874);
-		if (distSq > 70.0f) {
+		if (frame > 70.0f) {
 			COPY_VECTOR(g_unk0x05d4d840->unk0xb4, g_unk0x00975e44[11].unk0x0c);
-			g_unk0x05d4d840->unk0xb4.x += (distSq - 70.0f) * 1.0f;
-			g_unk0x05d4d840->unk0xb4.z += -(distSq - 70.0f) * 3.0f;
+			g_unk0x05d4d840->unk0xb4.x += (frame - 70.0f) * 1.0f;
+			g_unk0x05d4d840->unk0xb4.z += -(frame - 70.0f) * 3.0f;
 		}
 		break;
 	case 7:
-		distSq = 109.0f;
+		frame = 109.0f;
 		COPY_VECTOR(g_unk0x05d4d840->unk0xb4, g_unk0x00975e44[11].unk0x0c);
-		g_unk0x05d4d840->unk0xb4.x += (distSq - 70.0f) * 1.0f;
-		g_unk0x05d4d840->unk0xb4.z += -(distSq - 70.0f) * 3.0f;
+		g_unk0x05d4d840->unk0xb4.x += (frame - 70.0f) * 1.0f;
+		g_unk0x05d4d840->unk0xb4.z += -(frame - 70.0f) * 3.0f;
 		g_unk0x05d4d840->unk0x4c = 31;
 		break;
 	case 8:
-		FUN_005f2cf8(&distSq, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc0, 0);
-		if (FUN_005f2cf8(&distSq, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 0) == 2) {
+		FUN_005f2cf8(&frame, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc0, 0);
+		if (FUN_005f2cf8(&frame, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 0) == 2) {
 			FUN_005f2be6(g_unk0x05d4da1c, 4);
 			FUN_005f2be6(g_unk0x05d4da20, 4);
 			g_unk0x05d4d840->unk0x4c = 9;
@@ -271,68 +275,68 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 
 		FUN_0042a1a0(g_unk0x05d4d88c);
 		pThis->unk0x100 = 1;
-		height = PER_FRAME(g_unk0x05d4d840->unk0xc8 * 0.0625f) + 1.0f;
-		length = height;
-		height /= 1.4;
-		random = height - FUN_004209ae(height * 2.0f);
+		wobble = PER_FRAME(g_unk0x05d4d840->unk0xc8 * 0.0625f) + 1.0f;
+		savedRange = wobble;
+		wobble /= 1.4;
+		random = wobble - FUN_004209ae(wobble * 2.0f);
 		if (random > 0.0f && g_unk0x05d4d840->unk0xec > 20.0f)
 			random -= g_unk0x05d4d840->unk0xec / 10.0;
 		if (random < 0.0f && g_unk0x05d4d840->unk0xec < 20.0f)
 			random -= g_unk0x05d4d840->unk0xec / 10.0;
 		g_unk0x05d4d840->unk0xec += random;
-		random = height - FUN_004209ae(height * 2.0f);
+		random = wobble - FUN_004209ae(wobble * 2.0f);
 		if (random > 0.0f && g_unk0x05d4d840->unk0xf0 > 20.0f)
 			random -= g_unk0x05d4d840->unk0xf0 / 10.0;
 		if (random < 0.0f && g_unk0x05d4d840->unk0xf0 < 20.0f)
 			random -= g_unk0x05d4d840->unk0xf0 / 10.0;
 		g_unk0x05d4d840->unk0xf0 += random;
-		height = length;
-		if (loop) {
-			if (loop & 4) {
+		wobble = savedRange;
+		if (input) {
+			if (input & 4) {
 				g_unk0x05d4d840->unk0x3c = 1;
 				g_unk0x05d4d840->unk0xf0 -= PER_FRAME(g_unk0x05d4d840->unk0x114);
 			}
-			if (loop & 8) {
+			if (input & 8) {
 				g_unk0x05d4d840->unk0x3c = 1;
 				g_unk0x05d4d840->unk0xf0 += PER_FRAME(g_unk0x05d4d840->unk0x114);
 			}
-			if (loop & 1) {
+			if (input & 1) {
 				g_unk0x05d4d840->unk0x3c = 1;
 				g_unk0x05d4d840->unk0xec -= PER_FRAME(g_unk0x05d4d840->unk0x114);
 			}
-			if (loop & 2) {
+			if (input & 2) {
 				g_unk0x05d4d840->unk0x3c = 1;
 				g_unk0x05d4d840->unk0xec += PER_FRAME(g_unk0x05d4d840->unk0x114);
 			}
 		}
 		else {
-			if (frame < -20)
-				g_unk0x05d4d840->unk0xec += frame / 128.0f * pThis->unk0x114;
-			else if (frame > 20)
-				g_unk0x05d4d840->unk0xec += frame / 128.0f * pThis->unk0x114;
-			if (i < -20)
-				g_unk0x05d4d840->unk0xf0 += i / 128.0f * pThis->unk0x114;
-			else if (i > 20)
-				g_unk0x05d4d840->unk0xf0 += i / 128.0f * pThis->unk0x114;
+			if (x < -20)
+				g_unk0x05d4d840->unk0xec += x / 128.0f * pThis->unk0x114;
+			else if (x > 20)
+				g_unk0x05d4d840->unk0xec += x / 128.0f * pThis->unk0x114;
+			if (moveY < -20)
+				g_unk0x05d4d840->unk0xf0 += moveY / 128.0f * pThis->unk0x114;
+			else if (moveY > 20)
+				g_unk0x05d4d840->unk0xf0 += moveY / 128.0f * pThis->unk0x114;
 		}
 		if (!g_unk0x05d4d840->unk0x3c) {
 			g_unk0x05d4d840->unk0xec += PER_FRAME(g_unk0x05d4d840->unk0x114);
 			g_unk0x05d4d840->unk0xf0 -= PER_FRAME(g_unk0x05d4d840->unk0x114);
 		}
-		count = FUN_005f2cf8(&distSq, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc0, 0);
-		FUN_005d0ac1(pThis, (int) distSq);
-		k = FUN_005f2cf8(&distSq, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 0);
+		result = FUN_005f2cf8(&frame, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc0, 0);
+		FUN_005d0ac1(pThis, (int) frame);
+		i = FUN_005f2cf8(&frame, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 0);
 		g_unk0x05d4d840->unk0x60.x += PER_FRAME(g_unk0x05d4d840->unk0xcc);
 		g_unk0x05d4d840->unk0x78.x -= PER_FRAME(g_unk0x05d4d840->unk0xcc);
 		if (g_unk0x05d4d840->unk0x60.x - g_unk0x05d4d840->unk0x78.x > -8.0f) {
-			float dist;
+			float angle;
 
 			FUN_0042a1b0(g_unk0x05d4d88c);
 			g_unk0x05d4d840->unk0x51 = 0;
-			dist = SQUARE(g_unk0x05d4d840->unk0xec);
-			g_unk0x05d4d840->unk0xf4 = dist;
-			dist = SQUARE(g_unk0x05d4d840->unk0xf0);
-			g_unk0x05d4d840->unk0xf4 += dist;
+			angle = SQUARE(g_unk0x05d4d840->unk0xec);
+			g_unk0x05d4d840->unk0xf4 = angle;
+			angle = SQUARE(g_unk0x05d4d840->unk0xf0);
+			g_unk0x05d4d840->unk0xf4 += angle;
 			if (g_unk0x05d4d840->unk0xf4 < 40.0f)
 				g_unk0x05d4d840->unk0x4c = 11;
 			else if (g_unk0x05d4d840->unk0xf4 > 60.0f)
@@ -370,8 +374,8 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		pThis->unk0x108 += pThis->unk0x10c;
 		switch (g_unk0x05d4d840->unk0x48) {
 		case 0:
-			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO11", &state);
-			FUN_0041dd01(state, -1);
+			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO11", &line);
+			FUN_0041dd01(line, -1);
 			pThis->unk0x100 = 9;
 			g_unk0x00975e44[11].unk0x0c.x -= 4.3f;
 			g_unk0x00975e44[11].unk0x0c.y += 0.3f;
@@ -381,24 +385,24 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			g_unk0x05d4d840->unk0x4c = 15;
 			break;
 		case 1:
-			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO11", &state);
-			FUN_0041dd01(state, -1);
+			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO11", &line);
+			FUN_0041dd01(line, -1);
 			pThis->unk0x100 = 10;
 			FUN_005f2be6(g_unk0x05d4da20, 12);
 			FUN_005f2be6(g_unk0x05d4da1c, 4);
 			g_unk0x05d4d840->unk0x4c = 17;
 			break;
 		case 2:
-			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO10", &state);
-			FUN_0041dd01(state, -1);
+			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO10", &line);
+			FUN_0041dd01(line, -1);
 			pThis->unk0x100 = 11;
 			FUN_005f2be6(g_unk0x05d4da20, 13);
 			FUN_005f2be6(g_unk0x05d4da1c, 4);
 			g_unk0x05d4d840->unk0x4c = 18;
 			break;
 		case 3:
-			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO12", &state);
-			FUN_0041dd01(state, -1);
+			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO12", &line);
+			FUN_0041dd01(line, -1);
 			pThis->unk0x100 = 12;
 			FUN_005f2be6(g_unk0x05d4da20, 5);
 			FUN_005f2be6(g_unk0x05d4da1c, 4);
@@ -427,8 +431,8 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		pThis->unk0x10c = 0;
 		switch (g_unk0x05d4d840->unk0x48) {
 		case 0:
-			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO07", &state);
-			FUN_0041dd01(state, -1);
+			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO07", &line);
+			FUN_0041dd01(line, -1);
 			g_unk0x05d4d840->unk0xc0 = 1.0f;
 			pThis->unk0x100 = 3;
 			g_unk0x00975e44[15].unk0x0c.x += 3.8f;
@@ -439,24 +443,24 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			g_unk0x05d4d840->unk0x4c = 22;
 			break;
 		case 1:
-			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO07", &state);
-			FUN_0041dd01(state, -1);
+			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO07", &line);
+			FUN_0041dd01(line, -1);
 			pThis->unk0x100 = 5;
 			FUN_005f2be6(g_unk0x05d4da1c, 12);
 			FUN_005f2be6(g_unk0x05d4da20, 4);
 			g_unk0x05d4d840->unk0x4c = 24;
 			break;
 		case 2:
-			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO08", &state);
-			FUN_0041dd01(state, -1);
+			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO08", &line);
+			FUN_0041dd01(line, -1);
 			pThis->unk0x100 = 6;
 			FUN_005f2be6(g_unk0x05d4da1c, 13);
 			FUN_005f2be6(g_unk0x05d4da20, 4);
 			g_unk0x05d4d840->unk0x4c = 25;
 			break;
 		case 3:
-			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO07", &state);
-			FUN_0041dd01(state, -1);
+			FUN_00421c4d(g_unk0x05d4d62c, "CASGJO07", &line);
+			FUN_0041dd01(line, -1);
 			pThis->unk0x100 = 7;
 			FUN_005f2be6(g_unk0x05d4da1c, 5);
 			FUN_005f2be6(g_unk0x05d4da20, 4);
@@ -466,8 +470,8 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		FUN_00429ff0(g_unk0x05d4d898, &g_unk0x00975e44[15].unk0x0c.x);
 		break;
 	case 13:
-		FUN_00421c4d(g_unk0x05d4d62c, "CASGJO09", &state);
-		FUN_0041dd01(state, -1);
+		FUN_00421c4d(g_unk0x05d4d62c, "CASGJO09", &line);
+		FUN_0041dd01(line, -1);
 		FUN_005f2be6(g_unk0x05d4da1c, 4);
 		FUN_005f2be6(g_unk0x05d4da20, 4);
 		g_unk0x05d4d840->unk0xc0 = 1.0f;
@@ -478,8 +482,8 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		pThis->unk0x100 = 15;
 		break;
 	case 14:
-		FUN_00421c4d(g_unk0x05d4d62c, "CASGJO09", &state);
-		FUN_0041dd01(state, -1);
+		FUN_00421c4d(g_unk0x05d4d62c, "CASGJO09", &line);
+		FUN_0041dd01(line, -1);
 		FUN_00429ff0(g_unk0x05d4d898, &pThis->unk0x60.x);
 		FUN_00429ff0(g_unk0x05d4d888, &pThis->unk0x78.x);
 		FUN_00429ff0(g_unk0x05d4d884, &pThis->unk0x60.x);
@@ -504,13 +508,13 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		pThis->unk0x100 = 15;
 		break;
 	case 15:
-		FUN_005f2cf8(&distSq, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 0);
-		if ((int) distSq == 10)
+		FUN_005f2cf8(&frame, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 0);
+		if ((int) frame == 10)
 			FUN_0042a1a0(g_unk0x05d4d8f0);
-		angle = distSq + 8.0f;
-		if (angle >= 12.0f)
-			angle -= 12.0f;
-		FUN_005f2e9b(&distSq, g_unk0x05d4da20, angle);
+		scale = frame + 8.0f;
+		if (scale >= 12.0f)
+			scale -= 12.0f;
+		FUN_005f2e9b(&frame, g_unk0x05d4da20, scale);
 		if (g_unk0x05d4d840->unk0x60.x > 224.0f) {
 			FUN_00429ff0(g_unk0x05d4d884, &pThis->unk0x60.x);
 			FUN_005f2be6(g_unk0x05d4da1c, 2);
@@ -522,20 +526,20 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		g_unk0x05d4d840->unk0x78.x -= PER_FRAME(g_unk0x05d4d840->unk0xc8 * 0.03125f);
 		break;
 	case 16: {
-		int flag;
+		int loop;
 
-		if (FUN_005f2cf8(&distSq, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc0, 1) == 2)
+		if (FUN_005f2cf8(&frame, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc0, 1) == 2)
 			FUN_0042324d(g_unk0x05d4da20->unk0x50[2]->unk0x08, FUN_00423353(g_unk0x05d4da20->unk0x50[2]->unk0x08) - 1.0f);
-		if (FUN_005f2cf8(&distSq, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 1) == 2)
+		if (FUN_005f2cf8(&frame, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 1) == 2)
 			g_unk0x05d4d840->unk0x4c = 31;
-		flag = (int) FUN_0042333f(g_unk0x00975e44[11].unk0x08);
-		if (flag == 10)
+		loop = (int) FUN_0042333f(g_unk0x00975e44[11].unk0x08);
+		if (loop == 10)
 			FUN_0042a1a0(g_unk0x05d4d86c);
 		break;
 	}
 	case 17:
-		FUN_005f2cf8(&distSq, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 0);
-		if (FUN_005f2cf8(&distSq, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 1) == 2) {
+		FUN_005f2cf8(&frame, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 0);
+		if (FUN_005f2cf8(&frame, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 1) == 2) {
 			FUN_0042324d(g_unk0x05d4da20->unk0x50[2]->unk0x08, FUN_00423353(g_unk0x05d4da20->unk0x50[2]->unk0x08) - 1.0f);
 			g_unk0x05d4d840->unk0x4c = 31;
 		}
@@ -548,8 +552,8 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 		break;
 	case 18:
-		FUN_005f2cf8(&distSq, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 0);
-		if (FUN_005f2cf8(&distSq, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 1) == 2)
+		FUN_005f2cf8(&frame, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 0);
+		if (FUN_005f2cf8(&frame, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 1) == 2)
 			FUN_0042324d(g_unk0x05d4da20->unk0x50[2]->unk0x08, FUN_00423353(g_unk0x05d4da20->unk0x50[2]->unk0x08) - 1.0f);
 		if (g_unk0x05d4d840->unk0x60.x > 224.0f)
 			g_unk0x05d4d840->unk0x4c = 31;
@@ -558,11 +562,11 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		g_unk0x05d4d840->unk0x78.x -= PER_FRAME(g_unk0x05d4d840->unk0xc8 * 0.03125f);
 		break;
 	case 19:
-		FUN_005f2cf8(&distSq, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 0);
+		FUN_005f2cf8(&frame, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 0);
 		n = (int) FUN_0042333f(g_unk0x00975e44[11].unk0x08);
 		if (n == 20)
 			FUN_00429ff0(g_unk0x05d4d8bc, &g_unk0x05d4d840->unk0x78.x);
-		if (FUN_005f2cf8(&distSq, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 1) == 2) {
+		if (FUN_005f2cf8(&frame, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 1) == 2) {
 			FUN_0042324d(g_unk0x05d4da20->unk0x50[2]->unk0x08, FUN_00423353(g_unk0x05d4da20->unk0x50[2]->unk0x08) - 1.0f);
 			g_unk0x00975e44[11].unk0x0c.x += 30.0f;
 			FUN_005f2be6(g_unk0x05d4da20, 14);
@@ -575,7 +579,7 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 		break;
 	case 20:
-		FUN_005f2cf8(&distSq, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc0 + 1.0f, 1);
+		FUN_005f2cf8(&frame, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc0 + 1.0f, 1);
 		if (g_unk0x00975e44[11].unk0x0c.x > 70.0f)
 			g_unk0x00975e44[11].unk0x0c.x -= PER_FRAME(0.5f);
 		else
@@ -586,13 +590,13 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			g_unk0x05d4d840->unk0x4c = 31;
 		break;
 	case 22:
-		FUN_005f2cf8(&distSq, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 0);
-		if ((int) distSq == 10)
+		FUN_005f2cf8(&frame, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 0);
+		if ((int) frame == 10)
 			FUN_0042a1a0(g_unk0x05d4d8f0);
-		angle = distSq + 8.0f;
-		if (angle >= 12.0f)
-			angle -= 12.0f;
-		FUN_005f2e9b(&distSq, g_unk0x05d4da1c, angle);
+		scale = frame + 8.0f;
+		if (scale >= 12.0f)
+			scale -= 12.0f;
+		FUN_005f2e9b(&frame, g_unk0x05d4da1c, scale);
 		if (g_unk0x05d4d840->unk0x60.x > 224.0f) {
 			FUN_005f2be6(g_unk0x05d4da1c, 16);
 			FUN_005f2be6(g_unk0x05d4da20, 2);
@@ -606,9 +610,9 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	case 23: {
 		int j;
 
-		if (FUN_005f2cf8(&distSq, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc0, 1) == 2)
+		if (FUN_005f2cf8(&frame, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc0, 1) == 2)
 			FUN_0042324d(g_unk0x05d4da1c->unk0x50[3]->unk0x08, FUN_00423353(g_unk0x05d4da1c->unk0x50[3]->unk0x08) - 1.0f);
-		if (FUN_005f2cf8(&distSq, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc0, 1) == 2)
+		if (FUN_005f2cf8(&frame, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc0, 1) == 2)
 			g_unk0x05d4d840->unk0x4c = 31;
 		j = (int) FUN_0042333f(g_unk0x00975e44[15].unk0x08);
 		if (j == 10)
@@ -616,8 +620,8 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		break;
 	}
 	case 24:
-		FUN_005f2cf8(&distSq, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 0);
-		if (FUN_005f2cf8(&distSq, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 1) == 2) {
+		FUN_005f2cf8(&frame, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 0);
+		if (FUN_005f2cf8(&frame, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 1) == 2) {
 			FUN_0042324d(g_unk0x05d4da1c->unk0x50[3]->unk0x08, FUN_00423353(g_unk0x05d4da1c->unk0x50[3]->unk0x08) - 1.0f);
 			g_unk0x05d4d840->unk0x4c = 31;
 		}
@@ -630,8 +634,8 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 		break;
 	case 25:
-		FUN_005f2cf8(&distSq, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 0);
-		if (FUN_005f2cf8(&distSq, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 1) == 2)
+		FUN_005f2cf8(&frame, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 0);
+		if (FUN_005f2cf8(&frame, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 1) == 2)
 			FUN_0042324d(g_unk0x05d4da1c->unk0x50[3]->unk0x08, FUN_00423353(g_unk0x05d4da1c->unk0x50[3]->unk0x08) - 1.0f);
 		if (g_unk0x05d4d840->unk0x60.x > 224.0f)
 			g_unk0x05d4d840->unk0x4c = 31;
@@ -640,11 +644,11 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		g_unk0x05d4d840->unk0x78.x -= PER_FRAME(g_unk0x05d4d840->unk0xc8 * 0.03125f);
 		break;
 	case 26:
-		FUN_005f2cf8(&distSq, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 0);
+		FUN_005f2cf8(&frame, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc4, 0);
 		n = (int) FUN_0042333f(g_unk0x00975e44[15].unk0x08);
 		if (n == 20)
 			FUN_00429ff0(g_unk0x05d4d8a0, &g_unk0x05d4d840->unk0x60.x);
-		if (FUN_005f2cf8(&distSq, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 1) == 2) {
+		if (FUN_005f2cf8(&frame, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc4, 1) == 2) {
 			FUN_0042324d(g_unk0x05d4da1c->unk0x50[3]->unk0x08, FUN_00423353(g_unk0x05d4da1c->unk0x50[3]->unk0x08) - 1.0f);
 			g_unk0x00975e44[15].unk0x0c.x -= 30.0f;
 			FUN_005f2be6(g_unk0x05d4da1c, 14);
@@ -657,7 +661,7 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 		break;
 	case 27:
-		FUN_005f2cf8(&distSq, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc0 + 1.0f, 1);
+		FUN_005f2cf8(&frame, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc0 + 1.0f, 1);
 		if (g_unk0x00975e44[15].unk0x0c.x < 180.0f)
 			g_unk0x00975e44[15].unk0x0c.x += PER_FRAME(0.5f);
 		else
@@ -670,18 +674,18 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	case 29:
 		g_unk0x05d4d840->unk0x60.x += PER_FRAME(g_unk0x05d4d840->unk0xc8 * 0.03125f);
 		g_unk0x05d4d840->unk0x78.x -= PER_FRAME(g_unk0x05d4d840->unk0xc8 * 0.03125f);
-		FUN_005f2cf8(&distSq, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc0, 0);
+		FUN_005f2cf8(&frame, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc0, 0);
 		n = (int) FUN_0042333f(g_unk0x00975e44[15].unk0x08);
 		if (n == 20)
 			FUN_00429ff0(g_unk0x05d4d8bc, &g_unk0x05d4d840->unk0x78.x);
-		if (FUN_005f2cf8(&distSq, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc0, 0) == 2)
+		if (FUN_005f2cf8(&frame, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc0, 0) == 2)
 			g_unk0x05d4d840->unk0x4c = 32;
 		break;
 	case 32:
 		g_unk0x05d4d840->unk0x60.x += PER_FRAME(g_unk0x05d4d840->unk0xc8 * 0.03125f);
 		g_unk0x05d4d840->unk0x78.x -= PER_FRAME(g_unk0x05d4d840->unk0xc8 * 0.03125f);
-		FUN_005f2cf8(&distSq, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc0, 0);
-		FUN_005f2cf8(&distSq, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc0, 0);
+		FUN_005f2cf8(&frame, g_unk0x05d4da1c, g_unk0x05d4d840->unk0xc0, 0);
+		FUN_005f2cf8(&frame, g_unk0x05d4da20, g_unk0x05d4d840->unk0xc0, 0);
 		if (g_unk0x05d4d840->unk0x60.x > 190.0f)
 			g_unk0x05d4d840->unk0x4c = 31;
 		break;
@@ -716,24 +720,20 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			FUN_005f2be6(g_unk0x05d4da1c, 17);
 			FUN_005f2be6(g_unk0x05d4da20, 18);
 			pThis->unk0x100 = 14;
-			pActor = &g_unk0x05d4d928[3];
-			g_unk0x05d4d840->unk0x78.x = pActor->unk0x00.x;
-			g_unk0x05d4d840->unk0x78.y = pActor->unk0x00.y;
-			g_unk0x05d4d840->unk0x78.z = pActor->unk0x00.z;
+			pPlace = &g_unk0x05d4d928[3];
+			g_unk0x05d4d840->unk0x78 = pPlace->unk0x00;
 			g_unk0x05d4d840->unk0x84.x = 0.0f;
-			g_unk0x05d4d840->unk0x84.y = pActor->unk0x0c;
+			g_unk0x05d4d840->unk0x84.y = pPlace->unk0x0c;
 			g_unk0x05d4d840->unk0x84.z = 0.0f;
-			pActor = &g_unk0x05d4d928[2];
-			FUN_004221e4(&g_unk0x00975e44[11].unk0x0c, 0.0f, pActor->unk0x0c, 0.0f, pActor->unk0x00.x, pActor->unk0x00.y, pActor->unk0x00.z);
-			pActor = &g_unk0x05d4d928[1];
-			g_unk0x05d4d840->unk0x60.x = pActor->unk0x00.x;
-			g_unk0x05d4d840->unk0x60.y = pActor->unk0x00.y;
-			g_unk0x05d4d840->unk0x60.z = pActor->unk0x00.z;
+			pPlace = &g_unk0x05d4d928[2];
+			FUN_004221e4(&g_unk0x00975e44[11].unk0x0c, 0.0f, pPlace->unk0x0c, 0.0f, pPlace->unk0x00.x, pPlace->unk0x00.y, pPlace->unk0x00.z);
+			pPlace = &g_unk0x05d4d928[1];
+			g_unk0x05d4d840->unk0x60 = pPlace->unk0x00;
 			g_unk0x05d4d840->unk0x6c.x = 0.0f;
-			g_unk0x05d4d840->unk0x6c.y = pActor->unk0x0c;
+			g_unk0x05d4d840->unk0x6c.y = pPlace->unk0x0c;
 			g_unk0x05d4d840->unk0x6c.z = 0.0f;
-			pActor = g_unk0x05d4d928;
-			FUN_004221e4(&g_unk0x00975e44[15].unk0x0c, 0.0f, pActor->unk0x0c, 0.0f, pActor->unk0x00.x, pActor->unk0x00.y, pActor->unk0x00.z);
+			pPlace = g_unk0x05d4d928;
+			FUN_004221e4(&g_unk0x00975e44[15].unk0x0c, 0.0f, pPlace->unk0x0c, 0.0f, pPlace->unk0x00.x, pPlace->unk0x00.y, pPlace->unk0x00.z);
 			FUN_00425910(g_unk0x00975e44[11].unk0x04, 7);
 			FUN_00425910(g_unk0x00975e44[11].unk0x04, 9);
 		}
@@ -748,24 +748,20 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			FUN_005f2cea(g_unk0x05d4da20, 0);
 			FUN_005f2be6(g_unk0x05d4da1c, 18);
 			FUN_005f2be6(g_unk0x05d4da20, 17);
-			pActor = &g_unk0x05d4d928[7];
-			g_unk0x05d4d840->unk0x78.x = pActor->unk0x00.x;
-			g_unk0x05d4d840->unk0x78.y = pActor->unk0x00.y;
-			g_unk0x05d4d840->unk0x78.z = pActor->unk0x00.z;
+			pPlace = &g_unk0x05d4d928[7];
+			g_unk0x05d4d840->unk0x78 = pPlace->unk0x00;
 			g_unk0x05d4d840->unk0x84.x = 0.0f;
-			g_unk0x05d4d840->unk0x84.y = pActor->unk0x0c;
+			g_unk0x05d4d840->unk0x84.y = pPlace->unk0x0c;
 			g_unk0x05d4d840->unk0x84.z = 0.0f;
-			pActor = &g_unk0x05d4d928[6];
-			FUN_004221e4(&g_unk0x00975e44[11].unk0x0c, 0.0f, pActor->unk0x0c, 0.0f, pActor->unk0x00.x, pActor->unk0x00.y, pActor->unk0x00.z);
-			pActor = &g_unk0x05d4d928[5];
-			g_unk0x05d4d840->unk0x60.x = pActor->unk0x00.x;
-			g_unk0x05d4d840->unk0x60.y = pActor->unk0x00.y;
-			g_unk0x05d4d840->unk0x60.z = pActor->unk0x00.z;
+			pPlace = &g_unk0x05d4d928[6];
+			FUN_004221e4(&g_unk0x00975e44[11].unk0x0c, 0.0f, pPlace->unk0x0c, 0.0f, pPlace->unk0x00.x, pPlace->unk0x00.y, pPlace->unk0x00.z);
+			pPlace = &g_unk0x05d4d928[5];
+			g_unk0x05d4d840->unk0x60 = pPlace->unk0x00;
 			g_unk0x05d4d840->unk0x6c.x = 0.0f;
-			g_unk0x05d4d840->unk0x6c.y = pActor->unk0x0c;
+			g_unk0x05d4d840->unk0x6c.y = pPlace->unk0x0c;
 			g_unk0x05d4d840->unk0x6c.z = 0.0f;
-			pActor = &g_unk0x05d4d928[4];
-			FUN_004221e4(&g_unk0x00975e44[15].unk0x0c, 0.0f, pActor->unk0x0c, 0.0f, pActor->unk0x00.x, pActor->unk0x00.y, pActor->unk0x00.z);
+			pPlace = &g_unk0x05d4d928[4];
+			FUN_004221e4(&g_unk0x00975e44[15].unk0x0c, 0.0f, pPlace->unk0x0c, 0.0f, pPlace->unk0x00.x, pPlace->unk0x00.y, pPlace->unk0x00.z);
 			FUN_00425910(g_unk0x00975e44[15].unk0x04, 7);
 			FUN_00425910(g_unk0x00975e44[15].unk0x04, 9);
 		}
@@ -792,20 +788,20 @@ int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		FUN_005d33e7();
 		g_unk0x05d4d638 = 1;
 		g_unk0x05d4d840->unk0x40 += PER_FRAME(0.009f);
-		FUN_005f2cf8(&distSq, g_unk0x05d4da1c, 1.0f, 1);
-		FUN_005f2cf8(&distSq, g_unk0x05d4da20, 1.0f, 1);
+		FUN_005f2cf8(&frame, g_unk0x05d4da1c, 1.0f, 1);
+		FUN_005f2cf8(&frame, g_unk0x05d4da20, 1.0f, 1);
 		break;
 	}
-	COPY_VECTOR(to, g_unk0x00975e44[15].unk0x0c);
-	FUN_005cd320(&g_unk0x00975e44[19], to);
-	FUN_005cd320(&g_unk0x00975e44[20], to);
-	FUN_005cd320(&g_unk0x00975e44[25], to);
-	FUN_005cd320(&g_unk0x00975e44[28], to);
-	COPY_VECTOR(to, g_unk0x00975e44[11].unk0x0c);
-	FUN_005cd320(&g_unk0x00975e44[21], to);
-	FUN_005cd320(&g_unk0x00975e44[22], to);
-	FUN_005cd320(&g_unk0x00975e44[26], to);
-	FUN_005cd320(&g_unk0x00975e44[27], to);
+	COPY_VECTOR(diff, g_unk0x00975e44[15].unk0x0c);
+	FUN_005cd320(&g_unk0x00975e44[19], diff);
+	FUN_005cd320(&g_unk0x00975e44[20], diff);
+	FUN_005cd320(&g_unk0x00975e44[25], diff);
+	FUN_005cd320(&g_unk0x00975e44[28], diff);
+	COPY_VECTOR(diff, g_unk0x00975e44[11].unk0x0c);
+	FUN_005cd320(&g_unk0x00975e44[21], diff);
+	FUN_005cd320(&g_unk0x00975e44[22], diff);
+	FUN_005cd320(&g_unk0x00975e44[26], diff);
+	FUN_005cd320(&g_unk0x00975e44[27], diff);
 	FUN_004225e5(&g_unk0x05d4d640, &g_unk0x00975e44[12].unk0x0c, FUN_00423858(g_unk0x00975e44[12].unk0x08, 23));
 	FUN_004299a0(pThis->unk0x1c, &g_unk0x05d4d640);
 	FUN_004225e5(&g_unk0x05d4d680, &g_unk0x00975e44[12].unk0x0c, FUN_00423858(g_unk0x00975e44[12].unk0x08, 27));

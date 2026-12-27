@@ -1,0 +1,6 @@
+#ifndef UNK007A8010_Z40OGL_H
+#define UNK007A8010_Z40OGL_H
+
+void FUN_007a8010();
+
+#endif

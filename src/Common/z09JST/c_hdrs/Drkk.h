@@ -13,6 +13,10 @@ struct sUnk005d1760 {
 
 // GLOBAL: ISLAND2 0x05d4d4a0
 extern int g_unk0x05d4d4a0;
+// GLOBAL: ISLAND2 0x05d4d4a8
+extern struct Vector3 g_unk0x05d4d4a8[16];
+// GLOBAL: ISLAND2 0x05d4d568
+extern struct Vector3 g_unk0x05d4d568[16];
 // GLOBAL: ISLAND2 0x008dec90
 extern struct sUnk0041af55 g_unk0x008dec90;
 

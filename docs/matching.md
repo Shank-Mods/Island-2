@@ -82,6 +82,15 @@ do not do this. What was tested cannot be seen, so mark it `// Unproven:`. Seen 
   also when both values are equal.
 - A last `case N: break;` leaves nothing, but `case N: if (x) { } break;` keeps the entry in the switch, which can turn comparisons into a jump table.
 - `v *= (p->m)` loads the member first, `v *= p->m` loads `v` first; only the parentheses decide, not the order.
+- `if (f()) goto label;` leaves an extra `jmp label` behind the return of the function; `if (a && b)` does not.
+- `_chkesp` in a function without calls means that code with a call, which the compiler dropped, follows a `return`.
+- Copying a whole `Vector3` from a pointer loads the pointer once; member by member loads it each time.
+- An actor's name is compared as `*(int*) name` with a constant in reverse (`'NRUB'`). `ja` instead of `jg` in such a switch means `unsigned int`.
+- `y = (float) sin(x = atan2(a, b))`, an assignment inside the call, stores the local with `fst`; two statements give `fstp` and `fld`.
+- `default: break;` as the first case leaves an extra `jmp` to the end. `x = f * x` loads `f` first; `x *= f` keeps `x` on the FPU stack.
+- `x = y - (p->m += z)` loads the member first and gives `fsubr`; two statements give `fld y` and `fsub`.
+- `p->m *= 1.0f - z` loads the member last (`fmul [mem]`); a macro with the member in parentheses gives `fld` first and `fmulp`.
+- `FABS(x) <= n` with a global `int` gives `fst temp; fild; fcompp`; `n >= FABS(x)` stores the `int` in a temporary first.
 
 ## Behaviours of actors
 

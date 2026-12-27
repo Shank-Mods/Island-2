@@ -26,6 +26,7 @@
 struct sUnk0041af55 g_unk0x008cdfe8 = {FUN_00557882, FUN_00557929, FUN_00557ab5, FUN_00557943, FUN_005579a4, FUN_0055797f};
 int g_unk0x05d4d0d0;
 
+// Unproven: the unused locals.
 // FUNCTION: ISLAND2 0x005574f0
 void FUN_005574f0(struct sUnk00557882* a)
 {
@@ -84,10 +85,10 @@ void FUN_005577a2(struct sUnk00557882* a)
 // FUNCTION: ISLAND2 0x005577c1
 void FUN_005577c1(struct sUnk00557882* a)
 {
-	int loop;
+	int ended;
 
-	loop = FUN_0042352a(g_unk0x00975e44[146].unk0x08, 2.0f);
-	if (loop) {
+	ended = FUN_0042352a(g_unk0x00975e44[146].unk0x08, 2.0f);
+	if (ended) {
 		FUN_004299c0(a->unk0x14, 1, 1, 1);
 		FUN_004232a3(g_unk0x00975e44[146].unk0x08, 27, 0.0f);
 		a->unk0x18 = 3;

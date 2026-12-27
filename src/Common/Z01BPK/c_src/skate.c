@@ -458,7 +458,7 @@ unsigned char FUN_007e98d2(struct sUnk007e8a80* a, struct sUnk00401b8e* b, unsig
 	struct Vector3 right;
 	float d;
 	struct Vector3 vUp;
-	struct Vector3 goal;
+	struct Vector3 vForward;
 	struct Vector3 forward;
 	struct Vector3 vNormal;
 
@@ -491,28 +491,28 @@ unsigned char FUN_007e98d2(struct sUnk007e8a80* a, struct sUnk00401b8e* b, unsig
 				a->unk0x80.z = -1.0f;
 			else
 				a->unk0x80.z = 1.0f;
-			COPY_ROW(goal, b->unk0x0c, 2);
+			COPY_ROW(vForward, b->unk0x0c, 2);
 			vUp.x = a->unk0x80.x;
 			vUp.y = a->unk0x80.y;
 			vUp.z = a->unk0x80.z;
 			FUN_00881810(&vUp);
-			d = vUp.x * goal.x + vUp.y * goal.y + vUp.z * goal.z;
-			goal.x -= d * vUp.x;
-			goal.y -= d * vUp.y;
-			goal.z -= d * vUp.z;
-			FUN_00881810(&goal);
-			right.x = vUp.y * goal.z - vUp.z * goal.y;
-			right.y = vUp.z * goal.x - vUp.x * goal.z;
-			right.z = vUp.x * goal.y - vUp.y * goal.x;
+			d = vUp.x * vForward.x + vUp.y * vForward.y + vUp.z * vForward.z;
+			vForward.x -= d * vUp.x;
+			vForward.y -= d * vUp.y;
+			vForward.z -= d * vUp.z;
+			FUN_00881810(&vForward);
+			right.x = vUp.y * vForward.z - vUp.z * vForward.y;
+			right.y = vUp.z * vForward.x - vUp.x * vForward.z;
+			right.z = vUp.x * vForward.y - vUp.y * vForward.x;
 			b->unk0x0c.m[0][0] = right.x;
 			b->unk0x0c.m[0][1] = right.y;
 			b->unk0x0c.m[0][2] = right.z;
 			b->unk0x0c.m[1][0] = vUp.x;
 			b->unk0x0c.m[1][1] = vUp.y;
 			b->unk0x0c.m[1][2] = vUp.z;
-			b->unk0x0c.m[2][0] = goal.x;
-			b->unk0x0c.m[2][1] = goal.y;
-			b->unk0x0c.m[2][2] = goal.z;
+			b->unk0x0c.m[2][0] = vForward.x;
+			b->unk0x0c.m[2][1] = vForward.y;
+			b->unk0x0c.m[2][2] = vForward.z;
 		}
 		COPY_ROW(forward, b->unk0x0c, 2);
 		if (a->unk0x02 && a->unk0x03)
@@ -1095,7 +1095,7 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	unsigned char setAnim;
 	int now;
 	int mask;
-	struct Vector3 from;
+	struct Vector3 movePos;
 	struct Vector3 myPos;
 	struct Vector3 impact;
 	float myY;
@@ -1343,9 +1343,9 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			break;
 		}
 	}
-	from.x = a->unk0x0c.x + pThis->unk0x18.unk0x74.x;
-	from.y = a->unk0x0c.y + pThis->unk0x18.unk0x74.y;
-	from.z = a->unk0x0c.z + pThis->unk0x18.unk0x74.z;
+	movePos.x = a->unk0x0c.x + pThis->unk0x18.unk0x74.x;
+	movePos.y = a->unk0x0c.y + pThis->unk0x18.unk0x74.y;
+	movePos.z = a->unk0x0c.z + pThis->unk0x18.unk0x74.z;
 	COPY_POSITION(myPos, a);
 	if (hFloor > -8000.0f) {
 		dir.x = 0.0f;
@@ -1359,9 +1359,9 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	}
 	if (pThis->unk0x18.unk0x20 != 0.0f) {
 		if (pThis->unk0x18.unk0x54 > hFloor)
-			from.y = pThis->unk0x18.unk0x54;
+			movePos.y = pThis->unk0x18.unk0x54;
 		else {
-			from.y = hFloor;
+			movePos.y = hFloor;
 			setAnim = 33;
 			pThis->unk0x18.unk0x20 = 0.0f;
 			pThis->unk0x18.unk0x50 = 0.0f;
@@ -1377,8 +1377,8 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		struct Vector3 away;
 		float amount;
 
-		if (from.x < -39.9f) {
-			from.x = -39.9f;
+		if (movePos.x < -39.9f) {
+			movePos.x = -39.9f;
 			away.x = 8.0f;
 			away.y = 0.0f;
 			away.z = 0.0f;
@@ -1391,8 +1391,8 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 					a->unk0x50 -= PER_FRAME(0.19634955f);
 			}
 		}
-		else if (from.x > 39.9f) {
-			from.x = 39.9f;
+		else if (movePos.x > 39.9f) {
+			movePos.x = 39.9f;
 			away.x = -8.0f;
 			away.y = 0.0f;
 			away.z = 0.0f;
@@ -1405,12 +1405,12 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 					a->unk0x50 -= PER_FRAME(0.19634955f);
 			}
 		}
-		if (from.z < -24.0f)
-			from.z = -24.0f;
-		else if (from.z > 24.0f)
-			from.z = 24.0f;
+		if (movePos.z < -24.0f)
+			movePos.z = -24.0f;
+		else if (movePos.z > 24.0f)
+			movePos.z = 24.0f;
 	}
-	COPY_VECTOR(a->unk0x0c, from);
+	COPY_VECTOR(a->unk0x0c, movePos);
 	if (FUN_00411495(89) == 1 && a->unk0x0c.y < 0.6479f)
 		a->unk0x0c.y = 0.6479f;
 	setAnim = FUN_007e98d2(&pThis->unk0x18, a, setAnim);
@@ -1569,7 +1569,7 @@ int FUN_007ecb5d(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	struct sUnk007eb09d* pThis;
 	int mask;
 	struct Vector3 from;
-	struct Vector3 here;
+	struct Vector3 normalVec;
 	struct Vector3 hitPos;
 	struct Vector3 theRay;
 
@@ -1585,28 +1585,28 @@ int FUN_007ecb5d(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 		theRay.z = 0.0f;
 		theRay.x += PER_FRAME(pThis->unk0x18.unk0x74.x);
 		theRay.z += PER_FRAME(pThis->unk0x18.unk0x74.z);
-		hitSomething = FUN_00428210(a, &from, &theRay, &here, &hitPos, mask, g_unk0x00942a30, g_unk0x00942a34);
-		if (hitSomething && here.y < 0.0f) {
+		hitSomething = FUN_00428210(a, &from, &theRay, &normalVec, &hitPos, mask, g_unk0x00942a30, g_unk0x00942a34);
+		if (hitSomething && normalVec.y < 0.0f) {
 			struct Vector3 velocity;
 			float dot;
 
 			velocity.x = pThis->unk0x18.unk0x74.x;
 			velocity.y = 0.0f;
 			velocity.z = pThis->unk0x18.unk0x74.z;
-			dot = here.x * velocity.x + here.y * velocity.y + here.z * velocity.z;
+			dot = normalVec.x * velocity.x + normalVec.y * velocity.y + normalVec.z * velocity.z;
 			if (dot <= 0.0f) {
-				pThis->unk0x18.unk0x74.x -= here.x * dot;
-				pThis->unk0x18.unk0x74.z -= here.z * dot;
+				struct Vector3 up;
+
+				pThis->unk0x18.unk0x74.x -= normalVec.x * dot;
+				pThis->unk0x18.unk0x74.z -= normalVec.z * dot;
 				theRay.x = 0.0f;
-				theRay.y = 1.2f - here.y * dot;
+				theRay.y = 1.2f - normalVec.y * dot;
 				theRay.z = 0.0f;
 				theRay.x += pThis->unk0x18.unk0x74.x;
 				theRay.z += pThis->unk0x18.unk0x74.z;
-				if (FUN_00428210(a, &from, &theRay, &here, &hitPos, mask, g_unk0x00942a30, g_unk0x00942a34) && &pThis->unk0x18.unk0x74.y > 0) {
-					struct Vector3 up;
-
+				if (FUN_00428210(a, &from, &theRay, &normalVec, &hitPos, mask, g_unk0x00942a30, g_unk0x00942a34) && &pThis->unk0x18.unk0x74.y > 0) { // Tests the address, not the value: always true.
 					COPY_ROW(up, a->unk0x0c, 1);
-					if (here.y > -1.0f) {
+					if (normalVec.y > -1.0f) {
 						pThis->unk0x18.unk0x74.x = 0.0f;
 						pThis->unk0x18.unk0x74.y = 0.0f;
 						pThis->unk0x18.unk0x74.z = 0.0f;

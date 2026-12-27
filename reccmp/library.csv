@@ -120,6 +120,7 @@ address,type,symbol
 00842ba0,library,_strncpy
 00842ca0,library,__chkstk
 00842cd0,library,_printf
+00842d50,library,_fmod
 00842d90,library,__copysign
 00842dc0,library,__chgsign
 00842e10,library,__logb

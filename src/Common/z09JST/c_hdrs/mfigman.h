@@ -65,7 +65,7 @@ void FUN_005f2be6(struct sUnk005f2a10* a, int b);
 struct Matrix4* FUN_005f2c61(struct sUnk005f2a10* a);
 struct Matrix4* FUN_005f2c76(struct sUnk005f2a10* a, int b);
 void FUN_005f2cea(struct sUnk005f2a10* a, int b);
-int FUN_005f2cf8(float* a, struct sUnk005f2a10* b, float c, int d);
+int FUN_005f2cf8(float* a, struct sUnk005f2a10* b, float c, char d);
 int FUN_005f2e9b(float* a, struct sUnk005f2a10* b, float c);
 
 #endif

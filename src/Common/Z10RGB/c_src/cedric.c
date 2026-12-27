@@ -51,18 +51,18 @@ struct Matrix4 g_unk0x05d4d0f8;
 // FUNCTION: ISLAND2 0x00557af0
 void FUN_00557af0(struct sUnk00557d36* a, struct sUnk00401b8e* b)
 {
-	int loop;
+	int emitter;
 
 	a->unk0x10c = FUN_00429900("problow.par", &b->unk0x0c, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 2, 1, 1);
-	loop = FUN_00429900("dust", &g_unk0x00975e44[104].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 1, 1);
-	loop = FUN_00429900("dust", &g_unk0x00975e44[105].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 2, 2);
-	loop = FUN_00429900("dust", &g_unk0x00975e44[106].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 4, 4);
-	loop = FUN_00429900("dust", &g_unk0x00975e44[107].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 8, 8);
-	loop = FUN_00429900("dust", &g_unk0x00975e44[108].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 16, 16);
-	loop = FUN_00429900("dust", &g_unk0x00975e44[109].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 32, 32);
-	loop = FUN_00429900("dust", &g_unk0x00975e44[110].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 64, 64);
-	loop = FUN_00429900("dust", &g_unk0x00975e44[111].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 128, 128);
-	loop = FUN_00429900("dust", &g_unk0x00975e44[112].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 256, 256);
+	emitter = FUN_00429900("dust", &g_unk0x00975e44[104].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 1, 1);
+	emitter = FUN_00429900("dust", &g_unk0x00975e44[105].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 2, 2);
+	emitter = FUN_00429900("dust", &g_unk0x00975e44[106].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 4, 4);
+	emitter = FUN_00429900("dust", &g_unk0x00975e44[107].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 8, 8);
+	emitter = FUN_00429900("dust", &g_unk0x00975e44[108].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 16, 16);
+	emitter = FUN_00429900("dust", &g_unk0x00975e44[109].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 32, 32);
+	emitter = FUN_00429900("dust", &g_unk0x00975e44[110].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 64, 64);
+	emitter = FUN_00429900("dust", &g_unk0x00975e44[111].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 128, 128);
+	emitter = FUN_00429900("dust", &g_unk0x00975e44[112].unk0x0c, 0.0f, 0.0f, 4.0f, -PI / 2, 0.0f, 0.0f, 254, 256, 256);
 }
 
 // FUNCTION: ISLAND2 0x00557d36
@@ -191,24 +191,24 @@ int FUN_00557d36(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				FUN_00420610(0, 0, 0);
 			}
 			if (pThis->unk0xfe != pThis->unk0xfc) {
-				float height;
-				float distSq;
-				struct Vector3 from;
+				float time2;
+				float time1;
+				struct Vector3 delta;
 
 				COPY_POSITION(pos, a);
 				place = pThis->unk0x18[pThis->unk0xfe].unk0x04;
 				speed = g_unk0x008ce050[pThis->unk0xfc][pThis->unk0xfe];
 				speed /= 2.0f;
 				pThis->unk0x104 = 1.0f;
-				from.x = place.x - pos.x;
-				from.y = place.y - pos.y;
-				from.z = place.z - pos.z;
+				delta.x = place.x - pos.x;
+				delta.y = place.y - pos.y;
+				delta.z = place.z - pos.z;
 				pThis->unk0x110.y = speed;
-				while (!FUN_00537b59(-(g_unk0x008c7d20 * 64.0f), pThis->unk0x110.y * 64.0f, -(from.y * 64.0f), &height, &distSq))
+				while (!FUN_00537b59(-(g_unk0x008c7d20 * 64.0f), pThis->unk0x110.y * 64.0f, -(delta.y * 64.0f), &time2, &time1))
 					pThis->unk0x110.y += 0.4f;
-				pThis->unk0xf8 = (distSq > height ? distSq : height);
-				pThis->unk0x110.x = DIVIDED(from.x, pThis->unk0xf8);
-				pThis->unk0x110.z = DIVIDED(from.z, pThis->unk0xf8);
+				pThis->unk0xf8 = (time1 > time2 ? time1 : time2);
+				pThis->unk0x110.x = DIVIDED(delta.x, pThis->unk0xf8);
+				pThis->unk0x110.z = DIVIDED(delta.z, pThis->unk0xf8);
 			}
 			else {
 				pThis->unk0x110.x = 0.0f;

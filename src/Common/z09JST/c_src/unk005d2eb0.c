@@ -10,17 +10,18 @@
 #include "unk00404d20.h"
 #include "unk00411490.h"
 #include "unk0041dcc0.h"
+#include "unk00421f40.h"
 #include "unk00444330.h"
 
 struct sUnk008deec0 g_unk0x008deec0[8] = {
-	{{120.0f, 13.5f, -97.0f}, 0.785394f},
-	{{120.0f, 13.5f, -97.0f}, 0.785394f},
-	{{112.0f, 13.5f, -72.0f}, 3.92697f},
-	{{128.0f, 13.5f, -72.0f}, 1.570788f},
+	{{120.0f, 13.5f, -97.0f}, DEGREES(45)},
+	{{120.0f, 13.5f, -97.0f}, DEGREES(45)},
+	{{112.0f, 13.5f, -72.0f}, DEGREES(225)},
+	{{128.0f, 13.5f, -72.0f}, DEGREES(90)},
 	{{118.0f, 13.5f, -95.0f}, 0.0f},
-	{{122.0f, 13.5f, -97.0f}, 0.349064f},
-	{{120.0f, 13.5f, -72.0f}, 3.92697f},
-	{{120.0f, 13.5f, -72.0f}, 3.92697f},
+	{{122.0f, 13.5f, -97.0f}, DEGREES(20)},
+	{{120.0f, 13.5f, -72.0f}, DEGREES(225)},
+	{{120.0f, 13.5f, -72.0f}, DEGREES(225)},
 };
 struct sUnk008deec0 g_unk0x05d4d928[8];
 
@@ -78,7 +79,7 @@ void FUN_005d2ff0()
 		FUN_00421cc4(g_unk0x05d4d62c, g_unk0x05d4d630, "JST6", 1, 0, 320, 350, 30);
 		sprintf(buffer, "%d", g_unk0x05d4d840->unk0x10c);
 		FUN_00421cc4(0, g_unk0x05d4d630, buffer, 1, 0, 320, 400, 30);
-		return;
+		break;
 	case 12:
 		FUN_0044472d(22, 20, 0);
 		FUN_00421cc4(g_unk0x05d4d62c, g_unk0x05d4d630, "JST10", 1, 0, 320, 100, 30);
@@ -86,14 +87,14 @@ void FUN_005d2ff0()
 		FUN_00421cc4(g_unk0x05d4d62c, g_unk0x05d4d630, "JST12", 1, 0, 320, 220, 30);
 		FUN_00421cc4(g_unk0x05d4d62c, g_unk0x05d4d630, "JST13", 1, 0, 320, 280, 30);
 		FUN_00421cc4(g_unk0x05d4d62c, g_unk0x05d4d630, "JST9", 1, 0, 320, 320, 30);
-		return;
+		break;
 	case 13:
 	case 14:
 		FUN_00421cc4(g_unk0x05d4d62c, g_unk0x05d4d630, "JST7", 1, 0, 320, 200, 30);
 		FUN_00421cc4(g_unk0x05d4d62c, g_unk0x05d4d630, "JST8", 1, 0, 320, 260, 30);
 		FUN_00421cc4(g_unk0x05d4d62c, g_unk0x05d4d630, "JST9", 1, 0, 320, 340, 30);
 		FUN_0044472d(22, 20, 0);
-		return;
+		break;
 	case 4:
 		FUN_0044472d(22, 20, 0);
 		FUN_00421cc4(g_unk0x05d4d62c, g_unk0x05d4d630, "JST14", 1, 0, 320, 100, 30);
@@ -119,15 +120,15 @@ void FUN_005d33e7()
 	case 0:
 		FUN_00421cc4(g_unk0x05d4d62c, g_unk0x05d4d630, "CASGJO05", 1, 0, 320, 160, 30);
 		FUN_00421cc4(g_unk0x05d4d62c, g_unk0x05d4d630, "CASGJO06", 1, 0, 320, 280, 30);
-		return;
+		break;
 	case 1:
 		FUN_00421cc4(g_unk0x00976054, g_unk0x05d4d630, "SGBRONZE", 1, 0, 320, 100, 30);
 		FUN_00421cc4(g_unk0x05d4d62c, g_unk0x05d4d630, "CASGJO04", 1, 0, 320, 160, 30);
-		return;
+		break;
 	case 2:
 		FUN_00421cc4(g_unk0x00976054, g_unk0x05d4d630, "SGSILVER", 1, 0, 320, 100, 30);
 		FUN_00421cc4(g_unk0x05d4d62c, g_unk0x05d4d630, "CASGJO03", 1, 0, 320, 160, 30);
-		return;
+		break;
 	case 3:
 		FUN_00421cc4(g_unk0x00976054, g_unk0x05d4d630, "SGGOLD", 1, 0, 320, 100, 30);
 		FUN_00421cc4(g_unk0x05d4d62c, g_unk0x05d4d630, "CASGJO01", 1, 0, 320, 160, 30);

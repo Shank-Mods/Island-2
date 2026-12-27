@@ -17,6 +17,7 @@ void FUN_008824b0()
 }
 
 // STUB: ISLAND2 0x008824c0
-void FUN_008824c0()
+int FUN_008824c0(int a, struct Vector3* b)
 {
+	return 0;
 }

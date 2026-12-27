@@ -9,13 +9,13 @@
 struct sUnk007e8a80 {
 	unsigned char unk0x00; // the number of its animation
 	unsigned char unk0x01;
-	unsigned char unk0x02; // 2 when the animation has ended
-	unsigned char unk0x03;
+	unsigned char unk0x02; // whether it is on the ground
+	unsigned char unk0x03; // whether it is on a quarter pipe
 	unsigned char unk0x04;
 	unsigned char unk0x05;
 	unsigned char unk0x06;
 	unsigned char unk0x07;
-	int unk0x08;
+	int unk0x08; // 2 when the animation has ended
 	int unk0x0c; // the stick, 0 to 32
 	int unk0x10; // the same, -128 to 127
 	int unk0x14; // the stick in the other direction
