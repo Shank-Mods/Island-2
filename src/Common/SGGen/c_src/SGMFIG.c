@@ -256,6 +256,7 @@ int FUN_0087ba30(struct sUnk00401b8e* a, float* b, float c, float d)
 	return 4;
 }
 
+// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x0087bc66
 void FUN_0087bc66(struct sUnk00401b8e* a, struct sUnk0087d84e* b, int c)
 {

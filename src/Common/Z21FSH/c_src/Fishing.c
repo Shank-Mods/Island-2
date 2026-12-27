@@ -111,6 +111,7 @@ void FUN_0080c0bc(struct sUnk0080e98a* a)
 
 // Draws the hook, or the fish that is on it.
 // Unproven: the parentheses around unk0xb4.
+// Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x0080c18b
 void FUN_0080c18b(struct sUnk0080e98a* a, struct sUnk00401b8e* b)
 {

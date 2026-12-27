@@ -253,6 +253,7 @@ int FUN_00600520()
 	return exitCode;
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x00600ae2
 int FUN_00600ae2(int* a)
 {

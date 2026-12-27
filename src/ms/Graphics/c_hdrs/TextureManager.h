@@ -150,7 +150,7 @@ public:
 	int FUN_0040dbb0(int a);
 	void FUN_0040dc20(FILE* a, int b);
 	int FUN_0040dc30(int a, int* b);
-	int FUN_0040dce0(int a, int b);
+	int FUN_0040dce0(int a, struct sUnk00411420* b);
 	void FUN_0040dd70(int a);
 	void FUN_0040dd80(int a, int b, int c);
 	void FUN_0040ddb0(int a);

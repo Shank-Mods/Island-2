@@ -23,6 +23,7 @@ void FUN_007a8530()
 	FUN_00418d7f(g_unk0x00924f20);
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x007a8553
 void FUN_007a8553(struct sUnk00401b8e* a)
 {
@@ -41,10 +42,11 @@ void FUN_007a8553(struct sUnk00401b8e* a)
 		g_unk0x00975e44[g_unk0x00924f20[i].unk0x00].unk0x64 = 2;
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x007a866d
 void FUN_007a866d(struct sUnk00401b8e* a)
 {
-	int next; // not used, and neither are found and count
+	int next; // not used; found and count are only set
 	int found;
 	int index;
 	int count;

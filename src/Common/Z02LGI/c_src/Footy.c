@@ -347,6 +347,7 @@ int FUN_004d3d0f(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
+// Evidence: the extra jmp of an empty branch, for the time between 90 and 180.
 // FUNCTION: ISLAND2 0x004d3d3f
 int FUN_004d3d3f(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

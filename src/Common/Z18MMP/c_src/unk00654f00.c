@@ -7,6 +7,7 @@
 #include "DrawHUD.h"
 
 // Shows the time that is left.
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x00654f00
 void FUN_00654f00()
 {

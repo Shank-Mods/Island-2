@@ -31,6 +31,7 @@ int g_unk0x05d4dca0;
 int g_unk0x05d4dca4;
 struct sUnk0041af55 g_unk0x008f61b8 = {FUN_00654f70, FUN_006580e2, FUN_006582b3, FUN_006580fc, FUN_0065815d, FUN_00658138};
 
+// Evidence: the 0.0 that is added to z is in the code.
 // FUNCTION: ISLAND2 0x00654f70
 int FUN_00654f70(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -113,8 +114,8 @@ int FUN_00654f70(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	view = g_unk0x009ccb18.unk0x3c;
 	view.y = 0.0f;
 	FUN_00881810(&view);
-	dirMove.x += (-stick.unk0x08) * view.x;
-	dirMove.z += (-stick.unk0x08) * view.z;
+	dirMove.x += -stick.unk0x08 *view.x;
+	dirMove.z += -stick.unk0x08 *view.z;
 	if (vPos.z > 200.0f) {
 		if (vPos.x < -4.0f)
 			vPos.x = -4.0f;

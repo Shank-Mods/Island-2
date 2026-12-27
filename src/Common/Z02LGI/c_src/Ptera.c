@@ -45,6 +45,7 @@ struct Vector3 g_unk0x008a8d30 = {0.0f, -5.5f, -0.5f};
 struct sUnk0041af55 g_unk0x008a8d40 = {FUN_00452845, FUN_0045285f, FUN_00452a1c, FUN_00452879, FUN_0045292f, FUN_004528b5};
 
 // Unproven: the locals that are not used; their names and types are lost.
+// Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x004507d0
 int FUN_004507d0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

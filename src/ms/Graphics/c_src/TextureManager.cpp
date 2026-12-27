@@ -446,6 +446,7 @@ int FUN_0040b460(int a)
 }
 
 // Not matched yet: the original loads the fifth parameter again before the jump at the end of the inner loop, this after it; everything else is the same.
+// The compiler does that only if this load comes first on both ways. With (float) (1.0 / count) in case 24 it does, but then the constant is a double.
 // STUB: ISLAND2 0x0040b560
 void FUN_0040b560(char* a, char* b, int c, int d, int e, int f, int g, struct sUnk0040b460* h, char* palette)
 {
@@ -637,7 +638,8 @@ void FUN_0040b560(char* a, char* b, int c, int d, int e, int f, int g, struct sU
 								count += 1.0f;
 							}
 						} else {
-							for (i = -halfY, count = 0.0f; i < halfY; i++) {
+							count = 0.0f;
+							for (i = -halfY; i < halfY; i++) {
 								for (j = -halfX; j < halfX; j++) {
 									py = y + i;
 									px = x + j;
@@ -1555,10 +1557,10 @@ int cUnk40dae0::FUN_0040dc30(int a, int* b)
 }
 
 // FUNCTION: ISLAND2 0x0040dce0
-int cUnk40dae0::FUN_0040dce0(int a, int b)
+int cUnk40dae0::FUN_0040dce0(int a, struct sUnk00411420* b)
 {
 	unk0x0c = (class cUnk411420**) realloc(unk0x0c, (unk0x08 + 1) * sizeof(class cUnk411420*));
-	unk0x0c[unk0x08] = new (FILE_NAME, 1459) cUnk411420(a, (struct sUnk00411420*) b);
+	unk0x0c[unk0x08] = new (FILE_NAME, 1459) cUnk411420(a, b);
 	return unk0x08++;
 }
 

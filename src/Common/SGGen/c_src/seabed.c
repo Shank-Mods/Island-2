@@ -258,6 +258,7 @@ int FUN_0086e0d9()
 	return 97;
 }
 
+// Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x0086e0e3
 int FUN_0086e0e3(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {

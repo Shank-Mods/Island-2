@@ -30,7 +30,7 @@ void FUN_004e0e26(struct sUnk004b882c* a)
 
 	flag = 0;
 	FUN_004e0dd0();
-	FUN_0051b8d0(a);
+	FUN_0051b8d0((union uUnk00518e50*) a);
 	FUN_0086d47c(&g_unk0x00975e44[3]);
 	index = 0;
 	FUN_0086d507(g_unk0x00975e44[3].unk0x5c, 35);

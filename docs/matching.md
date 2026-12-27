@@ -123,7 +123,8 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - `x = (y)` copies a float with `fld`/`fstp`, `x = y` with `mov` (0x427ca0). Products in parentheses from a macro set the operand order (0x4277b0).
 - `x * 2.0f / ((float) n)` gives `fild`/`fdivp`, without the outer parentheses `fidiv` (0x426310).
 - Empty nested loops leave the skeleton of all levels but the innermost (0x4276d0). `new (FILE_NAME, line) T(...)` gives an exception frame (0x426170).
-- A register tie can hang on the order of includes or declarations. Try that last (0x42c090).
+- A register tie can hang on the order of includes or declarations, even on the number of parameters in a prototype that the file never uses. Try that
+  last (0x42c090).
 - A constant is kept in a register only with enough uses, and code that is merged afterwards counts: three copies of `x = 2; return x;` gave `mov edi, 2`.
 - Parentheses change the order of floats: `f(s) + ((n - k) * s)` differs from `f(s) + (n - k) * s`; `(-a) * b` keeps `-a` on the FPU stack, `-a * b` does not.
 - `x = MIN(x, v)` stores through the FPU; `if (v <= x) x = v;` copies with `mov`.
@@ -167,3 +168,7 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
   suggests that they are one struct (0x42eb90).
 - The order of a float sum of products depends on the number of assigned variables and inline parameters, not on how the terms are written.
 - Shifts in successive `|=` are joined, unless a block ends between them.
+- A local that is set, with a test without code between it and its only use, is not folded into that use and gets its register first.
+- Parentheses round the products of a cross product can leave its instructions as they are and still move the push of a later argument.
+- Before calling a load "the parameter is read again", count the pushes: `[esp+0x40]` with 0x34 bytes on the stack is the third parameter.
+- `v = *from` in a local and `(*from)[i]` written out give different registers. `f(&a[n++])` increments before the call, `f(&a[n]); n++;` after it.

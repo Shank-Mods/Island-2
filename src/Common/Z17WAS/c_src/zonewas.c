@@ -27,6 +27,7 @@ int g_unk0x05d50c20;
 int g_unk0x05d50c24;
 struct sUnk0041af55 g_unk0x0093c550 = {FUN_007c54e0, FUN_007c68da, FUN_007c6fc8, FUN_007c68f4, FUN_007c6958, FUN_007c6930};
 
+// Unproven: the unused locals.
 // FUNCTION: ISLAND2 0x007c54e0
 int FUN_007c54e0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -395,6 +396,7 @@ int FUN_007c6958(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
+// Unproven: the unused locals.
 // FUNCTION: ISLAND2 0x007c6997
 struct sUnk0041abfe* FUN_007c6997(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
 {

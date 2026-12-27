@@ -26,6 +26,7 @@ void FUN_0062e650()
 }
 
 // Prepares the actors that are built from bricks and fall apart again.
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x0062e673
 void FUN_0062e673(struct sUnk00401b8e* a)
 {
@@ -89,10 +90,11 @@ void FUN_0062e673(struct sUnk00401b8e* a)
 	}
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x0062ea79
 void FUN_0062ea79(struct sUnk00401b8e* a)
 {
-	int next;  // not used, and neither are found and count
+	int next;  // not used; found and count are only set
 	int found;
 	int index;
 	int count;
@@ -108,6 +110,7 @@ void FUN_0062ea79(struct sUnk00401b8e* a)
 		FUN_00419000(g_unk0x008ef0d8, index);
 }
 
+// Unproven: the unused local. The frame has room for seven words.
 // FUNCTION: ISLAND2 0x0062eb0e
 void FUN_0062eb0e(struct sUnk00401b8e* a)
 {

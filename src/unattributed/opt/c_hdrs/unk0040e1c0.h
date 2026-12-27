@@ -1,8 +1,10 @@
 #ifndef UNK0040E1C0_H
 #define UNK0040E1C0_H
 
+struct sUnk00411420;
+
 int FUN_0040e1c0(int a, int* b);
-int FUN_0040e1e0(int a, int b);
+int FUN_0040e1e0(int a, struct sUnk00411420* b);
 void FUN_0040e220();
 void FUN_0040e2b0();
 void FUN_0040e2c0();

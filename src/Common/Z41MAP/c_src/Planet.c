@@ -29,6 +29,7 @@ int FUN_0071014a(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x00710164
 int FUN_00710164(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {

@@ -830,6 +830,7 @@ int FUN_0077d400(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
+// Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x0077d41a
 int FUN_0077d41a(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {
@@ -909,11 +910,12 @@ int FUN_0077d652(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
+// Unproven: the unused locals n, k, j and i.
 // FUNCTION: ISLAND2 0x0077d682
 int FUN_0077d682(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
 	struct sUnk0077d682* pThis = (struct sUnk0077d682*) b;
-	int n; // not used, and neither are i, j and k
+	int n;
 	int next;
 	struct Vector3 point;
 	int status;

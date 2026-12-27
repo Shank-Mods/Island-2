@@ -79,6 +79,7 @@ void FUN_004dc7d6(struct Matrix4* a, float b, float c, float d, float e, float f
 
 // Moves the horse the player rides.
 // Unproven: the cast in the first test of unk0x18, and unk0x1c and unk0x24 in parentheses.
+// Evidence: the extra jmp of each of the two empty branches.
 // FUNCTION: ISLAND2 0x004dc858
 int FUN_004dc858(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

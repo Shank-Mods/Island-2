@@ -64,6 +64,7 @@ float g_unk0x05d4e060;
 int g_unk0x05d4e064;
 char g_unk0x05d4e068[4];
 
+// Evidence: the first value is loaded before the divisor, which shows its parentheses (docs/matching.md).
 // FUNCTION: ISLAND2 0x00671e10
 int FUN_00671e10(struct sUnk006725c7* a, float b, float c)
 {
@@ -114,6 +115,7 @@ int FUN_00671e10(struct sUnk006725c7* a, float b, float c)
 
 // Bounces the car off what it hit.
 // Unproven: the order of the factors, which differs between x and z in the last two sums
+// Evidence: the factor 1.0 is in the code, here and in FUN_006757de, and so is the 0.0 that FUN_006725c7 adds.
 // FUNCTION: ISLAND2 0x0067203d
 int FUN_0067203d(struct sUnk00401b8e* a, struct sUnk00401b8e* b, struct sUnk006725c7* c, struct Vector3* d)
 {
@@ -143,6 +145,7 @@ int FUN_0067203d(struct sUnk00401b8e* a, struct sUnk00401b8e* b, struct sUnk0067
 }
 
 // Turns the car along the track.
+// Evidence: the divisor is loaded before the value, which shows its parentheses (docs/matching.md).
 // FUNCTION: ISLAND2 0x006721f3
 void FUN_006721f3(struct sUnk00401b8e* a, struct sUnk006725c7* b)
 {
@@ -186,6 +189,7 @@ void FUN_006721f3(struct sUnk00401b8e* a, struct sUnk006725c7* b)
 }
 
 // Where the three points of the car are in the world.
+// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
 // FUNCTION: ISLAND2 0x006723f8
 void FUN_006723f8(struct Vector3* a, struct sUnk006725c7* b, float c, struct Vector3* d)
 {
@@ -233,6 +237,7 @@ void FUN_006724e8(int a)
 
 // The car.
 // Evidence: the frame has room for words that are not used: one before newPosition, one before wallNorm, and three vectors in the part about the edge of the track.
+// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
 // FUNCTION: ISLAND2 0x006725c7
 int FUN_006725c7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -1046,6 +1051,7 @@ int FUN_006725c7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 }
 
 // The size of the car while it shrinks and grows.
+// Evidence: the order of the loads shows the parentheses around the first factor and around the divisor (docs/matching.md).
 // FUNCTION: ISLAND2 0x00675279
 int FUN_00675279(struct sUnk006725c7* a)
 {
@@ -1172,6 +1178,7 @@ void FUN_006754af(int a, char b, struct sUnk006725c7* c)
 }
 
 // Shakes the controller, more the faster the car is.
+// Evidence: the first value is loaded before the divisor, which shows its parentheses (docs/matching.md).
 // FUNCTION: ISLAND2 0x006756c3
 void FUN_006756c3(struct sUnk006725c7* a, float b)
 {
@@ -1206,6 +1213,7 @@ void FUN_006756c3(struct sUnk006725c7* a, float b)
 }
 
 // Turns the wheels.
+// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
 // FUNCTION: ISLAND2 0x006757de
 void FUN_006757de(struct sUnk00401b8e* a, struct sUnk006725c7* b)
 {
@@ -1291,6 +1299,7 @@ void FUN_00675c15(struct sUnk00401b8e* a, struct sUnk006725c7* b)
 }
 
 // Lays the car on the ground below its wheels.
+// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
 // FUNCTION: ISLAND2 0x00675d24
 void FUN_00675d24(struct Matrix4* a, float b, struct sUnk00401b8e* c, struct sUnk006725c7* d)
 {

@@ -4,6 +4,7 @@
 #include "vector.h"
 
 struct sUnk00401b8e;
+struct sUnk00425a90;
 
 // Lists of textures.
 // GLOBAL: ISLAND2 0x05ca77f8
@@ -94,7 +95,7 @@ void FUN_0042cb90(int a, int b);
 void FUN_0042cbd0(int a);
 int FUN_0042b6c0();
 void FUN_0042b8d0(struct Vector3* a, struct Matrix4* b, int c, char* d, ...);
-void FUN_0042b770(void* a, int b, int c, int d, int e);
+void FUN_0042b770(struct sUnk00425a90* a, int b, int c, int d, int e);
 void FUN_0042bab0();
 void FUN_0042c090();
 void* FUN_0042c940(char* name, int b);

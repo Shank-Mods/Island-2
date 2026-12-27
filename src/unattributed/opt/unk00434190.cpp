@@ -160,6 +160,7 @@ void cUnk887150::FUN_004345d0(int a, int b, short c, short d)
 		}
 	}
 	else if (unk0x04[a].unk0x000) {
+		// The condition assigns 0x61c and 0x61e and does not compare them. Probably a bug of the original.
 		if (unk0x04[a].unk0x618 != b && (unk0x04[a].unk0x61c = d) && (unk0x04[a].unk0x61e = c))
 			unk0x04[a].unk0x05c->unk0x10 = 1;
 		unk0x04[a].unk0x618 = b;

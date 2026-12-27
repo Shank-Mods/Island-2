@@ -15,6 +15,7 @@
 
 struct sUnk0041af55 g_unk0x008f6598 = {FUN_0065a5a0, FUN_0065a972, FUN_0065ab4d, FUN_0065a98c, FUN_0065a9ed, FUN_0065a9c8};
 
+// Evidence: the extra jmp of an empty branch, for a mummy that already looks where it walks.
 // FUNCTION: ISLAND2 0x0065a5a0
 int FUN_0065a5a0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -122,6 +123,7 @@ int FUN_0065a9ed(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
+// Unproven: the unused locals.
 // FUNCTION: ISLAND2 0x0065aa26
 struct sUnk0041abfe* FUN_0065aa26(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
 {

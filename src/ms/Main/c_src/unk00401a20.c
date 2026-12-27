@@ -28,7 +28,7 @@ struct sUnk00401b8e* g_unk0x00975e44;
 unsigned int g_unk0x00975e38 = 0;
 void** g_unk0x00975e3c = 0;
 unsigned int g_unk0x00975e48 = 0;
-void* g_unk0x00975e4c = 0;
+struct sUnk00425a90* g_unk0x00975e4c = 0;
 unsigned int g_unk0x00975e50 = 0;
 void** g_unk0x00975e54 = 0;
 unsigned int g_unk0x00975e58 = 0;

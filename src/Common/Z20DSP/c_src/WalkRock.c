@@ -22,6 +22,7 @@ struct sUnk0041af55 g_unk0x008f9c18 = {FUN_006701f0, FUN_006706c9, 0, 0, FUN_006
 int g_unk0x05d4de58;
 int g_unk0x05d4de5c;
 
+// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
 // FUNCTION: ISLAND2 0x006701f0
 int FUN_006701f0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -187,6 +188,7 @@ void FUN_0067075b()
 }
 
 // Evidence: the frame has room for one word that is not used, before pData.
+// Evidence: the divisor is loaded before the value, which shows its parentheses (docs/matching.md).
 // FUNCTION: ISLAND2 0x00670774
 struct sUnk0041abfe* FUN_00670774(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
 {

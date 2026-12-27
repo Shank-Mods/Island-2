@@ -79,6 +79,7 @@ void FUN_006e29fa(int a)
 	g_unk0x05d4e4b0 = a;
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x006e2ac8
 unsigned char FUN_006e2ac8(struct sUnk00401b8e* a, struct sUnk006e2e3d* b)
 {
@@ -157,6 +158,7 @@ unsigned char FUN_006e2ac8(struct sUnk00401b8e* a, struct sUnk006e2e3d* b)
 	return hit;
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x006e2e3d
 int FUN_006e2e3d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -445,6 +447,7 @@ int FUN_006e2e3d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	return 1;
 }
 
+// Evidence: the extra jmp of an empty branch, for an asteroid that is far away.
 // FUNCTION: ISLAND2 0x006e3d19
 void FUN_006e3d19(struct sUnk006e2e3d* a)
 {
@@ -495,6 +498,7 @@ int FUN_006e3f7a(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
+// Evidence: the 0.0 that is added to x is in the code.
 // FUNCTION: ISLAND2 0x006e3f94
 int FUN_006e3f94(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {
@@ -617,6 +621,7 @@ struct sUnk0041abfe* FUN_006e4200(struct sUnk00401b8e* a, void* b, struct sUnk00
 	return &pThis->unk0x00;
 }
 
+// Unproven: the unused locals.
 // FUNCTION: ISLAND2 0x006e4477
 void FUN_006e4477(struct sUnk006e2e3d* a)
 {

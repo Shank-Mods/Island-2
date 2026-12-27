@@ -17,6 +17,7 @@
 
 struct sUnk0041af55 g_unk0x008f6540 = {FUN_0065a010, FUN_0065a387, FUN_0065a564, FUN_0065a3a1, FUN_0065a418, FUN_0065a3f3};
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x0065a010
 int FUN_0065a010(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

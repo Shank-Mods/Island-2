@@ -9,6 +9,7 @@ struct sUnk00401b8e;
 struct sUnk0044406e;
 struct sUnk0041abfe;
 struct sUnk00424c9c;
+struct sUnk00425a90;
 
 struct sUnk0041af55 {
 	int (*unk0x00)(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d);
@@ -56,7 +57,7 @@ struct sUnk0044406e {
 
 struct sUnk00401b8e {
 	char unk0x00[4];
-	void* unk0x04;
+	struct sUnk00425a90* unk0x04;
 	void* unk0x08;
 	struct Matrix4 unk0x0c;
 	float unk0x4c;
@@ -73,7 +74,7 @@ struct sUnk00401b8e {
 struct sUnk00975e78 {
 	char unk0x00[4];
 	int unk0x04;
-	void* unk0x08;
+	struct sUnk00425a90* unk0x08;
 };
 
 // Copies the position of an actor. The order and the parentheses show in 145 functions (docs/matching.md).
@@ -109,7 +110,7 @@ extern void** g_unk0x00975e3c;
 // GLOBAL: ISLAND2 0x00975e48
 extern unsigned int g_unk0x00975e48;
 // GLOBAL: ISLAND2 0x00975e4c
-extern void* g_unk0x00975e4c;
+extern struct sUnk00425a90* g_unk0x00975e4c;
 // The meshes.
 // GLOBAL: ISLAND2 0x00975e50
 extern unsigned int g_unk0x00975e50;

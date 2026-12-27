@@ -37,7 +37,7 @@ void FUN_004e0566(struct sUnk004b882c* a)
 	FUN_004e0510();
 	FUN_004114b7(94, 1);
 	g_unk0x05de1e80 = NULL;
-	FUN_00518e50(a);
+	FUN_00518e50((union uUnk00518e50*) a);
 	FUN_0086d47c(&g_unk0x00975e44[3]);
 	count = 0;
 	FUN_0086d507(g_unk0x00975e44[3].unk0x5c, 35);

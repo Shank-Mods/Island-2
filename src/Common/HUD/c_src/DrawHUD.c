@@ -137,6 +137,7 @@ void FUN_00445118()
 	}
 }
 
+// Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x00445211
 void FUN_00445211()
 {

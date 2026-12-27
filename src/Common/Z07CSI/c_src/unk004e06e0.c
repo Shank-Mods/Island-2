@@ -63,5 +63,5 @@ void FUN_004e075e(struct sUnk004b882c* a)
 	a->unk0x20 = 6;
 	a->unk0x24 = 1;
 	other = FUN_0086d182(&g_unk0x00975e44[3], FUN_004b882c, a, index++, 88, 32767, 25);
-	FUN_00518e50(a);
+	FUN_00518e50((union uUnk00518e50*) a);
 }

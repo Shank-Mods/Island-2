@@ -24,7 +24,7 @@ int FUN_008764c0(int* a)
 		if (g_unk0x00975e80 & 0x40)
 			g_unk0x05de1f30 = 0.0f;
 		else
-			g_unk0x05de1f30 += 1.0f * g_unk0x008a0850;
+			g_unk0x05de1f30 += PER_FRAME(1.0f);
 	}
 	if (*a == 6)
 		*a = 3;

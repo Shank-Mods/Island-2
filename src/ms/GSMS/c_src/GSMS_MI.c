@@ -39,9 +39,9 @@ void FUN_00425810(void* a, int b)
 }
 
 // FUNCTION: ISLAND2 0x004258b0
-void FUN_004258b0(void* a, int b, struct Matrix4* c)
+void FUN_004258b0(struct sUnk00425a90* a, int b, struct Matrix4* c)
 {
-	((struct sUnk00425a90*) a)->unk0x0c[b].unk0x0c = c;
+	a->unk0x0c[b].unk0x0c = c;
 }
 
 // FUNCTION: ISLAND2 0x004258d0
@@ -56,9 +56,9 @@ void FUN_004258d0(void* a, void* b, int c, int d)
 }
 
 // FUNCTION: ISLAND2 0x00425910
-void FUN_00425910(void* a, int b)
+void FUN_00425910(struct sUnk00425a90* a, int b)
 {
-	((struct sUnk00425a90*) a)->unk0x0c[b].unk0x00 = 0;
+	a->unk0x0c[b].unk0x00 = 0;
 }
 
 // FUNCTION: ISLAND2 0x00425930
@@ -71,7 +71,7 @@ void FUN_00425930(struct sUnk00401b8e* a, struct sUnk00401b8e* b, int c, int d)
 // FUNCTION: ISLAND2 0x00425960
 void FUN_00425960(struct sUnk00401b8e* a, struct sUnk00401b8e* b, int c)
 {
-	struct sUnk00425a90* mi = (struct sUnk00425a90*) a->unk0x04;
+	struct sUnk00425a90* mi = a->unk0x04;
 
 	FUN_004225e5(&b->unk0x0c, &a->unk0x0c, FUN_00423858(a->unk0x08, mi->unk0x0c[c].unk0x04));
 	b->unk0x04 = mi->unk0x0c[c].unk0x08;
@@ -94,11 +94,11 @@ int FUN_004259e0(struct sUnk00425a90* a)
 }
 
 // FUNCTION: ISLAND2 0x00425a00
-struct Matrix4* FUN_00425a00(void* a, int b)
+struct Matrix4* FUN_00425a00(struct sUnk00425a90* a, int b)
 {
 	struct Matrix4* m;
 
-	if (b >= FUN_008619c0(((struct sUnk00425a90*) a)->unk0x10->unk0x08, &m))
+	if (b >= FUN_008619c0(a->unk0x10->unk0x08, &m))
 		return 0;
 	if (b < 0)
 		return 0;
@@ -106,9 +106,9 @@ struct Matrix4* FUN_00425a00(void* a, int b)
 }
 
 // FUNCTION: ISLAND2 0x00425a40
-void* FUN_00425a40(int a)
+struct sUnk00425a90* FUN_00425a40(int a)
 {
-	void* p = FUN_0041c028(a * sizeof(struct sUnk00425a90), 1, FILE_NAME, 114);
+	struct sUnk00425a90* p = (struct sUnk00425a90*) FUN_0041c028(a * sizeof(struct sUnk00425a90), 1, FILE_NAME, 114);
 
 	memset(p, 0, a * sizeof(struct sUnk00425a90));
 	FUN_0042a870(5);
@@ -116,26 +116,25 @@ void* FUN_00425a40(int a)
 }
 
 // FUNCTION: ISLAND2 0x00425a90
-void* FUN_00425a90(void* a, int b)
+struct sUnk00425a90* FUN_00425a90(struct sUnk00425a90* a, int b)
 {
-	return &((struct sUnk00425a90*) a)[b];
+	return &a[b];
 }
 
 // FUNCTION: ISLAND2 0x00425aa0
-void FUN_00425aa0(unsigned int a, void* b)
+void FUN_00425aa0(unsigned int a, struct sUnk00425a90* b)
 {
-	struct sUnk00425a90* mi = (struct sUnk00425a90*) b;
 	unsigned int i;
 
 	if (!a)
 		return;
 	for (i = 0; i < a; i++) {
-		FUN_0041c050(mi[i].unk0x0c);
-		FUN_0041c050(mi[i].unk0x10);
-		if (mi[i].unk0x14)
-			delete mi[i].unk0x14;
+		FUN_0041c050(b[i].unk0x0c);
+		FUN_0041c050(b[i].unk0x10);
+		if (b[i].unk0x14)
+			delete b[i].unk0x14;
 	}
-	FUN_0041c050(mi);
+	FUN_0041c050(b);
 }
 
 // FUNCTION: ISLAND2 0x00425af0
@@ -169,9 +168,9 @@ void FUN_00425b70(struct sUnk00425a90* a, int b)
 }
 
 // FUNCTION: ISLAND2 0x00425b80
-void FUN_00425b80(void* a, int b, void* c, void* d)
+void FUN_00425b80(struct sUnk00425a90* a, int b, void* c, void* d)
 {
-	FUN_00861e40(((struct sUnk00425a90*) a)->unk0x10->unk0x08, b, c, d);
+	FUN_00861e40(a->unk0x10->unk0x08, b, c, d);
 }
 
 // FUNCTION: ISLAND2 0x00425bb0
@@ -340,15 +339,15 @@ void FUN_00425f40(struct sUnk00425de0* a, struct Matrix4* b, float c)
 }
 
 // FUNCTION: ISLAND2 0x00426100
-void* FUN_00426100(void* a, int b)
+void* FUN_00426100(struct sUnk00425a90* a, int b)
 {
-	return ((struct sUnk00425a90*) a)->unk0x10[b].unk0x08;
+	return a->unk0x10[b].unk0x08;
 }
 
 // FUNCTION: ISLAND2 0x00426120
-void* FUN_00426120(void* a, int b)
+void* FUN_00426120(struct sUnk00425a90* a, int b)
 {
-	return (void*) ((struct sUnk00425a90*) a)->unk0x10[b].unk0x0c;
+	return (void*) a->unk0x10[b].unk0x0c;
 }
 
 // FUNCTION: ISLAND2 0x00426140
@@ -359,27 +358,26 @@ void FUN_00426140(void* a, struct Matrix4* b, void* c, int d)
 }
 
 // FUNCTION: ISLAND2 0x00426170
-void FUN_00426170(void* a, int b, int c, int* d, int e)
+void FUN_00426170(struct sUnk00425a90* a, int b, int c, int* d, int e)
 {
-	struct sUnk00425a90* mi = (struct sUnk00425a90*) a;
 	struct sUnk00425a90* p;
 
 	if (b == -1) {
-		p = mi;
+		p = a;
 	}
 	else {
-		p = mi->unk0x0c[b].unk0x08;
-		if (!mi->unk0x0c[b].unk0x00)
+		p = a->unk0x0c[b].unk0x08;
+		if (!a->unk0x0c[b].unk0x00)
 			return;
 	}
 	if (c < p->unk0x04)
 		return;
-	if (mi->unk0x14) {
-		mi->unk0x14->FUN_00861fb0(p, d);
+	if (a->unk0x14) {
+		a->unk0x14->FUN_00861fb0(p, d);
 		return;
 	}
 	if (e)
-		mi->unk0x14 = new (FILE_NAME, 419) cUnk88d968(p, d);
+		a->unk0x14 = new (FILE_NAME, 419) cUnk88d968(p, d);
 	else
-		mi->unk0x14 = new (FILE_NAME, 421) cUnk88d95c(p, d);
+		a->unk0x14 = new (FILE_NAME, 421) cUnk88d95c(p, d);
 }

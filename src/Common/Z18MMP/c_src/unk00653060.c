@@ -48,8 +48,8 @@ void FUN_00653060()
 		for (i = 0; i < 12; i++) {
 			g_unk0x05d4db58[i] = FUN_00426100(g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0);
 			g_unk0x05d4db1c[i] = FUN_00426120(g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0);
-			FUN_00425af0((struct sUnk00425a90*) g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0, pActor);
-			FUN_00425b10((struct sUnk00425a90*) g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0, (int) actor);
+			FUN_00425af0(g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0, pActor);
+			FUN_00425b10(g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0, (int) actor);
 		}
 	}
 	for (loop = 0; loop < 137; loop++) {
@@ -307,6 +307,7 @@ void FUN_00654835()
 {
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x0065483a
 void FUN_0065483a()
 {
@@ -337,8 +338,8 @@ void FUN_006548f7()
 	g_unk0x008929a8 = 1.0f;
 	if (g_unk0x00979ca0) {
 		for (i = 0; i < 12; i++) {
-			FUN_00425af0((struct sUnk00425a90*) g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0, g_unk0x05d4db58[i]);
-			FUN_00425b10((struct sUnk00425a90*) g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0, (int) g_unk0x05d4db1c[i]);
+			FUN_00425af0(g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0, g_unk0x05d4db58[i]);
+			FUN_00425b10(g_unk0x00975e44[g_unk0x008f6034[i]].unk0x04, 0, (int) g_unk0x05d4db1c[i]);
 		}
 	}
 	FUN_0041aa0d(0);
@@ -352,6 +353,7 @@ void FUN_006548f7()
 	FUN_00654e77();
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x006549d3
 void FUN_006549d3()
 {

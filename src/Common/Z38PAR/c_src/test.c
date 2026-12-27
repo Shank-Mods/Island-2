@@ -81,6 +81,7 @@ int FUN_006d8730(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, s
 
 // Moves the jumper, counts the score and follows with the camera.
 // Unproven: (hitText == 0) == 0. The result of the comparison is made a number and tested again.
+// Evidence: the 0.0 that is added to x is in the code.
 // FUNCTION: ISLAND2 0x006d8843
 int FUN_006d8843(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -584,6 +585,7 @@ int FUN_006daa9b(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
+// Evidence: the loop to 20 is in the code, and nothing is in it.
 // FUNCTION: ISLAND2 0x006daac6
 struct sUnk0041abfe* FUN_006daac6(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
 {

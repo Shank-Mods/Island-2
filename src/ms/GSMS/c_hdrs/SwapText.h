@@ -1,6 +1,8 @@
 #ifndef SWAPTEXT_H
 #define SWAPTEXT_H
 
+struct sUnk00425a90;
+
 // A list of textures of a model, and the material made of them.
 struct sUnk0042b490 {
 	int unk0x00;
@@ -27,7 +29,7 @@ struct sUnk0042a5f0 {
 extern struct sUnk0042a5f0 g_unk0x008a40d0[74];
 
 void FUN_0042a3d0(char* a);
-void* FUN_0042a410(int a, void* b);
+void* FUN_0042a410(int a, struct sUnk00425a90* b);
 void FUN_0042a5c0(void* a, int* b, int* c);
 void FUN_0042a5f0(void* a, int b, int c);
 void FUN_0042a700(void* a);

@@ -19,6 +19,7 @@ void FUN_00600030()
 	FUN_00418d7f(g_unk0x008e7838);
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x00600049
 void FUN_00600049(struct sUnk00401b8e* a)
 {
@@ -77,10 +78,11 @@ void FUN_00600049(struct sUnk00401b8e* a)
 	}
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x006003cf
 void FUN_006003cf(struct sUnk00401b8e* a)
 {
-	int next; // not used, and neither are found and count
+	int next; // not used; found and count are only set
 	int found;
 	int index;
 	int count;
@@ -94,6 +96,7 @@ void FUN_006003cf(struct sUnk00401b8e* a)
 		FUN_00419000(g_unk0x008e7838, index);
 }
 
+// Unproven: the unused local. The frame has room for seven words.
 // FUNCTION: ISLAND2 0x00600435
 void FUN_00600435(struct sUnk00401b8e* a)
 {

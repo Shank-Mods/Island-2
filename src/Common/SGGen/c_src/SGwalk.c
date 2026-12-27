@@ -329,6 +329,7 @@ void FUN_0086ed27(struct sUnk0086ed27* a)
 }
 
 // Turns the stick into a direction as the camera sees it.
+// Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x0086eef4
 unsigned char FUN_0086eef4(struct sUnk0086ed27* a)
 {
@@ -2132,6 +2133,7 @@ int FUN_00873aad(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x00873d10
 struct sUnk0041abfe* FUN_00873d10(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
 {

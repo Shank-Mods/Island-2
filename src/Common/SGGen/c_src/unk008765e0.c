@@ -126,7 +126,7 @@ void FUN_00876813(struct sUnk00401b8e* a, int b)
 		if ((check->unk0x3c & 0x8000) && info->unk0x18 > info->unk0x1c)
 			skip = 0x400;
 		if (skip & 0x400) {
-			check->unk0x40 += 1.0f * g_unk0x008a0850;
+			check->unk0x40 += PER_FRAME(1.0f);
 			if (check->unk0x40 < 8.0f) {
 				check->unk0x2c = 0;
 				check->unk0x44 = NOT_SET;
@@ -135,7 +135,7 @@ void FUN_00876813(struct sUnk00401b8e* a, int b)
 			check->unk0x40 = 0.0f;
 		}
 		else if (skip & 0x200) {
-			check->unk0x40 += 1.0f * g_unk0x008a0850;
+			check->unk0x40 += PER_FRAME(1.0f);
 			if (check->unk0x40 < 4.0f) {
 				check->unk0x2c = 0;
 				check->unk0x44 = NOT_SET;

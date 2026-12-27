@@ -21,6 +21,7 @@ float g_unk0x0094be14 = FAR_AWAY;
 struct sUnk0081bd1e* g_unk0x05d516e4;
 
 // Lets the nearest fish swim to the hook and bite.
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x0081b930
 void FUN_0081b930()
 {
@@ -81,6 +82,7 @@ void FUN_0081b930()
 
 // Moves one fish: along the path b, or on the line of the fishing rod.
 // Unproven: the parentheses around unk0xac.
+// Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x0081bd1e
 void FUN_0081bd1e(struct sUnk0081bd1e* a, struct sUnk0080b680* b, struct sUnk00401b8e* c, struct Matrix4* d)
 {

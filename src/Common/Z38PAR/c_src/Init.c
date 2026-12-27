@@ -61,6 +61,7 @@ void FUN_006d6d9d(int a)
 }
 
 // Gives the actors their behaviours, the first time (1) or again (0), and places the camera.
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x006d6dd6
 void FUN_006d6dd6(int a)
 {

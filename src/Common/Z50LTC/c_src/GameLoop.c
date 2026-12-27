@@ -298,6 +298,7 @@ int FUN_0081d2c1()
 }
 
 // Runs the zone and returns the next one.
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x0081d8af
 int FUN_0081d8af(int* a)
 {

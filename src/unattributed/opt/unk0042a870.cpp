@@ -262,7 +262,7 @@ void FUN_0042acd0(struct Matrix4* a)
 // FUNCTION: ISLAND2 0x0042acf0
 void FUN_0042acf0(struct sUnk00401b8e* a, struct Matrix4* b)
 {
-	struct sUnk00425a90* model = (struct sUnk00425a90*) a->unk0x04;
+	struct sUnk00425a90* model = a->unk0x04;
 	struct sUnk00425a90* part;
 	struct Matrix4 world, local;
 	struct Matrix4* bones;
@@ -399,7 +399,7 @@ void FUN_0042af70(struct sUnk00401b8e* a, int b, struct sUnk00424c9c* c)
 // FUNCTION: ISLAND2 0x0042b080
 void FUN_0042b080(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {
-	struct sUnk00425a90* model = (struct sUnk00425a90*) a->unk0x04;
+	struct sUnk00425a90* model = a->unk0x04;
 	struct sUnk00425bb0* mesh;
 	int lod;
 
@@ -440,7 +440,7 @@ void FUN_0042b130(void* a, int b, int c, int d)
 // FUNCTION: ISLAND2 0x0042b150
 void FUN_0042b150(struct sUnk00401b8e* a, int b, int c)
 {
-	struct sUnk00425a90* model = (struct sUnk00425a90*) a->unk0x04;
+	struct sUnk00425a90* model = a->unk0x04;
 	unsigned int i;
 
 	if (model) {
@@ -476,18 +476,17 @@ void FUN_0042b1e0(struct Vector3* a, struct Vector3* b, int c, int d)
 }
 
 // FUNCTION: ISLAND2 0x0042b200
-void FUN_0042b200(void* a, int b)
+void FUN_0042b200(struct sUnk00425a90* a, int b)
 {
-	struct sUnk00425a90* model = (struct sUnk00425a90*) a;
 	struct sUnk00425a90* part;
 	unsigned int i, j, k;
 
-	if (model) {
-		for (i = 0; i < model->unk0x04; i++) {
-			FUN_00865020(model->unk0x10[i].unk0x08, b);
+	if (a) {
+		for (i = 0; i < a->unk0x04; i++) {
+			FUN_00865020(a->unk0x10[i].unk0x08, b);
 			for (j = 0; j < 10; j++) {
-				if (model->unk0x0c[j].unk0x00) {
-					part = model->unk0x0c[j].unk0x08;
+				if (a->unk0x0c[j].unk0x00) {
+					part = a->unk0x0c[j].unk0x08;
 					for (k = 0; k < part->unk0x04; k++)
 						FUN_00865020(part->unk0x10[k].unk0x08, b);
 				}
@@ -499,7 +498,7 @@ void FUN_0042b200(void* a, int b)
 // FUNCTION: ISLAND2 0x0042b2c0
 void FUN_0042b2c0(struct sUnk00401b8e* a, int b)
 {
-	struct sUnk00425a90* model = (struct sUnk00425a90*) a->unk0x04;
+	struct sUnk00425a90* model = a->unk0x04;
 	struct sUnk00425a90* part;
 	unsigned int i, j, k;
 
@@ -520,7 +519,7 @@ void FUN_0042b2c0(struct sUnk00401b8e* a, int b)
 // FUNCTION: ISLAND2 0x0042b390
 void FUN_0042b390(struct sUnk00401b8e* a, int (*b)())
 {
-	struct sUnk00425a90* model = (struct sUnk00425a90*) a->unk0x04;
+	struct sUnk00425a90* model = a->unk0x04;
 	struct sUnk00425a90* part;
 	unsigned int i, j, k;
 
@@ -543,7 +542,7 @@ void FUN_0042b450(int* a, int* b, int* c, int* d)
 }
 
 // FUNCTION: ISLAND2 0x0042b470
-int FUN_0042b470(int a, int b)
+int FUN_0042b470(int a, struct sUnk00411420* b)
 {
 	return FUN_0040e1e0(a, b);
 }

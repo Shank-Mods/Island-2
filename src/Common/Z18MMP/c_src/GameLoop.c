@@ -160,6 +160,7 @@ void FUN_006525d4(int* a)
 	FUN_008764c0(a);
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x006525ec
 void FUN_006525ec(struct Matrix4* a)
 {

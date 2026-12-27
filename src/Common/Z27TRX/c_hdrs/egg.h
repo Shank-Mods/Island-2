@@ -8,18 +8,18 @@ struct sUnk006a51c0 {
 	float unk0x14;
 	struct Vector3 unk0x18;
 	struct Vector3* unk0x24;
-	void* unk0x28;
-	void* unk0x2c;
-	void* unk0x30;
+	struct sUnk00425a90* unk0x28;
+	struct sUnk00425a90* unk0x2c;
+	struct sUnk00425a90* unk0x30;
 	int unk0x34;
 	float unk0x38;
 	float unk0x3c;
 };
 
 struct sUnk006a5466 {
-	void* unk0x00;
-	void* unk0x04;
-	void* unk0x08;
+	struct sUnk00425a90* unk0x00;
+	struct sUnk00425a90* unk0x04;
+	struct sUnk00425a90* unk0x08;
 	struct Vector3* unk0x0c;
 };
 

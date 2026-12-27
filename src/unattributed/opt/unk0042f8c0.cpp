@@ -420,6 +420,7 @@ void FUN_00430280(struct sUnk0042f970** a, float b, struct sUnk00431e40* c)
 	}
 }
 
+// Unproven: + PI - PI in END_TURN. The code adds PI and subtracts it again; how that was written is lost.
 // FUNCTION: ISLAND2 0x004302d0
 int FUN_004302d0(struct sUnk0042f970* a)
 {
@@ -617,6 +618,7 @@ void FUN_00430cb0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c)
 	}
 }
 
+// Unproven: + PI - PI. The code adds PI and subtracts it again; how that was written is lost.
 // FUNCTION: ISLAND2 0x00430d00
 int FUN_00430d00(struct sUnk0042f970* a)
 {

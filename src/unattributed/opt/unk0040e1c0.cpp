@@ -26,7 +26,7 @@ int FUN_0040e1c0(int a, int* b)
 }
 
 // FUNCTION: ISLAND2 0x0040e1e0
-int FUN_0040e1e0(int a, int b)
+int FUN_0040e1e0(int a, struct sUnk00411420* b)
 {
 	return g_unk0x0097a0f8.FUN_0040dce0(a, b);
 }

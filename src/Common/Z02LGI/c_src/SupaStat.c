@@ -382,6 +382,7 @@ void FUN_004d5309(struct sUnk00401b8e* a)
 	g_unk0x009ccb00->unk0x0c.z -= delta.z;
 }
 
+// Evidence: the goto shows as a jump that stands on its own behind the return.
 // FUNCTION: ISLAND2 0x004d5453
 int FUN_004d5453(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

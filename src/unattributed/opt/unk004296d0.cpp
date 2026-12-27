@@ -65,9 +65,9 @@ void FUN_004296d0(int a)
 }
 
 // FUNCTION: ISLAND2 0x00429710
-int FUN_00429710()
+struct Vector3* FUN_00429710()
 {
-	return FUN_004100b0();
+	return (struct Vector3*) FUN_004100b0();
 }
 
 // FUNCTION: ISLAND2 0x00429720

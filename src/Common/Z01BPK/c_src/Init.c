@@ -182,6 +182,7 @@ void FUN_007e7bf7(char* a)
 }
 
 // Gives the player its behaviours.
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x007e7c14
 void FUN_007e7c14(int a)
 {
@@ -215,6 +216,7 @@ void FUN_007e7d40()
 	FUN_00440fe0(0);
 }
 
+// Unproven: the unused locals.
 // FUNCTION: ISLAND2 0x007e7d56
 void FUN_007e7d56()
 {

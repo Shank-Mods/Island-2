@@ -27,6 +27,7 @@ int g_unk0x05d508b0;
 int g_unk0x05d508b4;
 
 // Gives the actors their behaviours, the first time (1) or again (0).
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x0075b030
 void FUN_0075b030(int a)
 {

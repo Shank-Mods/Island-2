@@ -22,6 +22,7 @@
 int g_unk0x05d4dad0;
 struct sUnk0041af55 g_unk0x008e7cc8 = {FUN_00603c40, FUN_00603d13, FUN_006043c2, FUN_0060422c, FUN_0060428d, FUN_00604268};
 
+// Unproven: the unused locals.
 // FUNCTION: ISLAND2 0x00603c40
 int FUN_00603c40(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -43,6 +44,7 @@ int FUN_00603c40(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	return 2;
 }
 
+// Unproven: the unused local, and the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x00603d13
 int FUN_00603d13(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 {

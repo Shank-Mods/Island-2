@@ -23,6 +23,8 @@ int g_unk0x05d4fcf8;
 struct Matrix4 g_unk0x05d4fd00;
 
 // The return comes first: the loop that draws them is still there, but nothing reaches it.
+// Evidence: the function begins with a jump to its end, and all of the loop but its first assignment is in the code behind it.
+// Unproven: the parentheses around z. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x006e2140
 void FUN_006e2140()
 {
@@ -155,7 +157,7 @@ void FUN_006e2784(struct Matrix4* a, struct sUnk00424c9c* b, struct Vector3* c, 
 	struct Vector3 vertices[4];
 	int previous;
 
-	pList = (struct Vector3*) FUN_00429710();
+	pList = FUN_00429710();
 	previous = FUN_0040a6a0();
 	FUN_0040a640(0);
 	ahead.x = g_unk0x009ccb18.unk0x3c.x * -1.0f;
@@ -174,7 +176,7 @@ void FUN_006e2784(struct Matrix4* a, struct sUnk00424c9c* b, struct Vector3* c, 
 		vertices[loop].z = delta.z + g_unk0x009ccb18.unk0x00.z;
 	}
 	FUN_00410e00(&g_unk0x05d4fd00);
-	pInfo = (struct sUnk00425a90*) g_unk0x00975e44[3].unk0x04;
+	pInfo = g_unk0x00975e44[3].unk0x04;
 	FUN_00407ba0(1);
 	FUN_00863440(vertices, vertices, 0, pInfo->unk0x10->unk0x0c);
 	FUN_00422342(&g_unk0x00975e44[9].unk0x0c, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, g_unk0x00902e68 + g_unk0x00975e44[1].unk0x0c.z, g_unk0x00902e6c, g_unk0x00902e6c, 1.0f);

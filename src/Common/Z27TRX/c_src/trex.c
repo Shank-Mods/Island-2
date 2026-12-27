@@ -570,6 +570,7 @@ struct sUnk00401b8e* FUN_006a79af(struct sUnk00401b8e* a, struct sUnk006a847b* b
 	return pHit;
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x006a7c06
 void FUN_006a7c06(struct sUnk00401b8e* a, struct sUnk006a847b* b)
 {

@@ -60,6 +60,7 @@ void FUN_005240d0(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c)
 	}
 }
 
+// Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x00524268
 int FUN_00524268(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

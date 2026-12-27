@@ -34,6 +34,7 @@ struct sUnk0041af55 g_unk0x009339e8 = {FUN_007aa80b, FUN_007aa8f1, FUN_007aaa8e,
 struct sUnk0041af55 g_unk0x00933a00 = {FUN_007aaaad, FUN_007aac84, FUN_007aaee0, FUN_007aac97, FUN_007aace0, FUN_007aacc2};
 struct sUnk05d50ab8 g_unk0x05d50ab8[3];
 
+// Evidence: the 0.0 before bob is in the code.
 // FUNCTION: ISLAND2 0x007a9f20
 int FUN_007a9f20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

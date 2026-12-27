@@ -57,7 +57,8 @@
 	SET_CORNER((box)[6], x2, y2, z2); \
 	SET_CORNER((box)[7], x1, y2, z2)
 
-// Not matched yet: the order of the two registers of three addresses in the first loop over the meshes, and how it adds to the count.
+// Not matched yet: in the first loop over the meshes, the order of the registers in the two loads of the mesh and in the address of `+= 3`, which the
+// original computes with `lea`. Written without `part` the loads can match, depending on which loops share a counter, but the registers after it differ.
 // STUB: ISLAND2 0x008638c0
 void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 {

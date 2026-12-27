@@ -89,6 +89,7 @@ unsigned char FUN_007d0656(int a, struct sUnk00401b8e* b)
 	return 0;
 }
 
+// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x007d06d8
 int FUN_007d06d8(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -351,6 +352,7 @@ void FUN_007d172b(struct Vector3* a, float b, float c)
 	a->y = height;
 }
 
+// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x007d17b4
 void FUN_007d17b4(struct sUnk007d06d8* a, struct sUnk00401b8e* b)
 {

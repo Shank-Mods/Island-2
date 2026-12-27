@@ -9,7 +9,7 @@ struct sUnk007a9f20 {
 	float unk0x14;
 	float unk0x18;
 	int unk0x1c;
-	void* unk0x20;
+	struct sUnk00425a90* unk0x20;
 	int unk0x24;
 	int unk0x28;
 	int unk0x2c;

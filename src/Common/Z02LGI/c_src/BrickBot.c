@@ -106,6 +106,7 @@ int FUN_004cb510(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	return 1;
 }
 
+// Evidence: the goto shows as a jump that stands on its own behind the return, and the empty branch as an extra jmp.
 // FUNCTION: ISLAND2 0x004cb916
 int FUN_004cb916(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 {

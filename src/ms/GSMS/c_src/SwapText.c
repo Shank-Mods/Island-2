@@ -17,7 +17,7 @@
 struct sUnk0042a410 {
 	int unk0x00;
 	struct sUnk0042a5f0* unk0x04;
-	void* unk0x08;
+	struct sUnk00425a90* unk0x08;
 	int unk0x0c;
 	int unk0x10;
 };
@@ -944,7 +944,7 @@ void FUN_0042a3d0(char* a)
 }
 
 // FUNCTION: ISLAND2 0x0042a410
-void* FUN_0042a410(int a, void* b)
+void* FUN_0042a410(int a, struct sUnk00425a90* b)
 {
 	struct sUnk0042a410* p;
 	int before;
@@ -974,7 +974,7 @@ void* FUN_0042a410(int a, void* b)
 					g_unk0x008a40d0[n].unk0x04[i].unk0x00 = FUN_0042b490(g_unk0x008a40d0[n].unk0x04[i].unk0x04, g_unk0x008a40d0[n].unk0x04[i].unk0x08);
 				}
 				else {
-					g_unk0x008a40d0[n].unk0x04[i].unk0x00 = FUN_00425b30((struct sUnk00425a90*) b, i);
+					g_unk0x008a40d0[n].unk0x04[i].unk0x00 = FUN_00425b30(b, i);
 				}
 			}
 			for (i = 0; i < g_unk0x008a40d0[n].unk0x08; i++) {
@@ -1017,7 +1017,7 @@ void FUN_0042a5f0(void* a, int b, int c)
 	p->unk0x0c = b;
 	p->unk0x10 = c;
 	for (i = 0; i < p->unk0x04[b].unk0x00; i++) {
-		FUN_00425b10((struct sUnk00425a90*) p->unk0x08, i, p->unk0x04[b].unk0x04[i].unk0x00);
+		FUN_00425b10(p->unk0x08, i, p->unk0x04[b].unk0x04[i].unk0x00);
 		for (j = 0; j < p->unk0x04[b].unk0x08; j++)
 			FUN_0040e290(p->unk0x04[b].unk0x04[i].unk0x00, p->unk0x04[b].unk0x10[j].unk0x00[i], p->unk0x04[b].unk0x10[j].unk0x04[c]);
 	}

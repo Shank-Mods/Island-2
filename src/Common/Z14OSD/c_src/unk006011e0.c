@@ -221,6 +221,7 @@ void FUN_00601c80()
 
 // Gives the actors their behaviours.
 // Unproven: the type of buffer. The code shows one buffer of 92 bytes for the data of several behaviours.
+// Evidence: the extra jmp of an empty branch, for place 10.
 // FUNCTION: ISLAND2 0x00601cea
 void FUN_00601cea(int a)
 {

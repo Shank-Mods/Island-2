@@ -71,6 +71,7 @@ int FUN_007a87eb()
 }
 
 // Runs the menu and returns the next zone.
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x007a87f3
 int FUN_007a87f3(int* a)
 {

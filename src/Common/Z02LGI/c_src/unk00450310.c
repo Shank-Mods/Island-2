@@ -7,6 +7,7 @@
 
 float g_unk0x05d4a2f8;
 
+// Evidence: the extra jmp of an empty branch, for a state from 61.
 // FUNCTION: ISLAND2 0x00450310
 void FUN_00450310()
 {
@@ -62,6 +63,7 @@ void FUN_00450428(int* a, int* b, int* c, int* d)
 		(*a)++;
 }
 
+// Evidence: the extra jmp of an empty branch, for a value from 61.
 // FUNCTION: ISLAND2 0x004504ad
 void FUN_004504ad()
 {

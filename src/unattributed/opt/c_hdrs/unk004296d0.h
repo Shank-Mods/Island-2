@@ -56,7 +56,7 @@ void FUN_00429850(struct sUnk00401b8e* a, float b, float c);
 
 class cUnk860c80;
 
-int FUN_00429710();
+struct Vector3* FUN_00429710();
 void FUN_004297b0(struct sUnk00401b8e* a, struct Vector3* b);
 void FUN_004297e0(struct sUnk00401b8e* a, float b);
 int FUN_00429940(char* name, struct Matrix4* b, float c, float d, float e, float f, float g, float h, int i, int j, int k);

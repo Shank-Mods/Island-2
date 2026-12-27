@@ -643,9 +643,9 @@ void FUN_0040ff40(struct Vector3* a, struct Vector3* b, struct Vector3* c)
 }
 
 // FUNCTION: ISLAND2 0x004100b0
-int FUN_004100b0()
+D3DVECTOR* FUN_004100b0()
 {
-	return (int) g_unk0x0097a250;
+	return g_unk0x0097a250;
 }
 
 // The first corner is the eye, as in the object file that FUN_0040ff40 writes.

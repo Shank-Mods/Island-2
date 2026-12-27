@@ -20,6 +20,7 @@
 
 struct sUnk0041af55 g_unk0x008f9da8 = {FUN_00671930, FUN_00671c65, 0, FUN_00671c7f, FUN_00671ce0, FUN_00671cbb};
 
+// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
 // FUNCTION: ISLAND2 0x00671930
 int FUN_00671930(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

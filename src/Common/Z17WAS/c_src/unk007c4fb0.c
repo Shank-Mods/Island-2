@@ -110,6 +110,7 @@ void FUN_007c5294()
 	FUN_004216f7(g_unk0x05d50b98);
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x007c52ae
 void FUN_007c52ae(int a)
 {

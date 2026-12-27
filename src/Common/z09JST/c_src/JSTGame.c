@@ -81,6 +81,7 @@ void FUN_005cd3d4(struct Vector3 a, struct Vector3 b)
 }
 
 // Unproven: the unused locals.
+// Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x005cd486
 int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

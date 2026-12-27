@@ -119,6 +119,7 @@ int FUN_00520715(struct Vector3* a, int b, struct sUnk00401b8e** c)
 	return 0;
 }
 
+// Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x00520880
 void FUN_00520880(struct Vector3* a, struct Vector3* b, int c, float d)
 {

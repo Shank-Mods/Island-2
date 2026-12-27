@@ -899,7 +899,7 @@ struct sUnk0041abfe* FUN_004d0510(struct sUnk00401b8e* a, void* b, struct sUnk00
 		pThis->unk0x14 = 12.0f;
 	else
 		pThis->unk0x14 = 6.0f;
-	kind = FUN_004259e0((struct sUnk00425a90*) a->unk0x04);
+	kind = FUN_004259e0(a->unk0x04);
 	pThis->unk0x34 = pData->unk0x04;
 	if (kind > pData->unk0x04) {
 		object = FUN_00425a00(a->unk0x04, pThis->unk0x34);
@@ -1061,7 +1061,7 @@ struct sUnk0041abfe* FUN_004d0b35(struct sUnk00401b8e* a, void* b, struct sUnk00
 	pThis->unk0x00.unk0x00 = d;
 	pThis->unk0x00.unk0x0c = e;
 	pThis->unk0x00.unk0x0e = f;
-	kind = FUN_004259e0((struct sUnk00425a90*) a->unk0x04);
+	kind = FUN_004259e0(a->unk0x04);
 	pThis->unk0x20 = pData->unk0x04;
 	if (kind > pData->unk0x04) {
 		object = FUN_00425a00(a->unk0x04, pThis->unk0x20);

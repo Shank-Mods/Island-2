@@ -63,9 +63,7 @@ void FUN_00558e27(struct sUnk00401b8e* a, struct sUnk005591fa* b, struct Vector3
 	else if (a->unk0x50 > PI)
 		a->unk0x50 -= 2 * PI;
 	FUN_004221e4(&a->unk0x0c, a->unk0x4c, a->unk0x50, a->unk0x54, a->unk0x0c.x, a->unk0x0c.y, a->unk0x0c.z);
-	d->x = (a->unk0x0c.m[2][0]);
-	d->y = (a->unk0x0c.m[2][1]);
-	d->z = (a->unk0x0c.m[2][2]);
+	COPY_ROW(*d, a->unk0x0c, 2);
 	d->y = 1.0f;
 	d->x *= e;
 	d->y *= e;

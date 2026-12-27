@@ -93,7 +93,6 @@ extern void* g_unk0x0097a364;
 float FUN_0040fd40(struct Vector3* a);
 void FUN_0040fda0(struct Vector3* a, struct Vector3* b, struct Matrix4* c);
 void FUN_0040fe00(struct Vector3* a, struct Vector3* b, struct Matrix4* c);
-void FUN_0040ff40(struct Vector3* a, struct Vector3* b);
 void FUN_004100c0(struct Vector3* a, struct Vector3* b, struct Matrix4* c);
 int FUN_00410890(struct Vector3* a, float b);
 int FUN_004108d0(struct Vector3* a, float b);
@@ -108,7 +107,7 @@ HRESULT FUN_004109e0(struct Matrix4* a, struct Vector3* b, struct Vector3* c, st
 void FUN_00410e00(struct Matrix4* a);
 void FUN_00410eb0(struct Matrix4* a);
 void FUN_00410ff0(struct Matrix4* a);
-int FUN_004100b0();
+D3DVECTOR* FUN_004100b0();
 int FUN_004109c0(struct Vector3* a, float b);
 void FUN_00411090(struct Matrix4* a);
 int FUN_004111d0(struct Vector3* a, struct Vector3* b, float* c);

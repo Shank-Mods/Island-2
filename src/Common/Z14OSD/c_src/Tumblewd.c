@@ -27,6 +27,7 @@ float g_unk0x008e7ad8 = 0.08f;
 struct sUnk0041af55 g_unk0x008e7ae0 = {FUN_00602bc7, 0, FUN_00602ceb, 0, 0, 0};
 struct sUnk008e7af8 g_unk0x008e7af8[1] = {{-1, 0, 0}};
 
+// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x00602430
 int FUN_00602430(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

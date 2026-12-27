@@ -205,6 +205,7 @@ void FUN_007e83f0(struct sUnk00401b8e* a)
 }
 
 // The tricks: a key and the stick choose one while the figure is in the air.
+// Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x007e8a80
 void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 {
@@ -449,6 +450,7 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 		FUN_004232a3(g_unk0x00975e44[g_unk0x05de1e7c].unk0x08, figureAnim, 0.0f);
 }
 
+// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x007e98d2
 unsigned char FUN_007e98d2(struct sUnk007e8a80* a, struct sUnk00401b8e* b, unsigned char c)
 {
@@ -753,6 +755,7 @@ void FUN_007ea13b(struct sUnk007e8a80* a, struct sUnk00401b8e* b, struct Vector3
 		FUN_0042a0b0(g_unk0x05d50e14);
 }
 
+// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x007ea341
 unsigned char FUN_007ea341(struct sUnk007e8a80* a, struct sUnk00401b8e* b)
 {
@@ -1084,6 +1087,8 @@ void FUN_007eaf41(struct sUnk007e8a80* a, struct sUnk00401b8e* b)
 		b->unk0x50 += PER_FRAME(a->unk0x10 * 0.00075f);
 }
 
+// Evidence: the extra jmp of an empty branch, before the fall begins.
+// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x007eb09d
 int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -1175,7 +1180,7 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		else
 			hitGround = FUN_00428210(a, &rayStart, &down, &contact, &hitNormal, 3, g_unk0x00942a30, g_unk0x00942a34);
 		if (hitGround) {
-			kind = *(int*) (hitGround)->unk0x00;
+			kind = *(int*) hitGround->unk0x00;
 			g_unk0x05de1d98 = FUN_00429560();
 			switch (kind) {
 			case 'PIPQ':
@@ -1300,7 +1305,7 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		struct Vector3 across;
 		struct Vector3 move;
 		float dot;
-		int type = *(int*) (hitWall)->unk0x00;
+		int type = *(int*) hitWall->unk0x00;
 
 		switch (type) {
 		case 'PIPQ':

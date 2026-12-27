@@ -476,6 +476,7 @@ void FUN_005351a7(struct sUnk00533b55* a)
 	}
 }
 
+// Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x005352b0
 void FUN_005352b0(struct sUnk00533b55* a)
 {

@@ -101,6 +101,7 @@ void FUN_00523960(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, 
 	}
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x00523b9a
 int FUN_00523b9a(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

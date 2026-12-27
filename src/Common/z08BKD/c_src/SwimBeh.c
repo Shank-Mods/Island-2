@@ -464,7 +464,7 @@ void FUN_00527d14(int a)
 // FUNCTION: ISLAND2 0x00527d99
 void FUN_00527d99(int a)
 {
-	void* texture;
+	struct sUnk00425a90* texture;
 
 	switch (a) {
 	case 0:

@@ -102,6 +102,7 @@ int FUN_00579180(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 
 // Moves the player by land and water.
 // Unproven: case 8, which shows only as an entry of the jump table. An if without content gives that.
+// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x00579611
 int FUN_00579611(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 {
@@ -347,6 +348,7 @@ int FUN_00579f91(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
+// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x00579fca
 struct sUnk0041abfe* FUN_00579fca(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
 {

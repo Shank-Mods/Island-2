@@ -608,6 +608,7 @@ FILE* FUN_0041db33(char* name, char* mode, char* file, int line)
 	return fp;
 }
 
+// Evidence: the extra jmp of an empty branch, for a file that is closed already.
 // FUNCTION: ISLAND2 0x0041dbd9
 void FUN_0041dbd9(FILE* fp, char* file, int line)
 {

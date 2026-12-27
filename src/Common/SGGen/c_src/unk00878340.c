@@ -14,6 +14,7 @@
 struct sUnk0041af55 g_unk0x00974cc8 = {FUN_00878b9a, FUN_00878bbc, FUN_00878c5e, FUN_00878bd6, FUN_00878c12, FUN_00878bf8};
 
 // Turns an actor to lie on the ground, which is measured at its sides, at its back and at its front.
+// Evidence: the factor 1.0 is in the code, here and in FUN_00878867.
 // FUNCTION: ISLAND2 0x00878340
 void FUN_00878340(struct sUnk00401b8e* a)
 {

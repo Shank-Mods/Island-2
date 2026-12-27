@@ -202,9 +202,9 @@ void FUN_0042b760()
 }
 
 // FUNCTION: ISLAND2 0x0042b770
-void FUN_0042b770(void* a, int b, int c, int d, int e)
+void FUN_0042b770(struct sUnk00425a90* a, int b, int c, int d, int e)
 {
-	FUN_0040e230(((struct sUnk00425a90*) a)->unk0x10[b].unk0x0c, c, d, e);
+	FUN_0040e230(a->unk0x10[b].unk0x0c, c, d, e);
 }
 
 // FUNCTION: ISLAND2 0x0042b7a0

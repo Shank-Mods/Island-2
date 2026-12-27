@@ -190,7 +190,7 @@ void FUN_005d3618()
 // FUNCTION: ISLAND2 0x005d37e0
 void FUN_005d37e0()
 {
-	void* actor;
+	struct sUnk00425a90* actor;
 	float angle;
 
 	g_unk0x05d4d840->unk0x4c = 0;

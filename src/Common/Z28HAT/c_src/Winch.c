@@ -27,6 +27,7 @@ float g_unk0x008ce48c = 1.6f;
 int g_unk0x05d4d2e0;
 struct sUnk0041af55 g_unk0x008ce928 = {FUN_0055e4d0, FUN_0055e936, FUN_0055ebe4, FUN_0055e9fe, FUN_0055eac7, FUN_0055eaa2};
 
+// Unproven: the unused locals.
 // FUNCTION: ISLAND2 0x0055e4d0
 int FUN_0055e4d0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

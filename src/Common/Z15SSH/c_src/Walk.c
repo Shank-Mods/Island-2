@@ -280,6 +280,7 @@ void FUN_0075bd4c(struct sUnk0075c7e6* a, struct sUnk00401b8e* b)
 
 // Moves the shots and finds what they hit.
 // Unproven: the unused locals.
+// Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x0075beae
 void FUN_0075beae(struct sUnk0075c7e6* a)
 {
@@ -758,6 +759,7 @@ int FUN_0075d72d(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
+// Evidence: the loop over all actors is in the code, and nothing is in it.
 // FUNCTION: ISLAND2 0x0075d747
 int FUN_0075d747(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {

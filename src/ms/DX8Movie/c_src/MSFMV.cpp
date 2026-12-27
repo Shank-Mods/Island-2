@@ -46,10 +46,11 @@ unsigned char g_unk0x05d5171c;
 unsigned char g_unk0x05d5171d;
 
 // Reports an error in the debugger.
+// Unproven: the unused local.
 inline void FUN_0081d1ce(HRESULT hr, char* file, int line)
 {
 	char text[256];
-	int i;	// not used
+	int i;
 
 	if (hr == S_OK)
 		return;
@@ -68,6 +69,7 @@ void FUN_0081c670(char* name)
 }
 
 // Plays a movie to its end. A key stops it if a is set.
+// Unproven: the unused locals i, j and k.
 // FUNCTION: ISLAND2 0x0081c6d3
 int FUN_0081c6d3(char* name, HWND window, int a)
 {
@@ -75,7 +77,7 @@ int FUN_0081c6d3(char* name, HWND window, int a)
 	int quit = 0;
 	int count;
 	int hr;
-	int i;  // three that are not used
+	int i;
 	int j;
 	int k;
 	MSG msg;
@@ -144,6 +146,7 @@ int FUN_0081c850(char* name)
 }
 
 // Starts the movie.
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x0081cb45
 int FUN_0081cb45()
 {
@@ -284,12 +287,13 @@ int FUN_0081d007()
 }
 
 // Puts the movie in the middle of the screen.
+// Unproven: the unused locals i and count.
 // FUNCTION: ISLAND2 0x0081d019
 int FUN_0081d019()
 {
 	HRESULT hr;
 	LONG lHeight;
-	int i;	// not used, and neither is count
+	int i;
 	int count;
 	LONG lWidth;
 	RECT rect;
