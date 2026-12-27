@@ -36,6 +36,13 @@ form has to fit all four.
 - The form in `src/` gives 0, 117, 130 and 272 lines for `0x883cc0`, `0x883010`, `0x8833e0` and `0x8837e0`. The best common form gives 15, 33, 65 and
   151: inline functions for the weight and for the sum, the points in parentheses, `t2` and `t3` used again for the direction, and eight more variables.
 - The number of variables moves the order of the sums, with a period of about four. Which variables they are is what is missing.
+- Counted by the order of the four points in each sum (21 sums in the three functions), the best form gives 15: products and points in parentheses,
+  `* 1.0f` on the third row of the direction and on the last row of the position, a `0.0f` where a power is 0, `p0` to `p3` as pointers. Every sum of
+  `0x883010` then has its points in the right order, and it differs in 15 lines: row 3 is added before row 2 in the direction, and `front.x` is
+  copied later.
+- Ruled out, because fewer sums fit: the weights in variables (6 of 21), the four powers in variables that are set again for each derivative (7 of 21).
+- Without effect: declarations, functions or constants in front of the functions, and in the direction of `0x883010` the order and grouping of the
+  terms. A search of 7,800 variants around the formula of `0x883010` (order of declarations and statements, extra variables, parentheses) stays at 15.
 
 ## Where reccmp counts less than match.py
 
