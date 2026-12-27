@@ -115,7 +115,6 @@ src/Common/Z02LGI/c_src/unk004bdf70.c
 src/Common/Z02LGI/c_src/unk004c1af0.c
 src/Common/Z02LGI/c_src/unk004c5830.c
 src/Common/Z02LGI/c_src/Turn2Pep.c
-src/unattributed/gz/unk004cb020.cpp
 src/Common/Z02LGI/c_src/MeetPepp.c
 src/Common/Z02LGI/c_src/BrickBot.c
 src/Common/Z02LGI/c_src/building.c
@@ -176,7 +175,6 @@ src/Common/Z28HAT/c_src/unk0055a6a0.c
 src/Common/Z28HAT/c_src/unk0055b600.c
 src/Common/Z28HAT/c_src/unk0055b6b0.c
 src/Common/Z28HAT/c_src/flying.c
-src/unattributed/gz/unk0055bb90.cpp
 src/Common/Z28HAT/c_src/Sandbag.c
 src/Common/Z28HAT/c_src/Fireball.c
 src/Common/Z28HAT/c_src/DinoBaby.c
@@ -250,7 +248,6 @@ src/Common/Z18MMP/c_src/unk00654a00.c
 src/Common/Z18MMP/c_src/unk00654f00.c
 src/Common/Z18MMP/c_src/Walk.c
 src/Common/Z18MMP/c_src/Rat.c
-src/unattributed/gz/unk006589b0.cpp
 src/Common/Z18MMP/c_src/spider.c
 src/Common/Z18MMP/c_src/Torch.c
 src/Common/Z18MMP/c_src/debris.c

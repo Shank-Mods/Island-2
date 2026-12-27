@@ -1,5 +1,7 @@
+#include "SGwalk.h"
+
 // STUB: ISLAND2 0x0086e6a0
-void FUN_0086e6a0()
+void FUN_0086e6a0(struct sUnk00401b8e* a)
 {
 }
 

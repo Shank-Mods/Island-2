@@ -42,7 +42,7 @@ void FUN_008820c0(int a)
 }
 
 // STUB: ISLAND2 0x00882140
-void FUN_00882140()
+void FUN_00882140(int a, float b, struct Matrix4* c)
 {
 }
 

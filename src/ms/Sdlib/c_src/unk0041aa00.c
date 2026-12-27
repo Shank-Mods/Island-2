@@ -19,6 +19,9 @@ int g_unk0x009ccafc;
 struct sUnk00401b8e* g_unk0x009ccb00;
 int g_unk0x009ccb04;
 
+struct Matrix4* g_unk0x009ccb08;
+int g_unk0x009ccb10;
+
 // FUNCTION: ISLAND2 0x0041aa00
 void FUN_0041aa00(int a)
 {

@@ -7,6 +7,11 @@
 
 // GLOBAL: ISLAND2 0x009764d4
 extern char g_unk0x009764d4[128];
+// GLOBAL: ISLAND2 0x009765d4
+extern int g_unk0x009765d4;
+
+void FUN_004081d0();
+void FUN_00408310();
 
 int FUN_00408540();
 void FUN_00409570(HWND window);

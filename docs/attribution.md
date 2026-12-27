@@ -10,12 +10,13 @@ is that file too.
 | --- | --- | --- | --- |
 | `assert` | 3,056 | 89.3% | The file names itself |
 | `data` | 191 | 1.1% | Joined to a neighbour by a variable that only these functions use |
+| `table` | 2 | 0.0% | In one table of code pointers with functions of only this file (right for 157 of 158 tables whose files are known) |
 | `inline` | 19 | 0.0% | Small functions behind a `.cpp` file's code, padded one by one, used by nothing else |
 | `folder` | 483 | 5.3% | A separate object without a name; both sides are in the same folder |
 | `calls` | 35 | 0.6% | The same between two zones; linked with only one of them |
-| `settings` | 218 | 1.4% | The same; only one neighbour's folder has these compiler settings |
+| `settings` | 222 | 1.4% | The same; only one neighbour's folder has these compiler settings |
 | `border` | 92 | 0.4% | A separate object whose folder is open |
-| `undecided` | 530 | 1.9% | Optimised, mostly: the end of one file and the start of the next cannot be told apart |
+| `undecided` | 523 | 1.9% | Optimised, mostly: the end of one file and the start of the next cannot be told apart |
 
 298 files have a name. 127 further objects have none and are called `unk<address>`: no assert names them, and a name is not guessed.
 

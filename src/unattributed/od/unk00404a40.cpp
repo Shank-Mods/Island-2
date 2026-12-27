@@ -1,5 +1,6 @@
 // A separate file; its folder is unknown.
 #include "unk00404a40.h"
+#include "unk00411490.h"
 #include "Common/Z01BPK/c_hdrs/GameLoop.h"
 #include "Common/Z02LGI/c_hdrs/GameLoop.h"
 #include "Common/Z03PPH/c_hdrs/GameLoop.h"
@@ -30,6 +31,95 @@
 #include "Common/Z42BRP/c_hdrs/GameLoop.h"
 #include "Common/Z50LTC/c_hdrs/GameLoop.h"
 #include "Common/z60FRE/c_hdrs/GameLoop.h"
+
+struct sUnk00404a40 {
+	short unk0x00;
+	short unk0x02;
+	short unk0x04;
+	short unk0x06;
+};
+
+// The steps of the story: the zone, and a switch with the bits and the value that end the story.
+// GLOBAL: ISLAND2 0x0088f640
+struct sUnk00404a40 g_unk0x0088f640[73] = {
+	{0, 2, 32767, 1},
+	{1, 250, 32767, 1},
+	{2, 277, 32767, 16},
+	{2, 79, 32767, 0},
+	{2, 303, 32767, 1},
+	{2, 277, 32767, 1},
+	{2, 81, 32767, 1},
+	{31, 165, 32767, 4},
+	{31, 142, 32767, 15},
+	{31, 5, 32767, 5},
+	{5, 83, 32767, 1},
+	{31, 277, 32767, 256},
+	{31, 277, 32767, 512},
+	{31, 94, 32767, 8},
+	{31, 302, 32767, 1},
+	{6, 94, 32767, 1},
+	{6, 86, 32767, 12},
+	{6, 86, 32767, 2},
+	{7, 83, 32767, 1},
+	{6, 86, 32767, 17},
+	{6, 86, 32767, 2},
+	{6, 86, 32767, 3},
+	{6, 86, 32767, 4},
+	{8, 83, 32767, 1},
+	{6, 86, 32767, 5},
+	{6, 86, 32767, 6},
+	{9, 83, 32767, 1},
+	{6, 86, 32767, 37},
+	{6, 94, 32767, 8},
+	{6, 5, 32767, 32},
+	{32, 165, 2, 2},
+	{32, 277, 32767, 2},
+	{32, 281, 32767, 2},
+	{10, 5, 32767, 11},
+	{11, 257, 1, 1},
+	{12, 83, 32767, 1},
+	{13, 254, 32767, 1},
+	{14, 83, 32767, 1},
+	{13, 255, 32767, 1},
+	{15, 83, 32767, 1},
+	{13, 256, 32767, 1},
+	{16, 83, 32767, 1},
+	{17, 252, 32767, 1},
+	{17, 83, 32767, 1},
+	{17, 252, 32767, 2},
+	{11, 259, 32767, 7},
+	{18, 83, 32767, 1},
+	{19, 257, 32767, 2},
+	{20, 83, 32767, 1},
+	{21, 83, 32767, 1},
+	{19, 257, 32767, 1},
+	{10, 250, 32767, 1},
+	{33, 94, 32767, 1},
+	{33, 277, 32767, 4},
+	{33, 38, 32767, 15},
+	{33, 277, 32767, 12},
+	{33, 142, 32767, 15},
+	{33, 277, 32767, 7},
+	{33, 284, 32767, 1},
+	{24, 83, 32767, 1},
+	{25, 83, 32767, 1},
+	{2, 284, 32767, 2},
+	{26, 83, 32767, 1},
+	{30, 83, 32767, 1},
+	{27, 256, 32767, 1},
+	{28, 83, 32767, 1},
+	{27, 257, 32767, 1},
+	{29, 83, 32767, 1},
+	{2, 1, 32767, 1},
+	{3, 1, 32767, 1},
+	{4, 1, 32767, 1},
+	{34, 1, 32767, 1},
+	{-1, -1, -1, -1},
+};
+
+// The values of the switches before each step.
+// GLOBAL: ISLAND2 0x00975e94
+int g_unk0x00975e94[73];
 
 // The zones: the function that runs one, what kind it is, and its name.
 struct sUnk00404ae3 g_unk0x0088f8b0[35] = {
@@ -70,37 +160,91 @@ struct sUnk00404ae3 g_unk0x0088f8b0[35] = {
 	{FUN_0081d8af, 1, "z50LTC"},
 };
 
-// STUB: ISLAND2 0x00404a40
-void FUN_00404a40()
+// FUNCTION: ISLAND2 0x00404a40
+int FUN_00404a40()
 {
+	int story = FUN_00411495(0x58);
+	int state = FUN_00411495(g_unk0x0088f640[story].unk0x02);
+
+	if ((state & g_unk0x0088f640[story].unk0x04) == g_unk0x0088f640[story].unk0x06)
+		return 1;
+	return 0;
 }
 
-// STUB: ISLAND2 0x00404a96
+// FUNCTION: ISLAND2 0x00404a96
 void FUN_00404a96()
 {
+	int story = FUN_00411495(0x58);
+	int prev = story - 1;
+
+	FUN_004114b7(g_unk0x0088f640[prev].unk0x02, g_unk0x00975e94[prev]);
+	FUN_004114b7(0x58, prev);
 }
 
-// STUB: ISLAND2 0x00404ae3
+// FUNCTION: ISLAND2 0x00404ae3
 void FUN_00404ae3()
 {
+	int story = FUN_00411495(0x58);
+	int prev = story - 1;
+
+	while (g_unk0x0088f8b0[g_unk0x0088f640[prev].unk0x00].unk0x04 != 1)
+		prev--;
+	FUN_004114b7(g_unk0x0088f640[prev].unk0x02, g_unk0x00975e94[prev]);
+	FUN_004114b7(0x58, prev);
 }
 
-// STUB: ISLAND2 0x00404b52
+// FUNCTION: ISLAND2 0x00404b52
 void FUN_00404b52()
 {
+	int story = FUN_004114ea(0x58, 1);
+
+	g_unk0x00975e94[story] = FUN_00411495(g_unk0x0088f640[story].unk0x02);
 }
 
-// STUB: ISLAND2 0x00404b87
-void FUN_00404b87()
+// FUNCTION: ISLAND2 0x00404b87
+int FUN_00404b87()
 {
+	int story = FUN_00411495(0x58);
+
+	return g_unk0x0088f640[story].unk0x00;
 }
 
-// STUB: ISLAND2 0x00404ba7
+// FUNCTION: ISLAND2 0x00404ba7
 void FUN_00404ba7(int a)
 {
+	int story = FUN_00411495(0x58);
+	int i;
+
+	if (a > story) {
+		for (i = story; i < a; i++) {
+			int kind = FUN_004115e1(g_unk0x0088f640[i].unk0x02);
+
+			if (kind < 250 && kind > 0) {
+				FUN_004114b7(g_unk0x0088f640[i].unk0x02, g_unk0x0088f640[i].unk0x06);
+				g_unk0x00975e94[i] = FUN_00411495(g_unk0x0088f640[i].unk0x02);
+			}
+		}
+	}
+	else if (a < story) {
+		for (i = story - 1; i >= a; i--)
+			FUN_004114b7(g_unk0x0088f640[i].unk0x02, g_unk0x00975e94[i]);
+	}
+	FUN_004114b7(0x58, a);
+	FUN_004114b7(5, g_unk0x0088f640[a].unk0x00);
 }
 
-// STUB: ISLAND2 0x00404cb4
-void FUN_00404cb4()
+// FUNCTION: ISLAND2 0x00404cb4
+void FUN_00404cb4(int* a, int b, int c)
 {
+	if (FUN_00411495(0x59) == FUN_00404b87()) {
+		if (b && c) {
+			FUN_004114b7(0x53, 1);
+			FUN_00404b52();
+		}
+		else
+			FUN_00404ae3();
+		*a = FUN_00404b87();
+	}
+	else
+		*a = FUN_00411495(0xa3);
 }

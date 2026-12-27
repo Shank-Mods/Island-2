@@ -1,4 +1,5 @@
 // Lies next to ms\FX_Particles\c_src\FX_Particle.c or ms\FX_Particles\c_src\CParticleManager.cpp. Can hold parts of that, or files without a name.
+#include "unk004335a0.h"
 
 // STUB: ISLAND2 0x004335a0
 void FUN_004335a0()
@@ -56,7 +57,7 @@ void FUN_00433890()
 }
 
 // STUB: ISLAND2 0x004338a0
-void FUN_004338a0()
+void FUN_004338a0(int a, int b, void* c)
 {
 }
 

@@ -35,3 +35,7 @@
 // __CrtSetAllocHook
 // LIBRARY: ISLAND2 0x00884b30
 // _strnicmp
+// LIBRARY: ISLAND2 0x008417b0
+// _srand
+// LIBRARY: ISLAND2 0x00842b40
+// _atan2

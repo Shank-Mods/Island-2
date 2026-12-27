@@ -27,3 +27,8 @@ void FUN_0055ba5f()
 void FUN_0055ba98()
 {
 }
+
+// STUB: ISLAND2 0x0055bb90
+void FUN_0055bb90()
+{
+}

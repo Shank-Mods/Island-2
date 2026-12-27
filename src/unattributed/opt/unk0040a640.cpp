@@ -2,13 +2,14 @@
 #include "unk0040a640.h"
 
 // STUB: ISLAND2 0x0040a640
-void FUN_0040a640()
+void FUN_0040a640(int a)
 {
 }
 
 // STUB: ISLAND2 0x0040a6a0
-void FUN_0040a6a0()
+int FUN_0040a6a0()
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0040a6b0
@@ -42,6 +43,6 @@ void FUN_0040a830()
 }
 
 // STUB: ISLAND2 0x0040a850
-void FUN_0040a850()
+void FUN_0040a850(int a)
 {
 }

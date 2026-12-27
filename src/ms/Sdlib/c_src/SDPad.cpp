@@ -1,5 +1,7 @@
 #include "SDPad.h"
 
+int g_unk0x0089e18c = 1;
+
 // STUB: ISLAND2 0x0041e050
 void FUN_0041e050()
 {
@@ -111,8 +113,9 @@ void FUN_0041f5a2()
 }
 
 // STUB: ISLAND2 0x0041f6e1
-void FUN_0041f6e1()
+int FUN_0041f6e1()
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0041f717
@@ -131,8 +134,9 @@ void FUN_0041f878()
 }
 
 // STUB: ISLAND2 0x0041f9c9
-void FUN_0041f9c9()
+int FUN_0041f9c9(int a, struct sUnk0041f9c9* b)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0041fde6
@@ -146,7 +150,7 @@ void FUN_0041ff75()
 }
 
 // STUB: ISLAND2 0x0042002b
-void FUN_0042002b()
+void FUN_0042002b(int a)
 {
 }
 
@@ -156,12 +160,13 @@ void FUN_00420138()
 }
 
 // STUB: ISLAND2 0x00420142
-void FUN_00420142()
+struct sUnk0089e190* FUN_00420142(int a)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x00420152
-void FUN_00420152()
+void FUN_00420152(int a, int b)
 {
 }
 
@@ -191,8 +196,9 @@ void FUN_004204e2()
 }
 
 // STUB: ISLAND2 0x004205c1
-void FUN_004205c1()
+char* FUN_004205c1(int a)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x00420610

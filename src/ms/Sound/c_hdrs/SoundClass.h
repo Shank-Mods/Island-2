@@ -12,6 +12,8 @@ public:
 // GLOBAL: ISLAND2 0x009d0d50
 extern class cUnk857f76 g_unk0x009d0d50;
 
+void FUN_00857f50(int a);
 void FUN_008580c4();
+void FUN_008582d6();
 
 #endif

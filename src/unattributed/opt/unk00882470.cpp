@@ -1,7 +1,8 @@
 // Lies next to ms\GSMS\c_src\F_CurveMgr.cpp or ms\GSMS\c_src\Track.c. Can hold parts of that, or files without a name.
+#include "unk00882470.h"
 
 // STUB: ISLAND2 0x00882470
-void FUN_00882470()
+void FUN_00882470(char* a, char* b)
 {
 }
 

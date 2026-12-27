@@ -62,3 +62,22 @@ do not do this. What was tested cannot be seen, so mark it `// Unproven:`. Seen 
 - An empty `if` with an `else` leaves an extra `jmp`.
 - Code after a `return` is dropped up to the first assembly statement and kept from there on. The registers still count the dropped part.
 - Equal string literals of one file are stored separately, so two copies say nothing about the source.
+- In `a->x * b->y` the loads `mov, fld, mov, fmul` instead of `mov, mov, fld, fmul` mean the first factor is in parentheses, so a macro:
+  `#define SQUARE(value) ((value) * (value))`.
+- `fst temp; fstp var` after `fabs`, `atan2` and so on means both casts and outer parentheses, `((float) fabs((double) (x)))`: the `fabsf` macros that
+  `MATH.H` has only for C. `/TP` hides them, so write the cast out.
+- A block in braces between `x = expr;` and the next use of x gives `fstp`/`fld` instead of `fst`: a macro with braces.
+- `if (x++ < n)` and `x++; if (x < n)` differ. Returning a float through a local variable leaves `fst [ebp-n]`.
+- Only jump targets differ: a statement is on the wrong side of a closing brace.
+
+## Behaviours of actors
+
+Most zone files define one or more behaviours, and only the update and create functions are written by hand. Copy the pattern of `Z02LGI/c_src/Spin.c`:
+
+- the node is a structure that begins with `struct sUnk0041abfe`; a table of six functions (update, second, delete, render, load, save), then the
+  functions in the order update, second, render, save, load, create, delete;
+- create takes the node or allocates it with `FUN_0041c028(sizeof(...), 1, FILE_NAME, line)`, sets the table and copies the data;
+- load and save copy the tail of the node (`SAVED_SIZE`); an empty C++ structure has size 1, so some save one byte;
+- the locals `pData` and `pThis`, `pThis` last, and one of them unused in most small functions.
+
+Shared macros: `COPY_POSITION`, `COPY_VECTOR`, `PER_FRAME`, `DEGREES`. Angles are wrapped at PI by hand every time.

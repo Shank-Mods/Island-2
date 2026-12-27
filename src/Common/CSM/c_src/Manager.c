@@ -76,6 +76,8 @@ int g_unk0x05d3a3e8;
 // GLOBAL: ISLAND2 0x05d3a3ec
 int g_unk0x05d3a3ec;
 
+struct sUnk00401b8e* g_unk0x05d3a3b4;
+
 // FUNCTION: ISLAND2 0x0043d520
 void FUN_0043d520()
 {

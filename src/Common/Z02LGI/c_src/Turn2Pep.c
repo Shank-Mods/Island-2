@@ -87,3 +87,8 @@ void FUN_004caf4a()
 void FUN_004caf83()
 {
 }
+
+// STUB: ISLAND2 0x004cb020
+void FUN_004cb020()
+{
+}

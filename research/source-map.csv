@@ -132,9 +132,8 @@ start,end,functions,file,basis
 004bdf70,004c1aee,5,Common\Z02LGI\c_src\unk004bdf70,folder
 004c1af0,004c5824,5,Common\Z02LGI\c_src\unk004c1af0,folder
 004c5830,004ca11c,4,Common\Z02LGI\c_src\unk004c5830,folder
-004ca120,004cb020,18,Common\Z02LGI\c_src\Turn2Pep.c,assert
-004cb020,004cb3c0,5,Common\Z02LGI\c_src\Turn2Pep.c; Common\Z02LGI\c_src\MeetPepp.c,undecided
-004cb3c0,004cb502,3,Common\Z02LGI\c_src\MeetPepp.c,assert
+004ca120,004cb050,19,Common\Z02LGI\c_src\Turn2Pep.c,assert
+004cb050,004cb502,7,Common\Z02LGI\c_src\MeetPepp.c,assert
 004cb510,004ce3b4,27,Common\Z02LGI\c_src\BrickBot.c,assert
 004ce3c0,004d0d3f,39,Common\Z02LGI\c_src\building.c,assert
 004d0d40,004d1589,14,Common\Z02LGI\c_src\BOTMUSIC.c,assert
@@ -194,7 +193,7 @@ start,end,functions,file,basis
 0055b600,0055b6a4,1,Common\Z28HAT\c_src\unk0055b600,folder
 0055b6b0,0055b836,2,Common\Z28HAT\c_src\unk0055b6b0,folder
 0055b840,0055bb90,6,Common\Z28HAT\c_src\flying.c,assert
-0055bb90,0055bbc0,1,Common\Z28HAT\c_src\flying.c; Common\Z28HAT\c_src\Sandbag.c,undecided
+0055bb90,0055bbc0,1,Common\Z28HAT\c_src\flying.c,table
 0055bbc0,0055c0c7,7,Common\Z28HAT\c_src\Sandbag.c,assert
 0055c0d0,0055c6c3,7,Common\Z28HAT\c_src\Fireball.c,assert
 0055c6d0,0055d5b1,10,Common\Z28HAT\c_src\DinoBaby.c,assert
@@ -269,7 +268,7 @@ start,end,functions,file,basis
 00654f00,00654f6b,1,Common\Z18MMP\c_src\unk00654f00,folder
 00654f70,006582e8,8,Common\Z18MMP\c_src\Walk.c,assert
 006582f0,006589b0,6,Common\Z18MMP\c_src\Rat.c,assert
-006589b0,006589e0,1,Common\Z18MMP\c_src\Rat.c; Common\Z18MMP\c_src\spider.c,undecided
+006589b0,006589e0,1,Common\Z18MMP\c_src\Rat.c,table
 006589e0,00658c86,7,Common\Z18MMP\c_src\spider.c,assert
 00658c90,00659212,7,Common\Z18MMP\c_src\Torch.c,assert
 00659220,006594d5,7,Common\Z18MMP\c_src\debris.c,assert

@@ -1,3 +1,5 @@
+#include "Pizza.h"
+
 // STUB: ISLAND2 0x00873e90
 void FUN_00873e90()
 {
@@ -94,8 +96,9 @@ void FUN_008757ef()
 }
 
 // STUB: ISLAND2 0x00875843
-void FUN_00875843()
+int FUN_00875843(struct sUnk00401b8e* a, float* b)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x00875c16
@@ -109,7 +112,7 @@ void FUN_00875c8b()
 }
 
 // STUB: ISLAND2 0x00875cf8
-void FUN_00875cf8()
+void FUN_00875cf8(struct sUnk0044406e* a, struct sUnk00401b8e* b, int c)
 {
 }
 

@@ -31,6 +31,22 @@ struct Vector3 g_unk0x009754c8;
 int g_unk0x00975e40;
 struct sUnk00401b8e* g_unk0x00975e44;
 
+unsigned int g_unk0x00975e38 = 0;
+void** g_unk0x00975e3c = 0;
+unsigned int g_unk0x00975e48 = 0;
+void* g_unk0x00975e4c = 0;
+unsigned int g_unk0x00975e50 = 0;
+void** g_unk0x00975e54 = 0;
+unsigned int g_unk0x00975e58 = 0;
+int* g_unk0x00975e5c = 0;
+unsigned int g_unk0x00975e60 = 0;
+int* g_unk0x00975e64 = 0;
+unsigned int g_unk0x00975e68 = 0;
+int* g_unk0x00975e6c = 0;
+unsigned int g_unk0x00975e74 = 0;
+struct sUnk00975e78* g_unk0x00975e78 = 0;
+int g_unk0x00975e7c = 0;
+
 // FUNCTION: ISLAND2 0x00401a20
 void FUN_00401a20()
 {

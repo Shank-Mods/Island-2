@@ -1,3 +1,9 @@
+#include "BrickFX_Manager.h"
+
+int g_unk0x05ca77f8[9];
+struct Matrix4 g_unk0x05ca7820;
+void* g_unk0x05ca7964;
+
 // STUB: ISLAND2 0x0042e600
 void FUN_0042e600()
 {

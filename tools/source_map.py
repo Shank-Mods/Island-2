@@ -6,6 +6,7 @@ together, so what lies between two functions of a file is that file.
 
 basis: assert    a function or object that names the file, or lies between two that do
        data      joined to a neighbour by a variable that only these functions use (strong, not proof)
+       table     in one table of code pointers with functions of only this file: a behaviour of an actor is defined in one file
        inline    small functions behind a .cpp file's own code, each padded by itself, used by nothing else
        folder    an object of its own without a name; the objects on both sides are in this folder
        calls     the same at the border of two zones; of the two, it is linked by calls and pointers with this one only
@@ -61,6 +62,22 @@ class Map:
                     j = self.function(v)
                     if j is not None and self.start[j] == v:
                         self.links[i, j] += 1
+        self.tables = defaultdict(list)  # function -> the tables of code pointers (at least three in a row) it is in
+        pointers = {}
+        for x in o.relocations:
+            if s.DATA_START <= x < s.DATA_END:
+                j = self.function(o.dword(x))
+                if j is not None and self.start[j] == o.dword(x):
+                    pointers[x] = j
+        for x in sorted(pointers):
+            if x - 4 not in pointers:
+                run = []
+                while x in pointers:
+                    run.append(pointers[x])
+                    x += 4
+                if len(run) >= 3:
+                    for j in run:
+                        self.tables[j].append(set(run))
         self.names = defaultdict(list)  # function -> [(address, path)]
         self.variables = defaultdict(list)  # function -> the sets of functions that use the same variable
         self.spelling = {}
@@ -76,6 +93,10 @@ class Map:
             elif v >= s.VARIABLES_START and not o.text(v):
                 for i in who:
                     self.variables[i].append(who)
+
+    def tabled(self, i, file, near):
+        """Function i is in a table of code pointers with a known function of the file and with none outside `near`."""
+        return any(any(j in file for j in t) and all(j in near for j in t) for t in self.tables[i])
 
     def shares(self, i, file, near):
         """Function i uses a variable that a known function of the file uses and no function outside `near` does."""
@@ -124,6 +145,21 @@ class Map:
                     out[i] = tuple(x for x in (a, b) if x), "undecided"
             else:  # one of these functions starts the next object, so it is aligned
                 cut = [i for i in range(first, last + 1) if self.aligned(i)]
+                k = order.index(b) if b else len(order)  # as far as the first and last certain function: the tail of a file has no name
+                before = spans[order[k - 2]][1] + 1 if k >= 2 else lo
+                after = spans[order[k + 1]][0] if k + 1 < len(order) else hi
+                of_a, of_b, near = {j for j, (f, _) in out.items() if f == a}, range(last, after), range(before, after)
+                open_ = range(cut[0], cut[-1]) if a and b and cut else ()  # the others are certain by their alignment
+                to_a = [i for i in open_ if self.tabled(i, of_a, near)]
+                to_b = [i for i in open_ if self.tabled(i, of_b, near)]
+                if not (to_a and to_b and max(to_a) >= min(to_b)):
+                    if to_a:
+                        out.update({i: (a, "table" if i >= cut[0] else "assert") for i in range(first, max(to_a) + 1)})
+                        first = max(to_a) + 1
+                    if to_b:
+                        out.update({i: (b, "table" if i < cut[-1] else "assert") for i in range(min(to_b), last)})
+                        last = min(to_b)
+                    cut = [i for i in cut if first <= i <= last]
                 for i in range(first, last):
                     if not a or not b:
                         out[i] = a or b, "assert"
@@ -227,7 +263,7 @@ def main():
         raise SystemExit(0 if TARGET.read_text() == text else "research/source-map.csv is out of date")
     TARGET.write_text(text, newline="\n")
     sizes = [int(r["size"]) for r in m.rows]
-    for basis in ("assert", "data", "inline", "folder", "calls", "settings", "border", "undecided"):
+    for basis in ("assert", "data", "table", "inline", "folder", "calls", "settings", "border", "undecided"):
         f = [i for i in range(len(m.start)) if m.of[i][1] == basis]
         print(f"{basis:10} {len(f):5} functions {sum(sizes[i] for i in f):10,} bytes")
 

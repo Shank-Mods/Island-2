@@ -9,6 +9,11 @@ Read first: `AGENTS.md`, `docs/source-rules.md`, `docs/matching.md`, `docs/sourc
 - The header of any source file, `<folder>/c_hdrs/<file name>.h`: shared. Look whether it exists and read it right before each change; change it with the Edit
   tool, never by rewriting it from a script or shell. Create it only if it is missing. A declaration stands once, in the header of the file that owns
   the function or global (`research/source-map.csv`; for a global, the file that uses it alone or first).
+- Zones have files of the same name (`GameLoop.c`, `Init.c`), so a header of a folder in `src/Common/` is included with its path,
+  `#include "Common/Z02LGI/c_hdrs/Human1.h"`, and its guard has the zone in it. Never remove or rewrite what another agent put into a shared header; add to it.
+- Before you declare a type, search all headers for one at the same place in the game's data (`grep -rn "0x05d5032c" src`), and use that. The
+  actor is `sUnk00401b8e` in `src/ms/Main/c_hdrs/unk00401a20.h`, with the macro `COPY_POSITION`. Extend a type where you learn more; compile its
+  other users afterwards (`grep -rl` for the header, then `match.py` on those files).
 - `include/`: only the lead. Report what you need there, and names of C runtime functions for `include/library.h`.
 - Nothing else: not `tools/`, `docs/`, `reccmp/`, `research/`, `sources.txt`, and not another file's stub. If a caller shows the real signature of a
   function you do not own, declare it in its header and list it in your report; the lead corrects the stub.
@@ -32,7 +37,12 @@ annotation `STUB`, add one line `// Not matched yet: <what differs>`, and go on.
 - A form chosen only because it matches, without `// Unproven: <what>` directly above the annotation.
 - Guessed names of functions, globals, members or types. A local variable may have an ordinary name.
 
+## Economy
+
+Look at several functions in one call, and test several forms in one script. Do not print whole files again after a small change. Do not
+read tools or other areas out of curiosity. Take the files in the given order and report when they are done; leave the other files alone.
+
 ## Report
 
-At most 25 lines: functions matched of how many; not matched, with the reason; assembly functions; unproven matches; signatures of foreign functions for the
-lead; anything learned about the compiler that `docs/matching.md` does not have. Run `python tools/audit_source.py` before you report.
+At most 25 lines: functions matched of how many; not matched, with the reason; assembly functions; unproven matches; globals you declared for other files, with type (the lead defines them); foreign functions whose return type matters. Plain
+signatures need no list, `tools/sync_stubs.py` reads them from the headers. Also C runtime functions without a name (address, what you think it is, and why); anything learned about the compiler that `docs/matching.md` does not have. Run `python tools/audit_source.py` before you report.

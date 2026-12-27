@@ -17,8 +17,9 @@ void FUN_0042a8a0()
 }
 
 // STUB: ISLAND2 0x0042a8b0
-void FUN_0042a8b0()
+float FUN_0042a8b0()
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0042a8c0
@@ -42,12 +43,12 @@ void FUN_0042a910()
 }
 
 // STUB: ISLAND2 0x0042a9e0
-void FUN_0042a9e0()
+void FUN_0042a9e0(int a)
 {
 }
 
 // STUB: ISLAND2 0x0042aa40
-void FUN_0042aa40()
+void FUN_0042aa40(int a)
 {
 }
 
@@ -72,12 +73,12 @@ void FUN_0042ae80()
 }
 
 // STUB: ISLAND2 0x0042af70
-void FUN_0042af70()
+void FUN_0042af70(struct sUnk00401b8e* a, int b, struct sUnk00424c9c* c)
 {
 }
 
 // STUB: ISLAND2 0x0042b080
-void FUN_0042b080(struct sUnk00401b8e* a, int b, struct Matrix4* c, struct sUnk00424c9c* d)
+void FUN_0042b080(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {
 }
 
@@ -97,7 +98,7 @@ void FUN_0042b130()
 }
 
 // STUB: ISLAND2 0x0042b150
-void FUN_0042b150()
+void FUN_0042b150(struct sUnk00401b8e* a, int b, int c)
 {
 }
 
@@ -107,8 +108,9 @@ void FUN_0042b1a0()
 }
 
 // STUB: ISLAND2 0x0042b1b0
-void FUN_0042b1b0()
+void* FUN_0042b1b0()
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0042b1c0
@@ -122,17 +124,17 @@ void FUN_0042b1e0()
 }
 
 // STUB: ISLAND2 0x0042b200
-void FUN_0042b200()
+void FUN_0042b200(void* a, int b)
 {
 }
 
 // STUB: ISLAND2 0x0042b2c0
-void FUN_0042b2c0()
+void FUN_0042b2c0(struct sUnk00401b8e* a, int b)
 {
 }
 
 // STUB: ISLAND2 0x0042b390
-void FUN_0042b390()
+void FUN_0042b390(struct sUnk00401b8e* a, int (*b)())
 {
 }
 
@@ -147,8 +149,9 @@ void FUN_0042b470()
 }
 
 // STUB: ISLAND2 0x0042b490
-void FUN_0042b490()
+int FUN_0042b490(int a, int* b)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0042b4b0

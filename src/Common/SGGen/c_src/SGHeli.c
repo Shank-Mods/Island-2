@@ -1,3 +1,10 @@
+#include "Common/SGGen/c_hdrs/SGHeli.h"
+
+unsigned char g_unk0x05de1e14;
+short g_unk0x05de1e18[10];
+unsigned char g_unk0x05de1e2c[10];
+int g_unk0x05de1e50[10];
+
 // STUB: ISLAND2 0x00876db0
 void FUN_00876db0()
 {

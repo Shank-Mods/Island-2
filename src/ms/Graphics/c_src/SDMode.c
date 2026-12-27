@@ -2,6 +2,8 @@
 
 char g_unk0x009764d4[128];
 
+int g_unk0x009765d4;
+
 // STUB: ISLAND2 0x004081d0
 void FUN_004081d0()
 {

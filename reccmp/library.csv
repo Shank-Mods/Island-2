@@ -81,6 +81,7 @@ address,type,symbol
 008413c0,library,_ftell
 00841650,library,_fgetc
 00841700,library,_memcmp
+008417b0,library,_srand
 008417c0,library,_rand
 00841804,library,_sqrt
 008418b0,library,_fabs
@@ -114,6 +115,7 @@ address,type,symbol
 008428d4,library,_asin
 008429a0,library,_isleadbyte
 00842a60,library,_iswspace
+00842b40,library,_atan2
 00842b60,library,_strcspn
 00842ba0,library,_strncpy
 00842ca0,library,_$$$00001

@@ -70,7 +70,8 @@ start,end,functions,build,files
 004bdf70,004c1af0,5,gz,
 004c1af0,004c5830,5,gz,
 004c5830,004ca120,4,gz,
-004ca120,004cb510,26,gz,Common\Z02LGI\c_src\Turn2Pep.c; Common\Z02LGI\c_src\MeetPepp.c
+004ca120,004cb050,19,gz,Common\Z02LGI\c_src\Turn2Pep.c
+004cb050,004cb510,7,gz,Common\Z02LGI\c_src\MeetPepp.c
 004cb510,004ce3c0,27,gz,Common\Z02LGI\c_src\BrickBot.c
 004ce3c0,004d0d40,39,gz,Common\Z02LGI\c_src\building.c
 004d0d40,004d1590,14,gz,Common\Z02LGI\c_src\BOTMUSIC.c

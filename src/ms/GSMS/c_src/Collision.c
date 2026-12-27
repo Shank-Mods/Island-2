@@ -3,13 +3,15 @@
 int g_unk0x009d0cf4;
 
 // STUB: ISLAND2 0x00426310
-void FUN_00426310()
+int FUN_00426310(char* name)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x004266a0
-void FUN_004266a0()
+int FUN_004266a0(char* name)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x004267a0
@@ -115,13 +117,15 @@ int FUN_00428a60(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, s
 }
 
 // STUB: ISLAND2 0x00428ab0
-void FUN_00428ab0()
+int FUN_00428ab0(struct sUnk00401b8e* a, struct sUnk00428ab0* b, int c)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x00429510
-void FUN_00429510()
+int FUN_00429510(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x00429560
@@ -140,13 +144,17 @@ void FUN_00429580()
 }
 
 // STUB: ISLAND2 0x00429590
-void FUN_00429590()
+float FUN_00429590(struct Vector3* a, struct Vector3* b)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x00429620
-void FUN_00429620()
+struct Vector3 FUN_00429620()
 {
+	struct Vector3 a = {0};
+
+	return a;
 }
 
 // STUB: ISLAND2 0x00429650

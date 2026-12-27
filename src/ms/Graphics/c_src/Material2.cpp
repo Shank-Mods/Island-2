@@ -3,23 +3,29 @@
 float g_unk0x008929ac = 5.0f;
 float g_unk0x008929c8 = 4.0f;
 
+float g_unk0x008929a4 = 1.0f;
+float g_unk0x008929a8 = 1.0f;
+int g_unk0x00979ca0;
+
 // STUB: ISLAND2 0x00405fd0
 void FUN_00405fd0(HWND* a, HWND b, int c)
 {
 }
 
 // STUB: ISLAND2 0x00406060
-void FUN_00406060()
+int FUN_00406060(int a, char* b)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x004060b0
-void FUN_004060b0()
+int FUN_004060b0(int a, char* b, int c)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x004061a0
-void FUN_004061a0()
+void FUN_004061a0(int a, int b)
 {
 }
 
@@ -114,7 +120,7 @@ void FUN_00407ad0()
 }
 
 // STUB: ISLAND2 0x00407ba0
-void FUN_00407ba0()
+void FUN_00407ba0(int a)
 {
 }
 
@@ -129,13 +135,14 @@ void FUN_00407cc0()
 }
 
 // STUB: ISLAND2 0x00407db0
-void FUN_00407db0()
+void FUN_00407db0(int a)
 {
 }
 
 // STUB: ISLAND2 0x00407df0
-void FUN_00407df0()
+int FUN_00407df0()
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x00407e00

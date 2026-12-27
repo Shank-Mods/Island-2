@@ -4,17 +4,18 @@
 void* g_unk0x0097a364;
 
 // STUB: ISLAND2 0x0040ebc0
-void FUN_0040ebc0()
+int FUN_0040ebc0(char* a)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0040ed70
-void FUN_0040ed70()
+void FUN_0040ed70(int a, float b, int c)
 {
 }
 
 // STUB: ISLAND2 0x0040ee10
-void FUN_0040ee10()
+void FUN_0040ee10(int a, int b, char* c, ...)
 {
 }
 
@@ -24,13 +25,14 @@ void FUN_0040f2d0()
 }
 
 // STUB: ISLAND2 0x0040f5e0
-void FUN_0040f5e0()
+void FUN_0040f5e0(int* a, int* b, int c, char* d, ...)
 {
 }
 
 // STUB: ISLAND2 0x0040f6d0
-void FUN_0040f6d0()
+int FUN_0040f6d0(int a)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0040f720
@@ -162,7 +164,7 @@ void FUN_00410de0()
 }
 
 // STUB: ISLAND2 0x00410e00
-void FUN_00410e00()
+void FUN_00410e00(struct Matrix4* a)
 {
 }
 
@@ -177,7 +179,7 @@ void FUN_00410f50()
 }
 
 // STUB: ISLAND2 0x00410ff0
-void FUN_00410ff0()
+void FUN_00410ff0(struct Matrix4* a)
 {
 }
 

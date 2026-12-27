@@ -1,3 +1,11 @@
+#include "Common/SGGen/c_hdrs/SGBoat.h"
+
+short g_unk0x05de1ea4[5];
+unsigned char g_unk0x05de1eb4[5];
+unsigned char g_unk0x05de1eb9;
+short g_unk0x05de1eca;
+int g_unk0x05de1ecc[5];
+
 // STUB: ISLAND2 0x00879ab0
 void FUN_00879ab0()
 {

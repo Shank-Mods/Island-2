@@ -67,7 +67,7 @@ def environment(root):
     vc = root / "VC98"
     env = {k: v for k, v in os.environ.items() if k.upper() not in ("CL", "_CL_", "LINK", "_LINK_")}
     env["PATH"] = os.pathsep.join([str(vc / "Bin"), str(root / "Common/MSDev98/Bin"), env["PATH"]])
-    env["INCLUDE"], env["LIB"] = str(vc / "Include"), str(vc / "Lib")
+    env["INCLUDE"], env["LIB"] = f"{settings.DIRECTX / 'include'};{vc / 'Include'}", f"{settings.DIRECTX / 'lib'};{vc / 'Lib'}"
     return env
 
 

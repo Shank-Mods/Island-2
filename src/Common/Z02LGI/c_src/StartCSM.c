@@ -1,5 +1,7 @@
+#include "StartCSM.h"
+
 // STUB: ISLAND2 0x004b82e0
-void FUN_004b82e0()
+void FUN_004b82e0(struct sUnk00401b8e* a, short b, int c, short d)
 {
 }
 

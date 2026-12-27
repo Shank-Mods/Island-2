@@ -1,8 +1,10 @@
 // Lies next to ms\GSMS\c_src\GSMS_TXT.c or ms\FX_Bricks\c_src\BrickFX_Manager.c. Can hold parts of that, or files without a name.
+#include "unk0042b6c0.h"
 
 // STUB: ISLAND2 0x0042b6c0
-void FUN_0042b6c0()
+int FUN_0042b6c0()
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0042b6d0
@@ -36,7 +38,7 @@ void FUN_0042b760()
 }
 
 // STUB: ISLAND2 0x0042b770
-void FUN_0042b770()
+void FUN_0042b770(void* a, int b, int c, int d, int e)
 {
 }
 
@@ -126,22 +128,24 @@ void FUN_0042c730()
 }
 
 // STUB: ISLAND2 0x0042c940
-void FUN_0042c940()
+void* FUN_0042c940(char* name, int b)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0042c960
-void FUN_0042c960()
+void FUN_0042c960(void* a)
 {
 }
 
 // STUB: ISLAND2 0x0042c970
-void FUN_0042c970()
+int FUN_0042c970(void* a)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0042c980
-void FUN_0042c980()
+void FUN_0042c980(void* a, int b)
 {
 }
 
@@ -181,8 +185,9 @@ void FUN_0042cb00()
 }
 
 // STUB: ISLAND2 0x0042cb40
-void FUN_0042cb40()
+int FUN_0042cb40(int a)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0042cb50

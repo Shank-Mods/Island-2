@@ -51,10 +51,26 @@ struct sUnk00440058 { // SETPOSITION, SETTARGET
 };
 
 struct sUnk0044292e {
-	float unk0x00[5];
+	float unk0x00;
+	float unk0x04;
+	float unk0x08;
+	float unk0x0c;
+	float unk0x10;
 	struct Vector3 unk0x14;
 	struct Vector3 unk0x20;
 	struct Vector3 unk0x2c;
+};
+
+struct sUnk00442b79 {
+	int unk0x00;
+	float unk0x04;
+	float unk0x08;
+};
+
+struct sUnk0044358d {
+	struct sUnk00425de0* unk0x00;
+	float unk0x04;
+	float unk0x08;
 };
 
 struct sUnk00440188 { // MOVEPOSITION, MOVETARGET
@@ -67,16 +83,8 @@ struct sUnk00440188 { // MOVEPOSITION, MOVETARGET
 			int unk0x04;
 			int unk0x08;
 		} unk0x14Waypoint;
-		struct {
-			int unk0x00;
-			float unk0x04;
-			float unk0x08;
-		} unk0x14Spline;
-		struct {
-			struct sUnk00425de0* unk0x00;
-			float unk0x04;
-			float unk0x08;
-		} unk0x14ActorSpline;
+		struct sUnk00442b79 unk0x14Spline;
+		struct sUnk0044358d unk0x14ActorSpline;
 		struct sUnk0044292e unk0x14Camera;
 	};
 };
@@ -188,6 +196,8 @@ extern unsigned char g_unk0x009749b8;
 extern struct sUnk0043d589* g_unk0x05d399cc;
 // GLOBAL: ISLAND2 0x05d39bd8
 extern struct sUnk0043d589* g_unk0x05d39bd8;
+// GLOBAL: ISLAND2 0x05d3a3b4
+extern struct sUnk00401b8e* g_unk0x05d3a3b4;
 // GLOBAL: ISLAND2 0x05d3a3b8
 extern float g_unk0x05d3a3b8;
 // GLOBAL: ISLAND2 0x05d3a3bc

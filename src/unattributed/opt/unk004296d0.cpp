@@ -2,7 +2,7 @@
 #include "unk004296d0.h"
 
 // STUB: ISLAND2 0x004296d0
-void FUN_004296d0()
+void FUN_004296d0(int a)
 {
 }
 
@@ -37,12 +37,13 @@ void FUN_00429850()
 }
 
 // STUB: ISLAND2 0x004298a0
-void FUN_004298a0()
+int FUN_004298a0(char* name)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x004298d0
-void FUN_004298d0()
+void FUN_004298d0(struct Matrix4* a)
 {
 }
 
@@ -52,8 +53,9 @@ void FUN_004298e0()
 }
 
 // STUB: ISLAND2 0x00429900
-void FUN_00429900()
+int FUN_00429900(char* name, struct Matrix4* b, float c, float d, float e, float f, float g, float h, int i, int j, int k)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x00429940
@@ -72,12 +74,12 @@ void FUN_00429990()
 }
 
 // STUB: ISLAND2 0x004299a0
-void FUN_004299a0()
+void FUN_004299a0(int a, struct Matrix4* b)
 {
 }
 
 // STUB: ISLAND2 0x004299c0
-void FUN_004299c0()
+void FUN_004299c0(int a, int b, int c, int d)
 {
 }
 
@@ -97,22 +99,22 @@ void FUN_00429a10()
 }
 
 // STUB: ISLAND2 0x00429cf0
-void FUN_00429cf0()
+void FUN_00429cf0(int a, int b, unsigned int c, int d)
 {
 }
 
 // STUB: ISLAND2 0x00429d00
-void FUN_00429d00()
+void FUN_00429d00(int* a, int* b, unsigned int* c, int* d)
 {
 }
 
 // STUB: ISLAND2 0x00429d30
-void FUN_00429d30()
+void FUN_00429d30(float a, float b, float c, float d, int e, int f)
 {
 }
 
 // STUB: ISLAND2 0x00429d60
-void FUN_00429d60()
+void FUN_00429d60(float* a)
 {
 }
 
@@ -164,12 +166,12 @@ void FUN_00429e10()
 }
 
 // STUB: ISLAND2 0x00429e20
-void FUN_00429e20()
+void FUN_00429e20(int a)
 {
 }
 
 // STUB: ISLAND2 0x00429e30
-void FUN_00429e30()
+void FUN_00429e30(char* a, char* b)
 {
 }
 
@@ -194,8 +196,9 @@ void FUN_00429ea0()
 }
 
 // STUB: ISLAND2 0x00429eb0
-void FUN_00429eb0()
+int FUN_00429eb0(char* name)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x00429ec0
@@ -204,7 +207,7 @@ void FUN_00429ec0()
 }
 
 // STUB: ISLAND2 0x00429ee0
-void FUN_00429ee0()
+void FUN_00429ee0(int a)
 {
 }
 
@@ -219,7 +222,7 @@ void FUN_00429f20()
 }
 
 // STUB: ISLAND2 0x00429f30
-void FUN_00429f30()
+void FUN_00429f30(unsigned char a)
 {
 }
 
@@ -239,13 +242,14 @@ void FUN_00429f60()
 }
 
 // STUB: ISLAND2 0x00429f70
-void FUN_00429f70()
+void FUN_00429f70(int a)
 {
 }
 
 // STUB: ISLAND2 0x00429f90
-void FUN_00429f90()
+unsigned char FUN_00429f90()
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x00429fa0
@@ -254,8 +258,9 @@ void FUN_00429fa0()
 }
 
 // STUB: ISLAND2 0x00429fb0
-void FUN_00429fb0()
+int FUN_00429fb0(int a)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x00429fc0
@@ -264,17 +269,18 @@ void FUN_00429fc0()
 }
 
 // STUB: ISLAND2 0x00429fd0
-void FUN_00429fd0()
+float FUN_00429fd0(int a)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x00429ff0
-void FUN_00429ff0()
+void FUN_00429ff0(int a, float* b)
 {
 }
 
 // STUB: ISLAND2 0x0042a0b0
-void FUN_0042a0b0()
+void FUN_0042a0b0(int a)
 {
 }
 
@@ -284,7 +290,7 @@ void FUN_0042a0c0()
 }
 
 // STUB: ISLAND2 0x0042a0d0
-void FUN_0042a0d0()
+void FUN_0042a0d0(struct Vector3* a, struct Vector3* b, struct Vector3* c)
 {
 }
 
@@ -304,22 +310,24 @@ void FUN_0042a170()
 }
 
 // STUB: ISLAND2 0x0042a180
-void FUN_0042a180()
+int FUN_0042a180(int a)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0042a190
-void FUN_0042a190()
+int FUN_0042a190(int a)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0042a1a0
-void FUN_0042a1a0()
+void FUN_0042a1a0(int a)
 {
 }
 
 // STUB: ISLAND2 0x0042a1b0
-void FUN_0042a1b0()
+void FUN_0042a1b0(int a)
 {
 }
 
@@ -334,7 +342,7 @@ void FUN_0042a1e0()
 }
 
 // STUB: ISLAND2 0x0042a200
-void FUN_0042a200()
+void FUN_0042a200(int a, int b)
 {
 }
 
