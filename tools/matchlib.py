@@ -507,6 +507,11 @@ def pair_up(obj, path):
         for f in obj.functions:
             if f[0].startswith((f"??_G{c}@", f"??_E{c}@")):
                 chosen["synthetic " + a] = (f, "FUNCTION", int(a, 16))
+    # `vector deleting destructor': an array of a class without virtual functions is deleted by ??_E alone
+    for a, c in re.findall(r"// SYNTHETIC: ISLAND2 0x(\w+)\n// (\w+)::`vector deleting destructor'", path.read_text(encoding="latin1")):
+        for f in obj.functions:
+            if f[0].startswith(f"??_E{c}@"):
+                chosen["synthetic " + a] = (f, "FUNCTION", int(a, 16))
     # The same with the mangled name: "// SYNTHETIC: ISLAND2 0x... SYMBOL", then "// ?Name@Class@@..."
     names = {f[0]: f for f in obj.functions}
     # and the start-up functions of global objects: "// SYNTHETIC: ISLAND2 0x...", then "// $E1"

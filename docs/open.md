@@ -18,9 +18,9 @@ Each has its best body in `src/`, and `docs/matching.md` has the rules learned w
 | `0x8638c0` | 5,429 | `Carve.c` | About ten lines in the first loop over the grid |
 | `0x428ab0` | 2,656 | `Collision.c` | One case of a switch keeps its zero in a register |
 | `0x42c180` | 1,357 | `unk0042b6c0.cpp` | The stack slot of one variable |
-| `0x8837e0` | 1,246 | `unk008825b0.cpp` | The order of the sums of a spline; a variable or an inline function is missing, or one too many |
+| `0x86b400` | 1,126 | `unk0086a6b0.cpp` | The stack slots of two pointers are swapped. Four products of it are approved assembly |
+| `0x8837e0` | 1,246 | `unk008825b0.cpp` | The order of the sums of a spline; a variable or an inline function is missing, or one too many. Neither up to 40 extra variables nor eight other shapes of the weights give it |
 | `0x8833e0` | 1,011 | `unk008825b0.cpp` | The same |
-| `0x86b400` | 1,126 | `unk0086a6b0.cpp` | The stack slots of two pointers are swapped |
 | `0x883010` | 963 | `unk008825b0.cpp` | The same |
 | `0x42c730` | 513 | `unk0042b6c0.cpp` | One load comes too late |
 | `0x42ae80` | 230 | `unk0042a870.cpp` | Two pointers are set up in the other order |
