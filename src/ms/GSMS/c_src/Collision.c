@@ -899,9 +899,8 @@ struct sUnk00401b8e* FUN_00428a60(struct sUnk00401b8e* a, struct Vector3* b, str
 	return result;
 }
 
-// Not matched yet: case 2 of the last switch keeps its zero in esi across the call, so its end is not joined with that of case 1.
-// The joining is not the cause: with another end in case 1 the zeros are still stored directly.
-// STUB: ISLAND2 0x00428ab0
+// Unproven: the parentheses in the three lines of half, and result++ where result is still 0. Without them registers and one addition differ.
+// FUNCTION: ISLAND2 0x00428ab0
 int FUN_00428ab0(struct sUnk00401b8e* a, struct sUnk00428ab0* b, int c)
 {
 	struct sUnk00426310* col;
@@ -912,7 +911,7 @@ int FUN_00428ab0(struct sUnk00401b8e* a, struct sUnk00428ab0* b, int c)
 	int low[3], high[3];
 	int x, y, z;
 	float fx, radius, length, scale;
-	int result, same, found, simple;
+	int result, same;
 	int index, n, k;
 
 	result = 0;
@@ -942,81 +941,80 @@ int FUN_00428ab0(struct sUnk00401b8e* a, struct sUnk00428ab0* b, int c)
 	FUN_00422c22(&start, b->unk0x00, matrix);
 	FUN_00422c22(&end, &to, matrix);
 	g_unk0x009d0cf0 = 0;
-	simple = 1;
 	if (a->unk0x60 & 64 && !(b->unk0x10 & 64)) {
-		found = FUN_00428080(a, &hit, &middle, length, &start, &end);
+		if (FUN_00428080(a, &hit, &middle, length, &start, &end))
+			result++;
+		g_unk0x009d0cf0 = 1;
 	}
 	else {
 		switch (col->unk0x4c) {
 		case 1:
-			found = FUN_00427ca0(a, &hit, &middle, length, b->unk0x00, &to);
+			if (FUN_00427ca0(a, &hit, &middle, length, b->unk0x00, &to))
+				result++;
+			g_unk0x009d0cf0 = 1;
 			break;
 		case 2:
-			found = FUN_00427da0(a, &hit, &middle, length, b->unk0x00, &to);
+			if (FUN_00427da0(a, &hit, &middle, length, b->unk0x00, &to))
+				result++;
+			g_unk0x009d0cf0 = 1;
 			break;
 		case 3:
-			found = FUN_00427ed0(a, &hit, &middle, length, &start, &end);
-			break;
-		default:
-			simple = 0;
+			if (FUN_00427ed0(a, &hit, &middle, length, &start, &end))
+				result++;
+			g_unk0x009d0cf0 = 1;
 			break;
 		}
 	}
-	if (simple) {
-		if (found)
-			result = 1;
-		g_unk0x009d0cf0 = 1;
-	}
-	else {
-			if (!col->unk0x00)
-				return 0;
-			if (!c && a == g_unk0x009d0d04 && g_unk0x009d0c58) {
-				SUBTRACT_VECTOR(first, g_unk0x009d0c90, to);
-				SUBTRACT_VECTOR(last, g_unk0x009d0cb0, *b->unk0x00);
-				if (first.x * first.x + first.y * first.y + first.z * first.z < 4.0f && last.x * last.x + last.y * last.y + last.z * last.z < 4.0f)
-					same = 1;
-				else
-					same = 0;
-			}
+	if (!g_unk0x009d0cf0) {
+		if (!col->unk0x00)
+			return 0;
+		if (!c && a == g_unk0x009d0d04 && g_unk0x009d0c58) {
+			SUBTRACT_VECTOR(first, g_unk0x009d0c90, to);
+			SUBTRACT_VECTOR(last, g_unk0x009d0cb0, *b->unk0x00);
+			if (first.x * first.x + first.y * first.y + first.z * first.z < 4.0f && last.x * last.x + last.y * last.y + last.z * last.z < 4.0f)
+				same = 1;
 			else
 				same = 0;
-			FUN_00422772(&position, matrix, &col->unk0x0c);
-			if (!(FUN_00880b89(b->unk0x00, &to, &position, col->unk0x24) > 0.0f))
-				return 0;
-			if (g_unk0x008a0bac && same && FUN_004277b0(&start, &end, g_unk0x009d0c58, &hit)) {
-				if (g_unk0x008a0bb0 != g_unk0x009ccafc) {
-					g_unk0x008a0bb0 = g_unk0x009ccafc;
-					g_unk0x009d0d08 = 1;
-				}
-				else
-					g_unk0x009d0d08++;
-				result = 1;
-				hit.unk0x28 = g_unk0x009d0c58;
+		}
+		else
+			same = 0;
+		FUN_00422772(&position, matrix, &col->unk0x0c);
+		if (!(FUN_00880b89(b->unk0x00, &to, &position, col->unk0x24) > 0.0f))
+			return 0;
+		if (g_unk0x008a0bac && same && FUN_004277b0(&start, &end, g_unk0x009d0c58, &hit)) {
+			if (g_unk0x008a0bb0 != g_unk0x009ccafc) {
+				g_unk0x008a0bb0 = g_unk0x009ccafc;
+				g_unk0x009d0d08 = 1;
 			}
-			else if (col->unk0x3c == 1 && col->unk0x40 == 1 && col->unk0x44 == 1) {
-				for (n = 0; n < col->unk0x00; n++) {
-					if (col->unk0x04[n].unk0x00 & b->unk0x10) {
-						if (FUN_004277b0(&start, &end, &col->unk0x04[n], &hit)) {
-							hit.unk0x28 = &col->unk0x04[n];
-							if (c) {
-								ADD_VECTOR(point, point, hit.unk0x08);
-								ADD_VECTOR(normal, normal, hit.unk0x14);
-								result++;
-							}
-							else
-								result = 1;
+			else
+				g_unk0x009d0d08++;
+			result++;
+			hit.unk0x28 = g_unk0x009d0c58;
+		}
+		else if (col->unk0x3c == 1 && col->unk0x40 == 1 && col->unk0x44 == 1) {
+			for (n = 0; n < col->unk0x00; n++) {
+				if (col->unk0x04[n].unk0x00 & b->unk0x10) {
+					if (FUN_004277b0(&start, &end, &col->unk0x04[n], &hit)) {
+						hit.unk0x28 = &col->unk0x04[n];
+						if (c) {
+							ADD_VECTOR(point, point, hit.unk0x08);
+							ADD_VECTOR(normal, normal, hit.unk0x14);
+							result++;
 						}
+						else
+							result = 1;
 					}
 				}
 			}
-			else {
+		}
+		else {
 			SUBTRACT_VECTOR(corner, col->unk0x0c, col->unk0x18);
 			corner.x -= 1.0f;
 			corner.y -= 1.0f;
 			corner.z -= 1.0f;
-			half.x = col->unk0x30.x * 0.5f;
-			half.y = col->unk0x30.y * 0.5f;
-			half.z = col->unk0x30.z * 0.5f;
+			half.x = (col->unk0x30.x * 0.5f);
+			half.y = (col->unk0x30.y * 0.5f);
+			half.z = (col->unk0x30.z * 0.5f);
 			FUN_00427500(&start, &end, &first, &last);
 			FUN_00427590(&first, &last, &corner, low, high, col);
 			if (++g_unk0x008a0ba0 == 0) {
@@ -1054,7 +1052,7 @@ int FUN_00428ab0(struct sUnk00401b8e* a, struct sUnk00428ab0* b, int c)
 					}
 				}
 			}
-			}
+		}
 	}
 	if (result == 1) {
 		g_unk0x009d0d04 = a;
@@ -1086,14 +1084,12 @@ int FUN_00428ab0(struct sUnk00401b8e* a, struct sUnk00428ab0* b, int c)
 		g_unk0x009d0d04 = 0;
 	if (!c || result <= 1)
 		return result;
-	{
-		scale = 1.0f / result;
-		SCALE_VECTOR(point, point, scale);
-		SCALE_VECTOR(normal, normal, scale);
-		FUN_00422772(b->unk0x0c, matrix, &point);
-		FUN_004227e6(b->unk0x08, matrix, &normal);
-		g_unk0x009d0c58 = hit.unk0x28;
-	}
+	scale = 1.0f / result;
+	SCALE_VECTOR(point, point, scale);
+	SCALE_VECTOR(normal, normal, scale);
+	FUN_00422772(b->unk0x0c, matrix, &point);
+	FUN_004227e6(b->unk0x08, matrix, &normal);
+	g_unk0x009d0c58 = hit.unk0x28;
 	return result;
 }
 

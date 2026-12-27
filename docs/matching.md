@@ -192,3 +192,9 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - Stack slots go by uses per 4 bytes, highest first, and only uses that stay in memory count. Of two scalars with equal weight the one created last
   came first (0x42c180). Names have no effect.
 - When comparing two forms, leave out lines that differ only in the distance of a jump: they hid that a form was nearer (0x428ab0).
+- A wrong register can be decided far away. In 0x428ab0 a zero in the last `switch` came right when the first half was written without the helper
+  variables `found` and `simple`: each case tests its own call and sets the global, and the compiler joins the equal ends. Look for helper variables
+  that only our source has.
+- The number of parentheses round a floating-point sum matters, not only whether there are any (0x42c730, 0x883010).
+- `x++` where x is known to be 0 gives the same store as `x = 1`, but can change registers elsewhere (0x428ab0).
+- The listing shows a constant of the original as its value and ours as an address. Treat both as equal when counting lines.

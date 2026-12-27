@@ -15,7 +15,6 @@ Each has its best body in `src/`, and `docs/matching.md` has the rules learned w
 
 | Function | Bytes | File | What differs |
 | --- | --- | --- | --- |
-| `0x428ab0` | 2,656 | `Collision.c` | One case of a switch keeps its zero in a register |
 | `0x42c180` | 1,357 | `unk0042b6c0.cpp` | The stack slot of one variable |
 | `0x86b400` | 1,126 | `unk0086a6b0.cpp` | The stack slots of two pointers are swapped. Four products of it are approved assembly |
 | `0x8837e0` | 1,246 | `unk008825b0.cpp` | The order of the sums of a spline, see below |
@@ -30,19 +29,17 @@ the original the matrix of the second loop has the slot of `normals` of the firs
 order of the declarations has no effect. The nearest form (9 lines) stores the second matrix in `normals` and the source in `matrix`; that is not
 believable, so it is not in `src/`. Inline functions round the assembly are ruled out: they change the frame and the registers.
 
-### The zero of `0x428ab0`
+### The order of instructions in `0x42c730`
 
-Apart from jump distances the function differs in a few lines. In case 2 of the last `switch` the original keeps the zero of `y = 0` and of
-`g_unk0x009d0c58 = 0` in `esi` over the call. No other optimised function of the game does that with two uses. The compiler does it here when `result`
-is not in `ebx`, and the original has both. The end written as `if (c && result > 1) { ... }` gives the zero and leaves `result` in memory (9 lines); the
-end in `src/` gives `result` in `ebx` and no zero. Without effect or worse: the types of the two zeros, 45 ends with 5 forms of the test before them,
-other orders of the cases, `if` in place of `switch`, `result` copied to another variable, helper variables shared or left out, and 11,600 random forms.
+The number of parentheses round each sum of the two cross products moves instructions. With `(0, 0, 2, 2, 3, 0)` pairs round the six sums only one place
+is left (5 lines): the original loads `direction->x` between the first two products. Nobody writes that by hand, so nested macros are likely; `src/` has
+the simple form. 4,480 combinations with other ways to copy the direction, and 14,000 random forms, stay at 5.
 
 ### The slot of `angle2` in `0x42c180`
 
 The slots go in the order of uses per 4 bytes. `angle2` and `angle0` have three uses, and `start` has just more than three, so `start` comes first; the
 original has `angle2`, `start`, `angle0`. One more use of `angle2` in memory, or one less of `start`, moves them, but then `angle0` moves too or an
-instruction is added. Uses that are dropped or stay in a register do not count. Without effect: names, the number of variables, `angle2` used again for
+instruction is added. Variables declared in inner blocks have no effect either. Uses that are dropped or stay in a register do not count. Without effect: names, the number of variables, `angle2` used again for
 another sum, dead assignments. The angles are variables: writing the sums out twice gives other code.
 
 ### The splines
@@ -60,6 +57,10 @@ form has to fit all four.
   `* 1.0f` on the third row of the direction and on the last row of the position, a `0.0f` where a power is 0, `p0` to `p3` as pointers. Every sum of
   `0x883010` then has its points in the right order, and it differs in 15 lines: row 3 is added before row 2 in the direction, and `front.x` is
   copied later.
+- The depth of the parentheses in the direction of `0x883010` brings it from 15 to 9 lines: for example 1 pair round each product, 3 round the third
+  term, 1 round each weight, weighted point and sum. Then only rows 2 and 3 of the direction are added in the wrong order. With the 1 of row 2 in a
+  variable (`d1 = 1.0f`) that order is right, but the points of the direction come in another order (28 lines). Both together were not found: 2,300
+  forms with up to four more variables, 9,000 with other parentheses. Not tested on the other three functions.
 - Ruled out, because fewer sums fit: the weights in variables (6 of 21), the four powers in variables that are set again for each derivative (7 of 21).
 - Without effect: the types of `index`, `n`, `i` and `j`, and how `p0` to `p3` and `front.x` are written. In the form of `src/` unsigned types
   give 111 in place of 117.
