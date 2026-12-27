@@ -1,0 +1,25 @@
+#ifndef PCDBG_FILE_H
+#define PCDBG_FILE_H
+
+#include <stdio.h>
+
+void FUN_0041c500(int a);
+int FUN_0041c50d(char* name);
+void FUN_0041c84a(int a);
+FILE* FUN_0041cbef(char* name, char* mode);
+int FUN_0041cec4(char* name, int mode);
+int FUN_0041d19a(int a, char* name);
+int FUN_0041d281(char* name, char* extension, char* c);
+void FUN_0041d544(FILE* fp);
+FILE* FUN_0041d5bd(FILE* fp);
+size_t FUN_0041d640(void* b, size_t size, size_t count, FILE* fp);
+int FUN_0041d7ad(FILE* fp);
+char* FUN_0041d822(char* string, int n, FILE* fp);
+long FUN_0041d901(FILE* fp);
+int FUN_0041d994(FILE* fp, long offset, int origin);
+int FUN_0041da95(FILE* fp);
+FILE* FUN_0041db33(char* name, char* mode, char* file, int line);
+void FUN_0041dbd9(FILE* fp, char* file, int line);
+void FUN_0041dc54();
+
+#endif

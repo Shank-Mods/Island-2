@@ -1,0 +1,14 @@
+// The vector and the 4x4 matrix that nearly every file uses. The exe does not name them; these names describe the layout.
+#ifndef VECTOR_H
+#define VECTOR_H
+
+struct Vector3 {
+	float x, y, z;
+};
+
+struct Matrix4 {
+	float m[3][4];
+	float x, y, z, w; // the position, at 0x30
+};
+
+#endif

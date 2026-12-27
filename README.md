@@ -3,7 +3,7 @@
 A matching decompilation of the PC version of *LEGO Island 2: The Brickster's Revenge* (Silicon Dreams, 2001): C++ source
 that Visual C++ 6.0 SP3 compiles to the original instructions, checked per function.
 
-Status: the compiler, its settings per folder and the function inventory are known. No source file is written yet.
+Status: the compiler, its settings per folder, the function inventory and the source files behind most functions are known. `src/` has every original file with a stub for each function, and links. Matching has begun with `ms/Sdlib`; `python tools/match.py --all` gives the count.
 
 No game files are included. You need your own `LEGO Island 2.exe`,
 SHA-256 `117c111d8de6ce6179c70b2ff88f74766a3417b9997e83b186e1c56fca873198`.
@@ -19,15 +19,20 @@ SHA-256 `117c111d8de6ce6179c70b2ff88f74766a3417b9997e83b186e1c56fca873198`.
 
 ```
 python tools/inventory.py                      # regenerate the function list
+python tools/object_map.py && python tools/source_map.py   # regenerate the maps
 python tools/func.py 0x00401000                # show an original function
 python tools/match.py src/ms/Main/c_src/x.c    # compile one file and compare its functions
 python tools/match.py --all                    # everything, with totals
 python tools/match.py --draft calibration/gz.c calibration/od.cpp calibration/o2.cpp
+python tools/build.py                          # link the whole tree
+python tools/compare.py                        # the official count, with reccmp (needs a Python with reccmp 0.1.7)
 python tools/audit_source.py                   # check the source rules
 ```
 
 - [docs/compiler.md](docs/compiler.md): compiler, settings and evidence
 - [docs/inventory.md](docs/inventory.md): functions, libraries and object files
+- [docs/attribution.md](docs/attribution.md): which source file each function belongs to
+- [docs/source-tree.md](docs/source-tree.md): how `src/` is laid out, linked and compared
 - [docs/matching.md](docs/matching.md): what the compiler reveals about the source
 - [docs/source-rules.md](docs/source-rules.md): what may be written
 

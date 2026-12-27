@@ -1,0 +1,77 @@
+#include "SDText.h"
+
+// STUB: ISLAND2 0x00421190
+void FUN_00421190()
+{
+}
+
+// STUB: ISLAND2 0x00421226
+struct sUnk00421226* FUN_00421226(char* name)
+{
+	return 0;
+}
+
+// STUB: ISLAND2 0x00421673
+void FUN_00421673()
+{
+}
+
+// STUB: ISLAND2 0x004216f7
+void FUN_004216f7(struct sUnk00421226* a)
+{
+}
+
+// STUB: ISLAND2 0x00421724
+void FUN_00421724()
+{
+}
+
+// STUB: ISLAND2 0x00421743
+void FUN_00421743()
+{
+}
+
+// STUB: ISLAND2 0x00421758
+void FUN_00421758()
+{
+}
+
+// STUB: ISLAND2 0x004217a0
+void FUN_004217a0()
+{
+}
+
+// STUB: ISLAND2 0x00421888
+void FUN_00421888()
+{
+}
+
+// STUB: ISLAND2 0x004218b9
+void FUN_004218b9()
+{
+}
+
+// STUB: ISLAND2 0x00421ad5
+void FUN_00421ad5()
+{
+}
+
+// STUB: ISLAND2 0x00421b5e
+void FUN_00421b5e()
+{
+}
+
+// STUB: ISLAND2 0x00421b8c
+void FUN_00421b8c()
+{
+}
+
+// STUB: ISLAND2 0x00421c4d
+void FUN_00421c4d()
+{
+}
+
+// STUB: ISLAND2 0x00421cc4
+void FUN_00421cc4()
+{
+}

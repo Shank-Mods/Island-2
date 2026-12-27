@@ -1,0 +1,4 @@
+// STUB: ISLAND2 0x008651f0
+void FUN_008651f0()
+{
+}

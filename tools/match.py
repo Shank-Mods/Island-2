@@ -72,6 +72,10 @@ def main():
                 failed += 1
                 print(f"0x{a:08x} is annotated {n} times, or is not a game function")
         game = [r for r in c.orig.rows.values() if r["kind"] == "game"]
+        missing = [a for a, r in c.orig.rows.items() if r["kind"] == "game" and a not in count]
+        if missing:
+            failed += 1
+            print(f"{len(missing)} game functions are not in src/, the first is 0x{missing[0]:08x}")
         print(f"Matched {matched:,} of {len(game):,} functions ({matched / len(game):.2%}), "
               f"{size / sum(int(r['extent']) for r in game):.2%} of code")
     raise SystemExit(bool(failed))

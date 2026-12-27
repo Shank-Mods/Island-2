@@ -18,6 +18,10 @@ class Original:
         self.pe.parse_data_directories([pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
         self.image = self.pe.get_memory_mapped_image()
         self.imports = {i.address: i.name.decode() for e in self.pe.DIRECTORY_ENTRY_IMPORT for i in e.imports if i.name}
+        for e in self.pe.DIRECTORY_ENTRY_IMPORT:
+            for i in e.imports:
+                if not i.name:  # imported by number
+                    self.imports[i.address] = s.ORDINALS[e.dll.decode().upper(), i.ordinal]
         self.initialised = [(s.IMAGE_BASE + x.VirtualAddress, s.IMAGE_BASE + x.VirtualAddress + min(x.SizeOfRawData, x.Misc_VirtualSize))
                             for x in self.pe.sections if x.Name.startswith((b".rdata", b".data"))]
 

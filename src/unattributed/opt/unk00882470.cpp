@@ -1,0 +1,21 @@
+// Lies next to ms\GSMS\c_src\F_CurveMgr.cpp or ms\GSMS\c_src\Track.c. Can hold parts of that, or files without a name.
+
+// STUB: ISLAND2 0x00882470
+void FUN_00882470()
+{
+}
+
+// STUB: ISLAND2 0x008824a0
+void FUN_008824a0()
+{
+}
+
+// STUB: ISLAND2 0x008824b0
+void FUN_008824b0()
+{
+}
+
+// STUB: ISLAND2 0x008824c0
+void FUN_008824c0()
+{
+}

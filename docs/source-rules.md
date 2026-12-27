@@ -7,7 +7,7 @@ without PS2 symbols. Where it is silent, those rules apply.
 
 ## Never
 
-- Inline assembly, copied bytes, addresses written as numbers.
+- Inline assembly (one approved exception, see Counting), copied bytes, addresses written as numbers.
 - `(char*) p + 0x40` or similar in place of a member. Give the type the field; name it `unk0x40` if its name is unknown.
   Offsets that really are computed at run time are fine.
 - One global reached through the address of another, or read as another type.
@@ -47,7 +47,8 @@ a file boundary are only proven by callers in other files. Check them before rel
 ## Counting
 
 Only exact matches count. Report unproven matches, and any with approved assembly, as separate numbers. Assembly needs the owner's
-decision, by function; none is approved. The compiler generates the `/GZ` checks itself: never write them.
+decision, by function. Approved on 2026-12-26: the breakpoint of the asserts, one `int 3` through `include/debugbreak.h`, for the 66
+functions in `reccmp/asm-approved.csv` and no others. The compiler generates the `/GZ` checks itself: never write them.
 
 ## Method
 

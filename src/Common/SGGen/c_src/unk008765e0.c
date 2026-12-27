@@ -1,0 +1,36 @@
+// No assert names this file.
+
+// STUB: ISLAND2 0x008765e0
+void FUN_008765e0()
+{
+}
+
+// STUB: ISLAND2 0x008765f4
+void FUN_008765f4()
+{
+}
+
+// STUB: ISLAND2 0x00876688
+void FUN_00876688()
+{
+}
+
+// STUB: ISLAND2 0x00876719
+void FUN_00876719()
+{
+}
+
+// STUB: ISLAND2 0x008767cb
+void FUN_008767cb()
+{
+}
+
+// STUB: ISLAND2 0x00876808
+void FUN_00876808()
+{
+}
+
+// STUB: ISLAND2 0x00876813
+void FUN_00876813()
+{
+}

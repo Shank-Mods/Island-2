@@ -1,0 +1,64 @@
+// STUB: ISLAND2 0x0070f5b0
+void FUN_0070f5b0()
+{
+}
+
+// STUB: ISLAND2 0x0070f603
+void FUN_0070f603()
+{
+}
+
+// STUB: ISLAND2 0x0070f66c
+void FUN_0070f66c()
+{
+}
+
+// STUB: ISLAND2 0x0070f714
+void FUN_0070f714()
+{
+}
+
+// STUB: ISLAND2 0x0070f71e
+void FUN_0070f71e()
+{
+}
+
+// STUB: ISLAND2 0x0070f88f
+void FUN_0070f88f()
+{
+}
+
+// STUB: ISLAND2 0x0070f8cc
+void FUN_0070f8cc()
+{
+}
+
+// STUB: ISLAND2 0x0070fed0
+void FUN_0070fed0()
+{
+}
+
+// STUB: ISLAND2 0x0070feea
+void FUN_0070feea()
+{
+}
+
+// STUB: ISLAND2 0x0070ffdf
+void FUN_0070ffdf()
+{
+}
+
+// STUB: ISLAND2 0x00710004
+void FUN_00710004()
+{
+}
+
+// STUB: ISLAND2 0x0071003d
+void FUN_0071003d()
+{
+}
+
+// STUB: ISLAND2 0x007100f5
+void FUN_007100f5()
+{
+}

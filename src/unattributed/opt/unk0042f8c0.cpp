@@ -1,0 +1,216 @@
+// Lies next to ms\FX_Bricks\c_src\Bricks.c or ms\FX_Bricks\c_src\TBrick.c. Can hold parts of that, or files without a name.
+
+// STUB: ISLAND2 0x0042f8c0
+void FUN_0042f8c0()
+{
+}
+
+// STUB: ISLAND2 0x0042f940
+void FUN_0042f940()
+{
+}
+
+// STUB: ISLAND2 0x0042f970
+void FUN_0042f970()
+{
+}
+
+// STUB: ISLAND2 0x0042f9b0
+void FUN_0042f9b0()
+{
+}
+
+// STUB: ISLAND2 0x0042f9d0
+void FUN_0042f9d0()
+{
+}
+
+// STUB: ISLAND2 0x0042fa00
+void FUN_0042fa00()
+{
+}
+
+// STUB: ISLAND2 0x0042fa50
+void FUN_0042fa50()
+{
+}
+
+// STUB: ISLAND2 0x0042fae0
+void FUN_0042fae0()
+{
+}
+
+// STUB: ISLAND2 0x0042fbb0
+void FUN_0042fbb0()
+{
+}
+
+// STUB: ISLAND2 0x0042fcc0
+void FUN_0042fcc0()
+{
+}
+
+// STUB: ISLAND2 0x0042fd10
+void FUN_0042fd10()
+{
+}
+
+// STUB: ISLAND2 0x0042ffa0
+void FUN_0042ffa0()
+{
+}
+
+// STUB: ISLAND2 0x00430090
+void FUN_00430090()
+{
+}
+
+// STUB: ISLAND2 0x00430280
+void FUN_00430280()
+{
+}
+
+// STUB: ISLAND2 0x004302d0
+void FUN_004302d0()
+{
+}
+
+// STUB: ISLAND2 0x00430590
+void FUN_00430590()
+{
+}
+
+// STUB: ISLAND2 0x004305e0
+void FUN_004305e0()
+{
+}
+
+// STUB: ISLAND2 0x00430790
+void FUN_00430790()
+{
+}
+
+// STUB: ISLAND2 0x004307d0
+void FUN_004307d0()
+{
+}
+
+// STUB: ISLAND2 0x00430840
+void FUN_00430840()
+{
+}
+
+// STUB: ISLAND2 0x004308b0
+void FUN_004308b0()
+{
+}
+
+// STUB: ISLAND2 0x004309d0
+void FUN_004309d0()
+{
+}
+
+// STUB: ISLAND2 0x00430ac0
+void FUN_00430ac0()
+{
+}
+
+// STUB: ISLAND2 0x00430cb0
+void FUN_00430cb0()
+{
+}
+
+// STUB: ISLAND2 0x00430d00
+void FUN_00430d00()
+{
+}
+
+// STUB: ISLAND2 0x00430e50
+void FUN_00430e50()
+{
+}
+
+// STUB: ISLAND2 0x00430f50
+void FUN_00430f50()
+{
+}
+
+// STUB: ISLAND2 0x00430f90
+void FUN_00430f90()
+{
+}
+
+// STUB: ISLAND2 0x00430fd0
+void FUN_00430fd0()
+{
+}
+
+// STUB: ISLAND2 0x004310c0
+void FUN_004310c0()
+{
+}
+
+// STUB: ISLAND2 0x00431130
+void FUN_00431130()
+{
+}
+
+// STUB: ISLAND2 0x00431190
+void FUN_00431190()
+{
+}
+
+// STUB: ISLAND2 0x00431220
+void FUN_00431220()
+{
+}
+
+// STUB: ISLAND2 0x004312b0
+void FUN_004312b0()
+{
+}
+
+// STUB: ISLAND2 0x00431390
+void FUN_00431390()
+{
+}
+
+// STUB: ISLAND2 0x004314f0
+void FUN_004314f0()
+{
+}
+
+// STUB: ISLAND2 0x00431650
+void FUN_00431650()
+{
+}
+
+// STUB: ISLAND2 0x004317a0
+void FUN_004317a0()
+{
+}
+
+// STUB: ISLAND2 0x004318b0
+void FUN_004318b0()
+{
+}
+
+// STUB: ISLAND2 0x00431a00
+void FUN_00431a00()
+{
+}
+
+// STUB: ISLAND2 0x00431a30
+void FUN_00431a30()
+{
+}
+
+// STUB: ISLAND2 0x00431ba0
+void FUN_00431ba0()
+{
+}
+
+// STUB: ISLAND2 0x00431ce0
+void FUN_00431ce0()
+{
+}

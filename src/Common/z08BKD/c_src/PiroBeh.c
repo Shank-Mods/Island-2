@@ -1,0 +1,44 @@
+// STUB: ISLAND2 0x005233a0
+void FUN_005233a0()
+{
+}
+
+// STUB: ISLAND2 0x005233c4
+void FUN_005233c4()
+{
+}
+
+// STUB: ISLAND2 0x005233ec
+void FUN_005233ec()
+{
+}
+
+// STUB: ISLAND2 0x00523410
+void FUN_00523410()
+{
+}
+
+// STUB: ISLAND2 0x005237c2
+void FUN_005237c2()
+{
+}
+
+// STUB: ISLAND2 0x005237dc
+void FUN_005237dc()
+{
+}
+
+// STUB: ISLAND2 0x005237f6
+void FUN_005237f6()
+{
+}
+
+// STUB: ISLAND2 0x0052381b
+void FUN_0052381b()
+{
+}
+
+// STUB: ISLAND2 0x00523854
+void FUN_00523854()
+{
+}

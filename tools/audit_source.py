@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check src/ and include/ against docs/source-rules.md, as far as a program can. Lists unproven matches. usage: audit_source.py"""
 from collections import defaultdict
+import csv
 import re
 
 import settings as s
@@ -14,14 +15,25 @@ RULES = {
 }
 
 
+BREAKS = r"\b(_?_?asm|_CrtDbgBreak|DebugBreak|DEBUG_BREAK|\w+_ASSERT)\b"  # the last two end in a breakpoint
+
+
 def main():
-    problems, unproven = [], 0
+    problems, unproven, with_break = [], 0, 0
+    approved = {int(r["address"], 16) for r in csv.DictReader((s.INVENTORY.parent / "asm-approved.csv").open())}
     types, globals_ = defaultdict(set), defaultdict(list)
     for path in sorted(p for root in (s.SRC, s.INCLUDE) for p in root.rglob("*") if p.suffix.lower() in (".c", ".cpp", ".h")):
         name = path.relative_to(s.ROOT).as_posix()
         text = path.read_text(encoding="latin1")
         unproven += len(re.findall(r"// Unproven:", text))
         lines = text.splitlines()
+        if path.suffix.lower() != ".h":
+            for part in re.split(rf"(?=// (?:FUNCTION|STUB): {s.TARGET} )", re.sub(r"(?m)^\s*#.*", "", text)):
+                m = re.match(rf"// FUNCTION: {s.TARGET} 0x([0-9a-fA-F]+)", part)
+                if re.search(BREAKS, re.sub(r"//.*", "", part)):
+                    with_break += 1
+                    if not m or int(m[1], 16) not in approved:
+                        problems.append(f"{name}: breakpoint in 0x{m[1] if m else '?'}, which is not in asm-approved.csv")
         for n, line in enumerate(lines, 1):
             code = re.sub(r"//.*", "", line)
             evidence = n > 1 and "// Evidence:" in lines[n - 2]
@@ -30,7 +42,7 @@ def main():
                     problems.append(f"{name}:{n}: {rule}")
             if path.suffix.lower() != ".h" and re.match(r"\s*extern\b(?!\s*\"C\")", code):
                 problems.append(f"{name}:{n}: extern in a source file; declare it in the header of its owner")
-            m = re.match(r"\s*(?:typedef\s+)?(?:struct|class|union)\s+(\w+)[^;()]*\{?\s*$", code)
+            m = re.match(r"\s*(?:typedef\s+)?(?:struct|class|union)\s+(\w+)[^;()=]*\{?\s*$", code)
             if m and ("{" in code or n < len(lines) and lines[n].strip() == "{"):
                 types[m[1]].add(name)
             m = re.search(rf"// GLOBAL: {s.TARGET} 0x([0-9a-fA-F]+)", line)
@@ -39,7 +51,7 @@ def main():
     problems += [f"type {t} is defined in {', '.join(sorted(f))}" for t, f in types.items() if len(f) > 1]
     problems += [f"global 0x{a:08x} is annotated at {', '.join(w)}" for a, w in globals_.items() if len(w) > 1]
     print("\n".join(problems) or "no problems")
-    print(f"{unproven} unproven matches")
+    print(f"{unproven} unproven matches, {with_break} functions with the approved breakpoint")
     raise SystemExit(bool(problems))
 
 

@@ -1,0 +1,119 @@
+#include "SDAnim.h"
+
+float g_unk0x008a0850 = 1.0f;
+
+// STUB: ISLAND2 0x00422d50
+void FUN_00422d50()
+{
+}
+
+// STUB: ISLAND2 0x00422d71
+void FUN_00422d71()
+{
+}
+
+// STUB: ISLAND2 0x00422dcf
+void FUN_00422dcf()
+{
+}
+
+// STUB: ISLAND2 0x00422dff
+void FUN_00422dff()
+{
+}
+
+// STUB: ISLAND2 0x0042308f
+void FUN_0042308f()
+{
+}
+
+// STUB: ISLAND2 0x004230e2
+void FUN_004230e2()
+{
+}
+
+// STUB: ISLAND2 0x00423211
+void FUN_00423211()
+{
+}
+
+// STUB: ISLAND2 0x0042324d
+void FUN_0042324d()
+{
+}
+
+// STUB: ISLAND2 0x004232a3
+void FUN_004232a3(void* a, int b, float c)
+{
+}
+
+// STUB: ISLAND2 0x0042332b
+void FUN_0042332b()
+{
+}
+
+// STUB: ISLAND2 0x0042333f
+void FUN_0042333f()
+{
+}
+
+// STUB: ISLAND2 0x00423353
+void FUN_00423353()
+{
+}
+
+// STUB: ISLAND2 0x0042336a
+int FUN_0042336a(void* a, float b)
+{
+	return 0;
+}
+
+// STUB: ISLAND2 0x00423474
+void FUN_00423474()
+{
+}
+
+// STUB: ISLAND2 0x0042352a
+void FUN_0042352a()
+{
+}
+
+// STUB: ISLAND2 0x00423587
+void FUN_00423587()
+{
+}
+
+// STUB: ISLAND2 0x00423666
+void FUN_00423666()
+{
+}
+
+// STUB: ISLAND2 0x0042367a
+void FUN_0042367a()
+{
+}
+
+// STUB: ISLAND2 0x0042380e
+void FUN_0042380e()
+{
+}
+
+// STUB: ISLAND2 0x00423822
+void FUN_00423822()
+{
+}
+
+// STUB: ISLAND2 0x00423858
+void FUN_00423858()
+{
+}
+
+// STUB: ISLAND2 0x004238af
+void FUN_004238af()
+{
+}
+
+// STUB: ISLAND2 0x004239bd
+void FUN_004239bd()
+{
+}

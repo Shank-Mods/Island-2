@@ -1,0 +1,9 @@
+// STUB: ISLAND2 0x007005d0
+void FUN_007005d0()
+{
+}
+
+// STUB: ISLAND2 0x007085ba
+void FUN_007085ba()
+{
+}

@@ -1,0 +1,34 @@
+// STUB: ISLAND2 0x007c7010
+void FUN_007c7010()
+{
+}
+
+// STUB: ISLAND2 0x007c74d0
+void FUN_007c74d0()
+{
+}
+
+// STUB: ISLAND2 0x007c74ea
+void FUN_007c74ea()
+{
+}
+
+// STUB: ISLAND2 0x007c7526
+void FUN_007c7526()
+{
+}
+
+// STUB: ISLAND2 0x007c754b
+void FUN_007c754b()
+{
+}
+
+// STUB: ISLAND2 0x007c7584
+void FUN_007c7584()
+{
+}
+
+// STUB: ISLAND2 0x007c766c
+void FUN_007c766c()
+{
+}

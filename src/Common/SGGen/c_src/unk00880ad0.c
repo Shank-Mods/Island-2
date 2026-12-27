@@ -1,0 +1,81 @@
+// No assert names this file.
+
+// STUB: ISLAND2 0x00880ad0
+void FUN_00880ad0()
+{
+}
+
+// STUB: ISLAND2 0x00880ad7
+void FUN_00880ad7()
+{
+}
+
+// STUB: ISLAND2 0x00880b6a
+void FUN_00880b6a()
+{
+}
+
+// STUB: ISLAND2 0x00880b74
+void FUN_00880b74()
+{
+}
+
+// STUB: ISLAND2 0x00880b7e
+void FUN_00880b7e()
+{
+}
+
+// STUB: ISLAND2 0x00880b89
+void FUN_00880b89()
+{
+}
+
+// STUB: ISLAND2 0x00880cdf
+void FUN_00880cdf()
+{
+}
+
+// STUB: ISLAND2 0x0088101c
+void FUN_0088101c()
+{
+}
+
+// STUB: ISLAND2 0x00881634
+void FUN_00881634()
+{
+}
+
+// STUB: ISLAND2 0x00881704
+void FUN_00881704()
+{
+}
+
+// STUB: ISLAND2 0x0088170f
+void FUN_0088170f()
+{
+}
+
+// STUB: ISLAND2 0x0088171a
+void FUN_0088171a()
+{
+}
+
+// STUB: ISLAND2 0x00881721
+void FUN_00881721()
+{
+}
+
+// STUB: ISLAND2 0x008817ed
+void FUN_008817ed()
+{
+}
+
+// STUB: ISLAND2 0x008817f4
+void FUN_008817f4()
+{
+}
+
+// STUB: ISLAND2 0x008817fb
+void FUN_008817fb()
+{
+}

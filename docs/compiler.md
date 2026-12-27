@@ -5,14 +5,13 @@
 | Group | Folders | Functions | Settings |
 | --- | --- | --- | --- |
 | gz | `ms\Main`, `ms\DX8Movie`, all zones except three | 2,307 | `/Od /GZ` |
-| od | `ms\Sdlib`, `Common\CSM`, `Common\HUD`, `Z38PAR`, `Z40APO`, `Z60FRE` | 650 | `/Od` |
-| o2 | `ms\Graphics`, `ms\GSMS`, `ms\FX_Bricks`, `ms\FX_Particles` | 680 | `/O2`, with `/GX` |
+| od | `ms\Sdlib`, `Common\CSM`, `Common\HUD`, `ms\Sound`, `ms\AIT2BIN`, `Common\SGGen`, `Common\WayPt`, `Z38PAR`, `Z40APO`, `Z60FRE` | 1,018 | `/Od` |
+| o2 | `ms\Graphics`, `ms\GSMS`, `ms\FX_Bricks`, `ms\FX_Particles` | 869 | `/O2`, with `/GX` |
 
-Another 333 unoptimised functions are too small to show whether `/GZ` was on. The groups form unbroken runs in the exe, and no
+Another 429 unoptimised functions are too small to show whether `/GZ` was on. No
 folder with a known path mixes them. `tools/settings.py` holds the settings per folder.
 
-17 unoptimised functions at `0x00404a40`-`0x00404fa1` and just after `0x00411495` touch the optimised Graphics run. They have no source path,
-so whether they belong to `ms\Graphics` is open.
+The 12 functions at `0x00404a40`-`0x00404fa1` are plain `/Od` between `ms\Main` and `ms\Graphics`, which use other settings. Their folder is open.
 
 ## Evidence for the version
 

@@ -63,19 +63,24 @@ def global_names(path):
     return {declared_name(t): a for k, a, _, t in annotations(path) if k in ("GLOBAL", "DEFINED", "VTABLE")}
 
 
-def compile_source(path, flags=(), toolchain=settings.DEFAULT_TOOLCHAIN):
-    """(object file or None, compiler output). The object goes to build/match/<toolchain>/."""
-    root = settings.TOOLCHAINS[toolchain]
+def environment(root):
     vc = root / "VC98"
     env = {k: v for k, v in os.environ.items() if k.upper() not in ("CL", "_CL_", "LINK", "_LINK_")}
     env["PATH"] = os.pathsep.join([str(vc / "Bin"), str(root / "Common/MSDev98/Bin"), env["PATH"]])
     env["INCLUDE"], env["LIB"] = str(vc / "Include"), str(vc / "Lib")
+    return env
+
+
+def compile_source(path, flags=(), toolchain=settings.DEFAULT_TOOLCHAIN):
+    """(object file or None, compiler output). The object goes to build/match/<toolchain>/."""
+    root = settings.TOOLCHAINS[toolchain]
+    vc, env = root / "VC98", environment(root)
     relative = path.relative_to(ROOT)
     obj = (WORK / toolchain / relative).with_suffix(".obj")
     obj.parent.mkdir(parents=True, exist_ok=True)
     own = obj.with_suffix(f".{os.getpid()}.obj")  # parallel runs must not write the same file
     use = settings.flags_for(relative.as_posix())
-    r = subprocess.run([str(vc / "Bin/CL.EXE"), *use, *flags, "/I" + str(settings.INCLUDE), "/I" + str(SRC), "/Fo" + str(own), str(path)],
+    r = subprocess.run([str(vc / "Bin/CL.EXE"), *use, *flags, "/I" + str(settings.INCLUDE), "/I" + str(SRC), *("/I" + str(p) for p in sorted(SRC.glob("*/*/c_hdrs"))), "/Fo" + str(own), str(path)],
                        cwd=WORK, env=env, capture_output=True, text=True)
     if r.returncode == 0:
         for _ in range(50):  # another process may be reading the previous object
@@ -149,9 +154,9 @@ class Symbols:
             for s, a in json.loads(p.read_text()).items():
                 self.add(s, a)
         self.data = {}
-        headers = sorted(settings.INCLUDE.rglob("*.h"))
+        headers = sorted(p for root in (settings.INCLUDE, SRC) for p in root.rglob("*.h"))
         for p in headers:
-            for a, n in re.findall(r"// (?:LIBRARY|ALSO): ISLAND2 0x(\w+)\n// (\S+)", p.read_text(encoding="latin1")):
+            for a, n in re.findall(r"// (?:LIBRARY|ALSO|GLOBAL): ISLAND2 0x(\w+)\n// (\S+)", p.read_text(encoding="latin1")):
                 self.add(n, int(a, 16))
             self.data.update(global_names(p))
             for k, a, _, line in annotations(p):
@@ -249,7 +254,14 @@ class Comparer:
     def __init__(self):
         self.orig = Original()
         self.symbols = Symbols(self.orig)
+        self.targets = set()
         self.constants = {}  # original address -> (reccmp type, size) of the literals seen
+
+    def pointed_at(self):
+        """Every address that the original refers to."""
+        if not self.targets:
+            self.targets = {self.orig.dword(x) for x in self.orig.relocations}
+        return self.targets
 
     def describe(self, v, floating=False):
         n = self.symbols.names.get(v)
@@ -353,7 +365,11 @@ class Comparer:
                         shown = None
                 else:
                     shown = name
-                ok = self.orig.read(w, len(data)) == data and self.orig.is_initialised(w)
+                # An empty string literal has only zeros, and the compiler puts it in .bss.
+                ok = self.orig.read(w, len(data)) == data and (self.orig.is_initialised(w) or not any(data) and w >= settings.VARIABLES_START)
+                if ok and shown is None and self.orig.is_initialised(w) and self.orig.dword((w | 3) + 1) and (w | 3) + 1 not in self.pointed_at():
+                    ok = False  # one zero byte proves little: here it begins a larger value
+                    notes.append(f"0x{w:x} is not an empty string, more of the same value follows")
                 if ok or shown is None:
                     shown = self.describe(w, len(data) if name.startswith("__real@") else False) if ok else name
                 v = w if ok else 0

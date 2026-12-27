@@ -1,0 +1,83 @@
+// A separate file in COMMON\CSM\c_src or common\HUD\c_src.
+#include "unk004431f0.h"
+
+// STUB: ISLAND2 0x004431f0
+void FUN_004431f0()
+{
+}
+
+// STUB: ISLAND2 0x0044321d
+int FUN_0044321d(struct sUnk0043e267* a)
+{
+	return 0;
+}
+
+// STUB: ISLAND2 0x00443315
+void FUN_00443315()
+{
+}
+
+// STUB: ISLAND2 0x00443362
+void FUN_00443362()
+{
+}
+
+// STUB: ISLAND2 0x004433eb
+void FUN_004433eb()
+{
+}
+
+// STUB: ISLAND2 0x0044358d
+void FUN_0044358d()
+{
+}
+
+// STUB: ISLAND2 0x004438d0
+void FUN_004438d0()
+{
+}
+
+// STUB: ISLAND2 0x00443a90
+void FUN_00443a90()
+{
+}
+
+// STUB: ISLAND2 0x00443be4
+void FUN_00443be4()
+{
+}
+
+// STUB: ISLAND2 0x00443cf0
+void FUN_00443cf0()
+{
+}
+
+// STUB: ISLAND2 0x00444001
+void FUN_00444001()
+{
+}
+
+// STUB: ISLAND2 0x00444026
+void FUN_00444026()
+{
+}
+
+// STUB: ISLAND2 0x0044406e
+void FUN_0044406e()
+{
+}
+
+// STUB: ISLAND2 0x004440b8
+void FUN_004440b8()
+{
+}
+
+// STUB: ISLAND2 0x004441ec
+void FUN_004441ec()
+{
+}
+
+// STUB: ISLAND2 0x004442f3
+void FUN_004442f3()
+{
+}

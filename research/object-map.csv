@@ -6,16 +6,18 @@ start,end,functions,build,files
 00402ee0,00403e10,8,gz,ms\Main\c_src\PCSetup.c
 00403e10,00404170,3,gz,
 00404170,00404210,3,gz,ms\Main\c_src\shutdown.c
-00404210,00404d20,16,gz+od,
+00404210,00404a40,9,gz,
+00404a40,00404d20,7,od,
 00404d20,00404fb0,5,od,
-00404fb0,00411495,201,opt,ms\Graphics\c_src\Material2.cpp; ms\Graphics\c_src\SDMode.c; ms\Graphics\c_src\TextureManager.cpp; ms\Graphics\c_src\NewFont.c; ms\Graphics\c_src\TextureBlock.cpp
-00411495,004118b0,15,od,
+00404fb0,00411490,200,opt,ms\Graphics\c_src\Material2.cpp; ms\Graphics\c_src\SDMode.c; ms\Graphics\c_src\TextureManager.cpp; ms\Graphics\c_src\NewFont.c; ms\Graphics\c_src\TextureBlock.cpp
+00411490,004118b0,16,od,
 004118b0,00412d60,1,od,
 00412d60,00414d00,21,od,
 00414d00,00418c80,18,od,
 00418c80,0041aa00,16,od,
 0041aa00,0041b4e0,9,od,
-0041b4e0,0041c500,43,od,ms\Sdlib\c_src\SDMem2.cpp
+0041b4e0,0041bb00,5,od,
+0041bb00,0041c500,38,od,ms\Sdlib\c_src\SDMem2.cpp
 0041c500,0041dcc0,24,od,ms\Sdlib\c_src\PCDBG_File.c
 0041dcc0,0041df20,55,od,
 0041df20,0041e050,35,od,
@@ -30,8 +32,8 @@ start,end,functions,build,files
 00423e60,00424c90,56,od,ms\Sdlib\c_src\SD2d.c
 00424c90,00424d80,5,od,
 00424d80,00425810,10,od,
-00425810,0043d589,479,opt,ms\GSMS\c_src\GSMS_MI.c; ms\GSMS\c_src\Collision.c; ms\GSMS\c_src\SwapText.c; ms\GSMS\c_src\GSMS_TXT.c; ms\FX_Bricks\c_src\BrickFX_Manager.c; ms\FX_Bricks\c_src\Bricks.c; ms\FX_Bricks\c_src\TBrick.c; ms\FX_Bricks\c_src\TBrickModel.c; ms\FX_Bricks\c_src\BrickRead.c; ms\FX_Particles\c_src\FX_Particle.c; ms\FX_Particles\c_src\CParticleManager.cpp; ms\FX_Particles\c_src\ParticleEngine_File.cpp; ms\FX_Particles\c_src\CParticleSwirl.cpp; ms\FX_Particles\c_src\CParticleSource.cpp; ms\FX_Particles\c_src\CParticleActionManager.cpp; ms\FX_Particles\c_src\CParticleArray.cpp; ms\FX_Particles\c_src\CParticleCollList.cpp; ms\FX_Particles\c_src\CParticleAction.cpp
-0043d589,00440bf0,41,od,COMMON\CSM\c_src\Manager.c; COMMON\CSM\c_src\Convert.c
+00425810,0043d520,478,opt,ms\GSMS\c_src\GSMS_MI.c; ms\GSMS\c_src\Collision.c; ms\GSMS\c_src\SwapText.c; ms\GSMS\c_src\GSMS_TXT.c; ms\FX_Bricks\c_src\BrickFX_Manager.c; ms\FX_Bricks\c_src\Bricks.c; ms\FX_Bricks\c_src\TBrick.c; ms\FX_Bricks\c_src\TBrickModel.c; ms\FX_Bricks\c_src\BrickRead.c; ms\FX_Particles\c_src\FX_Particle.c; ms\FX_Particles\c_src\CParticleManager.cpp; ms\FX_Particles\c_src\ParticleEngine_File.cpp; ms\FX_Particles\c_src\CParticleSwirl.cpp; ms\FX_Particles\c_src\CParticleSource.cpp; ms\FX_Particles\c_src\CParticleActionManager.cpp; ms\FX_Particles\c_src\CParticleArray.cpp; ms\FX_Particles\c_src\CParticleCollList.cpp; ms\FX_Particles\c_src\CParticleAction.cpp
+0043d520,00440bf0,42,od,COMMON\CSM\c_src\Manager.c; COMMON\CSM\c_src\Convert.c
 00440bf0,00440fe0,8,od,COMMON\CSM\c_src\TDict.c
 00440fe0,00441140,10,od,
 00441140,00442670,4,od,COMMON\CSM\c_src\Loader.c
@@ -357,4 +359,47 @@ start,end,functions,build,files
 0081e2a0,0081ee60,7,gz,Common\Z50LTC\c_src\People.c
 0081ee60,0081f0d0,7,gz,Common\Z50LTC\c_src\pepswitc.c
 0081f0d0,0083d1b0,2,gz,Common\Z50LTC\c_src\AGobs.c
-0083d1b0,0083d1d0,1,od,
+00857f50,00859df0,52,od,ms\Sound\c_src\SoundClass.cpp
+00859df0,00859e20,1,od,
+00859e20,00859e40,1,od,
+00859e40,00859e60,1,od,
+00859e60,00859e70,1,od,
+00859e70,00859e90,1,od,
+00859e90,00859ec0,1,od,
+00859ec0,00859f00,1,od,
+00859f00,00859fb0,1,od,
+00859fb0,0085a070,1,od,
+0085a070,0085a0a0,1,od,
+0085a0a0,0085a0c0,1,od,
+0085a0c0,0085a120,1,od,
+0085a120,0085a160,1,od,
+0085a160,0085b480,30,od,ms\Sound\c_src\DirectMusic.cpp
+0085b480,0085b4c0,2,od,
+0085b4c0,0085b500,2,od,
+0085b500,0085b700,11,od,
+0085b700,008619c0,27,od,ms\AIT2BIN\c_src\AIT2BFile.c
+008619c0,0086baa0,133,opt,ms\Graphics\c_src\SDGLIB_Interface.cpp; ms\Graphics\c_src\Faces.c; ms\Graphics\c_src\Carve.c; ms\Graphics\c_src\ModelMess.cpp; ms\Graphics\c_src\Lights.cpp; ms\Graphics\c_src\Effects.c; ms\Graphics\c_src\ModelIni.cpp
+0086baa0,0086cef0,27,od,Common\SGGen\c_src\SGPauseM.c
+0086cef0,0086dc30,24,od,Common\SGGen\c_src\SGGen.c
+0086dc30,0086e6a0,31,od,Common\SGGen\c_src\seabed.c
+0086e6a0,00873e90,15,od,Common\SGGen\c_src\SGwalk.c
+00873e90,008764c0,31,od,Common\SGGen\c_src\Pizza.c
+008764c0,008765e0,3,od,
+008765e0,00876db0,7,od,
+00876db0,00878340,10,od,Common\SGGen\c_src\SGHeli.c
+00878340,00878c80,9,od,
+00878c80,00878f70,7,od,Common\SGGen\c_src\SGVehic.c
+00878f70,00879ab0,14,od,Common\SGGen\c_src\sgswim.c
+00879ab0,0087b720,11,od,Common\SGGen\c_src\SGBoat.c
+0087b720,0087dc90,26,od,Common\SGGen\c_src\SGMFIG.c
+0087dc90,0087ea40,11,od,Common\SGGen\c_src\hOLO.C
+0087ea40,0087ee00,4,od,
+0087ee00,008809f0,11,od,Common\SGGen\c_src\SGCar.c
+008809f0,00880ad0,6,,
+00880ad0,00881810,16,od,
+00881810,008819f0,3,od,
+008819f0,00881af0,26,od,
+00881af0,00881b60,19,,
+00881b60,00881be0,12,od,
+00881be0,00884370,58,opt,ms\GSMS\c_src\F_CurveMgr.cpp; ms\GSMS\c_src\Track.c; ms\GSMS\c_src\SplineBase.cpp
+00884370,00884b30,3,od,Common\WayPt\c_src\Load.c

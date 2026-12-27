@@ -1,0 +1,37 @@
+#include "GameLoop.h"
+
+// STUB: ISLAND2 0x00600490
+void FUN_00600490()
+{
+}
+
+// STUB: ISLAND2 0x00600495
+void FUN_00600495()
+{
+}
+
+// STUB: ISLAND2 0x006004b4
+void FUN_006004b4()
+{
+}
+
+// STUB: ISLAND2 0x006004cc
+void FUN_006004cc()
+{
+}
+
+// STUB: ISLAND2 0x006004d1
+void FUN_006004d1()
+{
+}
+
+// STUB: ISLAND2 0x00600520
+void FUN_00600520()
+{
+}
+
+// STUB: ISLAND2 0x00600ae2
+int FUN_00600ae2(int* a)
+{
+	return 0;
+}

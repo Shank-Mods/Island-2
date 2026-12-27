@@ -1,0 +1,423 @@
+#include "DrawHUD.h"
+
+// STUB: ISLAND2 0x004450c0
+void FUN_004450c0(int a)
+{
+}
+
+// STUB: ISLAND2 0x004450d7
+void FUN_004450d7()
+{
+}
+
+// STUB: ISLAND2 0x004450e1
+void FUN_004450e1()
+{
+}
+
+// STUB: ISLAND2 0x00445118
+void FUN_00445118()
+{
+}
+
+// STUB: ISLAND2 0x00445211
+void FUN_00445211()
+{
+}
+
+// STUB: ISLAND2 0x00445311
+void FUN_00445311()
+{
+}
+
+// STUB: ISLAND2 0x00445316
+void FUN_00445316()
+{
+}
+
+// STUB: ISLAND2 0x00445320
+void FUN_00445320()
+{
+}
+
+// STUB: ISLAND2 0x00445342
+void FUN_00445342()
+{
+}
+
+// STUB: ISLAND2 0x00445589
+void FUN_00445589()
+{
+}
+
+// STUB: ISLAND2 0x0044566f
+void FUN_0044566f()
+{
+}
+
+// STUB: ISLAND2 0x004456b5
+void FUN_004456b5()
+{
+}
+
+// STUB: ISLAND2 0x00445973
+void FUN_00445973()
+{
+}
+
+// STUB: ISLAND2 0x00445b84
+void FUN_00445b84()
+{
+}
+
+// STUB: ISLAND2 0x00445ecf
+void FUN_00445ecf()
+{
+}
+
+// STUB: ISLAND2 0x00445fab
+void FUN_00445fab()
+{
+}
+
+// STUB: ISLAND2 0x00446053
+void FUN_00446053()
+{
+}
+
+// STUB: ISLAND2 0x00446081
+void FUN_00446081()
+{
+}
+
+// STUB: ISLAND2 0x00446090
+void FUN_00446090()
+{
+}
+
+// STUB: ISLAND2 0x004460cf
+void FUN_004460cf()
+{
+}
+
+// STUB: ISLAND2 0x00446195
+void FUN_00446195()
+{
+}
+
+// STUB: ISLAND2 0x00446565
+void FUN_00446565()
+{
+}
+
+// STUB: ISLAND2 0x004465cf
+void FUN_004465cf()
+{
+}
+
+// STUB: ISLAND2 0x0044668c
+void FUN_0044668c()
+{
+}
+
+// STUB: ISLAND2 0x004466af
+void FUN_004466af()
+{
+}
+
+// STUB: ISLAND2 0x004466cf
+void FUN_004466cf()
+{
+}
+
+// STUB: ISLAND2 0x004466fb
+void FUN_004466fb(int a)
+{
+}
+
+// STUB: ISLAND2 0x00446771
+void FUN_00446771(int a, float* b)
+{
+}
+
+// STUB: ISLAND2 0x00446796
+void FUN_00446796(int a, float b)
+{
+}
+
+// STUB: ISLAND2 0x004467b9
+void FUN_004467b9()
+{
+}
+
+// STUB: ISLAND2 0x004467ea
+void FUN_004467ea()
+{
+}
+
+// STUB: ISLAND2 0x00446852
+void FUN_00446852()
+{
+}
+
+// STUB: ISLAND2 0x004468e4
+void FUN_004468e4()
+{
+}
+
+// STUB: ISLAND2 0x00446ac6
+void FUN_00446ac6()
+{
+}
+
+// STUB: ISLAND2 0x00446ae7
+void FUN_00446ae7()
+{
+}
+
+// STUB: ISLAND2 0x00446b08
+void FUN_00446b08()
+{
+}
+
+// STUB: ISLAND2 0x00446b29
+void FUN_00446b29(int a)
+{
+}
+
+// STUB: ISLAND2 0x00446b7f
+void FUN_00446b7f()
+{
+}
+
+// STUB: ISLAND2 0x00446ba4
+void FUN_00446ba4()
+{
+}
+
+// STUB: ISLAND2 0x00446bc9
+void FUN_00446bc9()
+{
+}
+
+// STUB: ISLAND2 0x00446c02
+void FUN_00446c02()
+{
+}
+
+// STUB: ISLAND2 0x00446c58
+void FUN_00446c58()
+{
+}
+
+// STUB: ISLAND2 0x00446c80
+void FUN_00446c80()
+{
+}
+
+// STUB: ISLAND2 0x00446ca4
+void FUN_00446ca4()
+{
+}
+
+// STUB: ISLAND2 0x00446e87
+void FUN_00446e87()
+{
+}
+
+// STUB: ISLAND2 0x00446ec6
+void FUN_00446ec6(int a, float b)
+{
+}
+
+// STUB: ISLAND2 0x00446fc4
+void FUN_00446fc4()
+{
+}
+
+// STUB: ISLAND2 0x00446fe4
+void FUN_00446fe4(int a, float b)
+{
+}
+
+// STUB: ISLAND2 0x0044701a
+void FUN_0044701a()
+{
+}
+
+// STUB: ISLAND2 0x0044703f
+void FUN_0044703f()
+{
+}
+
+// STUB: ISLAND2 0x0044706a
+void FUN_0044706a(int a, float b)
+{
+}
+
+// STUB: ISLAND2 0x0044708d
+void FUN_0044708d(int a, float b)
+{
+}
+
+// STUB: ISLAND2 0x004470b0
+void FUN_004470b0()
+{
+}
+
+// STUB: ISLAND2 0x004470d6
+void FUN_004470d6()
+{
+}
+
+// STUB: ISLAND2 0x004470f6
+void FUN_004470f6(int a, float b)
+{
+}
+
+// STUB: ISLAND2 0x00447119
+void FUN_00447119()
+{
+}
+
+// STUB: ISLAND2 0x00447139
+void FUN_00447139()
+{
+}
+
+// STUB: ISLAND2 0x0044714a
+void FUN_0044714a()
+{
+}
+
+// STUB: ISLAND2 0x00447297
+void FUN_00447297()
+{
+}
+
+// STUB: ISLAND2 0x0044731d
+void FUN_0044731d(int a, void* b)
+{
+}
+
+// STUB: ISLAND2 0x00447346
+void FUN_00447346()
+{
+}
+
+// STUB: ISLAND2 0x00447390
+void FUN_00447390()
+{
+}
+
+// STUB: ISLAND2 0x004473e9
+void FUN_004473e9()
+{
+}
+
+// STUB: ISLAND2 0x004474a2
+void FUN_004474a2()
+{
+}
+
+// STUB: ISLAND2 0x004475d8
+void FUN_004475d8()
+{
+}
+
+// STUB: ISLAND2 0x00447612
+void FUN_00447612()
+{
+}
+
+// STUB: ISLAND2 0x004476b1
+void FUN_004476b1()
+{
+}
+
+// STUB: ISLAND2 0x004476d1
+void FUN_004476d1()
+{
+}
+
+// STUB: ISLAND2 0x004477fd
+void FUN_004477fd()
+{
+}
+
+// STUB: ISLAND2 0x0044780e
+int FUN_0044780e(char* name, int b)
+{
+	return 0;
+}
+
+// STUB: ISLAND2 0x00447890
+void FUN_00447890()
+{
+}
+
+// STUB: ISLAND2 0x004478a9
+void FUN_004478a9(int a, int b, struct Vector3* c)
+{
+}
+
+// STUB: ISLAND2 0x004478d8
+void FUN_004478d8()
+{
+}
+
+// STUB: ISLAND2 0x004478f4
+void FUN_004478f4()
+{
+}
+
+// STUB: ISLAND2 0x00447908
+void FUN_00447908()
+{
+}
+
+// STUB: ISLAND2 0x00447a0f
+int FUN_00447a0f(int a, struct sUnk00401b8e* b, int c)
+{
+	return 0;
+}
+
+// STUB: ISLAND2 0x00447a4b
+void FUN_00447a4b()
+{
+}
+
+// STUB: ISLAND2 0x00447b35
+void FUN_00447b35()
+{
+}
+
+// STUB: ISLAND2 0x00447d80
+void FUN_00447d80()
+{
+}
+
+// STUB: ISLAND2 0x00447dac
+void FUN_00447dac()
+{
+}
+
+// STUB: ISLAND2 0x00447dd4
+void FUN_00447dd4()
+{
+}
+
+// STUB: ISLAND2 0x00447ea7
+void FUN_00447ea7()
+{
+}
+
+// STUB: ISLAND2 0x0044803b
+void FUN_0044803b()
+{
+}
+
+// STUB: ISLAND2 0x00448049
+void FUN_00448049()
+{
+}

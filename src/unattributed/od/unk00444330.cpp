@@ -1,0 +1,61 @@
+// A separate file in COMMON\CSM\c_src or common\HUD\c_src.
+
+// STUB: ISLAND2 0x00444330
+void FUN_00444330()
+{
+}
+
+// STUB: ISLAND2 0x004443c2
+void FUN_004443c2()
+{
+}
+
+// STUB: ISLAND2 0x00444410
+void FUN_00444410()
+{
+}
+
+// STUB: ISLAND2 0x004444b4
+void FUN_004444b4()
+{
+}
+
+// STUB: ISLAND2 0x00444558
+void FUN_00444558()
+{
+}
+
+// STUB: ISLAND2 0x00444607
+void FUN_00444607()
+{
+}
+
+// STUB: ISLAND2 0x0044472d
+void FUN_0044472d()
+{
+}
+
+// STUB: ISLAND2 0x00444756
+void FUN_00444756()
+{
+}
+
+// STUB: ISLAND2 0x00444c21
+void FUN_00444c21()
+{
+}
+
+// STUB: ISLAND2 0x00444e42
+void FUN_00444e42()
+{
+}
+
+// STUB: ISLAND2 0x00444e62
+void FUN_00444e62()
+{
+}
+
+// STUB: ISLAND2 0x00445034
+void FUN_00445034()
+{
+}
