@@ -112,7 +112,7 @@ void FUN_0042e7e0(int a)
 	int i;
 
 	g_unk0x008a0850 = 1.0f;
-	while (1) {
+	for (;;) {
 		if (morph->unk0x1708 == 2)
 			break;
 		FUN_00430fd0(morph);
@@ -220,12 +220,12 @@ int FUN_0042eb90(struct sUnk00401b8e* a, int b, char c)
 		for (i = 0; i < NUM_MORPHS; i++) {
 			if (!g_unk0x05ca798c[i].unk0x1710) {
 				memset(&g_unk0x05ca798c[i], 0, sizeof(struct sUnk0042eb90));
-				g_unk0x05ca798c[i].unk0x1711 = c;
-				g_unk0x05ca798c[i].unk0x170c = b;
-				g_unk0x05ca798c[i].unk0x1700 = NOT_SET;
-				g_unk0x05ca798c[i].unk0x1704 = a;
 				g_unk0x05ca798c[i].unk0x1710 = 1;
+				g_unk0x05ca798c[i].unk0x170c = b;
+				g_unk0x05ca798c[i].unk0x1704 = a;
+				g_unk0x05ca798c[i].unk0x1711 = c;
 				g_unk0x05ca7988++;
+				g_unk0x05ca798c[i].unk0x1700 = NOT_SET;
 				return i;
 			}
 		}

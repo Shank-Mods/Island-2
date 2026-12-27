@@ -20,6 +20,10 @@ struct sUnk004d10d4 {
 	struct Matrix4 unk0x1c;
 };
 
+// What FUN_004d14a6 would make it from. It has no members: its size is 1 where it is cleared.
+struct sUnk004d14a6 {
+};
+
 // GLOBAL: ISLAND2 0x008ba0b8
 extern struct sUnk0041af55 g_unk0x008ba0b8;
 // GLOBAL: ISLAND2 0x008ba0d0

@@ -21,7 +21,6 @@
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\sgswim.c"
 
 struct sUnk0041af55 g_unk0x00974d38 = {FUN_00878f70, FUN_008796bf, FUN_008797b6, FUN_008796d2, FUN_0087971b, FUN_008796fd};
-// GLOBAL: ISLAND2 0x00974d50
 float g_unk0x00974d50 = 13.0f;
 // GLOBAL: ISLAND2 0x00974d54
 float g_unk0x00974d54 = 3.0f;

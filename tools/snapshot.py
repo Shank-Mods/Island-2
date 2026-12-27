@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Copy the working tree to build/snap/, link it there and compare it officially, while others go on editing.
 
+A file that does not compile, because someone is in the middle of it, is taken from the last commit instead.
+build/snap/passed exists only after a check without errors: commit only then.
+
 reccmp reads the sources, so they must be the ones that were linked.
 
 usage: snapshot.py [python]    a Python that has reccmp 0.1.7, if this one has not
 """
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -31,6 +35,18 @@ def main():
     for shared in (".tools", "original"):
         if not (SNAP / shared).exists():
             run("cmd", "/c", "mklink", "/J", str(SNAP / shared), str(s.ROOT / shared))
+    passed = SNAP / "passed"
+    passed.unlink(missing_ok=True)
+    for _ in range(3):
+        r = run(sys.executable, str(SNAP / "tools" / "match.py"), "--all", cwd=SNAP)
+        broken = re.findall(r"^COMPILE FAILED (.*)$", r.stdout, re.M)
+        for f in broken:
+            old = subprocess.run(["git", "show", "HEAD:" + f.replace("\\", "/")], cwd=s.ROOT, capture_output=True)
+            if old.returncode == 0:
+                print("does not compile, taken from the last commit:", f)
+                (SNAP / f).write_bytes(old.stdout)
+        if not broken:
+            break
     for tool, *options in (("build.py", "--partial"), ("match.py", "--all"), ("compare.py",), ("audit_source.py",)):
         python = sys.argv[1] if tool == "compare.py" and sys.argv[1:] else sys.executable
         r = run(python, str(SNAP / "tools" / tool), *options, cwd=SNAP, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
@@ -40,6 +56,8 @@ def main():
         print(f"--- {tool}", *lines, sep="\n")
         if tool == "build.py" and "linked" not in r.stdout:
             raise SystemExit(1)
+        if tool == "compare.py" and "reccmp failed" not in r.stdout + r.stderr and "written" in r.stdout:
+            passed.touch()
 
 
 if __name__ == "__main__":

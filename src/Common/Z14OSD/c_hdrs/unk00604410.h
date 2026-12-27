@@ -1,0 +1,6 @@
+#ifndef UNK00604410_Z14OSD_H
+#define UNK00604410_Z14OSD_H
+
+void FUN_00604410();
+
+#endif

@@ -47,6 +47,10 @@ struct sUnk004d4174 {
 	float unk0x24;
 };
 
+// What FUN_004d4068 would make it from. It has no members: its size is 1 where it is cleared.
+struct sUnk004d4068 {
+};
+
 // GLOBAL: ISLAND2 0x008ba2f0
 extern struct sUnk0041af55 g_unk0x008ba2f0;
 // GLOBAL: ISLAND2 0x008ba308

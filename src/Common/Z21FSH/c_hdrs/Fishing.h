@@ -61,6 +61,9 @@ struct sUnk0080e98aB {
 	struct sUnk00401b8e* unk0x00;
 };
 
+// GLOBAL: ISLAND2 0x00949c80
+extern float g_unk0x00949c80;
+// Where the splash is drawn.
 // GLOBAL: ISLAND2 0x00949c88
 extern struct Matrix4 g_unk0x00949c88;
 // GLOBAL: ISLAND2 0x00949cc8

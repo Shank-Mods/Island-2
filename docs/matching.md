@@ -69,6 +69,15 @@ do not do this. What was tested cannot be seen, so mark it `// Unproven:`. Seen 
 - A block in braces between `x = expr;` and the next use of x gives `fstp`/`fld` instead of `fst`: a macro with braces.
 - `if (x++ < n)` and `x++; if (x < n)` differ. Returning a float through a local variable leaves `fst [ebp-n]`.
 - Only jump targets differ: a statement is on the wrong side of a closing brace.
+- `x == -1.0e38f` is an integer `cmp mem, 0xfe967699`. `fidiv [address]` that shows a tiny float is a global `int`; a literal gives `fdiv`.
+- `x / ((float) (a + b))` gives `fild` and `fdivp`; without the outer parentheses `fidiv`.
+- `fadd st(0), st(0)` is `x * 2.0f`; `x + x` on a global is `fld` and `fadd [mem]`. `2.0f * d` loads the constant first, so the order of factors shows.
+- In `member * global` the global is loaded first, unless the member has parentheses.
+- A constant that is one bit off can be a folded expression: `3.76f - 4.0f` is not `-0.24f`. A constant read from `.data` is a variable, not a literal.
+- `switch (f())` uses only the compiler's temporary; `x = f(); switch (x)` has a second slot. A `?:` inside a `?:` has two temporaries; one shared slot is an
+  if/else chain.
+- A global array with an entry that is not constant is filled at start by two functions of the compiler: `_$E<3n+2>`, 17 bytes, calls `_$E<3n+1>`, which
+  assigns every entry from the first such one. Annotate them `// SYNTHETIC: ISLAND2 0x...` and `// $E2`. The numbers count per file.
 
 ## Behaviours of actors
 

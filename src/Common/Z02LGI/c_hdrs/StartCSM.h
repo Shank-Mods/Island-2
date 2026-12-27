@@ -35,8 +35,7 @@ struct sUnk004b882c {
 	int unk0x1c;
 	int unk0x20;
 	short unk0x24;
-	unsigned char unk0x26;
-	char unk0x27;
+	short unk0x26;
 	short unk0x28;
 	unsigned char unk0x2a;
 	char unk0x2b;

@@ -10,7 +10,8 @@ struct sUnk0042eb90;
 
 #define NUM_ACTIONS 2048
 
-// Something that a brick does. unk0x00 says which of the structures at 0x18 it uses.
+// Something that a brick does. unk0x00 says which of the structures at 0x18 it uses: their names are
+// unk and that number.
 struct sUnk0042f970 {
 	int unk0x00;
 	int unk0x04; // 0 before it begins, 1 while it runs, 2 when it is finished
@@ -22,28 +23,26 @@ struct sUnk0042f970 {
 		struct {
 			char unk0x18;
 			char unk0x19;
-		} kind1;
+		} unk1;
 		struct {
-			struct Vector3 unk0x18;
-			struct Vector3 unk0x24;
-			struct Vector3 unk0x30;
+			struct sUnk0042ffa0 unk0x18;
 			char unk0x3c;
-		} kind3; // also 4, 7 and 8
+		} unk3; // also 4, 7 and 8
 		struct {
 			char unk0x18;
 			float unk0x1c;
 			float unk0x20;
 			struct Vector3 unk0x24;
-		} kind5; // also 6
+		} unk5; // also 6
 		struct {
 			struct sUnk00431e40* unk0x18;
-		} kind9;
+		} unk9;
 		struct {
 			char unk0x18[12];
 			float unk0x24;
 			struct Vector3 unk0x28;
 			struct Vector3 unk0x34;
-		} kind12;
+		} unk12;
 	};
 };
 
@@ -68,11 +67,11 @@ void FUN_0042f9b0(struct sUnk0042f970* a);
 void FUN_0042f9d0(struct sUnk0042f970** a);
 void FUN_0042fa00(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, char d, char e);
 int FUN_0042fa50(struct sUnk0042f970* a);
-void FUN_0042fae0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, struct sUnk00431e40* d, struct sUnk0042ca50* e);
+void FUN_0042fae0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, struct sUnk00431e40* d, struct sUnk0042fae0* e);
 int FUN_0042fbb0(struct sUnk0042f970* a);
-void FUN_0042fcc0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, struct sUnk0042ca50* d);
+void FUN_0042fcc0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, struct sUnk0042fae0* d);
 int FUN_0042fd10(struct sUnk0042f970* a);
-void FUN_0042ffa0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, struct Vector3* d);
+void FUN_0042ffa0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, struct sUnk0042ffa0* d);
 int FUN_00430090(struct sUnk0042f970* a);
 void FUN_00430280(struct sUnk0042f970** a, float b, struct sUnk00431e40* c);
 int FUN_004302d0(struct sUnk0042f970* a);
@@ -82,7 +81,7 @@ void FUN_00430790(struct sUnk0042f970** a, float b, struct sUnk00431e40* c);
 int FUN_004307d0(struct sUnk0042f970* a);
 void FUN_00430840(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, struct Vector3* d, float e);
 int FUN_004308b0(struct sUnk0042f970* a);
-void FUN_004309d0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, struct Vector3* d);
+void FUN_004309d0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, struct sUnk0042ffa0* d);
 int FUN_00430ac0(struct sUnk0042f970* a);
 void FUN_00430cb0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c);
 int FUN_00430d00(struct sUnk0042f970* a);

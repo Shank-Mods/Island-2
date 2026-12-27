@@ -26,9 +26,13 @@ struct sUnk00431e40 {
 	unsigned short unk0xf0; // its layer
 	unsigned char unk0xf2; // its level of detail
 	unsigned char unk0xf3;
-	struct Vector3 unk0xf4[2]; // the rotation and what is added to it
-	struct Vector3 unk0x10c[2]; // the same
-	struct Vector3 unk0x124[2]; // the same
+	// Three rotations. FUN_00431ea0 adds the second vector to the first one before each use.
+	struct Vector3 unk0xf4;
+	struct Vector3 unk0x100;
+	struct Vector3 unk0x10c;
+	struct Vector3 unk0x118;
+	struct Vector3 unk0x124;
+	struct Vector3 unk0x130;
 	struct Vector3 unk0x13c;
 	struct Vector3 unk0x148;
 	struct Vector3 unk0x154;

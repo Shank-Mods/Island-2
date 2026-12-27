@@ -190,6 +190,8 @@ class Symbols:
 
     def lookup(self, s, local):
         """Candidate addresses."""
+        if s in local:
+            return {local[s]}
         if s in self.exact:
             return {self.exact[s]}
         m = re.match(r"\?\?_7(\w+@@6B\w+@)@@$", s)
@@ -506,7 +508,9 @@ def pair_up(obj, path):
                 chosen["synthetic " + a] = (f, "FUNCTION", int(a, 16))
     # The same with the mangled name: "// SYNTHETIC: ISLAND2 0x... SYMBOL", then "// ?Name@Class@@..."
     names = {f[0]: f for f in obj.functions}
-    for a, n in re.findall(r"// SYNTHETIC: ISLAND2 0x(\w+) SYMBOL\n// (\?\S+)", path.read_text(encoding="latin1")):
+    # and the start-up functions of global objects: "// SYNTHETIC: ISLAND2 0x...", then "// $E1"
+    for a, n in re.findall(r"// SYNTHETIC: ISLAND2 0x(\w+)(?: SYMBOL)?\n// (\?\S+|\$E\d+)", path.read_text(encoding="latin1")):
+        n = n.replace("$E", "_$E") if n[0] == "$" else n
         if n in names:
             chosen["synthetic " + a] = (names[n], "FUNCTION", int(a, 16))
     return list(chosen.values())
@@ -516,7 +520,7 @@ def record(path, pairs):
     p = symbol_file(path)
     p.parent.mkdir(parents=True, exist_ok=True)
     tmp = p.with_suffix(f".{os.getpid()}.tmp")
-    tmp.write_text(json.dumps({f[0]: a for f, _, a in pairs}))
+    tmp.write_text(json.dumps({f[0]: a for f, _, a in pairs if not f[0].startswith("_$E")}))  # those names repeat in every file
     for attempt in range(20):
         try:
             os.replace(tmp, p)

@@ -6,6 +6,9 @@
 
 struct Matrix4;
 
+// The value is loaded before the 1 in both places, which shows its parentheses (docs/matching.md).
+#define INVERSE(value) (1.0f / (value))
+
 // The way of a fish, or of the middle of a shoal, from point to point.
 struct sUnk0080b680 {
 	int unk0x00;			 // the point it comes from

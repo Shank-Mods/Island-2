@@ -21,6 +21,10 @@ struct sUnk0044f09d {
 	int unk0x4c[16];
 };
 
+// What FUN_00450098 would make it from. It has no members: its size is 1 where it is cleared.
+struct sUnk00450098 {
+};
+
 // A variable, a sound of g_unk0x05d49ee0 and the actor it comes from.
 struct sUnk008a8460 {
 	int unk0x00;

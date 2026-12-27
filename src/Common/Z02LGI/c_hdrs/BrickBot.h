@@ -44,8 +44,7 @@ struct sUnk004cc527 {
 };
 
 struct sUnk004cce41 {
-	short unk0x00;
-	short unk0x02;
+	int unk0x00;
 };
 
 struct sUnk004ccfc9 {

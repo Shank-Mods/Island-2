@@ -43,8 +43,8 @@ struct sUnk004cf428 {
 	float unk0x24;
 };
 
+// Without members: its size is 1 where it is cleared.
 struct sUnk004cf911 {
-	int unk0x00;
 };
 
 struct sUnk004cfb15 {
@@ -56,8 +56,8 @@ struct sUnk004cfb15 {
 	float unk0x60;
 };
 
+// Without members too.
 struct sUnk004cfe5b {
-	int unk0x00;
 };
 
 struct sUnk004cffde {

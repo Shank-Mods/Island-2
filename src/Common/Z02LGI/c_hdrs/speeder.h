@@ -19,6 +19,9 @@ struct sUnk004d1d19 {
 
 struct sUnk004d27b6 {
 	int unk0x00;
+	int unk0x04;
+	float unk0x08;
+	float unk0x0c;
 };
 
 struct sUnk004d29d6 {

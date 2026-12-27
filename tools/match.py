@@ -45,7 +45,7 @@ def main():
     c = m.Comparer()
     total = matched = size = 0
     for path, (o, ps) in pairs.items():
-        local = m.global_names(path)
+        local = m.global_names(path) | {f[0]: a for f, _, a in ps if f[0].startswith("_$E")}
         lines, stubs = [], 0
         for f, kind, a in ps:
             if kind == "STUB":
