@@ -20,7 +20,7 @@ extern struct sUnk004392c0 g_unk0x008a7038[12];
 
 void FUN_004391a0(struct Vector3* a);
 void FUN_00439230();
-struct Matrix4* FUN_00439240(struct Matrix4* a, int b);
+struct Matrix4 FUN_00439240(int a);
 void FUN_00439280(struct Matrix4* a, int b);
 int FUN_004392c0(struct sUnk004392c0* a, char* name);
 struct sUnk004392c0* FUN_00439320(struct sUnk004392c0* a, int b);

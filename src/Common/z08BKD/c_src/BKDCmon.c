@@ -62,21 +62,21 @@ void FUN_005205a7()
 	struct Vector3 here;
 	int loop;
 	struct Vector3* pPosition;
-	struct Vector3 to;
+	struct Vector3 centre;
 
 	for (i = 0; i < g_unk0x05d4c658; i++) {
 		pSet = &g_unk0x05d4a7d0[i];
 		pPosition = (struct Vector3*) &pSet->unk0x00->unk0x0c.x;
-		to = pSet->unk0x04.unk0x00.unk0x00;
-		FUN_004227e6(&here, &pSet->unk0x00->unk0x0c, &to);
+		centre = pSet->unk0x04.unk0x00.unk0x00;
+		FUN_004227e6(&here, &pSet->unk0x00->unk0x0c, &centre);
 		here.x += pPosition->x;
 		here.y += pPosition->y;
 		here.z += pPosition->z;
 		pSet->unk0x04.unk0x00.unk0x0c = here;
 		for (loop = 0; loop < pSet->unk0x04.unk0xa8; loop++) {
 			pSphere = &pSet->unk0x04.unk0x1c[loop];
-			to = pSphere->unk0x00;
-			FUN_004227e6(&here, &pSet->unk0x00->unk0x0c, &to);
+			centre = pSphere->unk0x00;
+			FUN_004227e6(&here, &pSet->unk0x00->unk0x0c, &centre);
 			here.x += pPosition->x;
 			here.y += pPosition->y;
 			here.z += pPosition->z;
@@ -91,23 +91,23 @@ int FUN_00520715(struct Vector3* a, int b, struct sUnk00401b8e** c)
 	struct sUnk005205a7* pSphere;
 	struct Vector3 here;
 	struct sUnk05d4a7d0* pEntry;
-	int state;
-	int to;
 	int loop;
-	int count;
+	int to;
+	int edge;
+	int sphere;
 	float t;
 	int first;
 
-	for (state = 0; state < g_unk0x05d4c658; state++) {
-		pEntry = &g_unk0x05d4a7d0[state];
+	for (loop = 0; loop < g_unk0x05d4c658; loop++) {
+		pEntry = &g_unk0x05d4a7d0[loop];
 		here.x = pEntry->unk0x00->unk0x0c.x;
 		here.y = pEntry->unk0x00->unk0x0c.y;
 		here.z = pEntry->unk0x00->unk0x0c.z;
-		for (count = 0; count < pEntry->unk0x04.unk0xa8; count++) {
-			pSphere = &pEntry->unk0x04.unk0x1c[count];
-			for (loop = 0; loop < b; loop++) {
-				first = loop;
-				to = (loop == b - 1 ? 0 : loop + 1);
+		for (sphere = 0; sphere < pEntry->unk0x04.unk0xa8; sphere++) {
+			pSphere = &pEntry->unk0x04.unk0x1c[sphere];
+			for (edge = 0; edge < b; edge++) {
+				first = edge;
+				to = (edge == b - 1 ? 0 : edge + 1);
 				t = FUN_00880b89(&a[first], &a[to], &pSphere->unk0x0c, pSphere->unk0x18);
 				if (t > 0.0f && t <= 1.0f) {
 					*c = pEntry->unk0x00;
@@ -120,7 +120,7 @@ int FUN_00520715(struct Vector3* a, int b, struct sUnk00401b8e** c)
 }
 
 // FUNCTION: ISLAND2 0x00520880
-struct Vector3* FUN_00520880(struct Vector3* a, struct Vector3* b, int c, float d)
+void FUN_00520880(struct Vector3* a, struct Vector3* b, int c, float d)
 {
 	int i;
 	float cosA;
@@ -133,7 +133,6 @@ struct Vector3* FUN_00520880(struct Vector3* a, struct Vector3* b, int c, float 
 		a[i].y = -((cosA * b[i].x - s * b[i].y) * 1.0f);
 		a[i].z = b[i].z;
 	}
-	return a;
 }
 
 // FUNCTION: ISLAND2 0x00520977
@@ -159,18 +158,20 @@ int FUN_00520977(struct Vector3* a, int b, struct sUnk00401b8e* c, struct Vector
 		g_unk0x008c5ba8.unk0x08 = d;
 		g_unk0x008c5ba8.unk0x00 = &a[current];
 		g_unk0x008c5ba8.unk0x04 = &edge;
-		while (ppActor && *ppActor) {
-			if (c != *ppActor && FUN_00428ab0(*ppActor, &g_unk0x008c5ba8, 0)) {
-				for (i = 0; i < n; i++) {
-					if (f[i] == *ppActor)
-						break;
+		if (ppActor) {
+			while (*ppActor) {
+				if (c != *ppActor && FUN_00428ab0(*ppActor, &g_unk0x008c5ba8, 0)) {
+					for (i = 0; i < n; i++) {
+						if (f[i] == *ppActor)
+							break;
+					}
+					if (i == n) {
+						f[n] = *ppActor;
+						n++;
+					}
 				}
-				if (i == n) {
-					f[n] = *ppActor;
-					n++;
-				}
+				ppActor++;
 			}
-			ppActor++;
 		}
 	}
 	return n;
@@ -338,7 +339,7 @@ void FUN_00521178(char* a, ...)
 }
 
 // FUNCTION: ISLAND2 0x005211eb
-int FUN_005211eb(int a, struct Vector3* b, int c, int* d)
+void FUN_005211eb(int a, struct Vector3* b, int c, int* d)
 {
 	int i;
 
@@ -349,7 +350,6 @@ int FUN_005211eb(int a, struct Vector3* b, int c, int* d)
 	for (i = 0; i < c; i++)
 		g_unk0x05d4a7bc[g_unk0x05d4a7b8].unk0x10[i] = d[i];
 	g_unk0x05d4a7b8++;
-	return g_unk0x05d4a7b8 + 1;
 }
 
 // FUNCTION: ISLAND2 0x005212aa
@@ -392,7 +392,7 @@ int FUN_00521380(struct sUnk05d4a7bc* a, float b)
 		return 0;
 	a->unk0x4c = 1;
 	g_unk0x05d4c654 += b;
-	g_unk0x05d4c3fc[g_unk0x05d4c3f4] = (a - g_unk0x05d4a7c4) / 84;
+	g_unk0x05d4c3fc[g_unk0x05d4c3f4] = a - g_unk0x05d4a7c4;
 	if (g_unk0x05d4c3f4 > g_unk0x05d4c664)
 		g_unk0x05d4c664 = g_unk0x05d4c3f4;
 	g_unk0x05d4c3f4++;
@@ -439,9 +439,9 @@ int FUN_00521558(int a, int b, int c, int* d)
 // FUNCTION: ISLAND2 0x005215d0
 int FUN_005215d0(int a, int b, int c, int* d, int* e, int* f, float g)
 {
-	struct sUnk05d4a7bc* point;
-	float wanted;
-	int index;
+	float target;
+	int n;
+	struct Vector3* pNext;
 	int num;
 	struct Vector3* pStart;
 	int from;
@@ -455,31 +455,37 @@ int FUN_005215d0(int a, int b, int c, int* d, int* e, int* f, float g)
 	from = stop;
 	current = b;
 	while (current != stop) {
+		struct sUnk05d4a7bc* pNode;
+
 		d[num] = current;
 		num++;
-		point = &g_unk0x05d4a7bc[current];
-		if (point->unk0x10[0] != from) {
+		pNode = &g_unk0x05d4a7bc[current];
+		if (pNode->unk0x10[0] != from) {
 			from = current;
-			current = point->unk0x10[0];
+			current = pNode->unk0x10[0];
 		}
 		else {
 			from = current;
-			current = point->unk0x10[1];
+			current = pNode->unk0x10[1];
 		}
 	}
 	d[num] = stop;
 	num++;
 	total = 0.0f;
-	for (index = 0; index < num; index++) {
-		sums[index] = total;
-		pStart = FUN_00521a4a(d[index]);
-		total += FUN_00521ad2(pStart, (index + 1 == num ? FUN_00521a4a(*d) : FUN_00521a4a(d[index + 1])));
+	for (n = 0; n < num; n++) {
+		sums[n] = total;
+		pStart = FUN_00521a4a(d[n]);
+		if (n + 1 == num)
+			pNext = FUN_00521a4a(d[0]);
+		else
+			pNext = FUN_00521a4a(d[n + 1]);
+		total += FUN_00521ad2(pStart, pNext);
 	}
-	wanted = total * g;
-	for (index = 0; index < num; index++) {
-		if (sums[index] >= wanted) {
-			*e = index;
-			*f = d[index];
+	target = total * g;
+	for (n = 0; n < num; n++) {
+		if (sums[n] >= target) {
+			*e = n;
+			*f = d[n];
 			break;
 		}
 	}
@@ -512,7 +518,7 @@ int FUN_00521881(int a, int* b)
 int FUN_005218e9(int a, struct Vector3* b)
 {
 	float dx;
-	float y;
+	float deltaY;
 	float zDiff;
 	int loop;
 	struct sUnk05d4a7bc* pNode;
@@ -526,9 +532,9 @@ int FUN_005218e9(int a, struct Vector3* b)
 		pNode = &g_unk0x05d4a7bc[loop];
 		if (pNode->unk0x50 == a) {
 			dx = b->x - pNode->unk0x00.x;
-			y = b->y - pNode->unk0x00.y;
+			deltaY = b->y - pNode->unk0x00.y;
 			zDiff = b->z - pNode->unk0x00.z;
-			distance = dx * dx + y * y + zDiff * zDiff;
+			distance = dx * dx + deltaY * deltaY + zDiff * zDiff;
 			if (distance < dist) {
 				dist = distance;
 				best = loop;
@@ -568,14 +574,14 @@ struct Vector3* FUN_00521a4a(int a)
 int FUN_00521a5d(struct Vector3* a, struct Vector3* b, float c)
 {
 	float dx;
-	float y;
+	float deltaY;
 	float zDiff;
 	float dist;
 
 	dx = a->x - b->x;
-	y = a->y - b->y;
+	deltaY = a->y - b->y;
 	zDiff = a->z - b->z;
-	dist = dx * dx + y * y + zDiff * zDiff;
+	dist = dx * dx + deltaY * deltaY + zDiff * zDiff;
 	if (dist < c)
 		return 1;
 	return 0;
@@ -585,13 +591,13 @@ int FUN_00521a5d(struct Vector3* a, struct Vector3* b, float c)
 float FUN_00521ad2(struct Vector3* a, struct Vector3* b)
 {
 	float dx;
-	float y;
+	float deltaY;
 	float dz;
 
 	dx = a->x - b->x;
-	y = a->y - b->y;
+	deltaY = a->y - b->y;
 	dz = a->z - b->z;
-	return dx * dx + y * y + dz * dz;
+	return dx * dx + deltaY * deltaY + dz * dz;
 }
 
 // FUNCTION: ISLAND2 0x00521b32
@@ -647,12 +653,12 @@ void FUN_00521cd4(struct sUnk00521cd4* a)
 // FUNCTION: ISLAND2 0x00521d32
 void FUN_00521d32(struct sUnk00401b8e* a, struct sUnk00521cd4* b, struct Vector3* c, float d)
 {
-	struct Vector3 normal;
-	struct Vector3 vTo;
-	struct Vector3 there;
+	struct Vector3 upDir;
+	struct Vector3 moveDir;
+	struct Vector3 thrustVec;
 	float power;
 	int which;
-	float step;
+	float timeGone;
 	struct Vector3 pos;
 	float ratio;
 	struct Vector3 delta;
@@ -667,7 +673,7 @@ void FUN_00521d32(struct sUnk00401b8e* a, struct sUnk00521cd4* b, struct Vector3
 	struct Vector3 goal;
 	struct Matrix4 world;
 
-	step = FUN_00520fc2();
+	timeGone = FUN_00520fc2();
 	end = *(struct Vector3*) &a->unk0x0c.x;
 	delta.x = c->x - end.x;
 	delta.y = c->y - end.y;
@@ -680,21 +686,21 @@ void FUN_00521d32(struct sUnk00401b8e* a, struct sUnk00521cd4* b, struct Vector3
 	which = FUN_0052102d(goal.x, b->unk0x0c.x, &ratio, &angle);
 	turn = 0.0f;
 	if (which == 1)
-		turn += b->unk0x24 * ratio;
+		turn += SCALED(b->unk0x24, ratio);
 	if (which == -1)
-		turn -= b->unk0x24 * ratio;
+		turn -= SCALED(b->unk0x24, ratio);
 	which = FUN_0052102d(goal.y, b->unk0x0c.y, &ratio, &angle2);
 	pitchForce = 0.0f;
 	if (which == 1)
-		pitchForce += b->unk0x24 * ratio;
+		pitchForce += SCALED(b->unk0x24, ratio);
 	if (which == -1)
-		pitchForce -= b->unk0x24 * ratio;
+		pitchForce -= SCALED(b->unk0x24, ratio);
 	slow.x = SCALED(b->unk0x28, b->unk0x00.x);
 	slow.y = SCALED(b->unk0x00.y, b->unk0x28);
-	b->unk0x00.x = (turn + slow.x) * step;
-	b->unk0x00.y = (pitchForce + slow.y) * step;
-	turned.x = step * b->unk0x00.x + b->unk0x0c.x;
-	turned.y = b->unk0x00.y * step + b->unk0x0c.y;
+	b->unk0x00.x = (turn + slow.x) * timeGone;
+	b->unk0x00.y = (pitchForce + slow.y) * timeGone;
+	turned.x = timeGone * b->unk0x00.x + b->unk0x0c.x;
+	turned.y = SCALED(b->unk0x00.y, timeGone) + b->unk0x0c.y;
 	if (angle < DEGREES(5))
 		turned.x = goal.x;
 	if (angle2 < DEGREES(5))
@@ -702,24 +708,24 @@ void FUN_00521d32(struct sUnk00401b8e* a, struct sUnk00521cd4* b, struct Vector3
 	turned.z = 0.0f;
 	turned.x = FUN_00521134(turned.x);
 	turned.y = FUN_00521134(turned.y);
-	power = b->unk0x2c * d;
-	normal.x = 0.0f;
-	normal.y = 1.0f;
-	normal.z = 0.0f;
+	power = SCALED(b->unk0x2c, d);
+	upDir.x = 0.0f;
+	upDir.y = 1.0f;
+	upDir.z = 0.0f;
 	FUN_00421f40(&world, turned.y + PI / 2, turned.x, 0.0f);
-	FUN_004227e6(&vTo, &world, &normal);
-	there.x = vTo.x * power;
-	there.y = vTo.y * power;
-	there.z = vTo.z * power;
+	FUN_004227e6(&moveDir, &world, &upDir);
+	thrustVec.x = moveDir.x * power;
+	thrustVec.y = moveDir.y * power;
+	thrustVec.z = moveDir.z * power;
 	drag.x = SCALED(b->unk0x30, b->unk0x18.x);
 	drag.y = SCALED(b->unk0x30, b->unk0x18.y);
 	drag.z = SCALED(b->unk0x30, b->unk0x18.z);
-	b->unk0x18.x += (there.x + drag.x) * step;
-	b->unk0x18.y += (there.y + drag.y) * step;
-	b->unk0x18.z += (there.z + drag.z) * step;
-	pos.x = b->unk0x18.x * step + end.x;
-	pos.y = b->unk0x18.y * step + end.y;
-	pos.z = b->unk0x18.z * step + end.z;
+	b->unk0x18.x += (thrustVec.x + drag.x) * timeGone;
+	b->unk0x18.y += (thrustVec.y + drag.y) * timeGone;
+	b->unk0x18.z += (thrustVec.z + drag.z) * timeGone;
+	pos.x = SCALED(b->unk0x18.x, timeGone) + end.x;
+	pos.y = SCALED(b->unk0x18.y, timeGone) + end.y;
+	pos.z = SCALED(b->unk0x18.z, timeGone) + end.z;
 	FUN_004221e4(&a->unk0x0c, turned.y, turned.x, 0.0f, pos.x, pos.y, pos.z);
 	b->unk0x0c.x = turned.x;
 	b->unk0x0c.y = turned.y;

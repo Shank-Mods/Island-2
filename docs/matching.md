@@ -91,6 +91,9 @@ do not do this. What was tested cannot be seen, so mark it `// Unproven:`. Seen 
 - `x = y - (p->m += z)` loads the member first and gives `fsubr`; two statements give `fld y` and `fsub`.
 - `p->m *= 1.0f - z` loads the member last (`fmul [mem]`); a macro with the member in parentheses gives `fld` first and `fmulp`.
 - `FABS(x) <= n` with a global `int` gives `fst temp; fild; fcompp`; `n >= FABS(x)` stores the `int` in a temporary first.
+- A loop that jumps back behind the test for null is `if (p) { while (*p) ... }`, not `while (p && *p)`.
+- `a = b += c` copies a float with `mov`, `a = (b += c)` with `fld` and `fstp`. A float member passed with `fld`, `push ecx`, `fstp [esp]` had parentheses.
+- `!x & 1` with `and eax, 0xff` in between has a cast to `unsigned char`.
 
 ## Behaviours of actors
 

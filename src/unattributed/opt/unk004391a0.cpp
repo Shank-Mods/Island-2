@@ -89,11 +89,10 @@ void FUN_00439230()
 
 // Gets one of the random rotations.
 // FUNCTION: ISLAND2 0x00439240
-struct Matrix4* FUN_00439240(struct Matrix4* a, int b)
+struct Matrix4 FUN_00439240(int a)
 {
 	g_unk0x05d399b4 = (g_unk0x05d399b4 + 1) & 0xff;
-	*a = g_unk0x05d319b0[b][g_unk0x05d399b4];
-	return a;
+	return g_unk0x05d319b0[a][g_unk0x05d399b4];
 }
 
 // FUNCTION: ISLAND2 0x00439280

@@ -1,12 +1,17 @@
 #ifndef GAMELOOP_Z08BKD_H
 #define GAMELOOP_Z08BKD_H
 
-struct sUnk00421226;
-struct Matrix4;
+#include "unk00401a20.h"
 
+struct sUnk00421226;
+
+// GLOBAL: ISLAND2 0x05d4a4c4
 extern struct sUnk00421226* g_unk0x05d4a4c4;
+// GLOBAL: ISLAND2 0x05d4a4c8
 extern int g_unk0x05d4a4c8;
+// GLOBAL: ISLAND2 0x05d4a4cc
 extern int g_unk0x05d4a4cc;
+// GLOBAL: ISLAND2 0x05d4a4f0
 extern int g_unk0x05d4a4f0;
 
 void FUN_0051dda0();

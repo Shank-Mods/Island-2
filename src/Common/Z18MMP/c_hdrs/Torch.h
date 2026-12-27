@@ -5,7 +5,8 @@
 
 struct sUnk00658c90 {
 	struct sUnk0041abfe unk0x00;
-	int unk0x14;
+	struct {
+	} unk0x14;
 	int unk0x18;
 };
 

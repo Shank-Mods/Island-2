@@ -77,7 +77,7 @@ void FUN_00525c8c(struct sUnk00401b8e* a)
 int FUN_00525c91(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
 	struct sUnk00525c91* pThis = (struct sUnk00525c91*) b;
-	int found;
+	int blocked;
 	float dt;
 	int i;
 	int count;
@@ -97,11 +97,11 @@ int FUN_00525c91(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x4c[i].y += pPos->y;
 		}
 		count = FUN_00520977(pThis->unk0x4c, 4, a, &hitNormal, &contact, hits, g_unk0x05d4c6ec);
-		found = 0;
+		blocked = 0;
 		anchor = 0;
 		for (i = 0; i < count; i++) {
 			if (hits[i] == &g_unk0x00975e44[1] || hits[i] == &g_unk0x00975e44[51] || hits[i] == &g_unk0x00975e44[89] || hits[i] == &g_unk0x00975e44[90] || hits[i] == &g_unk0x00975e44[91] || hits[i] == &g_unk0x00975e44[92] || hits[i] == &g_unk0x00975e44[69] || hits[i] == &g_unk0x00975e44[72])
-				found = 1;
+				blocked = 1;
 			if (hits[i] == &g_unk0x00975e44[54])
 				anchor = 1;
 		}
@@ -112,7 +112,7 @@ int FUN_00525c91(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			FUN_00524630(&g_unk0x00975e44[54], pPos, &newVel);
 			pThis->unk0x88 = newVel;
 		}
-		if (found) {
+		if (blocked) {
 			*pPos = pThis->unk0x7c;
 			if (FUN_00522164(&pThis->unk0x88, &pThis->unk0x94.z, pPos, hitNormal, &contact))
 				pThis->unk0xa0 = 0;

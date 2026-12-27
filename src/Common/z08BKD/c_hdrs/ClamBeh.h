@@ -15,7 +15,7 @@ struct sUnk00523b9a {
 extern struct sUnk0041af55 g_unk0x008c5d50;
 
 int FUN_00523920(struct sUnk00401b8e* a);
-struct sUnk00523b9a* FUN_00523940(struct sUnk00401b8e* a);
+float FUN_00523940(struct sUnk00401b8e* a);
 void FUN_00523960(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, float d, float* e);
 int FUN_00523b9a(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d);
 int FUN_00523e46(struct Vector3* a, struct Vector3* b, float c);

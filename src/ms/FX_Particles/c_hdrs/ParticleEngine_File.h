@@ -13,6 +13,7 @@ public:
 	void FUN_00436970();
 	void FUN_00437ef0(float a);
 	void FUN_00438030(float a);
+	void UnkInline0x90(float a);	// the original has no copy of its own of this one, so also no address to name it by
 
 	char unk0x00[80];	// name of the file
 	int unk0x50;
@@ -52,7 +53,7 @@ public:
 	float unk0x60;		// fDGround
 	float unk0x64;		// fAir
 	float unk0x68;		// fDAir
-	int unk0x6c[16];
+	struct Matrix4 unk0x6c;
 	struct Matrix4 unk0xac;
 	int unk0xec[3];
 	struct Vector3 unk0xf8;	// speed
@@ -62,9 +63,9 @@ public:
 	struct Vector3 unk0x128;	// vDGravity
 	char unk0x134;
 	char unk0x135;
-	char unk0x136;		// bRandInitRot
+	char unk0x136;		// bRandBounceRot
 	char unk0x137;
-	char unk0x138;		// bRandBounceRot
+	char unk0x138;		// bRandInitRot
 	char unk0x139;		// bRandBounceAngle
 	int unk0x13c;
 	int unk0x140;
@@ -119,17 +120,34 @@ public:
 struct sUnk0043bab0 {
 	char unk0x00[80];	// name of the file
 	int unk0x50;		// iMaxParticles
-	char unk0x54;		// whether they live for a limited time
+	char unk0x54;		// whether they live for ever: fLifespan is negative
 	float unk0x58;		// fLifespan
 	float unk0x5c;		// fDLifespan
 	float unk0x60;		// fDensity
 	float unk0x64;		// fDDensity
 	float unk0x68;		// fForce
 	float unk0x6c;		// fDForce
-	float unk0x70;		// fExcAngle
-	float unk0x74;		// fIncAngle
+	float unk0x70;		// fIncAngle
+	float unk0x74;		// fExcAngle
 	class cUnk43ba20 unk0x78;
 };
+
+// What the files in the folder of the particles hold.
+struct sUnk05d2d168 {
+	int unk0x00;				// how many .app files there are
+	int unk0x04;				// .emi
+	int unk0x08;				// .mov
+	int unk0x0c;				// .par
+	int unk0x10;				// .swl
+	class cUnk436970* unk0x14;
+	struct sUnk0043bab0* unk0x18;
+	class cUnk43b800* unk0x1c;
+	class cUnk43b4e0* unk0x20;
+	class cUnk436260* unk0x24;
+};
+
+// GLOBAL: ISLAND2 0x05d2d168
+extern struct sUnk05d2d168 g_unk0x05d2d168;
 
 class cUnk436970* FUN_004347d0(char* name);
 int FUN_00434860();

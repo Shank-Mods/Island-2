@@ -29,13 +29,7 @@ extern int g_unk0x05d4dbc8;
 // GLOBAL: ISLAND2 0x05d4dbcc
 extern int g_unk0x05d4dbcc;
 // GLOBAL: ISLAND2 0x05d4dbd0
-extern int g_unk0x05d4dbd0;
-// GLOBAL: ISLAND2 0x05d4dbd4
-extern int g_unk0x05d4dbd4;
-// GLOBAL: ISLAND2 0x05d4dbd8
-extern int g_unk0x05d4dbd8;
-// GLOBAL: ISLAND2 0x05d4dbdc
-extern int g_unk0x05d4dbdc;
+extern int g_unk0x05d4dbd0[4];
 // GLOBAL: ISLAND2 0x05d4dbe0
 extern int g_unk0x05d4dbe0;
 // GLOBAL: ISLAND2 0x05d4dbe4
@@ -83,13 +77,7 @@ extern int g_unk0x05d4dc34;
 // GLOBAL: ISLAND2 0x05d4dc38
 extern int g_unk0x05d4dc38;
 // GLOBAL: ISLAND2 0x05d4dc3c
-extern int g_unk0x05d4dc3c;
-// GLOBAL: ISLAND2 0x05d4dc40
-extern int g_unk0x05d4dc40;
-// GLOBAL: ISLAND2 0x05d4dc44
-extern int g_unk0x05d4dc44;
-// GLOBAL: ISLAND2 0x05d4dc48
-extern int g_unk0x05d4dc48;
+extern int g_unk0x05d4dc3c[4];
 // GLOBAL: ISLAND2 0x05d4dc4c
 extern int g_unk0x05d4dc4c;
 // GLOBAL: ISLAND2 0x05d4dc50

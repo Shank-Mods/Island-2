@@ -11,6 +11,9 @@
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z08BKD\\c_src\\CBallBeh.c"
 
+// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
+#define SCALED(value, factor) ((value) * (factor))
+
 struct sUnk00401b8e* g_unk0x05d4c668[30];
 int g_unk0x05d4c6e0;
 struct sUnk0041af55 g_unk0x008c5c50 = {FUN_00522870, FUN_00522c52, 0, 0, FUN_00522cab, FUN_00522c86};
@@ -79,10 +82,10 @@ void FUN_0052280d(struct sUnk00401b8e* a)
 int FUN_00522870(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
 	struct Vector3 impulse;
-	struct sUnk00522870* this_;
-	int ground;
-	float frame;
-	int loop;
+	struct sUnk00522870* pThis;
+	int blocked;
+	float dt;
+	int i;
 	int count;
 	struct Vector3 hitNormal;
 	int anchor;
@@ -90,43 +93,43 @@ int FUN_00522870(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3* pPos;
 	struct sUnk00401b8e* hits[32];
 
-	this_ = (struct sUnk00522870*) a->unk0x5c->unk0x00;
-	frame = FUN_00520fc2();
-	if (this_->unk0xa0) {
-		this_->unk0xa4 += frame;
-		if (this_->unk0xa4 > 20.0f) {
+	pThis = (struct sUnk00522870*) a->unk0x5c->unk0x00;
+	dt = FUN_00520fc2();
+	if (pThis->unk0xa0) {
+		pThis->unk0xa4 += dt;
+		if (pThis->unk0xa4 > 20.0f) {
 			FUN_0052280d(a);
 			FUN_00522e40(&g_unk0x00975e44[57], a);
 			return 1;
 		}
 		pPos = (struct Vector3*) &a->unk0x0c.x;
-		FUN_00520880(this_->unk0x4c, this_->unk0x1c, this_->unk0x18, a->unk0x54 + PI / 2);
-		for (loop = 0; loop < this_->unk0x18; loop++) {
-			this_->unk0x4c[loop].x += pPos->x;
-			this_->unk0x4c[loop].y += pPos->y;
+		FUN_00520880(pThis->unk0x4c, pThis->unk0x1c, pThis->unk0x18, a->unk0x54 + PI / 2);
+		for (i = 0; i < pThis->unk0x18; i++) {
+			pThis->unk0x4c[i].x += pPos->x;
+			pThis->unk0x4c[i].y += pPos->y;
 		}
-		count = FUN_00520977(this_->unk0x4c, 4, a, &hitNormal, &contact, hits, g_unk0x05d4c668);
-		ground = 0;
+		count = FUN_00520977(pThis->unk0x4c, 4, a, &hitNormal, &contact, hits, g_unk0x05d4c668);
+		blocked = 0;
 		anchor = 0;
-		for (loop = 0; loop < count; loop++) {
-			if (hits[loop] == &g_unk0x00975e44[1])
-				ground = 1;
-			if (hits[loop] == &g_unk0x00975e44[54])
+		for (i = 0; i < count; i++) {
+			if (hits[i] == &g_unk0x00975e44[1])
+				blocked = 1;
+			if (hits[i] == &g_unk0x00975e44[54])
 				anchor = 1;
 		}
-		this_->unk0x88.y -= 4.0f * frame;
+		pThis->unk0x88.y -= 4.0f * dt;
 		if (anchor) {
 			FUN_00524630(&g_unk0x00975e44[54], pPos, &impulse);
-			this_->unk0x88 = impulse;
+			pThis->unk0x88 = impulse;
 		}
-		if (ground) {
-			*pPos = this_->unk0x7c;
-			FUN_00522164(&this_->unk0x88, &this_->unk0x94.z, pPos, hitNormal, &contact);
+		if (blocked) {
+			*pPos = pThis->unk0x7c;
+			FUN_00522164(&pThis->unk0x88, &pThis->unk0x94.z, pPos, hitNormal, &contact);
 		}
-		this_->unk0x7c = *pPos;
-		a->unk0x0c.x += this_->unk0x88.x * frame;
-		a->unk0x0c.y += this_->unk0x88.y * frame;
-		a->unk0x54 += this_->unk0x94.z * frame;
+		pThis->unk0x7c = *pPos;
+		a->unk0x0c.x += SCALED(pThis->unk0x88.x, dt);
+		a->unk0x0c.y += SCALED(pThis->unk0x88.y, dt);
+		a->unk0x54 += SCALED(pThis->unk0x94.z, dt);
 		FUN_004221e4(&a->unk0x0c, a->unk0x4c, a->unk0x50, a->unk0x54, a->unk0x0c.x, a->unk0x0c.y, a->unk0x0c.z);
 	}
 	return 1;

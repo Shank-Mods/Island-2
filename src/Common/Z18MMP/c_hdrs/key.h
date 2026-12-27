@@ -5,12 +5,11 @@
 
 struct sUnk0065a010 {
 	struct sUnk0041abfe unk0x00;
-	int unk0x14;
+	struct {
+	} unk0x14;
 	struct Vector3 unk0x18;
 	int unk0x24;
 	unsigned char unk0x28;
-	char unk0x29;
-	short unk0x2a;
 };
 
 // GLOBAL: ISLAND2 0x008f6540

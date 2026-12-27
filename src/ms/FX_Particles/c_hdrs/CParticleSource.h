@@ -14,7 +14,9 @@ struct sUnk00436df0 {
 	~sUnk00436df0();
 
 	char unk0x00;
-	int unk0x04[4];
+	int unk0x04;
+	float unk0x08;
+	int unk0x0c[2];
 };
 
 // A place where particles come out.
@@ -26,7 +28,7 @@ public:
 	void FUN_00436f60(struct sUnk00401b8e* a);
 	void FUN_00436f80();
 	void FUN_00436fd0();
-	void FUN_004380e0(struct sUnk00436bc0* a);
+	void FUN_004380e0(struct sUnk00436bc0* a, class cUnk43b750* b);
 	int FUN_00438cd0();
 	void FUN_00438ce0(int a);
 	bool FUN_00438cf0(class cUnk43b4e0* a, struct Matrix4* b, struct Vector3* c, struct Vector3* d);
@@ -53,7 +55,7 @@ public:
 	struct Matrix4 unk0x57c;
 	struct Matrix4 unk0x5bc;
 	struct Vector3 unk0x5fc;
-	int unk0x608;
+	float unk0x608;
 	class cUnk43b750 unk0x60c;
 	int unk0x610;
 	char unk0x614;
@@ -79,12 +81,82 @@ extern int g_unk0x05d399b0;
 // GLOBAL: ISLAND2 0x05d399b4
 extern int g_unk0x05d399b4;
 
+// The place and the angles that a source gets.
+// GLOBAL: ISLAND2 0x05d2d194
+extern int g_unk0x05d2d194;
+// GLOBAL: ISLAND2 0x05d2d198
+extern struct Vector3 g_unk0x05d2d198;
+// GLOBAL: ISLAND2 0x05d2d1a4
+extern struct Vector3 g_unk0x05d2d1a4;
+
 // The next random number between 0 and 1.
 #define NEXT_RANDOM() (g_unk0x05d2d9b0[g_unk0x05d399b0 = (g_unk0x05d399b0 + 1) & 0xfff])
 
 // A random part of something, and a random number between two others.
 #define RANDOM_OF(range) ((range) * (NEXT_RANDOM()))
 #define RANDOM_BETWEEN(first, last) (((last) - (first)) * NEXT_RANDOM() + (first))
+
+// Texture coordinates of eight sprites next to each other, and of eight below each other.
+// GLOBAL: ISLAND2 0x008a7528
+extern float g_unk0x008a7528[9];
+// GLOBAL: ISLAND2 0x008a754c
+extern float g_unk0x008a754c[9];
+// GLOBAL: ISLAND2 0x05d399b8
+extern int g_unk0x05d399b8;
+
+// Changes the colours by a random part, and spreads the change over the life of the particle: a is 1 divided by its frames.
+inline void cUnk436970::FUN_00437ef0(float a)
+{
+	float part;
+
+	if (!(unk0x94 < 0.0f)) {
+		part = RANDOM_OF(unk0x94) + (1.0f - unk0x94);
+		unk0x64[0] = (int) (unk0x64[0] * part);
+		unk0x64[1] = (int) (unk0x64[1] * part);
+		unk0x64[2] = (int) (unk0x64[2] * part);
+	}
+	if (!(unk0x98 < 0.0f)) {
+		part = RANDOM_OF(unk0x98) + (1.0f - unk0x98);
+		unk0x74[0] = (int) (unk0x74[0] * part);
+		unk0x74[1] = (int) (unk0x74[1] * part);
+		unk0x74[2] = (int) (unk0x74[2] * part);
+	}
+	unk0x84[0] = (int) ((unk0x74[0] - unk0x64[0]) * a);
+	unk0x84[1] = (int) ((unk0x74[1] - unk0x64[1]) * a);
+	unk0x84[2] = (int) ((unk0x74[2] - unk0x64[2]) * a);
+}
+
+// The same for the fourth part of the colour.
+inline void cUnk436970::UnkInline0x90(float a)
+{
+	float part;
+
+	if (!(unk0x9c < 0.0f)) {
+		part = RANDOM_OF(unk0x9c) + (1.0f - unk0x9c);
+		unk0x64[3] = (int) (unk0x64[3] * part);
+	}
+	if (!(unk0xa0 < 0.0f)) {
+		part = RANDOM_OF(unk0xa0) + (1.0f - unk0xa0);
+		unk0x74[3] = (int) (unk0x74[3] * part);
+	}
+	unk0x84[3] = (int) ((unk0x74[3] - unk0x64[3]) * a);
+}
+
+// The same for the size.
+inline void cUnk436970::FUN_00438030(float a)
+{
+	float part;
+
+	if (!(unk0xac < 0.0f)) {
+		part = RANDOM_OF(unk0xac) + (1.0f - unk0xac);
+		unk0xa4 *= part;
+	}
+	if (!(unk0xb0 < 0.0f)) {
+		part = RANDOM_OF(unk0xb0) + (1.0f - unk0xb0);
+		unk0xa8 *= part;
+	}
+	unk0xb4 = (unk0xa8 - unk0xa4) * a;
+}
 
 void FUN_00438fd0(struct Vector3* a, struct Matrix4* b);
 void FUN_00439130();

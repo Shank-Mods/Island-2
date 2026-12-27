@@ -28,28 +28,28 @@ void FUN_00522370(struct sUnk00401b8e* a, struct Vector3* b)
 int FUN_005223d5(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
 	struct sUnk005223d5* pThis = (struct sUnk005223d5*) b;
-	struct Vector3 next;
+	struct Vector3 target;
 	int i;
 	int temp;
 	float rate;
 	struct sUnk00521c20* follow;
-	int count;
+	int nodeIndex;
 	float dist;
 
 	follow = &pThis->unk0x4c;
 	follow->unk0x00.x = a->unk0x0c.x;
 	follow->unk0x00.y = a->unk0x0c.y;
 	follow->unk0x00.z = a->unk0x0c.z;
-	count = follow->unk0x20[follow->unk0x0c];
-	next = *FUN_00521a4a(count);
-	dist = FUN_00521ad2(&follow->unk0x00, &next);
+	nodeIndex = follow->unk0x20[follow->unk0x0c];
+	target = *FUN_00521a4a(nodeIndex);
+	dist = FUN_00521ad2(&follow->unk0x00, &target);
 	if (dist < 9.0f) {
 		follow->unk0x0c++;
 		if (follow->unk0x0c == follow->unk0x98)
 			follow->unk0x0c = 0;
 	}
 	rate = 1.0f;
-	FUN_00521d32(a, &pThis->unk0x18, &next, rate);
+	FUN_00521d32(a, &pThis->unk0x18, &target, rate);
 	return 2;
 }
 
@@ -90,10 +90,10 @@ int FUN_00522526(struct sUnk0041abfe* a, void* b)
 // FUNCTION: ISLAND2 0x00522562
 struct sUnk0041abfe* FUN_00522562(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
 {
-	int index;  // inner
-	int place;  // inner
-	struct sUnk00521c20* pPath;  // inner
 	struct sUnk00522562* pData = (struct sUnk00522562*) b;
+	int foundNode;
+	int stepIndex;
+	struct sUnk00521c20* thePath;
 	struct sUnk005223d5* pThis;
 
 	if (!c) {
@@ -105,13 +105,13 @@ struct sUnk0041abfe* FUN_00522562(struct sUnk00401b8e* a, void* b, struct sUnk00
 	pThis->unk0x00.unk0x00 = d;
 	pThis->unk0x00.unk0x0c = e;
 	pThis->unk0x00.unk0x0e = f;
-	pPath = &pThis->unk0x4c;
-	g_unk0x05d4c6e4 = pPath;
-	pPath->unk0x98 = FUN_005215d0(pData->unk0x00, FUN_00521837(pData->unk0x00), pData->unk0x04, pPath->unk0x20, &place, &index, pData->unk0x08);
-	pPath->unk0x0c = place;
-	*(struct Vector3*) &a->unk0x0c.x = *FUN_00521a4a(index);
+	thePath = &pThis->unk0x4c;
+	g_unk0x05d4c6e4 = thePath;
+	thePath->unk0x98 = FUN_005215d0(pData->unk0x00, FUN_00521837(pData->unk0x00), pData->unk0x04, thePath->unk0x20, &stepIndex, &foundNode, pData->unk0x08);
+	thePath->unk0x0c = stepIndex;
+	*(struct Vector3*) &a->unk0x0c.x = *FUN_00521a4a(foundNode);
 	pThis->unk0xe8 = pData->unk0x00;
-	pThis->unk0x18 = pData->unk0x0c; /* 0x34 */
+	pThis->unk0x18 = pData->unk0x0c;
 	FUN_00521cd4(&pThis->unk0x18);
 	return &pThis->unk0x00;
 }

@@ -36,30 +36,30 @@ void FUN_00522e40(struct sUnk00401b8e* a, struct sUnk00401b8e* b)
 int FUN_00522eaf(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
 	struct sUnk00522eaf* pThis = (struct sUnk00522eaf*) b;
-	struct Vector3 normal;
+	struct Vector3 dir;
 	float yaw;
-	struct Vector3 side;
+	struct Vector3 throwVel;
 	struct Vector3 move;
 	int temp;
 	struct Vector3 toTarget;
 	struct Vector3 here;
-	int ball;
-	struct Vector3* pepper;
-	struct Vector3 to;
+	int nSlot;
+	struct Vector3* pHero;
+	struct Vector3 direction;
 	struct Vector3* pPosition;
-	struct Vector3 end;
+	struct Vector3 tip;
 	struct Vector3 origin;
-	struct Vector3 diff;
+	struct Vector3 vUp;
 	float distance;
 
 	pPosition = (struct Vector3*) &a->unk0x0c.x;
-	pepper = (struct Vector3*) &g_unk0x00975e44[5].unk0x0c.x;
+	pHero = (struct Vector3*) &g_unk0x00975e44[5].unk0x0c.x;
 	COPY_POSITION(here, a);
-	COPY_ROW(to, a->unk0x0c, 2);
-	COPY_ROW(diff, a->unk0x0c, 1);
-	toTarget.x = pepper->x - pPosition->x;
-	toTarget.y = pepper->y - pPosition->y;
-	toTarget.z = pepper->z - pPosition->z;
+	COPY_ROW(direction, a->unk0x0c, 2);
+	COPY_ROW(vUp, a->unk0x0c, 1);
+	toTarget.x = pHero->x - pPosition->x;
+	toTarget.y = pHero->y - pPosition->y;
+	toTarget.z = pHero->z - pPosition->z;
 	distance = toTarget.x * toTarget.x + toTarget.y * toTarget.y + toTarget.z * toTarget.z;
 	if (distance < 1600.0f) {
 		FUN_00881810(&toTarget);
@@ -70,28 +70,28 @@ int FUN_00522eaf(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		if (yaw < DEGREES(230))
 			yaw = DEGREES(230);
 		FUN_004221e4(&a->unk0x0c, 0.0f, 0.0f, yaw + PI / 2, a->unk0x0c.x, a->unk0x0c.y, a->unk0x0c.z);
-		normal.x = cos(yaw + PI / 2);
-		normal.y = sin(yaw + PI / 2);
-		normal.z = 0.0f;
-		side.x = normal.x * 10.0f;
-		side.y = normal.y * 10.0f;
-		side.z = normal.z * 10.0f;
-		end.x = normal.x * 5.0f;
-		end.y = normal.y * 5.0f;
-		end.z = normal.z * 5.0f;
-		origin.x = end.x + pPosition->x;
-		origin.y = end.y + pPosition->y;
+		dir.x = cos(yaw + PI / 2);
+		dir.y = sin(yaw + PI / 2);
+		dir.z = 0.0f;
+		throwVel.x = dir.x * 10.0f;
+		throwVel.y = dir.y * 10.0f;
+		throwVel.z = dir.z * 10.0f;
+		tip.x = dir.x * 5.0f;
+		tip.y = dir.y * 5.0f;
+		tip.z = dir.z * 5.0f;
+		origin.x = tip.x + pPosition->x;
+		origin.y = tip.y + pPosition->y;
 		origin.z = 10.0f;
 		pThis->unk0x18 -= FUN_00520fc2();
 		if (pThis->unk0x18 <= 0.0f) {
-			for (ball = 0; ball < pThis->unk0x44; ball++) {
-				if (pThis->unk0x1c[ball])
+			for (nSlot = 0; nSlot < pThis->unk0x44; nSlot++) {
+				if (pThis->unk0x1c[nSlot])
 					break;
 			}
-			if (ball != pThis->unk0x44) {
-				FUN_005226cb(pThis->unk0x1c[ball], &origin, &side);
+			if (nSlot != pThis->unk0x44) {
+				FUN_005226cb(pThis->unk0x1c[nSlot], &origin, &throwVel);
 				FUN_00429ff0(g_unk0x05d4c844, &here.x);
-				pThis->unk0x1c[ball] = 0;
+				pThis->unk0x1c[nSlot] = 0;
 				pThis->unk0x18 = 8.0f;
 			}
 		}

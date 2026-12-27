@@ -14,32 +14,34 @@
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z08BKD\\c_src\\DolpBeh.c"
 
+// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
+#define SCALED(value, factor) ((value) * (factor))
+
 int g_unk0x05d4c6e8;
 struct sUnk0041af55 g_unk0x008c5e40 = {FUN_00524a20, FUN_005256d9, 0, 0, FUN_00525732, FUN_0052570d};
 
 // FUNCTION: ISLAND2 0x00524a20
 int FUN_00524a20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
-	struct Vector3 up;  // inner
 	struct sUnk00524a20* pThis = (struct sUnk00524a20*) b;
 	struct Vector3 dir;
 	struct Vector3 wanted;
 	int bSteer;
-	int j;
+	int turnDir;
 	float frame;
 	struct Vector3 move;
 	float part;
 	struct Vector3 offset;
-	float rate;
+	float pitchTurn2;
 	struct sUnk00521cd4* pMotion;
 	int falling;
 	float angle;
-	struct Vector3 end;
+	struct Vector3 oldPos;
 	struct Vector3 turned;
 	float ease;
 	float pitchDist;
 	int request;
-	float turn;
+	float yawForce;
 	struct Vector3 goal;
 	struct Matrix4 world;
 
@@ -57,8 +59,8 @@ int FUN_00524a20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		pThis->unk0x18.unk0x0c = -1;
 		pThis->unk0x18.unk0x10 = *FUN_00521a4a(pThis->unk0x100[pThis->unk0x118][1]);
 	}
-	end = *(struct Vector3*) &a->unk0x0c.x;
-	pThis->unk0x18.unk0x00 = end;
+	oldPos = *(struct Vector3*) &a->unk0x0c.x;
+	pThis->unk0x18.unk0x00 = oldPos;
 	switch (pThis->unk0xe8) {
 	case 0:
 		FUN_0052547b(&wanted, &pThis->unk0x18, pThis);
@@ -73,7 +75,7 @@ int FUN_00524a20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		break;
 	case 2:
 		wanted = *FUN_00521a4a(pThis->unk0x100[pThis->unk0x118][0]);
-		if (end.y > 78.5f) {
+		if (oldPos.y > 78.5f) {
 			pThis->unk0xe8 = 4;
 			g_unk0x05d4c6e8 = 1;
 			FUN_004232a3(a->unk0x08, 2, 0.0f);
@@ -84,7 +86,7 @@ int FUN_00524a20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		break;
 	case 3:
 		wanted = *FUN_00521a4a(pThis->unk0x100[pThis->unk0x118][0]);
-		if (end.y > 78.5f) {
+		if (oldPos.y > 78.5f) {
 			pThis->unk0xe8 = 4;
 			g_unk0x05d4c6e8 = 1;
 			FUN_004232a3(a->unk0x08, 5, 0.0f);
@@ -95,7 +97,7 @@ int FUN_00524a20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		break;
 	case 4:
 		bSteer = 0;
-		if (end.y > 86.5f)
+		if (oldPos.y > 86.5f)
 			falling = 1;
 		else if (pThis->unk0xf4 < 0.0f) {
 			pThis->unk0xf4 = -pThis->unk0xf4;
@@ -106,7 +108,7 @@ int FUN_00524a20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		break;
 	case 5:
 		wanted = *FUN_00521a4a(pThis->unk0x100[pThis->unk0x118][1]);
-		if (FUN_00521a5d(&end, &wanted, 9.0f)) {
+		if (FUN_00521a5d(&oldPos, &wanted, 9.0f)) {
 			pThis->unk0x18.unk0x1c = pThis->unk0x100[pThis->unk0x118][1];
 			pThis->unk0x18.unk0x0c = -1;
 			pThis->unk0xe8 = 0;
@@ -129,33 +131,33 @@ int FUN_00524a20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		float pitchTurn;
 		float yawStep;
 
-		offset.x = wanted.x - end.x;
-		offset.y = wanted.y - end.y;
-		offset.z = wanted.z - end.z;
+		offset.x = wanted.x - oldPos.x;
+		offset.y = wanted.y - oldPos.y;
+		offset.z = wanted.z - oldPos.z;
 		FUN_00881810(&offset);
 		goal.x = (float) atan2(offset.x, offset.z);
 		goal.x = FUN_00521134(goal.x);
 		goal.y = -(float) asin(offset.y);
 		goal.y = FUN_00521134(goal.y);
 		ease = pThis->unk0xf4 / 12.0f;
-		j = FUN_0052102d(goal.x, pMotion->unk0x0c.x, &part, &angle);
+		turnDir = FUN_0052102d(goal.x, pMotion->unk0x0c.x, &part, &angle);
 		part *= ease;
-		turn = 0.0f;
-		if (j == 1)
-			turn += pMotion->unk0x24 * part;
-		if (j == -1)
-			turn -= pMotion->unk0x24 * part;
-		j = FUN_0052102d(goal.y, pMotion->unk0x0c.y, &part, &pitchDist);
+		yawForce = 0.0f;
+		if (turnDir == 1)
+			yawForce += SCALED(pMotion->unk0x24, part);
+		if (turnDir == -1)
+			yawForce -= SCALED(pMotion->unk0x24, part);
+		turnDir = FUN_0052102d(goal.y, pMotion->unk0x0c.y, &part, &pitchDist);
 		part *= ease;
-		rate = 0.0f;
-		if (j == 1)
-			rate += pMotion->unk0x24 * part;
-		if (j == -1)
-			rate -= pMotion->unk0x24 * part;
-		pMotion->unk0x00.x = turn * frame;
-		pMotion->unk0x00.y = rate * frame;
+		pitchTurn2 = 0.0f;
+		if (turnDir == 1)
+			pitchTurn2 += SCALED(pMotion->unk0x24, part);
+		if (turnDir == -1)
+			pitchTurn2 -= SCALED(pMotion->unk0x24, part);
+		pMotion->unk0x00.x = yawForce * frame;
+		pMotion->unk0x00.y = pitchTurn2 * frame;
 		yawStep = frame * pMotion->unk0x00.x;
-		pitchTurn = pMotion->unk0x00.y * frame;
+		pitchTurn = SCALED(pMotion->unk0x00.y, frame);
 		if (angle < DEGREES(5) || FUN_00452a50(yawStep) > angle) {
 			pMotion->unk0x00.x = 0.0f;
 			turned.x = goal.x;
@@ -176,11 +178,15 @@ int FUN_00524a20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		turned.x = pMotion->unk0x0c.x;
 		turned.y = pMotion->unk0x0c.y;
 	}
-	up.x = 0.0f;
-	up.y = 1.0f;
-	up.z = 0.0f;
-	FUN_00421f40(&world, turned.y + PI / 2, turned.x, 0.0f);
-	FUN_004227e6(&dir, &world, &up);
+	{
+		struct Vector3 up;
+
+		up.x = 0.0f;
+		up.y = 1.0f;
+		up.z = 0.0f;
+		FUN_00421f40(&world, turned.y + PI / 2, turned.x, 0.0f);
+		FUN_004227e6(&dir, &world, &up);
+	}
 	if (falling) {
 		pThis->unk0xf4 += -24.0f * frame;
 		pMotion->unk0x18.x = 0.0f;
@@ -190,23 +196,23 @@ int FUN_00524a20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	else {
 		if (pThis->unk0xf4 != pThis->unk0xf8) {
 			if (pThis->unk0xf8 > pThis->unk0xf4) {
-				pThis->unk0xf4 += pThis->unk0xfc * frame;
+				pThis->unk0xf4 += SCALED(pThis->unk0xfc, frame);
 				if (pThis->unk0xf4 > pThis->unk0xf8)
 					pThis->unk0xf4 = pThis->unk0xf8;
 			}
 			else {
-				pThis->unk0xf4 -= pThis->unk0xfc * frame;
+				pThis->unk0xf4 -= SCALED(pThis->unk0xfc, frame);
 				if (pThis->unk0xf4 < pThis->unk0xf8)
 					pThis->unk0xf4 = pThis->unk0xf8;
 			}
 		}
-		pMotion->unk0x18.x = pThis->unk0xf4 * dir.x;
-		pMotion->unk0x18.y = pThis->unk0xf4 * dir.y;
-		pMotion->unk0x18.z = pThis->unk0xf4 * dir.z;
+		pMotion->unk0x18.x = SCALED(pThis->unk0xf4, dir.x);
+		pMotion->unk0x18.y = SCALED(pThis->unk0xf4, dir.y);
+		pMotion->unk0x18.z = SCALED(pThis->unk0xf4, dir.z);
 	}
-	move.x = pMotion->unk0x18.x * frame + end.x;
-	move.y = pMotion->unk0x18.y * frame + end.y;
-	move.z = pMotion->unk0x18.z * frame + end.z;
+	move.x = SCALED(pMotion->unk0x18.x, frame) + oldPos.x;
+	move.y = SCALED(pMotion->unk0x18.y, frame) + oldPos.y;
+	move.z = SCALED(pMotion->unk0x18.z, frame) + oldPos.z;
 	FUN_0042336a(a->unk0x08, 1.0f);
 	FUN_004221e4(&a->unk0x0c, turned.y, turned.x, 0.0f, move.x, move.y, move.z);
 	pMotion->unk0x0c.x = turned.x;
@@ -249,7 +255,7 @@ int FUN_005255a8(struct Vector3* a, struct sUnk00521c20* b)
 	int goal;
 
 	kind = 1;
-	goal = FUN_005218e9(kind, (struct Vector3*) &b->unk0x10);
+	goal = FUN_005218e9(kind, &b->unk0x10);
 	if (goal != b->unk0x1c || b->unk0x0c == -1) {
 		start = FUN_005218e9(kind, &b->unk0x00);
 		b->unk0x1c = goal;
@@ -304,9 +310,9 @@ int FUN_00525732(struct sUnk0041abfe* a, void* b)
 // FUNCTION: ISLAND2 0x0052576e
 struct sUnk0041abfe* FUN_0052576e(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
 {
-	int ends[50];  // inner
-	int count;  // inner
 	struct sUnk00521cd4* pData = (struct sUnk00521cd4*) b;
+	int navLinks[50];
+	int linkCount;
 	struct sUnk00524a20* pThis;
 
 	if (!c) {
@@ -318,14 +324,14 @@ struct sUnk0041abfe* FUN_0052576e(struct sUnk00401b8e* a, void* b, struct sUnk00
 	pThis->unk0x00.unk0x00 = d;
 	pThis->unk0x00.unk0x0c = e;
 	pThis->unk0x00.unk0x0e = f;
-	count = FUN_005219bb(1, ends);
-	if (count == 6) {
-		pThis->unk0x100[0][0] = ends[0];
-		pThis->unk0x100[0][1] = ends[1];
-		pThis->unk0x100[1][0] = ends[2];
-		pThis->unk0x100[1][1] = ends[3];
-		pThis->unk0x100[2][0] = ends[4];
-		pThis->unk0x100[2][1] = ends[5];
+	linkCount = FUN_005219bb(1, navLinks);
+	if (linkCount == 6) {
+		pThis->unk0x100[0][0] = navLinks[0];
+		pThis->unk0x100[0][1] = navLinks[1];
+		pThis->unk0x100[1][0] = navLinks[2];
+		pThis->unk0x100[1][1] = navLinks[3];
+		pThis->unk0x100[2][0] = navLinks[4];
+		pThis->unk0x100[2][1] = navLinks[5];
 	}
 	pThis->unk0x18.unk0x1c = pThis->unk0x100[0][1];
 	pThis->unk0x18.unk0x0c = -1;
@@ -337,7 +343,7 @@ struct sUnk0041abfe* FUN_0052576e(struct sUnk00401b8e* a, void* b, struct sUnk00
 	pThis->unk0xf8 = 4.0f;
 	pThis->unk0xfc = 0.0f;
 	pThis->unk0x118 = 0;
-	pThis->unk0xb4 = *pData; /* 0x34 */
+	pThis->unk0xb4 = *pData;
 	FUN_00521cd4(&pThis->unk0xb4);
 	FUN_004232a3(a->unk0x08, 3, 0.0f);
 	return &pThis->unk0x00;

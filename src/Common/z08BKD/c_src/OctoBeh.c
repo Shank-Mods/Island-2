@@ -12,6 +12,9 @@
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z08BKD\\c_src\\OctoBeh.c"
 
+// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
+#define SCALED(value, factor) ((value) * (factor))
+
 struct sUnk0041af55 g_unk0x008c5da0 = {FUN_00524268, FUN_005244ee, 0, 0, FUN_00524547, FUN_00524522};
 
 // FUNCTION: ISLAND2 0x005240d0
@@ -80,7 +83,7 @@ int FUN_00524268(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		if (angle > -1.2217239f) {
 			if (angle < -0.261798f)
 				pThis->unk0x18 = -1.9198519f;
-			angle += pThis->unk0x18 * dt * 0.15f;
+			angle += SCALED(pThis->unk0x18, dt) * 0.15f;
 		}
 		else {
 			hit = 1;
@@ -90,7 +93,7 @@ int FUN_00524268(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	else if (angle < 0.0f) {
 		if (angle > -1.047192f)
 			pThis->unk0x18 = DEGREES(130);
-		angle += pThis->unk0x18 * dt * 0.15f;
+		angle += SCALED(pThis->unk0x18, dt) * 0.15f;
 	}
 	else {
 		back = 1;

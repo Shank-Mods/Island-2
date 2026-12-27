@@ -19,44 +19,44 @@ struct sUnk0041af55 g_unk0x008c5f78 = {FUN_0052658e, FUN_005265e5, 0, 0, FUN_005
 void FUN_00526390(struct Vector3* a)
 {
 	float blend;
-	float from;
-	float side;
-	float lower;
-	float offset;
-	int loop;
+	float top;
+	float below;
+	float across;
+	float topBlend;
+	int i;
 	float shift;
 
-	for (loop = 0; loop < g_unk0x008c5f30; loop++) {
-		if (g_unk0x008c5f38[loop].unk0x00 < a->y)
+	for (i = 0; i < g_unk0x008c5f30; i++) {
+		if (a->y > g_unk0x008c5f38[i].unk0x00)
 			break;
 	}
-	if (loop && loop != g_unk0x008c5f30) {
-		blend = (a->y - g_unk0x008c5f38[loop].unk0x00) / (g_unk0x008c5f38[loop - 1].unk0x00 - g_unk0x008c5f38[loop].unk0x00);
-		side = g_unk0x008c5f38[loop].unk0x04;
-		from = g_unk0x008c5f38[loop - 1].unk0x04;
-		offset = blend;
-		g_unk0x009ccb18.unk0x00.y = (from - side) * blend + side + a->y;
-		side = g_unk0x008c5f38[loop].unk0x08;
-		from = g_unk0x008c5f38[loop - 1].unk0x08;
-		g_unk0x009ccb18.unk0x0c.y = (from - side) * blend + side + a->y;
-		side = g_unk0x008c5f38[loop].unk0x0c;
-		from = g_unk0x008c5f38[loop - 1].unk0x0c;
-		g_unk0x009ccb18.unk0x00.z = (from - side) * blend + side + g_unk0x05d4c764;
+	if (i && i != g_unk0x008c5f30) {
+		blend = (a->y - g_unk0x008c5f38[i].unk0x00) / (g_unk0x008c5f38[i - 1].unk0x00 - g_unk0x008c5f38[i].unk0x00);
+		below = g_unk0x008c5f38[i].unk0x04;
+		top = g_unk0x008c5f38[i - 1].unk0x04;
+		topBlend = blend;
+		g_unk0x009ccb18.unk0x00.y = (top - below) * blend + below + a->y;
+		below = g_unk0x008c5f38[i].unk0x08;
+		top = g_unk0x008c5f38[i - 1].unk0x08;
+		g_unk0x009ccb18.unk0x0c.y = (top - below) * blend + below + a->y;
+		below = g_unk0x008c5f38[i].unk0x0c;
+		top = g_unk0x008c5f38[i - 1].unk0x0c;
+		g_unk0x009ccb18.unk0x00.z = (top - below) * blend + below + g_unk0x05d4c764;
 	}
 	else {
 		g_unk0x009ccb18.unk0x00.y = a->y;
 		g_unk0x009ccb18.unk0x00.z = 30.0f;
 		g_unk0x009ccb18.unk0x0c.y = a->y;
 	}
-	lower = a->x / 40.0f;
-	shift = 15.0f * lower;
+	across = a->x / 40.0f;
+	shift = 15.0f * across;
 	shift *= 0.3f;
-	if (loop == 1)
-		shift *= 1.0f - offset;
+	if (i == 1)
+		shift *= 1.0f - topBlend;
 	g_unk0x009ccb18.unk0x0c.x = shift + a->x;
-	shift = 15.0f * lower;
-	if (loop == 1)
-		shift *= 1.0f - offset;
+	shift = 15.0f * across;
+	if (i == 1)
+		shift *= 1.0f - topBlend;
 	g_unk0x009ccb18.unk0x00.x = a->x - shift;
 	g_unk0x009ccb18.unk0x0c.z = a->z;
 }

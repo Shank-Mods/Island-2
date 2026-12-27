@@ -199,7 +199,7 @@ void cUnk887150::FUN_00434700(int a, int b, void* c)
 	case 16:
 	case 17:
 		unk0x04[a].unk0x3cc[b].unk0x00 = 1;
-		unk0x04[a].unk0x3cc[b].unk0x04[1] = *(int*) c;
+		unk0x04[a].unk0x3cc[b].unk0x08 = *(float*) c;
 		break;
 	}
 }

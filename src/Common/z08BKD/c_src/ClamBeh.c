@@ -13,6 +13,9 @@
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z08BKD\\c_src\\ClamBeh.c"
 
+// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
+#define SCALED(value, factor) ((value) * (factor))
+
 struct sUnk0041af55 g_unk0x008c5d50 = {FUN_00523b9a, FUN_00523f98, 0, 0, FUN_00523ff1, FUN_00523fcc};
 
 // FUNCTION: ISLAND2 0x00523920
@@ -25,12 +28,12 @@ int FUN_00523920(struct sUnk00401b8e* a)
 }
 
 // FUNCTION: ISLAND2 0x00523940
-struct sUnk00523b9a* FUN_00523940(struct sUnk00401b8e* a)
+float FUN_00523940(struct sUnk00401b8e* a)
 {
 	struct sUnk00523b9a* pThis;
 
 	pThis = (struct sUnk00523b9a*) a->unk0x5c->unk0x00;
-	return pThis;
+	return pThis->unk0x18;
 }
 
 // FUNCTION: ISLAND2 0x00523960
@@ -127,7 +130,7 @@ int FUN_00523b9a(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	rate *= rate * rate;
 	if (pThis->unk0x18 <= 0.0f) {
 		if (pThis->unk0x20 == 0.0f) {
-			lid += pThis->unk0x18 * (dt * rate);
+			lid += SCALED(pThis->unk0x18, dt * rate);
 			if (lid < -0.78539395f) {
 				pThis->unk0x18 = -pThis->unk0x18;
 				pThis->unk0x20 = 4.0f;
@@ -144,7 +147,7 @@ int FUN_00523b9a(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	if (pThis->unk0x18 > 0.0f) {
 		if (pThis->unk0x20 == 0.0f) {
 			FUN_0042a0b0(g_unk0x05d4c84c);
-			lid += pThis->unk0x18 * (dt * rate);
+			lid += SCALED(pThis->unk0x18, dt * rate);
 			if (lid > 0.0f) {
 				FUN_00429ff0(g_unk0x05d4c7f8, &here.x);
 				pThis->unk0x18 = -pThis->unk0x18;
