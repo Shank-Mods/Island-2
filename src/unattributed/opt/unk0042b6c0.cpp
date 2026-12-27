@@ -636,12 +636,12 @@ void FUN_0042c710(int a)
 
 #define ROW(n) (*(struct Vector3*) facing.m[n])
 #define CROSS_PRODUCT(out, a, b) \
-	(out).x = (((a).y * (b).z) - ((a).z * (b).y)); \
-	(out).y = (((a).z * (b).x) - ((a).x * (b).z)); \
-	(out).z = (((a).x * (b).y) - ((a).y * (b).x))
+	(out).x = ((a).y * (b).z) - ((a).z * (b).y); \
+	(out).y = ((a).z * (b).x) - ((a).x * (b).z); \
+	(out).z = ((a).x * (b).y) - ((a).y * (b).x)
 
-// Not matched yet: the original loads direction->x between the first two products and pushes the arguments of the first
-// FUN_00422772 one instruction later. The parentheses round whole differences move the pushes; nothing tried moves the load.
+// Not matched yet: only the order of instructions. The original loads direction->x between the first two products, and pushes the first
+// argument of the first FUN_00422772 before it stores the last sum. 7,800 orders of the statements that keep the meaning do not change it.
 // STUB: ISLAND2 0x0042c730
 void FUN_0042c730(struct sUnk00401b8e* a)
 {

@@ -310,41 +310,42 @@ void FUN_0042acf0(struct sUnk00401b8e* a, struct Matrix4* b)
 	FUN_0042c180(a);
 }
 
-// Not matched yet: the pointer to the positions is set up after the one to the actor, not before it. Pointers instead of indices,
-// other types of the counters and one structure for the arrays do not change it.
-// STUB: ISLAND2 0x0042ae80
+// FUNCTION: ISLAND2 0x0042ae80
 void FUN_0042ae80(struct sUnk00401b8e* a, int b)
 {
 	struct sUnk00429720* p;
 	int count = 0;
 	int i;
+	struct sUnk00401b8e* actor;
 
-	for (i = 0; i < b; i++) {
-		if (!(a[i].unk0x60 & 2)) {
-			a[i].unk0x60 &= ~1;
+	actor = a;
+	for (i = 0; i < b; i++, actor++) {
+		if (!(actor->unk0x60 & 2)) {
+			actor->unk0x60 &= ~1;
 		}
 		else {
-			p = (struct sUnk00429720*) a[i].unk0x58;
-			if (a[i].unk0x58 != NOT_SET && a[i].unk0x58) {
-				FUN_00422772(&g_unk0x009d3880[count], &a[i].unk0x0c, &p->unk0x0c);
+			p = (struct sUnk00429720*) actor->unk0x58;
+			if (actor->unk0x58 != NOT_SET && actor->unk0x58) {
+				FUN_00422772(&g_unk0x009d3880[count], &actor->unk0x0c, &p->unk0x0c);
 				g_unk0x009d6780[count] = p->unk0x24;
 				count++;
 			}
 			else {
-				a[i].unk0x60 |= 1;
+				actor->unk0x60 |= 1;
 			}
 		}
 	}
 	FUN_0040a720(g_unk0x009d3880, g_unk0x009d6780, count, g_unk0x009d28e0);
+	actor = a;
 	count = 0;
-	for (i = 0; i < b; i++) {
-		if (a[i].unk0x60 & 2) {
-			p = (struct sUnk00429720*) a[i].unk0x58;
-			if (a[i].unk0x58 != NOT_SET && a[i].unk0x58) {
+	for (i = 0; i < b; i++, actor++) {
+		if (actor->unk0x60 & 2) {
+			p = (struct sUnk00429720*) actor->unk0x58;
+			if (actor->unk0x58 != NOT_SET && actor->unk0x58) {
 				if (g_unk0x009d28e0[count])
-					a[i].unk0x60 |= 1;
+					actor->unk0x60 |= 1;
 				else
-					a[i].unk0x60 &= ~1;
+					actor->unk0x60 &= ~1;
 				count++;
 			}
 		}

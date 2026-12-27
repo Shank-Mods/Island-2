@@ -15,15 +15,20 @@ Each has its best body in `src/`, and `docs/matching.md` has the rules learned w
 
 | Function | Bytes | File | What differs |
 | --- | --- | --- | --- |
-| `0x8638c0` | 5,429 | `Carve.c` | About ten lines in the first loop over the grid |
 | `0x428ab0` | 2,656 | `Collision.c` | One case of a switch keeps its zero in a register |
 | `0x42c180` | 1,357 | `unk0042b6c0.cpp` | The stack slot of one variable |
 | `0x86b400` | 1,126 | `unk0086a6b0.cpp` | The stack slots of two pointers are swapped. Four products of it are approved assembly |
 | `0x8837e0` | 1,246 | `unk008825b0.cpp` | The order of the sums of a spline, see below |
 | `0x8833e0` | 1,011 | `unk008825b0.cpp` | The same |
 | `0x883010` | 963 | `unk008825b0.cpp` | The same |
-| `0x42c730` | 513 | `unk0042b6c0.cpp` | One load comes too late |
-| `0x42ae80` | 230 | `unk0042a870.cpp` | Two pointers are set up in the other order |
+| `0x42c730` | 513 | `unk0042b6c0.cpp` | The order of instructions at two places |
+
+### The slots of `0x86b400`
+
+The stack slots go in the order of the weight of the variables, and only variables that inline assembly uses keep one slot for the whole function. In
+the original the matrix of the second loop has the slot of `normals` of the first, so it is another variable than the matrix of the first loop. The
+order of the declarations has no effect. The nearest form (9 lines) stores the second matrix in `normals` and the source in `matrix`; that is not
+believable, so it is not in `src/`. Inline functions round the assembly are ruled out: they change the frame and the registers.
 
 ### The splines
 

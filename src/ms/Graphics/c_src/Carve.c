@@ -57,11 +57,8 @@
 	SET_CORNER((box)[6], x2, y2, z2); \
 	SET_CORNER((box)[7], x1, y2, z2)
 
-// Not matched yet: ten lines in the first loop over the meshes: the operand order in the two loads of the mesh, and the address of `+= 3`. The
-// original adds the part first and the array last, with `lea eax, [eax + ecx + 4]` and `add [eax], 3`. Written without `part` there is a `lea`,
-// but the array is added first and the sum is loaded and stored apart. The functions before and behind it in memory change nothing, nor do first
-// values for the locals; an unsigned k turns the two loads round, but not the rest.
-// STUB: ISLAND2 0x008638c0
+// Unproven: k and o are unsigned and compared as int. With int everywhere the index of the mesh and `+= 3` come out in another order.
+// FUNCTION: ISLAND2 0x008638c0
 void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 {
 	struct sUnk008620c0* parts = unk0x28;
@@ -86,11 +83,11 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 	int count;
 	int i;
 	int j;
-	int k;
+	unsigned int k;
 	int l;
 	int m;
 	int n;
-	int o;
+	unsigned int o;
 	int p;
 	int q;
 
@@ -141,9 +138,8 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 		y = minY;
 		for (j = 0; j < c; j++) {
 			z = minZ;
-			for (k = 0; k < d; k++) {
+			for (k = 0; (int) k < d; k++) {
 				class cUnk8620c0* mesh = unk0x74[(i * c + j) * d + k];
-				struct sUnk008620c0* part;
 
 				sprintf(name, "Part_%d_%d_%d.msh", i, j, k);
 				mesh->unk0x40 = (char*) FUN_0041c028(strlen(name) + 1, 1, FILE_NAME, 191);
@@ -154,7 +150,7 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 				SET_BOX(mesh->unk0x6c, x, y, z, x + width, y + height, z + depth);
 				z += depth;
 				SET_PLANES(planes, mesh->unk0x6c);
-				for (o = 0; o < unk0x24; o++) {
+				for (o = 0; (int) o < unk0x24; o++) {
 					for (m = 0; m < parts[o].unk0x04 / 3; m++) {
 						corners[0] = a[parts[o].unk0x10[m * 3] + parts[o].unk0x08];
 						corners[1] = a[parts[o].unk0x10[m * 3 + 1] + parts[o].unk0x08];
@@ -162,8 +158,7 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 						switch (FUN_008637d0(planes, corners, &outside)) {
 						case 0:
 						case 1:
-							part = &unk0x74[(i * c + j) * d + k]->unk0x28[o];
-							part->unk0x04 += 3;
+							unk0x74[(i * c + j) * d + k]->unk0x28[o].unk0x04 += 3;
 							break;
 						case 2:
 							printf("");
@@ -199,7 +194,7 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 		y = minY;
 		for (j = 0; j < c; j++) {
 			z = minZ;
-			for (k = 0; k < d; k++) {
+			for (k = 0; (int) k < d; k++) {
 				class cUnk8620c0* mesh = unk0x74[(i * c + j) * d + k];
 				struct sUnk008620c0* part;
 

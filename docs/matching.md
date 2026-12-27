@@ -186,3 +186,6 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - Three copies whose last value has parentheses are `SET_VECTOR`, three products with the scale loaded first `SCALE_VECTOR` or `MULTIPLY_VECTOR`
   (`include/vectormaths.h`). The height of an actor alone, copied with `fld` and `fstp`, is `ACTOR_HEIGHT`.
 - A label with `goto` at the end of a function and `for (;;)` that ends in `continue` and `break` give the same code; `while (1)` and `do` do not.
+- Loop pointers set up in the wrong order: walk one of the arrays with a pointer (`actor++`) instead of an index (0x42ae80).
+- The signs of the counters change the order in which an address is added up, apart from the comparisons. A difference that is only `jl` against `jb`
+  in an otherwise equal function means an unsigned counter that was compared as a signed one (0x8638c0).
