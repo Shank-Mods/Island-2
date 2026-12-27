@@ -89,24 +89,3 @@ int FUN_00436150(char* extension, char* path)
 	}
 	return count;
 }
-
-// FUNCTION: ISLAND2 0x00436260
-cUnk436260::cUnk436260()
-{
-	int i;
-
-	unk0x00 = 0;
-	unk0x01 = 0;
-	unk0x5c = 0;
-	for (i = 0; i < NUM_RINGS; i++)
-		unk0x60[i].unk0x12c = NULL;
-}
-
-// FUNCTION: ISLAND2 0x00436290
-cUnk436260::~cUnk436260()
-{
-	int i;
-
-	for (i = 0; i < unk0x5c; i++)
-		delete unk0x60[i].unk0x12c;
-}

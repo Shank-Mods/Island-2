@@ -700,13 +700,13 @@ int FUN_00427ed0(struct sUnk00401b8e* a, struct sUnk00427ca0* b, struct Vector3*
 	return 0;
 }
 
-// Not matched yet: the last copy of normal uses other registers, and the return value is loaded earlier.
-// STUB: ISLAND2 0x00428080
+// FUNCTION: ISLAND2 0x00428080
 int FUN_00428080(struct sUnk00401b8e* a, struct sUnk00427ca0* b, struct Vector3* c, float d, struct Vector3* e, struct Vector3* f)
 {
 	struct sUnk00426310* col = (struct sUnk00426310*) a->unk0x58;
 	struct Vector3 size, from, to, hit, normal;
 	float t;
+	int found = 0;
 
 	size.x = col->unk0x58.x + b->unk0x04;
 	size.y = col->unk0x58.y + b->unk0x04 + 0.5f;
@@ -716,9 +716,8 @@ int FUN_00428080(struct sUnk00401b8e* a, struct sUnk00427ca0* b, struct Vector3*
 	from.y -= 0.5f;
 	to.y -= 0.5f;
 	t = FUN_0088101c(&from, &to, &size, &hit, &normal);
-	if (t < 0.0f || t > 1.0f)
-		return 0;
-	if (t < b->unk0x20) {
+	if (t >= 0.0f && t <= 1.0f && t < b->unk0x20) {
+		found = 1;
 		b->unk0x20 = t;
 		b->unk0x24 = a;
 		b->unk0x2c = 3;
@@ -727,9 +726,8 @@ int FUN_00428080(struct sUnk00401b8e* a, struct sUnk00427ca0* b, struct Vector3*
 		SCALE_VECTOR(b->unk0x08, b->unk0x08, t);
 		ADD_VECTOR(b->unk0x08, b->unk0x08, *e);
 		b->unk0x14 = normal;
-		return 1;
 	}
-	return 0;
+	return found;
 }
 
 // FUNCTION: ISLAND2 0x00428210

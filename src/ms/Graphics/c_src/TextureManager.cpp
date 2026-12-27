@@ -207,8 +207,8 @@ class cUnk40a960 g_unk0x00979dc0;
 cUnk40a960::cUnk40a960()
 {
 	unk0x250.unk0xb8 = NULL;
-	unk0x94.unk0xb8 = NULL;
-	unk0x16c.unk0xb8 = NULL;
+	unk0x94[0].unk0xb8 = NULL;
+	unk0x94[1].unk0xb8 = NULL;
 	unk0x84 = 1;
 	unk0x244 = 1;
 	unk0x248 = 0;
@@ -220,8 +220,8 @@ cUnk40a960::cUnk40a960()
 void cUnk40a960::FUN_0040a9a0()
 {
 	SAFE_RELEASE(unk0x250.unk0xb8);
-	SAFE_RELEASE(unk0x94.unk0xb8);
-	SAFE_RELEASE(unk0x16c.unk0xb8);
+	SAFE_RELEASE(unk0x94[0].unk0xb8);
+	SAFE_RELEASE(unk0x94[1].unk0xb8);
 }
 
 // FUNCTION: ISLAND2 0x0040aa00
@@ -229,15 +229,100 @@ void cUnk40a960::FUN_0040aa00()
 {
 	if (!unk0x250.unk0xb8)
 		g_unk0x0097a0f8.FUN_0040ca40("_Data\\GenericBits\\BackDrop\\LoadingScreen.tga", &unk0x250, (char) 0x80);
-	if (!unk0x94.unk0xb8)
-		g_unk0x0097a0f8.FUN_0040ca40("_Data\\GenericBits\\BackDrop\\pizza.tga", &unk0x94, (char) 0x80);
-	if (!unk0x16c.unk0xb8)
-		g_unk0x0097a0f8.FUN_0040ca40("_Data\\GenericBits\\BackDrop\\CD.tga", &unk0x16c, (char) 0x80);
+	if (!unk0x94[0].unk0xb8)
+		g_unk0x0097a0f8.FUN_0040ca40("_Data\\GenericBits\\BackDrop\\pizza.tga", &unk0x94[0], (char) 0x80);
+	if (!unk0x94[1].unk0xb8)
+		g_unk0x0097a0f8.FUN_0040ca40("_Data\\GenericBits\\BackDrop\\CD.tga", &unk0x94[1], (char) 0x80);
 }
 
-// STUB: ISLAND2 0x0040aa70
-void FUN_0040aa70()
+// FUNCTION: ISLAND2 0x0040aa70
+void cUnk40a960::FUN_0040aa70()
 {
+	int time = GetTickCount();
+	struct Matrix4 turnZ;
+	struct Matrix4 turnY;
+	struct Matrix4 turn;
+	struct Vector3 corner[4];
+	struct Vector3 normal;
+	struct Vector3 corners[4] = {
+		{ 128.0f, 0.0f, 0.0f },
+		{ 0.0f, 128.0f, 0.0f },
+		{ -128.0f, 0.0f, 0.0f },
+		{ 0.0f, -128.0f, 0.0f },
+	};
+	struct Vector3 front = { 0.0f, 0.0f, 1.0f };
+	DWORD cull;
+	int on;
+	int old;
+	int colour;
+	int i;
+	float step;
+
+	on = FUN_00407df0();
+	FUN_00407db0(0);
+	old = FUN_0040a6a0();
+	FUN_0040a640(0);
+	g_unk0x00979cac = (g_unk0x00976090.x2 - g_unk0x00976090.x1) / 2;
+	g_unk0x0097a0e8 = (g_unk0x00976090.y2 - g_unk0x00976090.y1) / 2;
+	if (unk0x90 < 0.0f)
+		unk0x90 = 0;
+	if (unk0x90 > 1.0f)
+		unk0x90 = 1;
+	colour = ((int) (255.0f - unk0x90 * 255.0f) << 24) | 0xffffff;
+	if (unk0x84) {
+		g_unk0x00979dbc = FUN_00421226("_data/messages/FE/English/FRONTEND.str");
+		strcpy(g_unk0x00979cb0, FUN_00421888(g_unk0x00979dbc, "INSERTCD"));
+		strcpy(g_unk0x00979d34, FUN_00421888(g_unk0x00979dbc, "LOADING"));
+		FUN_004216f7(g_unk0x00979dbc);
+		strcpy(g_unk0x0097a0ec, g_unk0x00979d34);
+		FUN_0040b0a0(unk0x00);
+		g_unk0x0097a0f8.FUN_0040ca40("_Data\\GenericBits\\BackDrop\\LoadingScreen.tga", &unk0x250, (char) 0x80);
+		g_unk0x0097a0f8.FUN_0040ca40("_Data\\GenericBits\\BackDrop\\pizza.tga", &unk0x94[0], (char) 0x80);
+		g_unk0x0097a0f8.FUN_0040ca40("_Data\\GenericBits\\BackDrop\\CD.tga", &unk0x94[1], (char) 0x80);
+		unk0x84 = 0;
+		unk0x8c = 1;
+		unk0x90 = 0;
+		colour = 0xffffffff;
+	}
+	if (unk0x8c) {
+		struct sUnk0040aa70 quad[4] = {
+			{ g_unk0x00976090.x1, g_unk0x00976090.y1, 0.0001f, 0.0001f, colour, 0.0f, 1.0f },
+			{ g_unk0x00976090.x2 - 1, g_unk0x00976090.y1, 0.0001f, 0.0001f, colour, 1.0f, 1.0f },
+			{ g_unk0x00976090.x2 - 1, g_unk0x00976090.y2 - 1, 0.0001f, 0.0001f, colour, 1.0f, 0.0f },
+			{ g_unk0x00976090.x1, g_unk0x00976090.y2 - 1, 0.0001f, 0.0001f, colour, 0.0f, 0.0f },
+		};
+
+		FUN_0040a8f0(g_unk0x00976078->SetTexture(0, unk0x250.unk0xb8));
+		g_unk0x0089528c = -1;
+		g_unk0x00976748->FUN_004079d0(16);
+		FUN_0040a8f0(g_unk0x00976078->DrawPrimitive(D3DPT_TRIANGLEFAN, VERTEX_FORMAT, quad, 4, 0));
+		FUN_00421f40(&turnZ, 0, 0, unk0x248);
+		FUN_00421f40(&turnY, unk0x24c, 0, 0);
+		FUN_004225e5(&turn, &turnY, &turnZ);
+		for (i = 0; i < 4; i++) {
+			FUN_00422772(&corner[i], &turn, &corners[i]);
+			quad[i].unk0x00 = corner[i].x + g_unk0x00979cac;
+			quad[i].unk0x04 = corner[i].y + g_unk0x0097a0e8;
+		}
+		g_unk0x00976748->FUN_004079d0(16);
+		FUN_00422772(&normal, &turn, &front);
+		g_unk0x0089528c = -1;
+		FUN_0040a8f0(g_unk0x00976078->SetTexture(0, unk0x94[normal.z > 0.0f ? 1 : 0].unk0xb8));
+		FUN_0040a8f0(g_unk0x00976078->GetRenderState(D3DRENDERSTATE_CULLMODE, &cull));
+		FUN_0040a8f0(g_unk0x00976078->SetRenderState(D3DRENDERSTATE_CULLMODE, D3DCULL_NONE));
+		FUN_0040a8f0(g_unk0x00976078->DrawPrimitive(D3DPT_TRIANGLEFAN, VERTEX_FORMAT, quad, 4, 0));
+		FUN_0040a8f0(g_unk0x00976078->SetRenderState(D3DRENDERSTATE_CULLMODE, cull));
+		FUN_0040ed70(0xffffff00, -1.0f, 1);
+		FUN_0040f5e0(&g_unk0x00979db8, &g_unk0x00979db4, 1, unk0x04);
+		FUN_0040ee10(g_unk0x00979cac - g_unk0x00979db8 / 2, g_unk0x00976090.y2 - 40, unk0x04);
+		g_unk0x0097a0f0++;
+		step = (time - g_unk0x00979d30) * (1.0f / 30.0f);
+		g_unk0x00979d30 = time;
+		unk0x248 += step * 0.05f;
+		unk0x24c += step * 0.01f;
+	}
+	FUN_00407db0(on);
+	FUN_0040a640(old);
 }
 
 // FUNCTION: ISLAND2 0x0040b090
@@ -360,9 +445,290 @@ int FUN_0040b460(int a)
 	return found;
 }
 
+// Not matched yet: the original loads the fifth parameter again before the jump at the end of the inner loop, this after it; everything else is the same.
 // STUB: ISLAND2 0x0040b560
-void FUN_0040b560()
+void FUN_0040b560(char* a, char* b, int c, int d, int e, int f, int g, struct sUnk0040b460* h, char* palette)
 {
+	unsigned char* in = (unsigned char*) a;
+	unsigned char* out8 = (unsigned char*) b;
+	unsigned short* out16 = (unsigned short*) b;
+	unsigned int* out32 = (unsigned int*) b;
+	int stepX = c / f;
+	float realX = (float) c / f;
+	int stepY = d / g;
+	float realY = (float) d / g;
+	float inX;
+	float inY = 0.0f;
+	int halfX = stepX / 2;
+	int halfY = stepY / 2;
+	float red;
+	float green;
+	float blue;
+	float alpha;
+	float count;
+	unsigned char r8;
+	unsigned char g8;
+	unsigned char b8;
+	unsigned char a8;
+	int x;
+	int y;
+	int px;
+	int py;
+	int pos;
+	int i;
+	int j;
+
+	if (stepX && stepY) {
+		for (y = 0; y < d; y += stepY) {
+			for (x = 0; x < c; x += stepX) {
+				switch (e) {
+				case 32:
+					alpha = 0.0f;
+					red = 0.0f;
+					green = 0.0f;
+					blue = 0.0f;
+					if (stepX == 1) {
+						if (stepY == 1) {
+							pos = (y * c + x) * 4;
+							red = in[pos];
+							green = in[pos + 1];
+							blue = in[pos + 2];
+							alpha = in[pos + 3];
+							count = 1.0f;
+						} else {
+							count = 0.0f;
+							for (i = -halfY; i < halfY; i++) {
+								py = y + i;
+								px = x;
+								if (py < 0)
+									py = 0;
+								if (py >= d)
+									py = d - 1;
+								if (px < 0)
+									px = 0;
+								if (px >= c)
+									px = c - 1;
+								pos = (py * c + px) * 4;
+								red += in[pos];
+								green += in[pos + 1];
+								blue += in[pos + 2];
+								alpha += in[pos + 3];
+								count += 1.0f;
+							}
+						}
+					} else {
+						if (stepY == 1) {
+							count = 0.0f;
+							for (j = -halfX; j < halfX; j++) {
+								py = y;
+								px = x + j;
+								if (py < 0)
+									py = 0;
+								if (py >= d)
+									py = d - 1;
+								if (px < 0)
+									px = 0;
+								if (px >= c)
+									px = c - 1;
+								pos = (py * c + px) * 4;
+								red += in[pos];
+								green += in[pos + 1];
+								blue += in[pos + 2];
+								alpha += in[pos + 3];
+								count += 1.0f;
+							}
+						} else {
+							count = 0.0f;
+							for (i = -halfY; i < halfY; i++) {
+								for (j = -halfX; j < halfX; j++) {
+									py = y + i;
+									px = x + j;
+									if (py < 0)
+										py = 0;
+									if (py >= d)
+										py = d - 1;
+									if (px < 0)
+										px = 0;
+									if (px >= c)
+										px = c - 1;
+									pos = (py * c + px) * 4;
+									red += in[pos];
+									green += in[pos + 1];
+									blue += in[pos + 2];
+									alpha += in[pos + 3];
+									count += 1.0f;
+								}
+							}
+						}
+					}
+					count = 1.0f / count;
+					r8 = (unsigned char) (red * count);
+					g8 = (unsigned char) (green * count);
+					b8 = (unsigned char) (blue * count);
+					a8 = (unsigned char) (alpha * count);
+					switch (h->unk0x00) {
+					case 32:
+						*out32 = ((b8 >> (8 - h->unk0x18)) << h->unk0x14) + ((g8 >> (8 - h->unk0x10)) << h->unk0x0c)
+							+ ((r8 >> (8 - h->unk0x08)) << h->unk0x04);
+						if (h->unk0x20)
+							*out32 |= (a8 >> (8 - h->unk0x20)) << h->unk0x1c;
+						out32++;
+						break;
+					case 16:
+						*out16 = ((b8 >> (8 - h->unk0x18)) << h->unk0x14) + ((g8 >> (8 - h->unk0x10)) << h->unk0x0c)
+							+ ((r8 >> (8 - h->unk0x08)) << h->unk0x04);
+						if (h->unk0x20)
+							*out16 |= (a8 >> (8 - h->unk0x20)) << h->unk0x1c;
+						out16++;
+						break;
+					}
+					break;
+				// The first and the third byte change places here, but only if the size stays the same.
+				case 24:
+					alpha = 0.0f;
+					red = 0.0f;
+					green = 0.0f;
+					blue = 0.0f;
+					if (stepX == 1) {
+						if (stepY == 1) {
+							pos = (y * c + x) * 3;
+							blue = in[pos];
+							green = in[pos + 1];
+							red = in[pos + 2];
+							count = 1.0f;
+						} else {
+							count = 0.0f;
+							for (i = -halfY; i < halfY; i++) {
+								py = y + i;
+								px = x;
+								if (py < 0)
+									py = 0;
+								if (py >= d)
+									py = d - 1;
+								if (px < 0)
+									px = 0;
+								if (px >= c)
+									px = c - 1;
+								pos = (py * c + px) * 3;
+								red += in[pos];
+								green += in[pos + 1];
+								blue += in[pos + 2];
+								count += 1.0f;
+							}
+						}
+					} else {
+						count = 0.0f;
+						if (stepY == 1) {
+							for (j = -halfX; j < halfX; j++) {
+								py = y;
+								px = x + j;
+								if (py < 0)
+									py = 0;
+								if (py >= d)
+									py = d - 1;
+								if (px < 0)
+									px = 0;
+								if (px >= c)
+									px = c - 1;
+								pos = (py * c + px) * 3;
+								red += in[pos];
+								green += in[pos + 1];
+								blue += in[pos + 2];
+								count += 1.0f;
+							}
+						} else {
+							for (i = -halfY, count = 0.0f; i < halfY; i++) {
+								for (j = -halfX; j < halfX; j++) {
+									py = y + i;
+									px = x + j;
+									if (py < 0)
+										py = 0;
+									if (py >= d)
+										py = d - 1;
+									if (px < 0)
+										px = 0;
+									if (px >= c)
+										px = c - 1;
+									pos = (py * c + px) * 3;
+									red += in[pos];
+									green += in[pos + 1];
+									blue += in[pos + 2];
+									count += 1.0f;
+								}
+							}
+						}
+					}
+					count = 1.0f / count;
+					r8 = (unsigned char) (blue * count);
+					g8 = (unsigned char) (green * count);
+					b8 = (unsigned char) (red * count);
+					a8 = (unsigned char) (alpha * count);
+					switch (h->unk0x00) {
+					case 32:
+						*out32 = ((b8 >> (8 - h->unk0x18)) << h->unk0x14) + ((g8 >> (8 - h->unk0x10)) << h->unk0x0c)
+							+ ((r8 >> (8 - h->unk0x08)) << h->unk0x04);
+						if (h->unk0x20)
+							*out32 |= (a8 >> (8 - h->unk0x20)) << h->unk0x1c;
+						out32++;
+						break;
+					case 24:
+						*out8++ = r8;
+						*out8++ = g8;
+						*out8++ = b8;
+						break;
+					case 16:
+						*out16 = ((b8 >> (8 - h->unk0x18)) << h->unk0x14) + ((g8 >> (8 - h->unk0x10)) << h->unk0x0c)
+							+ ((r8 >> (8 - h->unk0x08)) << h->unk0x04);
+						if (h->unk0x20)
+							*out16 |= (a8 >> (8 - h->unk0x20)) << h->unk0x1c;
+						out16++;
+						break;
+					}
+					break;
+				}
+			}
+		}
+	} else {
+		for (y = 0; y < g; y++) {
+			inX = realX * 0.5f;
+			for (x = 0; x < f; x++) {
+				pos = (int) inY * c + (int) inX;
+				switch (e) {
+				case 32:
+					b8 = in[pos * 4];
+					g8 = in[pos * 4 + 1];
+					r8 = in[pos * 4 + 2];
+					a8 = in[pos * 4 + 3];
+					break;
+				case 24:
+					b8 = in[pos * 3];
+					g8 = in[pos * 3 + 1];
+					r8 = in[pos * 3 + 2];
+					a8 = 255;
+					break;
+				}
+				switch (h->unk0x00) {
+				case 32:
+					*out32 = ((b8 >> (8 - h->unk0x18)) << h->unk0x14) + ((g8 >> (8 - h->unk0x10)) << h->unk0x0c)
+						+ ((r8 >> (8 - h->unk0x08)) << h->unk0x04);
+					if (h->unk0x20)
+						*out32 |= (a8 >> (8 - h->unk0x20)) << h->unk0x1c;
+					out32++;
+					break;
+				case 24:
+					*out8++ = b8;
+					*out8++ = g8;
+					*out8++ = r8;
+					break;
+				case 16:
+					out8 += 2;
+					break;
+				}
+				inX += realX;
+			}
+			inY += realY;
+		}
+	}
 }
 
 // FUNCTION: ISLAND2 0x0040c010
@@ -434,11 +800,11 @@ void FUN_0040c0c0(struct sUnk0040c0c0* a, char** b, char* c)
 // FUNCTION: ISLAND2 0x0040c210
 int FUN_0040c210(unsigned char* a, int b, int c)
 {
-	int count = 0;
 	int same = 1;
-	int i;
+	int count = 0;
 
 	if (b == 3) {
+		int i;
 		char red = a[0];
 		char green = a[1];
 		char blue = a[2];
@@ -449,7 +815,9 @@ int FUN_0040c210(unsigned char* a, int b, int c)
 			else
 				same = 0;
 		}
+		return count;
 	} else {
+		int i;
 		int first = *(int*) a;
 
 		for (i = 1; i < c && same && count < 127; i++) {
@@ -458,8 +826,8 @@ int FUN_0040c210(unsigned char* a, int b, int c)
 			else
 				same = 0;
 		}
+		return count;
 	}
-	return count;
 }
 
 // FUNCTION: ISLAND2 0x0040c2d0
@@ -664,20 +1032,262 @@ char FUN_0040c760(char* a, class cUnk887040* b)
 	return 1;
 }
 
+// Not matched yet: the arguments of FUN_0040b560 are loaded into other registers, and in another order; everything else is the same.
 // STUB: ISLAND2 0x0040ca40
-void FUN_0040ca40()
+void cUnk40dae0::FUN_0040ca40(char* a, struct sUnk0040ca40* b, char c)
 {
+	struct sUnk0040c0c0 head;
+	DDSURFACEDESC2 desc;
+	char text[128];
+	char* data;
+	char* palette = NULL;
+	char* out;
+	char* p;
+	FILE* fp;
+	unsigned char alpha;
+	int mode = 0;
+	int first;
+	int second;
+	int format;
+	int width;
+	int height;
+	int shortest;
+	int x;
+	int y;
+	DWORD newWidth;
+	DWORD newHeight;
+
+	fp = FUN_0041db33(a, "rb", FILE_NAME, 841);
+	if (!fp) {
+		if (!FUN_0040d4c0(a, b, c))
+			b->unk0x00 = 0;
+		return;
+	}
+	b->unk0xd4 = NULL;
+	strcpy(b->unk0x04, a);
+	FUN_0041d640(&head.unk0x00, 1, sizeof(head.unk0x00), fp);
+	FUN_0041d640(&head.unk0x01, 1, sizeof(head.unk0x01), fp);
+	FUN_0041d640(&head.unk0x02, 1, sizeof(head.unk0x02), fp);
+	FUN_0041d640(&head.unk0x04, 1, sizeof(head.unk0x04), fp);
+	FUN_0041d640(&head.unk0x06, 1, sizeof(head.unk0x06), fp);
+	FUN_0041d640(&head.unk0x08, 1, sizeof(head.unk0x08), fp);
+	FUN_0041d640(&head.unk0x0a, 1, sizeof(head.unk0x0a), fp);
+	FUN_0041d640(&head.unk0x0c, 1, sizeof(head.unk0x0c), fp);
+	FUN_0041d640(&head.unk0x0e, 1, sizeof(head.unk0x0e), fp);
+	FUN_0041d640(&head.unk0x10, 1, sizeof(head.unk0x10), fp);
+	FUN_0041d640(&head.unk0x12, 1, sizeof(head.unk0x12), fp);
+	FUN_0041d640(&head.unk0x13, 1, sizeof(head.unk0x13), fp);
+	if (head.unk0x06 && head.unk0x08) {
+		palette = (char*) FUN_0041c028(head.unk0x06 * 3, 1, FILE_NAME, 870);
+		FUN_0041d640(palette, 1, head.unk0x06, fp);
+	}
+	data = (char*) FUN_0041c028((head.unk0x12 >> 3) * head.unk0x10 * head.unk0x0e, 1, FILE_NAME, 873);
+	if (!(head.unk0x02 & 8)) {
+		FUN_0041d640(data, (head.unk0x12 >> 3) * head.unk0x10 * head.unk0x0e, 1, fp);
+	} else {
+		int start = FUN_0041d901(fp);
+		int size;
+		char* packed;
+
+		FUN_0041d994(fp, 0, SEEK_END);
+		size = FUN_0041d901(fp);
+		FUN_0041d994(fp, start, SEEK_SET);
+		size -= start;
+		packed = (char*) FUN_0041c028(size + 1, 1, FILE_NAME, 886);
+		FUN_0041d640(packed, 1, size, fp);
+
+		class cUnk887040 image;
+
+		FUN_0040c650(&head, data, packed, size);
+		FUN_0041c050(packed);
+	}
+	FUN_0041dbd9(fp, FILE_NAME, 893);
+	FUN_0040c0c0(&head, &data, palette);
+	out = (char*) FUN_0041c028(head.unk0x10 * head.unk0x0e * 4, 1, FILE_NAME, 897);
+	width = head.unk0x0e;
+	b->unk0xa0 = width;
+	height = head.unk0x10;
+	b->unk0xa4 = height;
+	p = data;
+	for (y = 0; y < height; y++) {
+		for (x = 0; x < width; x++) {
+			alpha = 0;
+			switch (head.unk0x12) {
+			case 32:
+				alpha = p[3];
+				p += 4;
+				break;
+			case 24:
+				alpha = 0;
+				p += 3;
+				break;
+			case 8:
+				if (!palette) {
+					sprintf(text, "Texture Loader: Texture %s has unsupported format", b->unk0x04);
+					OutputDebugString(text);
+				} else {
+					alpha = 0;
+				}
+				p++;
+				break;
+			}
+			switch (mode) {
+			case 1:
+				if (first != alpha) {
+					second = alpha;
+					mode = 2;
+				}
+			case 2:
+				if (first != alpha && second != alpha)
+					mode++;
+				break;
+			case 0:
+				first = alpha;
+				mode = 1;
+				break;
+			}
+		}
+	}
+	if (mode == 1) {
+		if (first != 0 && first != 255)
+			mode = 3;
+		else
+			mode = 2;
+	}
+	switch (mode) {
+	default:
+		format = FUN_0040b460(4);
+		if (format == -1) {
+			format = FUN_0040b460(2);
+			if (format == -1) {
+				format = FUN_0040b460(1);
+				if (format == -1) {
+					sprintf(text, "Texture Loader: Cannot resolve texture format for %s", b->unk0x04);
+					OutputDebugString(text);
+					OutputDebugString("Using format 0 and hoping for the best!!!");
+					format = 0;
+				}
+			}
+		}
+		break;
+	case 2:
+		format = FUN_0040b460(4);
+		if (format == -1) {
+			format = FUN_0040b460(1);
+			if (format == -1) {
+				sprintf(text, "Texture Loader: Cannot resolve texture format for %s", b->unk0x04);
+				OutputDebugString(text);
+				OutputDebugString("Using format 0 and hoping for the best!!!");
+				format = 0;
+			}
+		}
+		break;
+	case 1:
+		format = FUN_0040b460(3);
+		if (format == -1) {
+			format = FUN_0040b460(0);
+			if (format == -1) {
+				sprintf(text, "Texture Loader: Cannot resolve texture format for %s", b->unk0x04);
+				OutputDebugString(text);
+				OutputDebugString("Using format 0 and hoping for the best!!!");
+				format = 0;
+			}
+		}
+		break;
+	}
+	b->unk0xb4 = mode > 1;
+	b->unk0xd0 = &g_unk0x00976318.unk0x04[format];
+	p = data;
+	for (y = 0; y < height; y++) {
+		for (x = 0; x < width; x++) {
+			switch (head.unk0x12) {
+			case 32:
+				out[(y * width + x) * 4 + 2] = p[0];
+				out[(y * width + x) * 4 + 1] = p[1];
+				out[(y * width + x) * 4] = p[2];
+				out[(y * width + x) * 4 + 3] = p[3];
+				p += 4;
+				break;
+			case 24:
+				out[(y * width + x) * 4 + 2] = p[0];
+				out[(y * width + x) * 4 + 1] = p[1];
+				out[(y * width + x) * 4] = p[2];
+				out[(y * width + x) * 4 + 3] = (char) 255;
+				p += 3;
+				break;
+			case 8:
+				out[(y * width + x) * 4] = palette[(unsigned char) *p * 3];
+				out[(y * width + x) * 4 + 1] = palette[(unsigned char) *p * 3 + 1];
+				out[(y * width + x) * 4 + 2] = palette[(unsigned char) *p++ * 3 + 2];
+				out[(y * width + x) * 4 + 3] = 0;
+				break;
+			}
+		}
+	}
+	shortest = width;
+	if (shortest > height)
+		shortest = height;
+	while (shortest)
+		shortest >>= 1;
+	memset(&desc, 0, sizeof(desc));
+	desc.dwSize = sizeof(desc);
+	if (!g_unk0x008929bc && !(c & 0x80)) {
+		newWidth = width / 2;
+		newHeight = height / 2;
+		if (newHeight > g_unk0x009760a0.dwMaxTextureHeight)
+			newHeight = g_unk0x009760a0.dwMaxTextureHeight;
+		if (newWidth < g_unk0x009760a0.dwMinTextureWidth)
+			newWidth = g_unk0x009760a0.dwMinTextureWidth;
+	} else {
+		newWidth = width;
+		newHeight = height;
+	}
+	if (g_unk0x009760a0.dpcTriCaps.dwTextureCaps & D3DPTEXTURECAPS_SQUAREONLY) {
+		while (newWidth != newHeight) {
+			if ((int) newWidth > (int) newHeight)
+				newWidth = (int) newWidth / 2;
+			else
+				newHeight = (int) newHeight / 2;
+		}
+		if (newHeight > g_unk0x009760a0.dwMaxTextureHeight)
+			newHeight = g_unk0x009760a0.dwMaxTextureHeight;
+		if (newWidth < g_unk0x009760a0.dwMinTextureWidth)
+			newWidth = g_unk0x009760a0.dwMinTextureWidth;
+	}
+	desc.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_PIXELFORMAT;
+	desc.ddsCaps.dwCaps = DDSCAPS_TEXTURE;
+	desc.ddsCaps.dwCaps2 = DDSCAPS2_TEXTUREMANAGE;
+	desc.dwWidth = newWidth;
+	desc.dwHeight = newHeight;
+	desc.ddpfPixelFormat = b->unk0xd0->unk0x24;
+	FUN_0040a8f0(g_unk0x00976070->CreateSurface(&desc, &b->unk0xb8, NULL));
+	desc.dwSize = sizeof(desc);
+	FUN_0040a8f0(b->unk0xb8->Lock(NULL, &desc, DDLOCK_WAIT, NULL));
+	FUN_0040b560(out, (char*) desc.lpSurface, width, height, 32, newWidth, newHeight, b->unk0xd0, palette);
+	b->unk0xa0 = newWidth;
+	b->unk0xa4 = newHeight;
+	FUN_0040a8f0(b->unk0xb8->Unlock(NULL));
+	if (palette)
+		FUN_0041c050(palette);
+	FUN_0041c050(data);
+	FUN_0041c050(out);
+	b->unk0x00 = 1;
+	if (c & 1)
+		b->unk0x88 = D3DTADDRESS_WRAP;
+	else
+		b->unk0x88 = D3DTADDRESS_CLAMP;
+	if (c & 2)
+		b->unk0x8c = D3DTADDRESS_WRAP;
+	else
+		b->unk0x8c = D3DTADDRESS_CLAMP;
+	b->unk0x84 = c;
 }
 
-// STUB: ISLAND2 0x0040d2a0
-void FUN_0040d2a0()
-{
-}
+// SYNTHETIC: ISLAND2 0x0040d2a0 SYMBOL
+// ??1cUnk887040@@UAE@XZ
 
-// STUB: ISLAND2 0x0040d2d0
-void FUN_0040d2d0()
-{
-}
+// SYNTHETIC: ISLAND2 0x0040d2d0
+// cUnk887040::`scalar deleting destructor'
 
 // FUNCTION: ISLAND2 0x0040d310
 void cUnk40dae0::FUN_0040d310(struct sUnk0040ca40* a)
@@ -728,9 +1338,135 @@ void cUnk40dae0::FUN_0040d460(int a, int b, int c, int d)
 	}
 }
 
-// STUB: ISLAND2 0x0040d4c0
-void FUN_0040d4c0()
+// FUNCTION: ISLAND2 0x0040d4c0
+char cUnk40dae0::FUN_0040d4c0(char* a, struct sUnk0040ca40* b, char c)
 {
+	char name[256];
+	char text[128];
+	char tag[4];
+	FILE* fp;
+	char* pixels;
+	char* p;
+	char swap;
+	int size;
+	int bytes;
+	int format;
+	int i;
+	int j;
+
+	strcpy(name, a);
+	strcpy(&name[strlen(name) - 3], "wib");
+	fp = FUN_0041db33(name, "rb", FILE_NAME, 1221);
+	if (!fp) {
+		SDERROR_ASSERT(0, FILE_NAME, 1224, ("Cant Find Texture %s", a));
+		return 0;
+	}
+	strcpy(b->unk0x04, name);
+	b->unk0xd4 = (struct sUnk0040d4c0*) FUN_0041c028(sizeof(struct sUnk0040d4c0), 1, FILE_NAME, 1229);
+	FUN_0041d640(tag, 1, sizeof(tag), fp);
+	if (memcmp(tag, "WIBF", 4) != 0) {
+		FUN_0041dbd9(fp, FILE_NAME, 1234);
+		return 0;
+	}
+	FUN_0041d640(&b->unk0xd4->unk0x18, sizeof(int), 1, fp);
+	b->unk0xd4->unk0x1c = (int*) FUN_0041c028(b->unk0xd4->unk0x18 * sizeof(int), 1, FILE_NAME, 1239);
+	FUN_0041d640(b->unk0xd4->unk0x1c, sizeof(int), b->unk0xd4->unk0x18, fp);
+	FUN_0041d640(tag, 1, sizeof(tag), fp);
+	if (memcmp(tag, "WIBT", 4) != 0) {
+		FUN_0041dbd9(fp, FILE_NAME, 1245);
+		return 0;
+	}
+	FUN_0041d640(b->unk0xd4, sizeof(int), 4, fp);
+	b->unk0xd4->unk0x14 = (char**) FUN_0041c028(b->unk0xd4->unk0x0c * sizeof(char*), 1, FILE_NAME, 1250);
+	size = b->unk0xd4->unk0x00 * b->unk0xd4->unk0x04;
+	switch (b->unk0xd4->unk0x08) {
+	default:
+		bytes = 4;
+		format = FUN_0040b460(4);
+		if (format == -1) {
+			format = FUN_0040b460(2);
+			if (format == -1) {
+				format = FUN_0040b460(1);
+				if (format == -1) {
+					sprintf(text, "Wib Loader: Cannot resolve texture format for %s", b->unk0x04);
+					OutputDebugString(text);
+					OutputDebugString("Using format 0 and hoping for the best!!!");
+					format = 0;
+				}
+			}
+		}
+		break;
+	case 1:
+		bytes = 4;
+		format = FUN_0040b460(4);
+		if (format == -1) {
+			format = FUN_0040b460(1);
+			if (format == -1) {
+				sprintf(text, "Wib Loader: Cannot resolve texture format for %s", b->unk0x04);
+				OutputDebugString(text);
+				OutputDebugString("Using format 0 and hoping for the best!!!");
+				format = 0;
+			}
+		}
+		break;
+	case 0:
+		bytes = 3;
+		format = FUN_0040b460(3);
+		if (format == -1) {
+			format = FUN_0040b460(0);
+			if (format == -1) {
+				sprintf(text, "Wib Loader: Cannot resolve texture format for %s", b->unk0x04);
+				OutputDebugString(text);
+				OutputDebugString("Using format 0 and hoping for the best!!!");
+				format = 0;
+			}
+		}
+		break;
+	}
+	b->unk0xb4 = b->unk0xd4->unk0x08 > 0;
+	b->unk0xd0 = &g_unk0x00976318.unk0x04[format];
+	memset(&b->unk0xd4->unk0x2c, 0, sizeof(b->unk0xd4->unk0x2c));
+	b->unk0xd4->unk0x2c.dwSize = sizeof(b->unk0xd4->unk0x2c);
+	b->unk0xd4->unk0x2c.dwFlags = DDSD_CAPS | DDSD_HEIGHT | DDSD_WIDTH | DDSD_PIXELFORMAT;
+	b->unk0xd4->unk0x2c.ddsCaps.dwCaps = DDSCAPS_TEXTURE;
+	b->unk0xd4->unk0x2c.ddsCaps.dwCaps2 = DDSCAPS2_HINTDYNAMIC | DDSCAPS2_TEXTUREMANAGE;
+	b->unk0xd4->unk0x2c.dwWidth = b->unk0xd4->unk0x00;
+	b->unk0xd4->unk0x2c.dwHeight = b->unk0xd4->unk0x04;
+	b->unk0xd4->unk0x2c.ddpfPixelFormat = b->unk0xd0->unk0x24;
+	FUN_0040a8f0(g_unk0x00976070->CreateSurface(&b->unk0xd4->unk0x2c, &b->unk0xb8, NULL));
+	pixels = (char*) FUN_0041c028(bytes * size, 1, FILE_NAME, 1319);
+	for (i = 0; i < b->unk0xd4->unk0x0c; i++) {
+		FUN_0041d640(pixels, bytes, size, fp);
+		p = pixels;
+		for (j = 0; j < size; j++) {
+			swap = p[0];
+			p[0] = p[2];
+			p[2] = swap;
+			p += bytes;
+		}
+		b->unk0xd4->unk0x14[i] = (char*) FUN_0041c028((b->unk0xd0->unk0x00 >> 3) * size, 1, FILE_NAME, 1333);
+		FUN_0040b560(pixels, b->unk0xd4->unk0x14[i], b->unk0xd4->unk0x00, b->unk0xd4->unk0x04, bytes * 8, b->unk0xd4->unk0x00, b->unk0xd4->unk0x04, b->unk0xd0, NULL);
+	}
+	FUN_0041c050(pixels);
+	FUN_0041dbd9(fp, FILE_NAME, 1343);
+	b->unk0xd4->unk0x20 = 0.0f;
+	b->unk0xd4->unk0x24 = -1;
+	b->unk0xd4->unk0x28 = 0;
+	b->unk0xd4->unk0x10 = (b->unk0xd0->unk0x00 >> 3) * size;
+	b->unk0xa0 = b->unk0xd4->unk0x00;
+	b->unk0xa4 = b->unk0xd4->unk0x04;
+	b->unk0x00 = 1;
+	if (c & 1)
+		b->unk0x88 = D3DTADDRESS_WRAP;
+	else
+		b->unk0x88 = D3DTADDRESS_CLAMP;
+	if (c & 2)
+		b->unk0x8c = D3DTADDRESS_WRAP;
+	else
+		b->unk0x8c = D3DTADDRESS_CLAMP;
+	b->unk0x84 = c;
+	FUN_0040d310(b);
+	return 1;
 }
 
 // FUNCTION: ISLAND2 0x0040da40

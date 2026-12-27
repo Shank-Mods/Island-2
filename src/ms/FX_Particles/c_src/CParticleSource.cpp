@@ -34,54 +34,6 @@ int g_unk0x05d399b8;
 float g_unk0x008a7528[9] = {0.0f, 0.125f, 0.25f, 0.375f, 0.5f, 0.6125f, 0.75f, 0.875f, 1.0f};
 float g_unk0x008a754c[9] = {1.0f, 0.875f, 0.75f, 0.6125f, 0.5f, 0.375f, 0.25f, 0.125f, 0.0f};
 
-// Moves a particle around the middle of its ring.
-// FUNCTION: ISLAND2 0x00436bc0
-void cUnk436260::FUN_00436bc0(struct sUnk00436bc0* a, struct Matrix4* b)
-{
-	struct Vector3 v;
-
-	v.x = (float) sin(a->unk0xf8.unk0x5c) * a->unk0xf8.unk0x54;
-	v.y = (float) cos(a->unk0xf8.unk0x5c) * a->unk0xf8.unk0x54;
-	v.z = 0.0f;
-	FUN_00422772((struct Vector3*) &a->unk0xf8.unk0xac.x, b, &v);
-	a->unk0xf8.unk0x5c += PER_FRAME(a->unk0xf8.unk0x60);
-}
-
-// FUNCTION: ISLAND2 0x00436c30
-void cUnk436260::FUN_00436c30(struct Matrix4* a)
-{
-	int i;
-
-	for (i = 0; i < unk0x5c; i++)
-		unk0x60[i].unk0xec = *a;
-}
-
-// Swings the rings.
-// FUNCTION: ISLAND2 0x00436c70
-void cUnk436260::FUN_00436c70()
-{
-	struct sUnk004362d0* ring;
-	int i;
-
-	for (i = 0; i < unk0x5c; i++) {
-		ring = &unk0x60[i];
-		ring->unk0x24.x = ring->unk0x30.x + ring->unk0x3c.x;
-		ring->unk0x24.y = ring->unk0x30.y + ring->unk0x3c.y;
-		ring->unk0x24.z = ring->unk0x30.z + ring->unk0x3c.z;
-		ring->unk0x3c.x = (float) sin(ring->unk0x20) * ring->unk0x18;
-		ring->unk0x20 += ring->unk0x1c;
-		FUN_004221e4(&ring->unk0x6c, ring->unk0x24.x, ring->unk0x24.y, ring->unk0x24.z, ring->unk0x6c.x, ring->unk0x6c.y,
-			ring->unk0x6c.z);
-		FUN_004225e5(&ring->unk0xac, &ring->unk0xec, &ring->unk0x6c);
-	}
-}
-
-// FUNCTION: ISLAND2 0x00436d10
-void cUnk436260::FUN_00436d10()
-{
-	unk0x01 = 0;
-}
-
 // FUNCTION: ISLAND2 0x00436d20
 cUnk436d20::cUnk436d20()
 {

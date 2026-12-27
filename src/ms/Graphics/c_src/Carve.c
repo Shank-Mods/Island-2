@@ -58,7 +58,7 @@
 	SET_CORNER((box)[7], x1, y2, z2)
 
 // Not matched yet: the order of the two registers of three addresses in the first loop over the meshes, and how it adds to the count.
-// FUNCTION: ISLAND2 0x008638c0
+// STUB: ISLAND2 0x008638c0
 void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 {
 	struct sUnk008620c0* parts = unk0x28;
@@ -140,6 +140,7 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 			z = minZ;
 			for (k = 0; k < d; k++) {
 				class cUnk8620c0* mesh = unk0x74[(i * c + j) * d + k];
+				struct sUnk008620c0* part;
 
 				sprintf(name, "Part_%d_%d_%d.msh", i, j, k);
 				mesh->unk0x40 = (char*) FUN_0041c028(strlen(name) + 1, 1, FILE_NAME, 191);
@@ -148,7 +149,7 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 				mesh->unk0x50[1] = j;
 				mesh->unk0x50[2] = k;
 				SET_BOX(mesh->unk0x6c, x, y, z, x + width, y + height, z + depth);
-				z += depth; total = c * 5;
+				z += depth;
 				SET_PLANES(planes, mesh->unk0x6c);
 				for (o = 0; o < unk0x24; o++) {
 					for (m = 0; m < parts[o].unk0x04 / 3; m++) {
@@ -158,7 +159,8 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 						switch (FUN_008637d0(planes, corners, &outside)) {
 						case 0:
 						case 1:
-							unk0x74[(i * c + j) * d + k]->unk0x28[o].unk0x04 += 3;
+							part = &unk0x74[(i * c + j) * d + k]->unk0x28[o];
+							part->unk0x04 += 3;
 							break;
 						case 2:
 							printf("");
@@ -178,7 +180,7 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 			total += unk0x74[l]->unk0x28[j].unk0x04;
 		unk0x74[l]->unk0x14 = (unsigned short*) FUN_0041c028(total * sizeof(unsigned short), 1, FILE_NAME, 249);
 		unk0x74[l]->unk0x08 = (D3DVERTEX*) FUN_0041c028(total * sizeof(D3DVERTEX), 1, FILE_NAME, 250);
-		unk0x74[l]->unk0x1c = (struct Vector3*) FUN_0041c028(total * sizeof(struct Vector3), 1, FILE_NAME, 251); total = c * 5;
+		unk0x74[l]->unk0x1c = (struct Vector3*) FUN_0041c028(total * sizeof(struct Vector3), 1, FILE_NAME, 251);
 		unk0x74[l]->unk0x18 = FUN_0041c028(total * sizeof(struct Vector3), 1, FILE_NAME, 252);
 		unk0x74[l]->unk0x68 = (int*) FUN_0041c028(unk0x74[l]->unk0x24 * sizeof(int), 1, FILE_NAME, 253);
 		for (j = 0; j < unk0x74[l]->unk0x24; j++) {

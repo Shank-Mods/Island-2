@@ -5,6 +5,8 @@
 #include <d3d.h>
 #include <stdio.h>
 
+#include "SDMem2.h"
+
 class cUnk411390;
 class cUnk411420;
 struct sUnk0040b460;
@@ -90,10 +92,8 @@ struct sUnk0040c0c0 {
 // VTABLE: ISLAND2 0x00887040
 class cUnk887040 {
 public:
-	cUnk887040()
+	cUnk887040() : unk0x18(NULL), unk0x1c(NULL)
 	{
-		unk0x18 = NULL;
-		unk0x1c = NULL;
 	}
 
 	virtual ~cUnk887040()
@@ -127,8 +127,7 @@ public:
 	int unk0x88;
 	int unk0x8c;
 	float unk0x90;			// if it is not 0, Clear sets the colour g_unk0x00979464
-	struct sUnk0040ca40 unk0x94;
-	struct sUnk0040ca40 unk0x16c;
+	struct sUnk0040ca40 unk0x94[2];	// the two sides of the picture that turns
 	int unk0x244;
 	float unk0x248;
 	float unk0x24c;
@@ -141,7 +140,7 @@ public:
 	cUnk40dae0();
 	~cUnk40dae0();
 
-	int FUN_0040ca40(char* a, struct sUnk0040ca40* b, char c);
+	void FUN_0040ca40(char* a, struct sUnk0040ca40* b, char c);
 	void FUN_0040d310(struct sUnk0040ca40* a);
 	void FUN_0040d420();
 	void FUN_0040d460(int a, int b, int c, int d);

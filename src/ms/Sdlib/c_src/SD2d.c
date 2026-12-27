@@ -20,16 +20,6 @@
 // A corner on the screen, as Direct3D reads it.
 #define VERTEX_FORMAT (D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1)
 
-struct sUnk00423e67 {
-	float unk0x00;
-	float unk0x04;
-	float unk0x08;
-	float unk0x0c;
-	int unk0x10;
-	float unk0x14;
-	float unk0x18;
-};
-
 // The rectangles and texts to draw at the end of the frame.
 struct sUnk009ce7f0 {
 	struct sUnk00424245 unk0x00;
@@ -69,9 +59,9 @@ int FUN_00423e60()
 void FUN_00423e67(struct sUnk00424245* a, int b, struct sUnk0040e260* c)
 {
 	float sx0, sx1, sy0, sy1;
-	struct sUnk00423e67* pQuad;
+	struct sUnk0040aa70* pQuad;
 	int on;
-	struct sUnk00423e67 quad[4];
+	struct sUnk0040aa70 quad[4];
 	float u0, u1, v0, v1;
 
 	on = FUN_00407df0();
@@ -218,8 +208,8 @@ void FUN_0042448b(int a)
 {
 	int old;
 	int tiles[3][2] = {{0, 3}, {1, 4}, {2, 5}};
-	struct sUnk00423e67 quad[4];
-	struct sUnk00423e67* lpVert;
+	struct sUnk0040aa70 quad[4];
+	struct sUnk0040aa70* lpVert;
 	int i, j;
 	float vWidth, z, vHeight;
 	float width, h;
