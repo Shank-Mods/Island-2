@@ -7,7 +7,7 @@ source, `docs/matching.md` before matching, `docs/attribution.md` for which file
 
 | # | Rule | Checked by |
 | --- | --- | --- |
-| 1 | No inline assembly, copied bytes, addresses as numbers, or `(char*) p + 0x40` in place of a member | `tools/audit_source.py` |
+| 1 | No inline assembly but where the original has it, for the functions in `reccmp/asm-functions.csv`. No copied bytes, addresses as numbers, or `(char*) p + 0x40` in place of a member | `tools/audit_source.py` |
 | 2 | Done means identical, addresses and constants included. Near is unfinished | `tools/match.py`, `tools/compare.py` |
 | 3 | One original object file is one file in `src/`, at its original path. Look the address up in `research/source-map.csv` first | `tools/match.py --all` |
 | 4 | A global is declared once, in the header of the file that owns it; never `extern` in a source file | `tools/audit_source.py` |

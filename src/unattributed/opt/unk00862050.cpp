@@ -4,6 +4,7 @@
 #include <windows.h>
 #include <d3d.h>
 
+#include "assembly.h"
 #include "Lights.h"
 #include "Material2.h"
 #include "ModelIni.h"
@@ -53,16 +54,78 @@ cUnk88d95c::~cUnk88d95c()
 	delete[] unk0x08;
 }
 
-// Written with inline assembly in its loop, for each of the numbers it copies.
-// STUB: ISLAND2 0x008620c0
+// Moves the first texture coordinates of a part away from the second.
+// FUNCTION: ISLAND2 0x008620c0
 void cUnk8620c0::FUN_008620c0(int a, float b, float c)
 {
+	int u, v, u2, v2, size;
+	int i;
+	char* vertices;
+	char* vertex;
+	float value;
+
+	if (unk0x0c->unk0x08 == (D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX2)) {
+		u = 16;
+		v = 20;
+		u2 = 24;
+		v2 = 28;
+		size = 32;
+	}
+	else if (unk0x0c->unk0x08 == (D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX2)) {
+		u = 20;
+		v = 24;
+		u2 = 28;
+		v2 = 32;
+		size = 36;
+	}
+	vertices = (char*) unk0x0c->FUN_0040f8a0(DDLOCK_WRITEONLY);
+	for (i = unk0x28[a].unk0x08; i < unk0x28[a].unk0x08 + unk0x28[a].unk0x0c; i++) {
+		vertex = vertices + i * size;
+		READ_NUMBER(value, vertex, u2)
+		value += b;
+		WRITE_NUMBER(vertex, u, value)
+		READ_NUMBER(value, vertex, v2)
+		value += c;
+		WRITE_NUMBER(vertex, v, value)
+	}
+	unk0x0c->FUN_0040f8d0();
 }
 
-// Written with inline assembly in its loop, for each of the numbers it copies.
-// STUB: ISLAND2 0x008621d0
+// Makes the first texture coordinates of a part from the second by a scale.
+// FUNCTION: ISLAND2 0x008621d0
 void cUnk8620c0::FUN_008621d0(int a, float b, float c)
 {
+	int u, v, u2, v2, size;
+	int i;
+	char* vertices;
+	char* vertex;
+	float value;
+
+	if (unk0x0c->unk0x08 == (D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX2)) {
+		u = 16;
+		v = 20;
+		u2 = 24;
+		v2 = 28;
+		size = 32;
+	}
+	else if (unk0x0c->unk0x08 == (D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_SPECULAR | D3DFVF_TEX2)) {
+		u = 20;
+		v = 24;
+		u2 = 28;
+		v2 = 32;
+		size = 36;
+	}
+	vertices = (char*) unk0x0c->FUN_0040f8a0(DDLOCK_WRITEONLY);
+	for (i = unk0x28[a].unk0x08; i < unk0x28[a].unk0x08 + unk0x28[a].unk0x0c; i++) {
+		vertex = vertices + i * size;
+		READ_NUMBER(value, vertex, u2)
+		value *= b;
+		WRITE_NUMBER(vertex, u, value)
+		READ_NUMBER(value, vertex, v2)
+		value = (value - 1.0f) * c + 1.0f;
+		WRITE_NUMBER(vertex, v, value)
+	}
+	unk0x0c->FUN_0040f8d0();
 }
 
 // FUNCTION: ISLAND2 0x008622f0

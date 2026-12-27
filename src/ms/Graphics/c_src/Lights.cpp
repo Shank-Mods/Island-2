@@ -9,11 +9,29 @@
 #include "SDMem2.h"
 #include "SDMode.h"
 #include "TextureManager.h"
+#include "assembly.h"
 #include "unk0040ebc0.h"
 #include "unk00421f40.h"
+#include "unk00862050.h"
 #include "unk00881810.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\Graphics\\c_src\\Lights.cpp"
+
+// Evidence: the order of the loads agrees in all functions with parentheses around each product.
+#define DOT_PRODUCT(a, b) (((a).x * (b).x) + ((a).y * (b).y) + ((a).z * (b).z))
+// Moves a colour towards that of a light.
+#define ADD_LIGHT(red, green, blue, color, amount) \
+	red += (1.0f - (red)) * ((color).r * (amount)); \
+	green += (1.0f - (green)) * ((color).g * (amount)); \
+	blue += (1.0f - (blue)) * ((color).b * (amount));
+// The higher of each part of two colours.
+#define RAISE_COLOR(red, green, blue, color) \
+	if (red < (color).r) \
+		red = (color).r; \
+	if (green < (color).g) \
+		green = (color).g; \
+	if (blue < (color).b) \
+		blue = (color).b;
 
 int g_unk0x05d51bbc;
 int g_unk0x05d51bc0;
@@ -230,22 +248,122 @@ void cUnk865de0::FUN_008666a0(int a)
 	unk0x1c = a;
 }
 
-// Turns floats into integers with inline assembly.
-// STUB: ISLAND2 0x008666b0
-void cUnk865de0::FUN_008666b0(D3DVERTEX* a, struct Vector3* b)
+// FUNCTION: ISLAND2 0x008666b0
+void cUnk865de0::FUN_008666b0(struct sUnk00863440* a, struct Vector3* normal)
 {
+	float r = 0.0f;
+	float g = 0.0f;
+	float b = 0.0f;
+	float scale = 255.0f;
+	struct Vector3 position;
+	struct Vector3 v;
+	float d, distance;
+	int ir, ig, ib;
+	int i;
+
+	position.x = a->unk0x00;
+	position.y = a->unk0x04;
+	position.z = a->unk0x08;
+	for (i = 0; i < unk0x00; i++) {
+		struct sUnk00866150* light = &unk0x08[i];
+
+		if (light->unk0x00 == 1) {
+			d = -DOT_PRODUCT(light->unk0x10, *normal);
+			if (d > 0.0f) {
+				ADD_LIGHT(r, g, b, light->unk0x4c, d)
+			}
+		}
+		else if (light->unk0x00 == 2) {
+			v.x = position.x - light->unk0x04.x;
+			v.y = position.y - light->unk0x04.y;
+			v.z = position.z - light->unk0x04.z;
+			distance = FUN_0040fd40(&v);
+			d = -DOT_PRODUCT(v, *normal);
+			if (d > 0.0f && distance < light->unk0x60) {
+				d *= 1.0f - distance / light->unk0x60;
+				ADD_LIGHT(r, g, b, light->unk0x4c, d)
+			}
+		}
+		else if (light->unk0x00 == 0) {
+			RAISE_COLOR(r, g, b, light->unk0x4c)
+		}
+	}
+	SCALE_COLOR(scale, r, g, b, ir, ig, ib)
+	a->unk0x0c = (a->unk0x0c & 0xff000000) + (((ir << 8) + ig) << 8) + ib;
 }
 
-// Turns floats into integers with inline assembly.
-// STUB: ISLAND2 0x008668a0
-void cUnk865de0::FUN_008668a0(struct sUnk00863440* a, struct Vector3* b)
+// FUNCTION: ISLAND2 0x008668a0
+void cUnk865de0::FUN_008668a0(struct sUnk00863440* a, struct Vector3* normal)
 {
+	float r = 0.0f;
+	float g = 0.0f;
+	float b = 0.0f;
+	float scale = 255.0f;
+	float d;
+	int ir, ig, ib;
+	int i;
+
+	if (g_unk0x05d51bbc)
+		return;
+	for (i = 0; i < unk0x00; i++) {
+		struct sUnk00866150* light = &unk0x08[i];
+
+		if (light->unk0x00 == 1) {
+			d = -DOT_PRODUCT(light->unk0x1c, *normal);
+			if (d > 0.0f) {
+				r += (1.0f - r) * light->unk0x4c.r * d;
+				g += (1.0f - g) * light->unk0x4c.g * d;
+				b += (1.0f - b) * light->unk0x4c.b * d;
+			}
+		}
+		else if (light->unk0x00 == 0) {
+			RAISE_COLOR(r, g, b, light->unk0x4c)
+		}
+	}
+	SCALE_COLOR(scale, r, g, b, ir, ig, ib)
+	a->unk0x0c = (a->unk0x0c & 0xff000000) + (((ir << 8) + ig) << 8) + ib;
 }
 
-// Turns floats into integers with inline assembly.
-// STUB: ISLAND2 0x008669f0
-void cUnk865de0::FUN_008669f0(struct sUnk008669f0* a, struct Vector3* b)
+// FUNCTION: ISLAND2 0x008669f0
+void cUnk865de0::FUN_008669f0(struct sUnk008669f0* a, struct Vector3* normal)
 {
+	float r = 0.0f;
+	float g = 0.0f;
+	float b = 0.0f;
+	float scale = 255.0f;
+	float r2 = 0.0f;
+	float g2 = 0.0f;
+	float b2 = 0.0f;
+	float d, d2;
+	int ir, ig, ib, ir2, ig2, ib2;
+	int i;
+
+	if (g_unk0x05d51bbc)
+		return;
+	for (i = 0; i < unk0x00; i++) {
+		struct sUnk00866150* light = &unk0x08[i];
+
+		if (light->unk0x00 == 1) {
+			d = -DOT_PRODUCT(light->unk0x1c, *normal);
+			d2 = DOT_PRODUCT(light->unk0x40, *normal);
+			if (d > 0.0f) {
+				r += (1.0f - r) * light->unk0x4c.r * d;
+				g += (1.0f - g) * light->unk0x4c.g * d;
+				b += (1.0f - b) * light->unk0x4c.b * d;
+			}
+			if (d2 > 0.0f) {
+				r2 += (1.0f - r2) * light->unk0x4c.r * d2;
+				g2 += (1.0f - g2) * light->unk0x4c.g * d2;
+				b2 += (1.0f - b2) * light->unk0x4c.b * d2;
+			}
+		}
+		else if (light->unk0x00 == 0) {
+			RAISE_COLOR(r, g, b, light->unk0x4c)
+		}
+	}
+	SCALE_COLOR_AND_HIGHLIGHT(scale, r, g, b, ir, ig, ib, r2, g2, b2, ir2, ig2, ib2)
+	a->unk0x0c = (a->unk0x0c & 0xff000000) + (((ir << 8) + ig) << 8) + ib;
+	a->unk0x10 = (a->unk0x10 & 0xff000000) + (((ir2 << 8) + ig2) << 8) + ib2;
 }
 
 // FUNCTION: ISLAND2 0x00866c00
@@ -295,28 +413,198 @@ void cUnk865de0::FUN_00866c00(struct Matrix4* a)
 	}
 }
 
-// Turns floats into integers with inline assembly.
-// STUB: ISLAND2 0x00866df0
-void cUnk865de0::FUN_00866df0(int a, struct sUnk00863440* b, struct Vector3* c)
+// FUNCTION: ISLAND2 0x00866df0
+void cUnk865de0::FUN_00866df0(int a, struct sUnk00863440* vertices, struct Vector3* normals)
 {
+	float scale = 255.0f;
+	float r, g, b, d;
+	int ir, ig, ib;
+	int i, j;
+
+	if (g_unk0x05d51bbc)
+		return;
+	for (i = 0; i < a; i++) {
+		r = 0.0f;
+		g = 0.0f;
+		b = 0.0f;
+		for (j = 0; j < unk0x00; j++) {
+			struct sUnk00866150* light = &unk0x08[j];
+
+			if (light->unk0x00 == 1) {
+				d = -DOT_PRODUCT(light->unk0x1c, *normals);
+				if (d > 0.0f) {
+					r += (1.0f - r) * light->unk0x4c.r * d;
+					g += (1.0f - g) * light->unk0x4c.g * d;
+					b += (1.0f - b) * light->unk0x4c.b * d;
+				}
+			}
+			else if (light->unk0x00 == 0) {
+				RAISE_COLOR(r, g, b, light->unk0x4c)
+			}
+		}
+		SCALE_COLOR(scale, r, g, b, ir, ig, ib)
+		vertices->unk0x0c = (vertices->unk0x0c & 0xff000000) + (((ir << 8) + ig) << 8) + ib;
+		vertices++;
+		normals++;
+	}
 }
 
-// Turns floats into integers with inline assembly.
-// STUB: ISLAND2 0x00866f60
-void cUnk865de0::FUN_00866f60(int a, struct sUnk00863440* b, struct Vector3* c)
+// FUNCTION: ISLAND2 0x00866f60
+void cUnk865de0::FUN_00866f60(int a, struct sUnk00863440* vertices, struct Vector3* normals)
 {
+	float scale = 255.0f;
+	float maxR = 0.0f;
+	float maxG = 0.0f;
+	float maxB = 0.0f;
+	float r, g, b, d, distance;
+	struct Vector3 position;
+	struct Vector3 v;
+	int ir, ig, ib;
+	int i, j;
+
+	for (i = 0; i < a; i++) {
+		position.x = vertices[i].unk0x00;
+		position.y = vertices[i].unk0x04;
+		position.z = vertices[i].unk0x08;
+		r = 0.0f;
+		g = 0.0f;
+		b = 0.0f;
+		for (j = 0; j < unk0x00; j++) {
+			struct sUnk00866150* light = &unk0x08[j];
+
+			if (light->unk0x00 == 1) {
+				d = -DOT_PRODUCT(light->unk0x1c, normals[i]);
+				if (d > 0.0f) {
+					ADD_LIGHT(r, g, b, light->unk0x4c, d)
+				}
+			}
+			else if (light->unk0x00 == 2) {
+				v.x = position.x - light->unk0x28.x;
+				v.y = position.y - light->unk0x28.y;
+				v.z = position.z - light->unk0x28.z;
+				distance = FUN_0040fd40(&v);
+				d = -DOT_PRODUCT(v, normals[i]);
+				if (d > 0.0f && distance < light->unk0x5c) {
+					d *= 1.0f - distance / light->unk0x5c;
+					ADD_LIGHT(r, g, b, light->unk0x4c, d)
+				}
+			}
+			else if (light->unk0x00 == 0) {
+				RAISE_COLOR(r, g, b, light->unk0x4c)
+			}
+		}
+		SCALE_COLOR(scale, r, g, b, ir, ig, ib)
+		if (r > maxR)
+			maxR = r;
+		if (g > maxG)
+			maxG = g;
+		if (b > maxB)
+			maxB = b;
+		vertices[i].unk0x0c = (vertices[i].unk0x0c & 0xff000000) + (((ir << 8) + ig) << 8) + ib;
+	}
 }
 
-// Turns floats into integers with inline assembly.
-// STUB: ISLAND2 0x00867200
-void cUnk865de0::FUN_00867200(int a, struct sUnk008669f0* b, struct Vector3* c)
+// FUNCTION: ISLAND2 0x00867200
+void cUnk865de0::FUN_00867200(int a, struct sUnk008669f0* vertices, struct Vector3* normals)
 {
+	float scale = 255.0f;
+	float scale2 = 220.0f;
+	float r, g, b, r2, g2, b2, d, d2;
+	int ir, ig, ib, ir2, ig2, ib2;
+	int i, j;
+
+	if (g_unk0x05d51bbc)
+		return;
+	for (i = 0; i < a; i++) {
+		r = 0.0f;
+		g = 0.0f;
+		b = 0.0f;
+		r2 = 0.0f;
+		g2 = 0.0f;
+		b2 = 0.0f;
+		for (j = 0; j < unk0x00; j++) {
+			struct sUnk00866150* light = &unk0x08[j];
+
+			if (light->unk0x00 == 1) {
+				d = -DOT_PRODUCT(light->unk0x1c, *normals);
+				d2 = DOT_PRODUCT(light->unk0x40, *normals);
+				if (d > 0.0f) {
+					r += (1.0f - r) * light->unk0x4c.r * d;
+					g += (1.0f - g) * light->unk0x4c.g * d;
+					b += (1.0f - b) * light->unk0x4c.b * d;
+				}
+				if (d2 > 0.92f) {
+					d2 *= d2;
+					d2 *= d2;
+					d2 *= d2;
+					r2 += (1.0f - r2) * light->unk0x4c.r * d2;
+					g2 += (1.0f - g2) * light->unk0x4c.g * d2;
+					b2 += (1.0f - b2) * light->unk0x4c.b * d2;
+				}
+			}
+			else if (light->unk0x00 == 0) {
+				RAISE_COLOR(r, g, b, light->unk0x4c)
+			}
+		}
+		SCALE_COLOR(scale, r, g, b, ir, ig, ib)
+		SCALE_COLOR(scale2, r2, g2, b2, ir2, ig2, ib2)
+		vertices->unk0x0c = ((((0xff << 8) + ir) << 8) + ig << 8) + ib;
+		vertices->unk0x10 = ((((0xff << 8) + ir2) << 8) + ig2 << 8) + ib2;
+		vertices++;
+		normals++;
+	}
 }
 
-// Turns floats into integers with inline assembly.
-// STUB: ISLAND2 0x00867440
-void cUnk865de0::FUN_00867440(int a, struct sUnk008669f0* b, struct Vector3* c)
+// FUNCTION: ISLAND2 0x00867440
+void cUnk865de0::FUN_00867440(int a, struct sUnk008669f0* vertices, struct Vector3* normals)
 {
+	float scale = 255.0f;
+	float scale2 = 128.0f;
+	float r, g, b, r2, g2, b2, d, d2;
+	int ir, ig, ib, ir2, ig2, ib2;
+	int i, j;
+
+	if (g_unk0x05d51bbc)
+		return;
+	for (i = 0; i < a; i++) {
+		r = 0.0f;
+		g = 0.0f;
+		b = 0.0f;
+		r2 = 0.0f;
+		g2 = 0.0f;
+		b2 = 0.0f;
+		for (j = 0; j < unk0x00; j++) {
+			struct sUnk00866150* light = &unk0x08[j];
+
+			if (light->unk0x00 == 1) {
+				d = -DOT_PRODUCT(light->unk0x1c, *normals);
+				d2 = DOT_PRODUCT(light->unk0x40, *normals);
+				if (d > 0.0f) {
+					r += (1.0f - r) * light->unk0x4c.r * d;
+					g += (1.0f - g) * light->unk0x4c.g * d;
+					b += (1.0f - b) * light->unk0x4c.b * d;
+				}
+				if (d2 > 0.9f) {
+					d2 *= d2;
+					d2 *= d2;
+					d2 *= d2;
+					d2 *= d2;
+					r2 += (1.0f - r2) * light->unk0x4c.r * d2;
+					g2 += (1.0f - g2) * light->unk0x4c.g * d2;
+					b2 += (1.0f - b2) * light->unk0x4c.b * d2;
+				}
+			}
+			else if (light->unk0x00 == 0) {
+				RAISE_COLOR(r, g, b, light->unk0x4c)
+			}
+		}
+		SCALE_COLOR(scale, r, g, b, ir, ig, ib)
+		SCALE_COLOR(scale2, r2, g2, b2, ir2, ig2, ib2)
+		vertices->unk0x0c = ((((0xff << 8) + ir) << 8) + ig << 8) + ib;
+		vertices->unk0x10 = ((((0xff << 8) + ir2) << 8) + ig2 << 8) + ib2;
+		vertices++;
+		normals++;
+	}
 }
 
 // FUNCTION: ISLAND2 0x00867680

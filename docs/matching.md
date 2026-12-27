@@ -146,7 +146,7 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - Case labels whose equal bodies are written out one by one give a chain of `sub`, `dec`, `je`; labels that share a body give range compares.
 - `[a+b]` and `[b+a]` can change places through something elsewhere in the function: one more used local, or loops that share a counter.
 - Dot and cross products need each product in parentheses. Copying a vector member by member changes the order of later operands.
-- `push edx; push eax; ... pop eax; pop edx` round one copy of a number, or `fistp` for a conversion, is inline assembly: leave an empty stub.
+- `push edx; push eax; ... pop eax; pop edx` round one copy of a number, or `fistp` for a conversion, is inline assembly: see `include/assembly.h` and the approval in `docs/source-rules.md`.
 - `x = f(); x += 0.01;` is scheduled otherwise than `x = f() + 0.01`; an index with `count++` otherwise than `*out++`.
 - `if (p) delete p;` instead of `delete p;` changes the order of operands in later array accesses.
 - The sign of the member shows in the arithmetic: `((0xff << 8) + r) << 16` stored in an `int` gives `sub 0x100`, in an `unsigned int` `add 0xff00`.
@@ -179,3 +179,7 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - Two scalars grouped in a local struct change the place of register reloads, even those of other variables.
 - A first value of a local that is always overwritten, or a constant that is folded, leaves no code, but can move a reload or turn `[a+b]` into
   `[b+a]` (0x40b560, 0x869bd0). Try first values on the existing locals early. One more float constant in a function can do the same.
+- A block of its own (`{ ... }`, for example in a macro) leaves no code but can swap the stack slots of the variables in it with those of the next
+  statement (0x8620c0). The names of variables and the order of their declarations do not.
+- `[p - 4]` and `[p + 4]` around a pointer that was moved ahead before the loop mean `a[i].x` with an index, not `a++` (0x866f60).
+- `length` is an operator in inline assembly and cannot be the name of a variable there. The compiler keeps the size of a variable, so `fld x` works.

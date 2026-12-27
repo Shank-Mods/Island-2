@@ -78,7 +78,7 @@ public:
 	void FUN_00865000(int a);
 	void FUN_00865050(char* a, int b);
 	void FUN_008651f0(char* a);
-	void FUN_00865370(int a, void* b, void* c);
+	void FUN_00865370(int a, float* b, float* c);
 	void FUN_00865bb0(int a);
 	void FUN_00865bf0();
 	void FUN_00865cf0();

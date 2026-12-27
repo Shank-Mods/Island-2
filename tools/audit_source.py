@@ -7,7 +7,7 @@ import re
 import settings as s
 
 RULES = {
-    "inline assembly": r"\b(__asm|_asm|_emit|__emit|__declspec\s*\(\s*naked)",
+    "emitted bytes": r"\b(_emit|__emit|__declspec\s*\(\s*naked)",
     "address as a number": r"\(\s*(?:const\s+)?(?:unsigned\s+|struct\s+)*\w+\s*\*+\s*\)\s*0x[0-9a-fA-F]{5,8}\b",
     "offset in place of a member": r"\(\s*(?:unsigned\s+)?char\s*\*\s*\)\s*\(?\s*&?\w+\s*\+\s*0x[0-9a-fA-F]+",
     "vtable stored by hand": r"\bvf?t(?:able|bl|r)?\s*=\s*&",
@@ -15,12 +15,16 @@ RULES = {
 }
 
 
-BREAKS = r"\b(_?_?asm|_CrtDbgBreak|DebugBreak|DEBUG_BREAK|\w+_ASSERT)\b"  # the last two end in a breakpoint
+BREAKS = r"\b(_CrtDbgBreak|DebugBreak|DEBUG_BREAK|\w+_ASSERT)\b"  # the last two end in a breakpoint
+ASM_HEADER = "include/assembly.h"  # the only header with assembly; a function that uses its macros needs approval too
 
 
 def main():
-    problems, unproven, with_break = [], 0, 0
+    problems, unproven, with_break, with_asm = [], 0, 0, 0
     approved = {int(r["address"], 16) for r in csv.DictReader((s.INVENTORY.parent / "asm-approved.csv").open())}
+    may_have_asm = {int(r["address"], 16) for r in csv.DictReader((s.INVENTORY.parent / "asm-functions.csv").open())}
+    macros = re.findall(r"(?m)^#define (\w+)\(", (s.ROOT / ASM_HEADER).read_text())
+    asm = rf"\b(_?_?asm|{'|'.join(macros)})\b"
     types, globals_ = defaultdict(set), defaultdict(list)
     defined, declared = defaultdict(set), {}
     for path in sorted(p for root in (s.SRC, s.INCLUDE) for p in root.rglob("*") if p.suffix.lower() in (".c", ".cpp", ".h")):
@@ -28,6 +32,10 @@ def main():
         text = path.read_text(encoding="latin1")
         unproven += len(re.findall(r"// Unproven:", text))
         lines = text.splitlines()
+        if path.suffix.lower() == ".h" and name != ASM_HEADER and re.search(asm, re.sub(r"//.*", "", text)):
+            problems.append(f"{name}: inline assembly in a header")
+        if re.search(r"(?m)^\s*#\s*define\b.*(?:\\\r?\n.*)*\b_?_?asm\b", text) and name != ASM_HEADER:
+            problems.append(f"{name}: a macro with inline assembly belongs in {ASM_HEADER}")
         if path.suffix.lower() != ".h":
             for part in re.split(rf"(?=// (?:FUNCTION|STUB): {s.TARGET} )", re.sub(r"(?m)^\s*#.*", "", text)):
                 m = re.match(rf"// (?:FUNCTION|STUB): {s.TARGET} 0x([0-9a-fA-F]+)", part)
@@ -35,6 +43,10 @@ def main():
                     with_break += part.startswith("// FUNCTION")
                     if not m or int(m[1], 16) not in approved:
                         problems.append(f"{name}: breakpoint in 0x{m[1] if m else '?'}, which is not in asm-approved.csv")
+                if re.search(asm, re.sub(r"//.*", "", part)):
+                    with_asm += part.startswith("// FUNCTION")
+                    if not m or int(m[1], 16) not in may_have_asm:
+                        problems.append(f"{name}: inline assembly in 0x{m[1] if m else '?'}, which is not in asm-functions.csv")
         for n, line in enumerate(lines, 1):
             code = re.sub(r"//.*", "", line)
             evidence = n > 1 and "// Evidence:" in lines[n - 2]
@@ -59,7 +71,8 @@ def main():
     problems += [f"global {g} is defined in {', '.join(sorted(f))}" for g, f in defined.items() if len(f) > 1]
     problems += [f"global {g} is declared at {where} and defined nowhere" for g, where in declared.items() if g not in defined]
     print("\n".join(problems) or "no problems")
-    print(f"{unproven} unproven matches, {with_break} functions with the approved breakpoint")
+    print(f"{unproven} unproven matches, {with_break} functions with the approved breakpoint, "
+          f"{with_asm} with approved inline assembly")
     raise SystemExit(bool(problems))
 
 

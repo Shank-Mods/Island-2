@@ -38,8 +38,8 @@ struct sUnk00863440;
 // A vertex with two colours and two pairs of texture coordinates.
 struct sUnk008669f0 {
 	struct Vector3 unk0x00;		// position
-	int unk0x0c;			// colour
-	int unk0x10;			// colour of the highlight
+	unsigned int unk0x0c;			// colour
+	unsigned int unk0x10;			// colour of the highlight
 	float unk0x14[4];
 };
 
@@ -57,7 +57,7 @@ public:
 	void FUN_00866150();
 	void FUN_00866440(int a, struct sUnk00866440* b);
 	void FUN_008666a0(int a);
-	void FUN_008666b0(D3DVERTEX* a, struct Vector3* b);
+	void FUN_008666b0(struct sUnk00863440* a, struct Vector3* b);
 	void FUN_008668a0(struct sUnk00863440* a, struct Vector3* b);
 	void FUN_008669f0(struct sUnk008669f0* a, struct Vector3* b);
 	void FUN_00866c00(struct Matrix4* a);

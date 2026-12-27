@@ -4,7 +4,7 @@ A matching decompilation of the PC version of *LEGO Island 2: The Brickster's Re
 that Visual C++ 6.0 SP3 compiles to the original instructions, checked per function.
 
 Status: more than 97% of the 4,627 functions match, and all of the zones in `src/Common/` but one function. What is left is marked `STUB` with the
-reason: functions with inline assembly, and optimised functions that almost match. `python tools/match.py --all` and `python tools/compare.py` give the
+reason: mostly optimised functions that almost match. `python tools/match.py --all` and `python tools/compare.py` give the
 counts.
 
 No game files are included. You need your own `LEGO Island 2.exe`,

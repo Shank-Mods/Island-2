@@ -2,6 +2,7 @@
 #include <math.h>
 #include <string.h>
 
+#include "assembly.h"
 #include "unk00421f40.h"
 
 // GLOBAL: ISLAND2 0x009ce1a8
@@ -163,22 +164,51 @@ struct Matrix4* FUN_00422541(struct Matrix4* a, float b, float c, float d)
 	return a;
 }
 
-// STUB: ISLAND2 0x004225e5
+// The product of two matrices, of which the last column is 0, 0, 0, 1.
+// FUNCTION: ISLAND2 0x004225e5
 struct Matrix4* FUN_004225e5(struct Matrix4* a, struct Matrix4* b, struct Matrix4* c)
 {
-	return 0;
+	__asm {
+		mov esi, c
+		mov edi, a
+		mov edx, b
+		ASM_MULTIPLY(0, 4, 8)
+		mov dword ptr [edi + 12], 0
+		ASM_STORE(0, 4, 8)
+		ASM_MULTIPLY(16, 20, 24)
+		mov dword ptr [edi + 28], 0
+		ASM_STORE(16, 20, 24)
+		ASM_MULTIPLY(32, 36, 40)
+		mov dword ptr [edi + 44], 0
+		ASM_STORE(32, 36, 40)
+		ASM_MULTIPLY(48, 52, 56)
+		mov dword ptr [edi + 60], 0
+		ASM_ADD_AND_STORE(dword ptr [edx + 48], dword ptr [edx + 52], dword ptr [edx + 56], 48, 52, 56)
+		mov dword ptr [edi + 60], 0x3f800000
+	}
+	return a;
 }
 
-// STUB: ISLAND2 0x00422772
+// FUNCTION: ISLAND2 0x00422772
 struct Vector3* FUN_00422772(struct Vector3* a, struct Matrix4* b, struct Vector3* c)
 {
-	return 0;
+	TRANSFORM_POINT(a, b, c)
+	return a;
 }
 
-// STUB: ISLAND2 0x004227e6
+// FUNCTION: ISLAND2 0x004227e6
 struct Vector3* FUN_004227e6(struct Vector3* a, struct Matrix4* b, struct Vector3* c)
 {
-	return 0;
+	float zero = 0.0f;
+
+	__asm {
+		mov esi, c
+		mov edi, a
+		mov edx, b
+		ASM_MULTIPLY(0, 4, 8)
+		ASM_ADD_AND_STORE(zero, zero, zero, 0, 4, 8)
+	}
+	return a;
 }
 
 // FUNCTION: ISLAND2 0x00422864

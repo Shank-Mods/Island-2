@@ -32,9 +32,9 @@ annotation `STUB`, add one line `// Not matched yet: <what differs>`, and go on.
 
 ## Not allowed
 
-- Assembly. Functions of the original that were written in assembly (operands loaded into `esi`/`edi`/`edx` in an unoptimised build, `fxch`)
-  stay empty stubs; list them. The only exception is the breakpoint `int 3`: use `SDERROR_ASSERT` or `DEBUG_BREAK`, only for addresses in
-  `reccmp/asm-approved.csv`.
+- Assembly outside the functions in `reccmp/asm-functions.csv`. If another function shows signs of it (operands loaded into `esi`/`edi`/`edx` in an
+  unoptimised build, `fxch`), leave an empty stub and report it. For the breakpoint `int 3` use `SDERROR_ASSERT` or `DEBUG_BREAK`, only for addresses
+  in `reccmp/asm-approved.csv`.
 - A form chosen only because it matches, without `// Unproven: <what>` directly above the annotation.
 - Guessed names of functions, globals, members or types. A local variable may have an ordinary name.
 

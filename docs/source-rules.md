@@ -7,7 +7,7 @@ without PS2 symbols. Where it is silent, those rules apply.
 
 ## Never
 
-- Inline assembly (one approved exception, see Counting), copied bytes, addresses written as numbers.
+- Inline assembly (approved exceptions, see Inline assembly), copied bytes, addresses written as numbers.
 - `(char*) p + 0x40` or similar in place of a member. Give the type the field; name it `unk0x40` if its name is unknown.
   Offsets that really are computed at run time are fine.
 - One global reached through the address of another, or read as another type.
@@ -46,9 +46,21 @@ a file boundary are only proven by callers in other files. Check them before rel
 
 ## Counting
 
-Only exact matches count. Report unproven matches, and any with approved assembly, as separate numbers. Assembly needs the owner's
-decision, by function. Approved on 2026-12-26: the breakpoint of the asserts, one `int 3` through `include/debugbreak.h`, for the 66
-functions in `reccmp/asm-approved.csv` and no others. The compiler generates the `/GZ` checks itself: never write them.
+Only exact matches count. Report unproven matches, and any with approved assembly, as separate numbers.
+
+## Inline assembly
+
+Allowed only where the original has it. The rule is that of the LEGO Racers 2 collaboration (owner, 2026-12-27): no assembly, except in a named function when
+all the evidence points to assembly in the original.
+
+- `reccmp/asm-functions.csv` names the 15 functions, which part is assembly and why. `tools/audit_source.py` refuses it anywhere else. A new one
+  needs the owner's decision.
+- Only that part is assembly; the rest is C++. A sequence that comes back is one macro in `include/assembly.h`.
+- "The compiler gives something else" is no evidence. This is: registers saved around one move, `fistp` for a conversion, `fxch` in a file compiled without
+  optimisation, values that stay on the floating point stack.
+- The breakpoint of the asserts (approved 2026-12-26) is one `int 3` through `include/debugbreak.h`, for the 66 functions in
+  `reccmp/asm-approved.csv`.
+- The compiler generates the `/GZ` checks itself: never write them.
 
 ## Method
 

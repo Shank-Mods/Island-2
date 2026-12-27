@@ -6,7 +6,7 @@
 // FUNCTION: ISLAND2 0x00861e40
 void FUN_00861e40(void* a, int b, void* c, void* d)
 {
-	((class cUnk8620c0*) a)->FUN_00865370(b, c, d);
+	((class cUnk8620c0*) a)->FUN_00865370(b, (float*) c, (float*) d);
 }
 
 // FUNCTION: ISLAND2 0x00861e60

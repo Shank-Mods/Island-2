@@ -76,10 +76,39 @@ struct sUnk004392c0 g_unk0x008a7038[12] = {
 	{"LineEnd", 10},
 };
 
-// Written in assembly.
-// STUB: ISLAND2 0x004391a0
-void FUN_004391a0(struct Vector3* a)
+inline float LengthSquared(float x, float y, float z)
 {
+	return x * x + y * y + z * z;
+}
+
+// Gives a vector the length 1 and returns the length it had, both only nearly.
+// Evidence: the length is loaded before the division and stays on the floating point stack, so the assembly leaves the result there.
+// FUNCTION: ISLAND2 0x004391a0
+float FUN_004391a0(struct Vector3* a)
+{
+	float square = LengthSquared(a->x, a->y, a->z);
+	float* p;
+	float root;
+	float scale;
+
+	if (square != 0.0f) {
+		p = &square;
+		__asm {
+			mov ebx, p
+			mov eax, [ebx]
+			sub eax, 0x3f800000
+			sar eax, 1
+			add eax, 0x3f800000
+			mov root, eax
+			fld root
+		}
+		scale = 1.0f / root;
+		a->x *= scale;
+		a->y *= scale;
+		a->z *= scale;
+	}
+	else
+		return 0.0f;
 }
 
 // FUNCTION: ISLAND2 0x00439230
