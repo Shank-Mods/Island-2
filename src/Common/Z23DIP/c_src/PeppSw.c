@@ -102,7 +102,6 @@ int FUN_00579180(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 
 // Moves the player by land and water.
 // Unproven: case 8, which shows only as an entry of the jump table. An if without content gives that.
-// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x00579611
 int FUN_00579611(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 {
@@ -137,7 +136,7 @@ int FUN_00579611(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 			else
 				pThis->unk0x18 = 1;
 		}
-		ground = (a->unk0x0c.y);
+		ground = ACTOR_HEIGHT(a);
 		if (ground <= g_unk0x05de1ca0) {
 			ground = FUN_00881a12(&a->unk0x0c.position, 4.0f);
 			if (ground > -1e38f)
@@ -348,7 +347,6 @@ int FUN_00579f91(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
-// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x00579fca
 struct sUnk0041abfe* FUN_00579fca(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
 {
@@ -365,7 +363,7 @@ struct sUnk0041abfe* FUN_00579fca(struct sUnk00401b8e* a, void* b, struct sUnk00
 	pThis->unk0x00.unk0x0c = e;
 	pThis->unk0x00.unk0x0e = f;
 	a->unk0x0c.y += 17.6f;
-	pThis->unk0x14 = (a->unk0x0c.y);
+	pThis->unk0x14 = ACTOR_HEIGHT(a);
 	pThis->unk0x18 = 0.0f;
 	pThis->unk0x1c = 0.0f;
 	return &pThis->unk0x00;

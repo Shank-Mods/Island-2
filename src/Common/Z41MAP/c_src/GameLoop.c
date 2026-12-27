@@ -138,7 +138,7 @@ void FUN_0070cf90()
 }
 
 // Runs the zone and returns the next one.
-// Unproven: the goto. The code jumps back behind the setup without a loop of its own.
+// Unproven: the goto. A loop without a condition that ends in continue and break gives the same code.
 // FUNCTION: ISLAND2 0x0070d2bc
 int FUN_0070d2bc(int* a)
 {

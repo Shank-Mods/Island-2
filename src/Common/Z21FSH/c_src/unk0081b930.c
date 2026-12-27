@@ -11,6 +11,7 @@
 #include "unk00421f40.h"
 #include "unk004296d0.h"
 #include "unk00881810.h"
+#include "maths.h"
 
 #define FAR_AWAY 99999.0f
 
@@ -78,7 +79,6 @@ void FUN_0081b930()
 }
 
 // Moves one fish: along the path b, or on the line of the fishing rod.
-// Unproven: the parentheses around unk0xac.
 // Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x0081bd1e
 void FUN_0081bd1e(struct sUnk0081bd1e* a, struct sUnk0080b680* b, struct sUnk00401b8e* c, struct Matrix4* d)
@@ -163,8 +163,8 @@ void FUN_0081bd1e(struct sUnk0081bd1e* a, struct sUnk0080b680* b, struct sUnk004
 			a->unk0x70 = (float) sqrt(dir.x * dir.x + dir.y * dir.y + dir.z * dir.z);
 			bend = a->unk0x70 * 0.015625f;
 			wave = a->unk0x70 * 0.0625f;
-			a->unk0xa8 = (a->unk0xac) * bend;
-			a->unk0x94 = (a->unk0xac) * wave;
+			a->unk0xa8 = SCALED(a->unk0xac, bend);
+			a->unk0x94 = SCALED(a->unk0xac, wave);
 			if (a->unk0x98 > 2.0f)
 				a->unk0x98 -= PER_FRAME(0.01f);
 		}

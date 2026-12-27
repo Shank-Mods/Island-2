@@ -536,7 +536,7 @@ void FUN_0042c180(struct sUnk00401b8e* a)
 		direction.z = hand.m[2][2];
 	}
 	else {
-		start.y = (a->unk0x0c.y);
+		start.y = ACTOR_HEIGHT(a);
 		start.x = (a->unk0x0c.x);
 		start.z = (a->unk0x0c.z);
 		direction.x = (a->unk0x0c.m[2][0]);

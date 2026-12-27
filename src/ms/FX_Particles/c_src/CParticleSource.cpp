@@ -16,6 +16,7 @@
 #include "unk00421f40.h"
 #include "unk00881810.h"
 #include "unk004391a0.h"
+#include "vectormaths.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\FX_Particles\\c_src\\CParticleSource.cpp"
 
@@ -109,11 +110,6 @@ void cUnk436d20::FUN_00436f80()
 	(a).x += (b).x; \
 	(a).y += (b).y; \
 	(a).z += (b).z
-
-#define SCALE_VECTOR(v, scale) \
-	(v).x *= (scale); \
-	(v).y *= (scale); \
-	(v).z *= (scale)
 
 // Not matched yet: the original calls FUN_00437ef0, FUN_00438030 and FUN_00436970, this gets them inline. The compiler refuses exactly those three when
 // about ten parts of this function are inline functions of their own (the switch, the steps of colour, alpha and size, the place, the detail, the start

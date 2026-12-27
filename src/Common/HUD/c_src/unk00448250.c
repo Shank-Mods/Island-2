@@ -585,7 +585,6 @@ int FUN_00449916(struct sUnk05d40270* a, struct sUnk00449a5e* b)
 	return 1;
 }
 
-// Unproven: the parentheses around unk0x20.
 // Evidence: the jump goes to the start of the loop and not to its condition, where continue goes.
 // FUNCTION: ISLAND2 0x00449a5e
 int FUN_00449a5e(struct sUnk05d40270* a, struct sUnk00449a5e* b)
@@ -613,7 +612,7 @@ again:
 		}
 		s = (float) sin(a->unk0x5c);
 		cosin = (float) cos(a->unk0x5c);
-		SET_PLACE(across, (a->unk0x20) * cosin + (1.0f + a->unk0x70) * s, -s * a->unk0x20 + (1.0f + a->unk0x70) * cosin);
+		SET_PLACE(across, SCALED(a->unk0x20, cosin) + (1.0f + a->unk0x70) * s, -s * a->unk0x20 + (1.0f + a->unk0x70) * cosin);
 		SET_PLACE(point, g_unk0x05d42178[a->unk0x04].unk0x1ef8[a->unk0x1a].unk0x00.x * 0.125f, g_unk0x05d42178[a->unk0x04].unk0x1ef8[a->unk0x1a].unk0x00.z * 0.125f);
 		SET_PLACE(to, point.unk0x00 + across.unk0x00, point.unk0x04 + across.unk0x04);
 		SET_PLACE(delta, to.unk0x00 - b->unk0x04.unk0x00, to.unk0x04 - b->unk0x04.unk0x04);

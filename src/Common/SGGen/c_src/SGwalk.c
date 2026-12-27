@@ -25,6 +25,7 @@
 #include "Common/CSM/c_hdrs/Manager.h"
 #include "Common/Z01BPK/c_hdrs/skate.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
+#include "vectormaths.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\SGwalk.c"
 
@@ -364,7 +365,7 @@ unsigned char FUN_0086eef4(struct sUnk0086ed27* a)
 }
 
 // Goes on with the animation of the figure. Returns the number of the next one, or 0.
-// Unproven: the parentheses in the products. Some of the locals are only set or not used; their names and types are lost.
+// Unproven: the locals without a use. Some of the locals are only set or not used; their names and types are lost.
 // FUNCTION: ISLAND2 0x0086f12f
 unsigned char FUN_0086f12f(struct sUnk0086ed27* a, struct sUnk00401b8e* b)
 {
@@ -460,7 +461,7 @@ unsigned char FUN_0086f12f(struct sUnk0086ed27* a, struct sUnk00401b8e* b)
 			a->unk0x02 = 0;
 			a->unk0x38 = 0.0f;
 			a->unk0x44 = g_unk0x009749a0;
-			a->unk0x3c = (b->unk0x0c.y);
+			a->unk0x3c = ACTOR_HEIGHT(b);
 		}
 		if (a->unk0x4c < 0.01f)
 			next = 27;
@@ -476,7 +477,7 @@ unsigned char FUN_0086f12f(struct sUnk0086ed27* a, struct sUnk00401b8e* b)
 			a->unk0x02 = 0;
 			a->unk0x38 = 0.0f;
 			a->unk0x44 = g_unk0x009749a0;
-			a->unk0x3c = (b->unk0x0c.y);
+			a->unk0x3c = ACTOR_HEIGHT(b);
 		}
 		if (a->unk0x4c < 0.05f)
 			next = 8;
@@ -494,7 +495,7 @@ unsigned char FUN_0086f12f(struct sUnk0086ed27* a, struct sUnk00401b8e* b)
 			a->unk0x02 = 0;
 			a->unk0x38 = 0.0f;
 			a->unk0x44 = g_unk0x009749a0;
-			a->unk0x3c = (b->unk0x0c.y);
+			a->unk0x3c = ACTOR_HEIGHT(b);
 		}
 		a->unk0x2c += 1.0f;
 		if (a->unk0x4c < 0.4f && a->unk0x2c > 200.0f) {
@@ -544,11 +545,11 @@ unsigned char FUN_0086f12f(struct sUnk0086ed27* a, struct sUnk00401b8e* b)
 			float dist;
 
 			a->unk0x38 += PER_FRAME(0.01f);
-			v = (a->unk0x38) * g_unk0x05de1da4;
+			v = SCALED(a->unk0x38, g_unk0x05de1da4);
 			a->unk0x48 = v + a->unk0x44;
-			t2 = (a->unk0x38) * a->unk0x38;
+			t2 = SQUARE(a->unk0x38);
 			half1 = g_unk0x05de1da4 * t2 * 0.5f;
-			dist = (a->unk0x48) * a->unk0x38;
+			dist = SCALED(a->unk0x48, a->unk0x38);
 			a->unk0x40 = dist + a->unk0x3c + half1;
 		}
 		a->unk0x01 = 0;
@@ -594,11 +595,11 @@ unsigned char FUN_0086f12f(struct sUnk0086ed27* a, struct sUnk00401b8e* b)
 			mask = 1;
 			unused = 0.0f;
 			a->unk0x38 += PER_FRAME(0.1f);
-			v = (a->unk0x38) * g_unk0x05de1da4;
+			v = SCALED(a->unk0x38, g_unk0x05de1da4);
 			a->unk0x48 = v + a->unk0x44;
-			t2 = (a->unk0x38) * a->unk0x38;
+			t2 = SQUARE(a->unk0x38);
 			theHalf = g_unk0x05de1da4 * t2 * 0.5f;
-			dist = (a->unk0x48) * a->unk0x38;
+			dist = SCALED(a->unk0x48, a->unk0x38);
 			COPY_POSITION(myPos, b);
 			newY1 = dist + a->unk0x3c + theHalf;
 			if (FABS(newY1 - myPos.y) > 4.0f && newY1 - myPos.y <= 0.0f)
@@ -658,11 +659,11 @@ unsigned char FUN_0086f12f(struct sUnk0086ed27* a, struct sUnk00401b8e* b)
 
 			mask = 1;
 			a->unk0x38 += PER_FRAME(0.1f);
-			v = (a->unk0x38) * g_unk0x05de1da4;
+			v = SCALED(a->unk0x38, g_unk0x05de1da4);
 			a->unk0x48 = v + a->unk0x44;
-			theSquare = (a->unk0x38) * a->unk0x38;
+			theSquare = SQUARE(a->unk0x38);
 			part = g_unk0x05de1da4 * theSquare * 0.5f;
-			dist = (a->unk0x48) * a->unk0x38;
+			dist = SCALED(a->unk0x48, a->unk0x38);
 			COPY_POSITION(myPos, b);
 			newY1 = dist + a->unk0x3c + part;
 			if (FABS(newY1 - myPos.y) > 4.0f && newY1 - myPos.y <= 0.0f)
@@ -1113,7 +1114,7 @@ void FUN_00870396(struct sUnk00401b8e* a, int b)
 }
 
 // Moves the camera behind the figure.
-// Unproven: the parentheses in the products. The names of the locals that are only set are lost.
+// Unproven: the locals without a use. The names of the locals that are only set are lost.
 // FUNCTION: ISLAND2 0x00870ac7
 void FUN_00870ac7(struct sUnk00424c9c* a, struct Matrix4* b, int c, unsigned char d, float e, struct sUnk0086ed27* f)
 {
@@ -1158,14 +1159,10 @@ void FUN_00870ac7(struct sUnk00424c9c* a, struct Matrix4* b, int c, unsigned cha
 	}
 	f->unk0x1c *= 0.1f;
 	f->unk0x24 *= 0.1f;
-	a->unk0x24.x = (f->unk0x1c) * a->unk0x24.x;
-	a->unk0x24.y = (f->unk0x1c) * a->unk0x24.y;
-	a->unk0x24.z = (f->unk0x1c) * a->unk0x24.z;
+	SCALE_VECTOR(a->unk0x24, f->unk0x1c);
 	theDiff.x -= a->unk0x24.x;
 	theDiff.z -= a->unk0x24.z;
-	a->unk0x30.x = (f->unk0x24) * a->unk0x30.x;
-	a->unk0x30.y = (f->unk0x24) * a->unk0x30.y;
-	a->unk0x30.z = (f->unk0x24) * a->unk0x30.z;
+	SCALE_VECTOR(a->unk0x30, f->unk0x24);
 	theDiff.y -= a->unk0x30.y;
 	up = theDiff.y;
 	if (curButtons & 32 || (g_unk0x00975e7c & 0x4000 && g_unk0x00975e7c & 0x8000)) {
@@ -1221,8 +1218,8 @@ void FUN_00870ac7(struct sUnk00424c9c* a, struct Matrix4* b, int c, unsigned cha
 
 		length = sqrt(f->unk0x50.x * f->unk0x50.x + f->unk0x50.y * f->unk0x50.y + f->unk0x50.z * f->unk0x50.z);
 		if (length > 1.0f) {
-			a->unk0x00.x += PER_FRAME((a->unk0x3c.x) * f->unk0x4c);
-			a->unk0x00.z += PER_FRAME((a->unk0x3c.z) * f->unk0x4c);
+			a->unk0x00.x += PER_FRAME(SCALED(a->unk0x3c.x, f->unk0x4c));
+			a->unk0x00.z += PER_FRAME(SCALED(a->unk0x3c.z, f->unk0x4c));
 		}
 		else {
 			a->unk0x00.x += PER_FRAME(a->unk0x3c.x);
@@ -1572,7 +1569,7 @@ int FUN_00871db4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x18.unk0x00 = g_unk0x009749b8;
 			pThis->unk0x18.unk0x38 = 0.0f;
 			pThis->unk0x18.unk0x44 = g_unk0x009749a0;
-			pThis->unk0x18.unk0x3c = (a->unk0x0c.y);
+			pThis->unk0x18.unk0x3c = ACTOR_HEIGHT(a);
 			pThis->unk0x18.unk0x40 = pThis->unk0x18.unk0x3c + 2.0f;
 			if (g_unk0x05de1d94) {
 				COPY_ROW(pThis->unk0x18.unk0x50, g_unk0x05de1d94->unk0x0c, 2);
@@ -1610,7 +1607,7 @@ int FUN_00871db4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x18.unk0x02 = 0;
 			pThis->unk0x18.unk0x38 = 0.0f;
 			pThis->unk0x18.unk0x44 = g_unk0x009749a0;
-			pThis->unk0x18.unk0x3c = (a->unk0x0c.y);
+			pThis->unk0x18.unk0x3c = ACTOR_HEIGHT(a);
 			pThis->unk0x18.unk0x40 = pThis->unk0x18.unk0x3c + 2.0f;
 			break;
 		case 26:
@@ -1637,7 +1634,7 @@ int FUN_00871db4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				pThis->unk0x18.unk0x4c += 0.1f;
 				pThis->unk0x18.unk0x38 = 0.0f;
 				pThis->unk0x18.unk0x44 = g_unk0x009749a0;
-				pThis->unk0x18.unk0x3c = (a->unk0x0c.y);
+				pThis->unk0x18.unk0x3c = ACTOR_HEIGHT(a);
 				pThis->unk0x18.unk0x40 = pThis->unk0x18.unk0x3c + 2.0f;
 				COPY_ROW(pThis->unk0x18.unk0x50, a->unk0x0c, 2);
 			}
@@ -1846,7 +1843,7 @@ int FUN_00871db4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		theCamera = 2;
 	else if (dist > g_unk0x00974994)
 		theCamera = 1;
-	startY2 = (a->unk0x0c.y);
+	startY2 = ACTOR_HEIGHT(a);
 	probe.x = PER_FRAME(pThis->unk0x18.unk0x50.x) + tmpPos.x;
 	probe.z = PER_FRAME(pThis->unk0x18.unk0x50.z) + tmpPos.z;
 	probe.y = a->unk0x0c.y;
@@ -1873,7 +1870,7 @@ int FUN_00871db4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x18.unk0x02 = 0;
 			pThis->unk0x18.unk0x38 = 0.0f;
 			pThis->unk0x18.unk0x44 = g_unk0x009749a0;
-			pThis->unk0x18.unk0x3c = (a->unk0x0c.y);
+			pThis->unk0x18.unk0x3c = ACTOR_HEIGHT(a);
 			pThis->unk0x18.unk0x40 = pThis->unk0x18.unk0x3c + 2.0f;
 		}
 	}

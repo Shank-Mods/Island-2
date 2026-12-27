@@ -12,4 +12,13 @@
 	(to).y += ((v).y); \
 	(to).z += ((v).z)
 
+#define SET_VECTOR(v, a, b, c) \
+	(v).x = (a); \
+	(v).y = (b); \
+	(v).z = (c)
+#define MULTIPLY_VECTOR(to, v, scale) \
+	(to).x = (v).x * (scale); \
+	(to).y = (v).y * (scale); \
+	(to).z = (v).z * (scale)
+
 #endif

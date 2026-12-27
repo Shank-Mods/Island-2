@@ -21,6 +21,7 @@
 #include "unk008765e0.h"
 #include "unk0087ea40.h"
 #include "unk008819f0.h"
+#include "vectormaths.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\Bunny.c"
@@ -476,7 +477,6 @@ int FUN_00455298(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	return 1;
 }
 
-// Unproven: the parentheses. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x004552d9
 int FUN_004552d9(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 {
@@ -568,7 +568,7 @@ int FUN_004552d9(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	if (!pThis->unk0x4c)
 		floor = pThis->unk0x14.y;
 	else {
-		floor = (pThis->unk0x4c->unk0x0c.y);
+		floor = ACTOR_HEIGHT(pThis->unk0x4c);
 		floor += 0.8f;
 	}
 	if (pos.y < floor) {
@@ -597,9 +597,7 @@ int FUN_004552d9(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	else
 		FUN_00422342(&a->unk0x0c, a->unk0x4c, a->unk0x50, a->unk0x54, pos.x, pos.y, pos.z, 2.0f, 2.0f * pThis->unk0x34, 2.0f);
 	COPY_ROW(vMove, a->unk0x0c, 2);
-	vMove.x = PER_FRAME(pThis->unk0x50) * vMove.x;
-	vMove.y = PER_FRAME(pThis->unk0x50) * vMove.y;
-	vMove.z = PER_FRAME(pThis->unk0x50) * vMove.z;
+	SCALE_VECTOR(vMove, PER_FRAME(pThis->unk0x50));
 	a->unk0x0c.x += vMove.x;
 	a->unk0x0c.y += vMove.y;
 	a->unk0x0c.z += vMove.z;

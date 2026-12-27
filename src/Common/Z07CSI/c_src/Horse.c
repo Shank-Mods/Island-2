@@ -24,6 +24,7 @@
 #include "unk00440fe0.h"
 #include "unk00881810.h"
 #include "unk008819f0.h"
+#include "maths.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z07CSI\\c_src\\Horse.c"
@@ -78,7 +79,7 @@ void FUN_004dc7d6(struct Matrix4* a, float b, float c, float d, float e, float f
 }
 
 // Moves the horse the player rides.
-// Unproven: the cast in the first test of unk0x18, and unk0x1c and unk0x24 in parentheses.
+// Unproven: the cast in the first test of unk0x18.
 // Evidence: the extra jmp of each of the two empty branches.
 // FUNCTION: ISLAND2 0x004dc858
 int FUN_004dc858(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
@@ -321,7 +322,7 @@ int FUN_004dc858(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		newHeading += turnBy;
 		if (pThis->unk0x18 & 0x10) {
 			fFrame = FUN_0042333f(a->unk0x08);
-			jump = sin((pThis->unk0x1c) * fFrame);
+			jump = sin(SCALED(pThis->unk0x1c, fFrame));
 		}
 		pThis->unk0x58 = 0.0f;
 	}
@@ -426,9 +427,9 @@ int FUN_004dc858(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		if (pThis->unk0x18 & 0x10) {
 			savedY = vNewPos.y;
 			if (vNewPos.y < pThis->unk0x20)
-				newY = (pThis->unk0x24) * jump + vNewPos.y;
+				newY = SCALED(pThis->unk0x24, jump) + vNewPos.y;
 			else
-				newY = (pThis->unk0x24) * jump + pThis->unk0x20;
+				newY = SCALED(pThis->unk0x24, jump) + pThis->unk0x20;
 			if (vNewPos.y < newY)
 				vNewPos.y = newY;
 		}

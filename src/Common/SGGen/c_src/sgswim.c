@@ -17,6 +17,7 @@
 #include "unk0042a870.h"
 #include "unk0087ea40.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
+#include "maths.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\sgswim.c"
 
@@ -45,7 +46,7 @@ struct Vector3 g_unk0x05de1e90;
 
 short g_unk0x00974de0 = 1;
 
-// Unproven: spare, and the parentheses around the speed and the height. Twelve bytes of locals are not used; their names and types are lost.
+// Unproven: spare. Twelve bytes of locals are not used; their names and types are lost.
 // FUNCTION: ISLAND2 0x00878f70
 int FUN_00878f70(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -95,8 +96,8 @@ int FUN_00878f70(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			FUN_004232a3(a->unk0x08, 9, 0.0f);
 		FUN_004221e4(&a->unk0x0c, 0.0f, a->unk0x50, 0.0f, a->unk0x0c.x, a->unk0x0c.y, a->unk0x0c.z);
 		COPY_ROW(forward, a->unk0x0c, 2);
-		vel.x = (me->unk0x18.unk0x04) * forward.x;
-		vel.z = (me->unk0x18.unk0x04) * forward.z;
+		vel.x = SCALED(me->unk0x18.unk0x04, forward.x);
+		vel.z = SCALED(me->unk0x18.unk0x04, forward.z);
 		COPY_POSITION(from, a);
 		g_unk0x009d0cf4 = 1;
 		start = from;
@@ -177,7 +178,7 @@ int FUN_00878f70(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	FUN_0041b60e(&g_unk0x009ccb18, g_unk0x009ccb08, 0, smooth);
 	if (g_unk0x00979ca0)
 		g_unk0x009ccb18.unk0x00.y += g_unk0x00974d54;
-	depth = (a->unk0x0c.y);
+	depth = ACTOR_HEIGHT(a);
 	FUN_0041b76c(&g_unk0x009ccb18, depth, g_unk0x009ccb10);
 	FUN_0087ec2c(a);
 	return 1;

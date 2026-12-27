@@ -86,7 +86,6 @@ unsigned char FUN_007d0656(int a, struct sUnk00401b8e* b)
 	return 0;
 }
 
-// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x007d06d8
 int FUN_007d06d8(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -273,7 +272,7 @@ int FUN_007d06d8(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x89 = 1;
 			a->unk0x0c.y = pThis->unk0x60.y;
 			FUN_0042a1a0(g_unk0x05d50c78);
-			pThis->unk0xa0 = (a->unk0x0c.y);
+			pThis->unk0xa0 = ACTOR_HEIGHT(a);
 		}
 	}
 	if (a->unk0x0c.y < 0.625f) {
@@ -349,7 +348,6 @@ void FUN_007d172b(struct Vector3* a, float b, float c)
 	a->y = height;
 }
 
-// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x007d17b4
 void FUN_007d17b4(struct sUnk007d06d8* a, struct sUnk00401b8e* b)
 {
@@ -391,7 +389,7 @@ void FUN_007d17b4(struct sUnk007d06d8* a, struct sUnk00401b8e* b)
 		a->unk0x9c = 0.0f;
 		a->unk0xa8 = 23.0f;
 		FUN_0042a1a0(g_unk0x05d50c7c);
-		a->unk0xa0 = (b->unk0x0c.y);
+		a->unk0xa0 = ACTOR_HEIGHT(b);
 	}
 }
 

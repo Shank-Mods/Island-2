@@ -187,7 +187,6 @@ int FUN_006cfe35()
 }
 
 // The player has to press a button while the machine passes the lights of its colour.
-// Unproven: the parentheses in the product for window. The order of the loads shows them, probably from a macro.
 // FUNCTION: ISLAND2 0x006d01b1
 void FUN_006d01b1(struct sUnk00401b8e* a, struct sUnk006d0a1e* b, int c)
 {
@@ -198,7 +197,7 @@ void FUN_006d01b1(struct sUnk00401b8e* a, struct sUnk006d0a1e* b, int c)
 		angle -= 2.0f * PI;
 	else if (angle < -PI)
 		angle += 2.0f * PI;
-	window = (b->unk0xe4) * b->unk0xdc;
+	window = SCALED(b->unk0xe4, b->unk0xdc);
 	if (c & 3)
 		FUN_0042a1a0(g_unk0x05d4e1d8);
 	if (angle > PI)
@@ -329,7 +328,6 @@ void FUN_006d01b1(struct sUnk00401b8e* a, struct sUnk006d0a1e* b, int c)
 }
 
 // Runs the game: Pepper sits down, the machine turns while the time lasts, slows down, and the score is counted.
-// Unproven: the parentheses around unk0x114 in the two products for the speed. The order of the loads shows them, probably from a macro.
 // FUNCTION: ISLAND2 0x006d0a1e
 int FUN_006d0a1e(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -363,7 +361,7 @@ int FUN_006d0a1e(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		break;
 	case 3:
 		FUN_006d01b1(a, info, g_unk0x00975e80);
-		info->unk0x110 += PER_FRAME((info->unk0x114) * (info->unk0xdc - info->unk0xd8) + info->unk0xd8);
+		info->unk0x110 += PER_FRAME(SCALED(info->unk0x114, info->unk0xdc - info->unk0xd8) + info->unk0xd8);
 		if (info->unk0x110 >= 2.0f * PI)
 			info->unk0x110 -= 2.0f * PI;
 		g_unk0x05d4e294 = info->unk0x114;
@@ -389,7 +387,7 @@ int FUN_006d0a1e(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		g_unk0x00975e44[7].unk0x60 &= ~2;
 		g_unk0x00975e44[17].unk0x60 &= ~2;
 		g_unk0x00975e44[16].unk0x60 &= ~2;
-		speed = (info->unk0x114) * (info->unk0xdc - info->unk0xd8) + info->unk0xd8;
+		speed = SCALED(info->unk0x114, info->unk0xdc - info->unk0xd8) + info->unk0xd8;
 		info->unk0x110 += PER_FRAME(speed);
 		if (info->unk0x110 > 2.0f * PI)
 			info->unk0x110 -= 2.0f * PI;

@@ -24,6 +24,7 @@
 #include "Common/CSM/c_hdrs/Manager.h"
 #include "Common/CSM/c_hdrs/unk00440fe0.h"
 #include "Common/HUD/c_hdrs/DrawHUD.h"
+#include "vectormaths.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\SGCar.c"
 
@@ -395,7 +396,6 @@ void FUN_0087f9b6(struct sUnk0087f7e9* a, struct sUnk00401b8e* b)
 		b->unk0x50 -= PER_FRAME(a->unk0x0c * 0.00075f);
 }
 
-// Unproven: the parentheses around the height and the speed.
 // FUNCTION: ISLAND2 0x0087fb26
 int FUN_0087fb26(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -488,9 +488,7 @@ int FUN_0087fb26(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 	}
 	else {
-		pThis->unk0x18.unk0x30.x = (pThis->unk0x18.unk0x1c) * front.x;
-		pThis->unk0x18.unk0x30.y = (pThis->unk0x18.unk0x1c) * front.y;
-		pThis->unk0x18.unk0x30.z = (pThis->unk0x18.unk0x1c) * front.z;
+		MULTIPLY_VECTOR(pThis->unk0x18.unk0x30, front, pThis->unk0x18.unk0x1c);
 	}
 	COPY_POSITION(pos, a);
 	step.x = PER_FRAME(pThis->unk0x18.unk0x30.x);
@@ -588,7 +586,7 @@ int FUN_0087fb26(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		scene->unk0x00.y += (curTarget.y - scene->unk0x00.y) * 0.1f;
 		scene->unk0x00.z += (curTarget.z - scene->unk0x00.z) * 0.1f;
 	}
-	height = (a->unk0x0c.y);
+	height = ACTOR_HEIGHT(a);
 	FUN_0041b76c(&g_unk0x009ccb18, height, g_unk0x009ccb10);
 	return 1;
 }

@@ -29,7 +29,7 @@ float g_unk0x05d4d48c;
 int g_unk0x05d4d490;
 
 // Moves the robots up and down in their four holes and counts the hits.
-// Unproven: the unused locals, and the parentheses around unk0xbc and unk0xc0, which the order of the loads shows, probably from macros.
+// Unproven: the unused locals.
 // FUNCTION: ISLAND2 0x005c3a90
 int FUN_005c3a90(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -144,7 +144,7 @@ int FUN_005c3a90(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			choice++;
 			switch (pThis->unk0xf4[i]) {
 			case 1:
-				pThis->unk0x10c[i] += PER_FRAME((pThis->unk0xbc) / pThis->unk0x130);
+				pThis->unk0x10c[i] += PER_FRAME(DIVIDED(pThis->unk0xbc, pThis->unk0x130));
 				if (pThis->unk0xc0 + pThis->unk0xbc <= pThis->unk0x10c[i]) {
 					pThis->unk0x10c[i] = pThis->unk0xc0 + pThis->unk0xbc;
 					pThis->unk0xf4[i] = 2;
@@ -153,7 +153,7 @@ int FUN_005c3a90(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				pThis->unk0xdc[i]->unk0x0c.y = pThis->unk0x10c[i];
 				break;
 			case 3:
-				pThis->unk0x10c[i] -= PER_FRAME((pThis->unk0xbc) / pThis->unk0x134 * 2.0f);
+				pThis->unk0x10c[i] -= PER_FRAME(DIVIDED(pThis->unk0xbc, pThis->unk0x134) * 2.0f);
 				pThis->unk0xdc[i]->unk0x0c.y = pThis->unk0x10c[i];
 				if ((pThis->unk0xc0) >= pThis->unk0x10c[i] && pThis->unk0x178 == -1.0f && !pThis->unk0x184) {
 					pThis->unk0x178 = 0.0f;
@@ -528,7 +528,6 @@ int FUN_005c5621(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 }
 
 // Moves the four hammers and the pictures behind them.
-// Unproven: the parentheses around unk0xbc. The order of the loads shows them, probably from a macro.
 // FUNCTION: ISLAND2 0x005c5660
 void FUN_005c5660(struct sUnk005c3a90* a)
 {
@@ -598,7 +597,7 @@ void FUN_005c5660(struct sUnk005c3a90* a)
 			case 1:
 				pActor = &g_unk0x00975e44[7];
 				COPY_POSITION(position, pActor);
-				position.x -= PER_FRAME((a->unk0xbc) / a->unk0x130) * 8.0f;
+				position.x -= PER_FRAME(DIVIDED(a->unk0xbc, a->unk0x130)) * 8.0f;
 				if (position.x < 0.0f)
 					position.x = 0.0f;
 				position.y -= PER_FRAME(0.25f);
@@ -609,7 +608,7 @@ void FUN_005c5660(struct sUnk005c3a90* a)
 			case 3:
 				pActor = &g_unk0x00975e44[4];
 				COPY_POSITION(position, pActor);
-				position.z -= PER_FRAME((a->unk0xbc) / a->unk0x130) * 8.0f;
+				position.z -= PER_FRAME(DIVIDED(a->unk0xbc, a->unk0x130)) * 8.0f;
 				if (position.z < 5.75f)
 					position.z = 5.75f;
 				position.y -= PER_FRAME(0.25f);
@@ -620,7 +619,7 @@ void FUN_005c5660(struct sUnk005c3a90* a)
 			case 0:
 				pActor = &g_unk0x00975e44[6];
 				COPY_POSITION(position, pActor);
-				position.z += PER_FRAME((a->unk0xbc) / a->unk0x130) * 8.0f;
+				position.z += PER_FRAME(DIVIDED(a->unk0xbc, a->unk0x130)) * 8.0f;
 				if (position.z > 5.888f)
 					position.z = 5.888f;
 				position.y -= PER_FRAME(0.25f);
@@ -631,7 +630,7 @@ void FUN_005c5660(struct sUnk005c3a90* a)
 			case 2:
 				pActor = &g_unk0x00975e44[5];
 				COPY_POSITION(position, pActor);
-				position.x += PER_FRAME((a->unk0xbc) / a->unk0x130) * 8.0f;
+				position.x += PER_FRAME(DIVIDED(a->unk0xbc, a->unk0x130)) * 8.0f;
 				if (position.x > 0.0f)
 					position.x = 0.0f;
 				position.y -= PER_FRAME(0.25f);
@@ -652,7 +651,7 @@ void FUN_005c5660(struct sUnk005c3a90* a)
 			case 1:
 				pActor = &g_unk0x00975e44[7];
 				COPY_POSITION(position, pActor);
-				position.x += PER_FRAME((a->unk0xbc) / a->unk0x130) * 8.0f;
+				position.x += PER_FRAME(DIVIDED(a->unk0xbc, a->unk0x130)) * 8.0f;
 				if (position.x > 1.773f)
 					position.x = 1.775f;
 				position.y += PER_FRAME(0.25f);
@@ -663,7 +662,7 @@ void FUN_005c5660(struct sUnk005c3a90* a)
 			case 3:
 				pActor = &g_unk0x00975e44[4];
 				COPY_POSITION(position, pActor);
-				position.z += PER_FRAME((a->unk0xbc) / a->unk0x130) * 8.0f;
+				position.z += PER_FRAME(DIVIDED(a->unk0xbc, a->unk0x130)) * 8.0f;
 				if (position.z > 7.508)
 					position.z = 7.508f;
 				position.y += PER_FRAME(0.25f);
@@ -674,7 +673,7 @@ void FUN_005c5660(struct sUnk005c3a90* a)
 			case 0:
 				pActor = &g_unk0x00975e44[6];
 				COPY_POSITION(position, pActor);
-				position.z -= PER_FRAME((a->unk0xbc) / a->unk0x130) * 8.0f;
+				position.z -= PER_FRAME(DIVIDED(a->unk0xbc, a->unk0x130)) * 8.0f;
 				if (position.z < 3.979f)
 					position.z = 3.979f;
 				position.y += PER_FRAME(0.25f);
@@ -685,7 +684,7 @@ void FUN_005c5660(struct sUnk005c3a90* a)
 			case 2:
 				pActor = &g_unk0x00975e44[5];
 				COPY_POSITION(position, pActor);
-				position.x -= PER_FRAME((a->unk0xbc) / a->unk0x130) * 8.0f;
+				position.x -= PER_FRAME(DIVIDED(a->unk0xbc, a->unk0x130)) * 8.0f;
 				if (position.x < -1.743f)
 					position.x = -1.743f;
 				position.y += PER_FRAME(0.25f);

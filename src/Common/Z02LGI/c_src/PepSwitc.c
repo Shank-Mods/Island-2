@@ -42,7 +42,6 @@ int FUN_00452a90(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	return 2;
 }
 
-// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x00452add
 int FUN_00452add(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 {
@@ -80,14 +79,14 @@ int FUN_00452add(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 		}
 		else if (g_unk0x05de1e80)
 			play = 76;
-		floor = (a->unk0x0c.y);
+		floor = ACTOR_HEIGHT(a);
 		if (floor < g_unk0x05de1ca0) {
 			newState = 2;
 			play = 98;
 		}
 		break;
 	case 2:
-		floor = (a->unk0x0c.y);
+		floor = ACTOR_HEIGHT(a);
 		COPY_ROW(vNormal, a->unk0x0c, 2);
 		vNormal.x += a->unk0x0c.x;
 		vNormal.y += a->unk0x0c.y;

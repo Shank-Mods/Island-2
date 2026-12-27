@@ -2,6 +2,7 @@
 #define PARTICLEENGINE_FILE_H
 
 #include "vector.h"
+#include "vectormaths.h"
 
 struct sUnk00436bc0;
 class cUnk43b4e0;
@@ -39,12 +40,6 @@ public:
 	int unk0xc4;		// index of the sine and cosine tables
 	float unk0xc8[8];	// texture coordinates of the four corners
 };
-
-// The scale is loaded first, which shows its parentheses.
-#define MULTIPLY_VECTOR(to, v, scale) \
-	(to).x = (v).x * (scale); \
-	(to).y = (v).y * (scale); \
-	(to).z = (v).z * (scale)
 
 // How a particle moves: the contents of a .mov file.
 class cUnk43b800 {

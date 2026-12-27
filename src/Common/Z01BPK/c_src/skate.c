@@ -447,7 +447,6 @@ void FUN_007e8a80(struct sUnk007e8a80* a, struct sUnk00401b8e* b, int c)
 		FUN_004232a3(g_unk0x00975e44[g_unk0x05de1e7c].unk0x08, figureAnim, 0.0f);
 }
 
-// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x007e98d2
 unsigned char FUN_007e98d2(struct sUnk007e8a80* a, struct sUnk00401b8e* b, unsigned char c)
 {
@@ -477,7 +476,7 @@ unsigned char FUN_007e98d2(struct sUnk007e8a80* a, struct sUnk00401b8e* b, unsig
 					a->unk0x58 = SCALED(a->unk0x4c, g_unk0x00942a38);
 				a->unk0x4c = 0.0f;
 				a->unk0x54 = a->unk0x50 + 4.0f;
-				a->unk0x50 = (b->unk0x0c.y);
+				a->unk0x50 = ACTOR_HEIGHT(b);
 				c = 32;
 			}
 		}
@@ -752,7 +751,6 @@ void FUN_007ea13b(struct sUnk007e8a80* a, struct sUnk00401b8e* b, struct Vector3
 		FUN_0042a0b0(g_unk0x05d50e14);
 }
 
-// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x007ea341
 unsigned char FUN_007ea341(struct sUnk007e8a80* a, struct sUnk00401b8e* b)
 {
@@ -861,7 +859,7 @@ unsigned char FUN_007ea341(struct sUnk007e8a80* a, struct sUnk00401b8e* b)
 				a->unk0x58 = SCALED(a->unk0x4c, g_unk0x00942a38);
 			a->unk0x4c = 0.0f;
 			a->unk0x54 = a->unk0x50 + 4.0f;
-			a->unk0x50 = (b->unk0x0c.y);
+			a->unk0x50 = ACTOR_HEIGHT(b);
 			newAnim = 32;
 		}
 		speed = 0.0f;
@@ -1085,7 +1083,6 @@ void FUN_007eaf41(struct sUnk007e8a80* a, struct sUnk00401b8e* b)
 }
 
 // Evidence: the extra jmp of an empty branch, before the fall begins.
-// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x007eb09d
 int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -1129,7 +1126,7 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x18.unk0x00 = g_unk0x009749b8 = 32;
 			pThis->unk0x18.unk0x20 = 0.0f;
 			pThis->unk0x18.unk0x58 = 20.0f;
-			pThis->unk0x18.unk0x50 = (a->unk0x0c.y);
+			pThis->unk0x18.unk0x50 = ACTOR_HEIGHT(a);
 			pThis->unk0x18.unk0x54 = pThis->unk0x18.unk0x50 + 2.0f;
 		}
 		else if (g_unk0x009749b8) {
@@ -1416,7 +1413,7 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	if (FUN_00411495(89) == 1 && a->unk0x0c.y < 0.6479f)
 		a->unk0x0c.y = 0.6479f;
 	setAnim = FUN_007e98d2(&pThis->unk0x18, a, setAnim);
-	myY = (a->unk0x0c.y);
+	myY = ACTOR_HEIGHT(a);
 	COPY_ROW(nextPos, a->unk0x0c, 2);
 	nextPos.x *= 2.5f;
 	nextPos.y *= 2.5f;
@@ -1456,7 +1453,7 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				pThis->unk0x18.unk0x58 = g_unk0x00942a38;
 			pThis->unk0x18.unk0x4c = 0.0f;
 			pThis->unk0x18.unk0x54 = pThis->unk0x18.unk0x50 + 4.0f;
-			pThis->unk0x18.unk0x50 = (a->unk0x0c.y);
+			pThis->unk0x18.unk0x50 = ACTOR_HEIGHT(a);
 			setAnim = 32;
 			COPY_POSITION(sndPos, a);
 			FUN_00429ff0(g_unk0x05d50df4, &sndPos.x);
@@ -1475,7 +1472,7 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x18.unk0x58 = 30.0f;
 			pThis->unk0x18.unk0x4c = 0.0f;
 			pThis->unk0x18.unk0x54 = pThis->unk0x18.unk0x50 + 4.0f;
-			pThis->unk0x18.unk0x50 = (a->unk0x0c.y);
+			pThis->unk0x18.unk0x50 = ACTOR_HEIGHT(a);
 			setAnim = 32;
 			COPY_POSITION(sndPos, a);
 			FUN_00429ff0(g_unk0x05d50df4, &sndPos.x);

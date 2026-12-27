@@ -12,6 +12,7 @@
 #include "unk004391a0.h"
 #include "unk0043b790.h"
 #include "unk00881810.h"
+#include "vectormaths.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\FX_Particles\\c_src\\CParticleAction.cpp"
 
@@ -21,16 +22,6 @@
 
 // The frame that is a number of seconds after another one.
 #define FRAME_AFTER(frame, seconds) ((frame) - (int) ((seconds) * -FRAMES_PER_SECOND))
-
-#define SET_VECTOR(v, a, b, c) \
-	(v).x = (a); \
-	(v).y = (b); \
-	(v).z = (c)
-
-#define SCALE_VECTOR(v, a) \
-	(v).x *= (a); \
-	(v).y *= (a); \
-	(v).z *= (a)
 
 // FUNCTION: ISLAND2 0x0043c060
 cUnk887180::cUnk887180(float a, float b)

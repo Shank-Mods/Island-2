@@ -27,7 +27,6 @@ float g_unk0x008e7ad8 = 0.08f;
 struct sUnk0041af55 g_unk0x008e7ae0 = {FUN_00602bc7, 0, FUN_00602ceb, 0, 0, 0};
 struct sUnk008e7af8 g_unk0x008e7af8[1] = {{-1, 0, 0}};
 
-// Unproven: the parentheses around the height. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x00602430
 int FUN_00602430(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -50,7 +49,7 @@ int FUN_00602430(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			FUN_00429ff0(g_unk0x05d4dab0, &a->unk0x0c.x);
 	}
 	a->unk0x0c.y -= 2.1f;
-	pThis->unk0x24 = (a->unk0x0c.y);
+	pThis->unk0x24 = ACTOR_HEIGHT(a);
 	a->unk0x0c.x += PER_FRAME(g_unk0x008e7ac8);
 	a->unk0x0c.z += PER_FRAME(g_unk0x008e7acc);
 	if (pThis->unk0x2c == 1) {
@@ -83,7 +82,7 @@ int FUN_0060266e(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	case 1:
 		result = FUN_00876808(a->unk0x5c);
 		if (result && result != NOT_SET) {
-			oldY = (a->unk0x0c.y);
+			oldY = ACTOR_HEIGHT(a);
 			pThis->unk0x20 = g_unk0x008e7ad8;
 			pThis->unk0x30 = DEGREES(10);
 		}

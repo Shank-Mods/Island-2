@@ -183,3 +183,6 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
   statement (0x8620c0). The names of variables and the order of their declarations do not.
 - `[p - 4]` and `[p + 4]` around a pointer that was moved ahead before the loop mean `a[i].x` with an index, not `a++` (0x866f60).
 - `length` is an operator in inline assembly and cannot be the name of a variable there. The compiler keeps the size of a variable, so `fld x` works.
+- Three copies whose last value has parentheses are `SET_VECTOR`, three products with the scale loaded first `SCALE_VECTOR` or `MULTIPLY_VECTOR`
+  (`include/vectormaths.h`). The height of an actor alone, copied with `fld` and `fstp`, is `ACTOR_HEIGHT`.
+- A label with `goto` at the end of a function and `for (;;)` that ends in `continue` and `break` give the same code; `while (1)` and `do` do not.

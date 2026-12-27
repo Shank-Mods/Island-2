@@ -72,7 +72,7 @@ void FUN_005c2b3e(struct Matrix4* a)
 }
 
 // Runs the zone and returns the next one.
-// Unproven: count, timer, the unused locals and the goto. The code jumps back behind the setup without a loop of its own.
+// Unproven: count, timer, the unused locals and the goto. A loop without a condition that ends in continue and break gives the same code as the goto.
 // FUNCTION: ISLAND2 0x005c2b9a
 int FUN_005c2b9a(int* a)
 {

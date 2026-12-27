@@ -13,6 +13,7 @@
 #include "unk0042b6c0.h"
 #include "unk004335a0.h"
 #include "unk00862050.h"
+#include "vectormaths.h"
 
 float g_unk0x00902e64 = -1500.0f;
 float g_unk0x00902e68 = 850.0f;
@@ -24,7 +25,6 @@ struct Matrix4 g_unk0x05d4fd00;
 
 // The return comes first: the loop that draws them is still there, but nothing reaches it.
 // Evidence: the function begins with a jump to its end, and all of the loop but its first assignment is in the code behind it.
-// Unproven: the parentheses around z. The copy through the floating point unit shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x006e2140
 void FUN_006e2140()
 {
@@ -38,21 +38,11 @@ void FUN_006e2140()
 
 	return;
 	for (i = 0; i < g_unk0x05d4fcc8; i++) {
-		p1.x = g_unk0x05d4e4c0[i].unk0x00->unk0x0c.x - 1.0f;
-		p1.y = g_unk0x05d4e4c0[i].unk0x00->unk0x0c.y - 1.0f;
-		p1.z = (g_unk0x05d4e4c0[i].unk0x00->unk0x0c.z);
-		vec.x = g_unk0x05d4e4c0[i].unk0x00->unk0x0c.x + 1.0f;
-		vec.y = g_unk0x05d4e4c0[i].unk0x00->unk0x0c.y - 1.0f;
-		vec.z = (g_unk0x05d4e4c0[i].unk0x00->unk0x0c.z);
-		vec2.x = g_unk0x05d4e4c0[i].unk0x00->unk0x0c.x + 1.0f;
-		vec2.y = g_unk0x05d4e4c0[i].unk0x00->unk0x0c.y + 1.0f;
-		vec2.z = (g_unk0x05d4e4c0[i].unk0x00->unk0x0c.z);
-		p0.x = g_unk0x05d4e4c0[i].unk0x00->unk0x0c.x - 1.0f;
-		p0.y = g_unk0x05d4e4c0[i].unk0x00->unk0x0c.y + 1.0f;
-		p0.z = (g_unk0x05d4e4c0[i].unk0x00->unk0x0c.z);
-		centre.x = g_unk0x05d4e4c0[i].unk0x00->unk0x0c.x + 1.0f;
-		centre.y = g_unk0x05d4e4c0[i].unk0x00->unk0x0c.y + 1.0f;
-		centre.z = (g_unk0x05d4e4c0[i].unk0x00->unk0x0c.z);
+		SET_VECTOR(p1, g_unk0x05d4e4c0[i].unk0x00->unk0x0c.x - 1.0f, g_unk0x05d4e4c0[i].unk0x00->unk0x0c.y - 1.0f, g_unk0x05d4e4c0[i].unk0x00->unk0x0c.z);
+		SET_VECTOR(vec, g_unk0x05d4e4c0[i].unk0x00->unk0x0c.x + 1.0f, g_unk0x05d4e4c0[i].unk0x00->unk0x0c.y - 1.0f, g_unk0x05d4e4c0[i].unk0x00->unk0x0c.z);
+		SET_VECTOR(vec2, g_unk0x05d4e4c0[i].unk0x00->unk0x0c.x + 1.0f, g_unk0x05d4e4c0[i].unk0x00->unk0x0c.y + 1.0f, g_unk0x05d4e4c0[i].unk0x00->unk0x0c.z);
+		SET_VECTOR(p0, g_unk0x05d4e4c0[i].unk0x00->unk0x0c.x - 1.0f, g_unk0x05d4e4c0[i].unk0x00->unk0x0c.y + 1.0f, g_unk0x05d4e4c0[i].unk0x00->unk0x0c.z);
+		SET_VECTOR(centre, g_unk0x05d4e4c0[i].unk0x00->unk0x0c.x + 1.0f, g_unk0x05d4e4c0[i].unk0x00->unk0x0c.y + 1.0f, g_unk0x05d4e4c0[i].unk0x00->unk0x0c.z);
 		switch (i % 3) {
 		case 0:
 			rgb = 0xff0000ff;

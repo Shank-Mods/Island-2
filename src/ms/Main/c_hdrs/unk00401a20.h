@@ -83,6 +83,9 @@ struct sUnk00975e78 {
 	(to).x = ((from)->unk0x0c.x); \
 	(to).z = ((from)->unk0x0c.z)
 
+// The height of an actor. Copies with fld and fstp show its parentheses in 34 places of 15 files; no other member has them as often.
+#define ACTOR_HEIGHT(actor) ((actor)->unk0x0c.y)
+
 // The same copy between any two vectors or matrices.
 #define COPY_VECTOR(to, from) \
 	(to).y = ((from).y); \

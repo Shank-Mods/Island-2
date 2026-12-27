@@ -10,6 +10,7 @@
 #include "unk00881810.h"
 #include "unk008819f0.h"
 #include "Common/Z01BPK/c_hdrs/skate.h"
+#include "maths.h"
 
 struct sUnk0041af55 g_unk0x00974cc8 = {FUN_00878b9a, FUN_00878bbc, FUN_00878c5e, FUN_00878bd6, FUN_00878c12, FUN_00878bf8};
 
@@ -140,7 +141,6 @@ void FUN_00878340(struct sUnk00401b8e* a)
 	a->unk0x0c.m[2][2] = forward.z;
 }
 
-// Unproven: the parentheses around the position of the stick and the speed.
 // FUNCTION: ISLAND2 0x00878867
 void FUN_00878867(struct sUnk00878867* a, struct sUnk00401b8e* b, int c)
 {
@@ -165,9 +165,9 @@ void FUN_00878867(struct sUnk00878867* a, struct sUnk00401b8e* b, int c)
 			a->unk0x4c -= PER_FRAME(a->unk0x28);
 		a->unk0x48 = a->unk0x4c * 1.0f / 128.0f;
 		a->unk0x40 = FUN_00423353(b->unk0x08);
-		a->unk0x40 = (a->unk0x40) * a->unk0x48;
+		a->unk0x40 = SCALED(a->unk0x40, a->unk0x48);
 		a->unk0x44 = FUN_00423353(g_unk0x00975e44[g_unk0x05de1e7c].unk0x08);
-		a->unk0x44 = (a->unk0x44) * a->unk0x48;
+		a->unk0x44 = SCALED(a->unk0x44, a->unk0x48);
 		FUN_0042324d(g_unk0x00975e44[g_unk0x05de1e7c].unk0x08, a->unk0x44);
 		FUN_0042324d(b->unk0x08, a->unk0x40);
 	}

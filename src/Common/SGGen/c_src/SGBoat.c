@@ -23,6 +23,7 @@
 #include "Common/CSM/c_hdrs/unk00440fe0.h"
 #include "Common/HUD/c_hdrs/DrawHUD.h"
 #include "Common/Z02LGI/c_hdrs/unk00452a50.h"
+#include "vectormaths.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\SGBoat.c"
 
@@ -170,7 +171,7 @@ void FUN_00879d4e(struct sUnk0041abfe* a)
 	FUN_0042a1a0(g_unk0x05de1e9c);
 }
 
-// Unproven: the parentheses in the products, and the locals that are not used; their names and types are lost.
+// Unproven: the locals that are not used; their names and types are lost.
 // FUNCTION: ISLAND2 0x00879e62
 int FUN_00879e62(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -362,9 +363,7 @@ int FUN_00879e62(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		struct Vector3 oldPos1;
 
 		oldPos1 = posVec;
-		velocityVec.x = (pThis->unk0x38.unk0x04) * forward.x;
-		velocityVec.y = (pThis->unk0x38.unk0x04) * forward.y;
-		velocityVec.z = (pThis->unk0x38.unk0x04) * forward.z;
+		MULTIPLY_VECTOR(velocityVec, forward, pThis->unk0x38.unk0x04);
 		posVec.x += PER_FRAME(velocityVec.x);
 		posVec.z += PER_FRAME(velocityVec.z);
 		up.x = 0.0f;
@@ -432,7 +431,7 @@ int FUN_00879e62(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	return 1;
 }
 
-// Unproven: the parentheses in the products. Twelve bytes of locals are not used; their name and type are lost.
+// Unproven: the unused local. Twelve bytes of locals are not used; their name and type are lost.
 // FUNCTION: ISLAND2 0x0087ac09
 int FUN_0087ac09(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 {
@@ -469,9 +468,7 @@ int FUN_0087ac09(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 		FUN_00422342(&info->unk0x20->unk0x0c, 0.0f, a->unk0x50, 0.0f, a->unk0x0c.x, g_unk0x05de1ca0, a->unk0x0c.z, stretch, theWidth * 1.25f, stretch);
 		COPY_ROW(delta, a->unk0x0c, 2);
 		delta.y = 0.0f;
-		delta.x = (info->unk0x38.unk0x14) * delta.x;
-		delta.y = (info->unk0x38.unk0x14) * delta.y;
-		delta.z = (info->unk0x38.unk0x14) * delta.z;
+		SCALE_VECTOR(delta, info->unk0x38.unk0x14);
 		info->unk0x20->unk0x0c.x -= delta.x;
 		info->unk0x20->unk0x0c.y -= delta.y;
 		info->unk0x20->unk0x0c.z -= delta.z;

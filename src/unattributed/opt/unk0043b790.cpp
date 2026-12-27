@@ -12,21 +12,12 @@
 #include "unk0041aa00.h"
 #include "unk00881810.h"
 #include "unk0043b790.h"
+#include "vectormaths.h"
 
 #define FRAMES_PER_SECOND 30.0f
 
 // The frame that is a number of seconds after another one.
 #define FRAME_AFTER(frame, seconds) ((frame) - (int) ((seconds) * -FRAMES_PER_SECOND))
-
-#define SET_VECTOR(v, a, b, c) \
-	(v).x = (a); \
-	(v).y = (b); \
-	(v).z = (c)
-
-#define SCALE_VECTOR(v, a) \
-	(v).x *= (a); \
-	(v).y *= (a); \
-	(v).z *= (a)
 
 struct sUnk00428ab0 g_unk0x008a75b8 = {0, 0, 0, 0, 3, 0.0f, 0.0f};
 float g_unk0x008a75e4[11] = {0.0f, 0.0f, 2.0f * PI / 2.0f, 2.0f * PI / 3.0f, 2.0f * PI / 4.0f, 2.0f * PI / 5.0f, 2.0f * PI / 6.0f, 2.0f * PI / 7.0f, 2.0f * PI / 8.0f, 2.0f * PI / 9.0f, PI / 10.0f};
@@ -176,7 +167,6 @@ void cUnk43ba20::FUN_0043bbd0(struct sUnk0043bab0* a, class cUnk43b800* b)
 	b->unk0x110 = *(struct Vector3*) m.m[2];
 }
 
-// Unproven: the parentheses around the angles and the speed. The order of the loads shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x0043bce0
 void cUnk43ba20::FUN_0043bce0(struct sUnk0043bab0* a, class cUnk43b800* b)
 {
@@ -191,9 +181,7 @@ void cUnk43ba20::FUN_0043bce0(struct sUnk0043bab0* a, class cUnk43b800* b)
 		v.z = 0;
 	}
 	else {
-		v.x = (sphere.unk0x24);
-		v.y = (sphere.unk0x28);
-		v.z = 0;
+		SET_VECTOR(v, sphere.unk0x24, sphere.unk0x28, 0);
 		sphere.unk0x24 += sphere.unk0x2c;
 		sphere.unk0x28 += sphere.unk0x30;
 		sphere.unk0x24 += g_unk0x008a75e4[sphere.unk0x34];
@@ -204,9 +192,7 @@ void cUnk43ba20::FUN_0043bce0(struct sUnk0043bab0* a, class cUnk43b800* b)
 	v.y = 0;
 	v.z = 1.0f;
 	FUN_00422772(&b->unk0x110, &m, &v);
-	b->unk0xac.x = b->unk0x110.x * (sphere.unk0x38);
-	b->unk0xac.y = b->unk0x110.y * (sphere.unk0x38);
-	b->unk0xac.z = b->unk0x110.z * (sphere.unk0x38);
+	MULTIPLY_VECTOR(b->unk0xac, b->unk0x110, sphere.unk0x38);
 }
 
 // FUNCTION: ISLAND2 0x0043be10
