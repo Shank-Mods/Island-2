@@ -30,6 +30,21 @@ the original the matrix of the second loop has the slot of `normals` of the firs
 order of the declarations has no effect. The nearest form (9 lines) stores the second matrix in `normals` and the source in `matrix`; that is not
 believable, so it is not in `src/`. Inline functions round the assembly are ruled out: they change the frame and the registers.
 
+### The zero of `0x428ab0`
+
+Apart from jump distances the function differs in a few lines. In case 2 of the last `switch` the original keeps the zero of `y = 0` and of
+`g_unk0x009d0c58 = 0` in `esi` over the call. No other optimised function of the game does that with two uses. The compiler does it here when `result`
+is not in `ebx`, and the original has both. The end written as `if (c && result > 1) { ... }` gives the zero and leaves `result` in memory (9 lines); the
+end in `src/` gives `result` in `ebx` and no zero. Without effect or worse: the types of the two zeros, 45 ends with 5 forms of the test before them,
+other orders of the cases, `if` in place of `switch`, `result` copied to another variable, helper variables shared or left out, and 11,600 random forms.
+
+### The slot of `angle2` in `0x42c180`
+
+The slots go in the order of uses per 4 bytes. `angle2` and `angle0` have three uses, and `start` has just more than three, so `start` comes first; the
+original has `angle2`, `start`, `angle0`. One more use of `angle2` in memory, or one less of `start`, moves them, but then `angle0` moves too or an
+instruction is added. Uses that are dropped or stay in a register do not count. Without effect: names, the number of variables, `angle2` used again for
+another sum, dead assignments. The angles are variables: writing the sums out twice gives other code.
+
 ### The splines
 
 The three functions and `0x883cc0`, which matches, use one formula with four powers: `(t3, t2, t, 1)` for the position, `(3 t2, 2 t, 1, 0)` for the
@@ -46,6 +61,8 @@ form has to fit all four.
   `0x883010` then has its points in the right order, and it differs in 15 lines: row 3 is added before row 2 in the direction, and `front.x` is
   copied later.
 - Ruled out, because fewer sums fit: the weights in variables (6 of 21), the four powers in variables that are set again for each derivative (7 of 21).
+- Without effect: the types of `index`, `n`, `i` and `j`, and how `p0` to `p3` and `front.x` are written. In the form of `src/` unsigned types
+  give 111 in place of 117.
 - Without effect: declarations, functions or constants in front of the functions, and in the direction of `0x883010` the order and grouping of the
   terms. A search of 7,800 variants around the formula of `0x883010` (order of declarations and statements, extra variables, parentheses) stays at 15.
 

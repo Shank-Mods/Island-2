@@ -189,3 +189,6 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - Loop pointers set up in the wrong order: walk one of the arrays with a pointer (`actor++`) instead of an index (0x42ae80).
 - The signs of the counters change the order in which an address is added up, apart from the comparisons. A difference that is only `jl` against `jb`
   in an otherwise equal function means an unsigned counter that was compared as a signed one (0x8638c0).
+- Stack slots go by uses per 4 bytes, highest first, and only uses that stay in memory count. Of two scalars with equal weight the one created last
+  came first (0x42c180). Names have no effect.
+- When comparing two forms, leave out lines that differ only in the distance of a jump: they hid that a form was nearer (0x428ab0).
