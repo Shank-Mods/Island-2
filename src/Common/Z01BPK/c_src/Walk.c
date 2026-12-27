@@ -22,36 +22,36 @@ struct sUnk0041af55 g_unk0x00942b98 = {FUN_007ed740, FUN_007ed9ef, FUN_007edb36,
 int FUN_007ed740(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
 	struct sUnk007ed740* pThis;
-	struct Vector3 there;
 	struct Vector3 pos;
-	struct Vector3 dir;
-	struct Vector3 from;
-	float range;
-	struct Vector3 to;
+	struct Vector3 delta;
+	struct Vector3 side;
+	struct Vector3 dest;
+	float distance;
+	struct Vector3 forward;
 
-	from.x = 33.9f;
-	from.y = 16.3f;
-	from.z = -29.0f;
-	dir.x = -1.0f;
-	dir.y = 0.0f;
-	dir.z = 0.0f;
+	dest.x = 33.9f;
+	dest.y = 16.3f;
+	dest.z = -29.0f;
+	side.x = -1.0f;
+	side.y = 0.0f;
+	side.z = 0.0f;
 	pThis = (struct sUnk007ed740*) b;
-	COPY_POSITION(there, a);
-	pos.x = from.x - there.x;
-	pos.y = from.y - there.y;
-	pos.z = from.z - there.z;
-	range = sqrt(pos.x * pos.x + pos.y * pos.y + pos.z * pos.z);
-	COPY_ROW(to, a->unk0x0c, 2);
-	if (range > 0.8f) {
-		if (to.x * pos.x + to.y * pos.y + to.z * pos.z < 6.8f && !pThis->unk0x17) {
+	COPY_POSITION(pos, a);
+	delta.x = dest.x - pos.x;
+	delta.y = dest.y - pos.y;
+	delta.z = dest.z - pos.z;
+	distance = sqrt(delta.x * delta.x + delta.y * delta.y + delta.z * delta.z);
+	COPY_ROW(forward, a->unk0x0c, 2);
+	if (distance > 0.8f) {
+		if (forward.x * delta.x + forward.y * delta.y + forward.z * delta.z < 6.8f && !pThis->unk0x17) {
 			a->unk0x50 += 0.7853982f;
-			if (to.x * pos.x + to.y * pos.y + to.z * pos.z > 6.0f)
+			if (forward.x * delta.x + forward.y * delta.y + forward.z * delta.z > 6.0f)
 				pThis->unk0x17 = 1;
 		}
 		else {
-			a->unk0x50 = atan2(pos.x, pos.z);
-			a->unk0x0c.x += to.x * 0.2f;
-			a->unk0x0c.z += to.z * 0.2f;
+			a->unk0x50 = atan2(delta.x, delta.z);
+			a->unk0x0c.x += forward.x * 0.2f;
+			a->unk0x0c.z += forward.z * 0.2f;
 		}
 		FUN_004221e4(&a->unk0x0c, 0.0f, a->unk0x50, 0.0f, a->unk0x0c.x, a->unk0x0c.y, a->unk0x0c.z);
 		pThis->unk0x16 = FUN_0042336a(a->unk0x08, 1.0f);
@@ -64,7 +64,8 @@ int FUN_007ed740(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		FUN_004232a3(a->unk0x08, 22, 0.0f);
 		FUN_004232a3(g_unk0x00975e44[36].unk0x08, 1, 0.0f);
 		FUN_004114b7(pThis->unk0x00.unk0x00, 4);
-		g_unk0x009749b8 = pThis->unk0x15 = 22;
+		pThis->unk0x15 = 22;
+		g_unk0x009749b8 = pThis->unk0x15;
 		g_unk0x00975e44[g_unk0x05de1e7c].unk0x60 |= 2;
 	}
 	FUN_0041b60e(&g_unk0x009ccb18, g_unk0x009ccb08, g_unk0x009ccb10, 0);

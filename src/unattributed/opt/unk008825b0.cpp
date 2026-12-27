@@ -73,7 +73,7 @@ void FUN_00882a30(struct sUnk00401b8e* a, int b)
 }
 
 // STUB: ISLAND2 0x00882ad0
-void FUN_00882ad0()
+void FUN_00882ad0(struct Matrix4* a, struct sUnk00424c9c* b)
 {
 }
 

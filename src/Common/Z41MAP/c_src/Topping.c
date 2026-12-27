@@ -42,32 +42,32 @@ void FUN_00710bc0(struct Vector3* a)
 // FUNCTION: ISLAND2 0x00710c3e
 void FUN_00710c3e(struct sUnk00710c3e* a, struct Vector3* b)
 {
-	float distSq;
-	float angle;
-	float dist;
-	float turn;
-	float speed;
+	float height;
+	float age;
+	float toX;
+	float fraction;
+	float endTime;
 
-	angle = a->unk0x10;
-	angle += PER_FRAME(1.0f);
-	a->unk0x10 = angle;
-	speed = (g_unk0x00975e44[3].unk0x0c.z - a->unk0x5c.z) / 0.264f;
-	turn = angle / speed;
-	distSq = (3.04f - a->unk0x5c.y) * turn;
+	age = a->unk0x10;
+	age += PER_FRAME(1.0f);
+	a->unk0x10 = age;
+	endTime = (g_unk0x00975e44[3].unk0x0c.z - a->unk0x5c.z) / 0.264f;
+	fraction = age / endTime;
+	height = (3.04f - a->unk0x5c.y) * fraction;
 	switch (a->unk0x0c) {
 	case -1:
-		dist = -3.0f;
+		toX = -3.0f;
 		break;
 	case 0:
-		dist = a->unk0x5c.x;
+		toX = a->unk0x5c.x;
 		break;
 	case 1:
-		dist = 3.0f;
+		toX = 3.0f;
 		break;
 	}
-	b->x = (dist - a->unk0x5c.x) * turn + a->unk0x5c.x;
-	b->y = distSq + a->unk0x5c.y;
-	b->z = angle * 0.264f + a->unk0x5c.z;
+	b->x = (toX - a->unk0x5c.x) * fraction + a->unk0x5c.x;
+	b->y = height + a->unk0x5c.y;
+	b->z = age * 0.264f + a->unk0x5c.z;
 	FUN_004221e4(&a->unk0x1c, a->unk0x68, 0.0f, 0.0f, b->x, b->y, b->z);
 	a->unk0x68 += 0.03f;
 }

@@ -12,20 +12,12 @@
 struct sUnk0041af55 g_unk0x008fe0c0 = {FUN_006a61a0, FUN_006a61d6, 0, 0, FUN_006a622f, FUN_006a620a};
 
 // Evidence: _chkesp is called although the function calls nothing else, and five locals are never used. So code with a call follows the return, and the compiler left it out.
-// Unproven: what that code was. The call and the locals here only stand for it.
-// FUNCTION: ISLAND2 0x006a61a0
+// Not matched yet: what that code was cannot be known. Any call and any five locals there would give the same bytes.
+// STUB: ISLAND2 0x006a61a0
 int FUN_006a61a0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
 	struct sUnk006a61a0* pThis = (struct sUnk006a61a0*) b;
-	float speed;
-	float height;
-	float dz;
-	float angle;
-	float distSq;
 
-	return 1;
-
-	FUN_0086d629(a->unk0x5c);
 	return 1;
 }
 

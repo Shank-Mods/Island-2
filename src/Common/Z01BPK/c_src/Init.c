@@ -181,17 +181,18 @@ void FUN_007e7bf7(char* a)
 	g_unk0x05d50dfc = FUN_00421226(a);
 }
 
+// Gives the player its behaviours.
 // FUNCTION: ISLAND2 0x007e7c14
 void FUN_007e7c14(int a)
 {
 	int i;
-	struct sUnk0041abfe* pActor;
+	struct sUnk0041abfe* pNode;
 
 	FUN_0086d406(a);
 	FUN_0086d47c(&g_unk0x00975e44[35]);
 	FUN_0086d507(g_unk0x00975e44[35].unk0x5c, 11);
 	FUN_0086d182(&g_unk0x00975e44[35], FUN_007ed641, 0, 0, 94, 0, 0);
-	pActor = FUN_0086d182(&g_unk0x00975e44[35], FUN_007edaa3, 0, 1, 94, 1, 1);
+	pNode = FUN_0086d182(&g_unk0x00975e44[35], FUN_007edaa3, 0, 1, 94, 1, 1);
 	FUN_0086d182(&g_unk0x00975e44[35], FUN_007ecf4d, 0, 2, 94, 4, 4);
 	FUN_004114b7(94, 1);
 	g_unk0x009749b8 = 27;

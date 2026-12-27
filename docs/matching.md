@@ -112,3 +112,10 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - `x * 2.0f / ((float) n)` gives `fild`/`fdivp`, without the outer parentheses `fidiv` (0x426310).
 - Empty nested loops leave the skeleton of all levels but the innermost (0x4276d0). `new (FILE_NAME, line) T(...)` gives an exception frame (0x426170).
 - A register tie can hang on the order of includes or declarations. Try that last (0x42c090).
+- A constant is kept in a register only with enough uses, and code that is merged afterwards counts: three copies of `x = 2; return x;` gave `mov edi, 2`.
+- Parentheses change the order of floats: `f(s) + ((n - k) * s)` differs from `f(s) + (n - k) * s`; `(-a) * b` keeps `-a` on the FPU stack, `-a * b` does not.
+- `x = MIN(x, v)` stores through the FPU; `if (v <= x) x = v;` copies with `mov`.
+- `memset(&v, 0, sizeof(v))` on a `Vector3` gives `lea` and its own zero register; `v.x = v.y = v.z = 0` shares one.
+- `while (f())` is rotated; `while (1) { if (!f()) break; ...` jumps back to the top.
+- `g[i].a = g[i].b` on a global loads it again each time; through a pointer variable the loads are combined.
+- `x = f(); x %= n;` has a `mov` more than `x = f() % n`.

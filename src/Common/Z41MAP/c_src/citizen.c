@@ -112,15 +112,15 @@ void FUN_0070f71e(struct sUnk00401b8e* a, struct sUnk0070f8cc* b, int c)
 // FUNCTION: ISLAND2 0x0070f88f
 int FUN_0070f88f(int a)
 {
-	int loop;
+	int slot;
 
-	loop = -1;
+	slot = -1;
 	if (a != 1) {
 		a--;
 		if (!g_unk0x00909f38[a].unk0x00)
-			loop = a;
+			slot = a;
 	}
-	return loop;
+	return slot;
 }
 
 // FUNCTION: ISLAND2 0x0070f8cc
@@ -128,21 +128,21 @@ int FUN_0070f8cc(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 {
 	struct sUnk0070f8cc* pThis = (struct sUnk0070f8cc*) b;
 	int ended;
-	int loop;
+	int slot;
 
 	switch (pThis->unk0x18) {
 	case 0:
 		a->unk0x60 &= ~2;
-		loop = FUN_0070f88f(pThis->unk0x1c);
-		if (loop != -1 && !g_unk0x00909f38[loop].unk0x00) {
-			g_unk0x00909f38[loop].unk0x00 = 1;
-			g_unk0x00909f38[loop].unk0x04 = a;
+		slot = FUN_0070f88f(pThis->unk0x1c);
+		if (slot != -1 && !g_unk0x00909f38[slot].unk0x00) {
+			g_unk0x00909f38[slot].unk0x00 = 1;
+			g_unk0x00909f38[slot].unk0x04 = a;
 			pThis->unk0x1c = 4;
 			a->unk0x0c.x = g_unk0x00909f38[4].unk0x08.x;
 			a->unk0x0c.y = g_unk0x00909f38[4].unk0x08.y;
 			a->unk0x0c.z = g_unk0x00909f38[4].unk0x08.z;
 			a->unk0x60 |= 2;
-			FUN_0070f71e(a, pThis, loop);
+			FUN_0070f71e(a, pThis, slot);
 		}
 		break;
 	case 2:
@@ -152,11 +152,11 @@ int FUN_0070f8cc(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			FUN_004232a3(a->unk0x08, pThis->unk0x24->unk0x08, 0.0f);
 		}
 		else if (pThis->unk0x1c != 1) {
-			loop = FUN_0070f88f(pThis->unk0x1c);
-			if (loop != -1) {
+			slot = FUN_0070f88f(pThis->unk0x1c);
+			if (slot != -1) {
 				g_unk0x00909f38[pThis->unk0x1c].unk0x00 = 0;
 				g_unk0x00909f38[pThis->unk0x1c].unk0x04 = NULL;
-				FUN_0070f71e(a, pThis, loop);
+				FUN_0070f71e(a, pThis, slot);
 				g_unk0x00909f38[pThis->unk0x1c].unk0x00 = 1;
 				g_unk0x00909f38[pThis->unk0x1c].unk0x04 = a;
 			}
@@ -171,11 +171,11 @@ int FUN_0070f8cc(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				a->unk0x60 &= ~2;
 			}
 			else {
-				loop = FUN_0070f88f(pThis->unk0x1c);
-				if (loop != -1) {
+				slot = FUN_0070f88f(pThis->unk0x1c);
+				if (slot != -1) {
 					g_unk0x00909f38[pThis->unk0x1c].unk0x00 = 0;
 					g_unk0x00909f38[pThis->unk0x1c].unk0x04 = NULL;
-					FUN_0070f71e(a, pThis, loop);
+					FUN_0070f71e(a, pThis, slot);
 					g_unk0x00909f38[pThis->unk0x1c].unk0x00 = 1;
 					g_unk0x00909f38[pThis->unk0x1c].unk0x04 = a;
 				}

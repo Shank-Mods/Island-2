@@ -159,7 +159,7 @@ void FUN_0070f0bd(int a)
 	FUN_0070ef33();
 	g_unk0x05d502e4 = FUN_00429eb0("Z41MAP");
 	g_unk0x05d3fde0.unk0x42c.unk0x00 = 1;
-	_getcwd(path, 256);
+	_getcwd(path, sizeof(path));
 	g_unk0x05d3fde0.unk0x42c.unk0x04 = FUN_00445fab("_Data\\Overlays\\Z41MAP\\");
 	g_unk0x05d3fde0.unk0x42c.unk0x08[0].unk0x00 = -1;
 	g_unk0x05d3fde0.unk0x42c.unk0x08[1].unk0x00 = -1;

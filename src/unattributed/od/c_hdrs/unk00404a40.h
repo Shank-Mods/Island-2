@@ -10,6 +10,7 @@ struct sUnk00404ae3 {
 // GLOBAL: ISLAND2 0x0088f8b0
 extern struct sUnk00404ae3 g_unk0x0088f8b0[35];
 
+void FUN_00404a96();
 void FUN_00404ae3();
 void FUN_00404b52();
 int FUN_00404b87();

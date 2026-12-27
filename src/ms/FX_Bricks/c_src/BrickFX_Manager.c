@@ -211,7 +211,8 @@ void FUN_0042e8c0(void* a, int b)
 	}
 }
 
-// FUNCTION: ISLAND2 0x0042eb90
+// Not matched yet: the stores of unk0x1700 and unk0x1711 are swapped.
+// STUB: ISLAND2 0x0042eb90
 int FUN_0042eb90(struct sUnk00401b8e* a, int b, char c)
 {
 	int i;
@@ -223,9 +224,9 @@ int FUN_0042eb90(struct sUnk00401b8e* a, int b, char c)
 				g_unk0x05ca798c[i].unk0x1710 = 1;
 				g_unk0x05ca798c[i].unk0x170c = b;
 				g_unk0x05ca798c[i].unk0x1704 = a;
+				g_unk0x05ca798c[i].unk0x1700 = NOT_SET;
 				g_unk0x05ca798c[i].unk0x1711 = c;
 				g_unk0x05ca7988++;
-				g_unk0x05ca798c[i].unk0x1700 = NOT_SET;
 				return i;
 			}
 		}

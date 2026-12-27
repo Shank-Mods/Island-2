@@ -24,7 +24,6 @@ struct sUnk0042a5f0 {
 };
 
 // The texture animations.
-// GLOBAL: ISLAND2 0x008a40d0
 extern struct sUnk0042a5f0 g_unk0x008a40d0[74];
 
 void FUN_0042a3d0(char* a);

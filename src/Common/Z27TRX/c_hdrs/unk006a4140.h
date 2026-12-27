@@ -130,7 +130,7 @@ extern int g_unk0x05d4e1a8;
 // GLOBAL: ISLAND2 0x05d4e1ac
 extern char g_unk0x05d4e1ac[4];
 // GLOBAL: ISLAND2 0x05d4e1b0
-extern int g_unk0x05d4e1b0;
+extern char g_unk0x05d4e1b0[4];
 
 void FUN_006a4140();
 void FUN_006a44bb();

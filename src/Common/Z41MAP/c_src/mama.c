@@ -58,7 +58,7 @@ int FUN_0071183e(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	struct sUnk00711730* pThis = (struct sUnk00711730*) b;
 
 	FUN_00422878(&a->unk0x0c);
-	FUN_00422929(&a->unk0x0c, 2.3561945f);
+	FUN_00422929(&a->unk0x0c, PI * 0.75f);
 	COPY_VECTOR(a->unk0x0c, pThis->unk0x1c);
 	FUN_0042b080(a, b, c, d);
 	return 1;

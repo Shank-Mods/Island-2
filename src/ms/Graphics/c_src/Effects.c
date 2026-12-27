@@ -21,7 +21,7 @@ void FUN_00867b30(int a)
 }
 
 // STUB: ISLAND2 0x00867bd0
-void FUN_00867bd0()
+void FUN_00867bd0(struct Vector3* a, struct Vector3* b, unsigned short* c, int d, int e, struct Matrix4* f, int* g, unsigned short h, int i)
 {
 }
 

@@ -26,7 +26,7 @@
 struct sUnk0041af55 g_unk0x00909d00 = {FUN_0070db99, FUN_0070e68b, FUN_0070eca8, FUN_0070e6a5, FUN_0070eaa4, FUN_0070ea7f};
 int g_unk0x00909d18[5] = {2, 3, 4, 4, 4};
 struct Vector3 g_unk0x00909d30 = {-0.3f, -1.0f, 0.3f};
-float g_unk0x00909d3c = 2.1991031f;
+float g_unk0x00909d3c = DEGREES(126);
 struct sUnk0070db99* g_unk0x05d50270;
 float g_unk0x05d50274;
 int g_unk0x05d50278;

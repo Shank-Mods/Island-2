@@ -51,7 +51,7 @@ int FUN_00429710();
 void FUN_004297b0(struct sUnk00401b8e* a, struct Vector3* b);
 void FUN_004297e0(struct sUnk00401b8e* a, float b);
 int FUN_00429940(char* name, struct Matrix4* b, float c, float d, float e, float f, float g, float h, int i, int j, int k);
-int FUN_00429980();
+int FUN_00429980(char* name, float b, float c, float d, float e, float f, float g, int h, int i, int j);
 int FUN_00429990();
 void FUN_004299e0(int a);
 int FUN_00429a10(struct sUnk00401b8e* a, struct sUnk00401b8e* b, float c, float d, struct Vector3* e, int f);

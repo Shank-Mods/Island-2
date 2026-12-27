@@ -217,6 +217,7 @@ void FUN_0042fa00(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, char
 	}
 }
 
+// Unproven: the end repeated in each case.
 // FUNCTION: ISLAND2 0x0042fa50
 int FUN_0042fa50(struct sUnk0042f970* a)
 {
@@ -279,15 +280,15 @@ int FUN_0042fbb0(struct sUnk0042f970* a)
 		a->unk0x04 = 2;
 	}
 	else {
-	step.x = g_unk0x008a0850 * a->unk5.unk0x24.x;
-	step.y = g_unk0x008a0850 * a->unk5.unk0x24.y;
-	step.z = g_unk0x008a0850 * a->unk5.unk0x24.z;
-	a->unk0x10->unk0x160.x += step.x;
-	a->unk0x10->unk0x160.y += step.y;
-	a->unk0x10->unk0x160.z += step.z;
-	a->unk0x10->unk0xdc = 1;
-	a->unk0x10->unk0xdf = 1;
-	a->unk5.unk0x18 = 1;
+		step.x = g_unk0x008a0850 * a->unk5.unk0x24.x;
+		step.y = g_unk0x008a0850 * a->unk5.unk0x24.y;
+		step.z = g_unk0x008a0850 * a->unk5.unk0x24.z;
+		a->unk0x10->unk0x160.x += step.x;
+		a->unk0x10->unk0x160.y += step.y;
+		a->unk0x10->unk0x160.z += step.z;
+		a->unk0x10->unk0xdc = 1;
+		a->unk0x10->unk0xdf = 1;
+		a->unk5.unk0x18 = 1;
 	}
 	return a->unk0x04;
 }
@@ -367,6 +368,7 @@ int FUN_0042fd10(struct sUnk0042f970* a)
 	return a->unk0x04;
 }
 
+// Unproven: the parentheses in the sums, and random.
 // FUNCTION: ISLAND2 0x0042ffa0
 void FUN_0042ffa0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, struct sUnk0042ffa0* d)
 {
@@ -563,6 +565,7 @@ int FUN_004308b0(struct sUnk0042f970* a)
 	return a->unk0x04;
 }
 
+// Unproven: the parentheses in the sums, and random.
 // FUNCTION: ISLAND2 0x004309d0
 void FUN_004309d0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, struct sUnk0042ffa0* d)
 {
@@ -968,6 +971,7 @@ void FUN_004317a0(struct sUnk0042eb90* a, struct sUnk0042ca50* b, int c)
 	}
 }
 
+// Unproven: the parentheses in the sum for delay.
 // FUNCTION: ISLAND2 0x004318b0
 void FUN_004318b0(struct sUnk0042eb90* a, struct sUnk0042ca50* b, int c)
 {
@@ -1006,6 +1010,7 @@ void FUN_00431a00(struct sUnk0042eb90* a, struct sUnk0042ca50* b, int c)
 	}
 }
 
+// Unproven: the parentheses in the sum for delay.
 // FUNCTION: ISLAND2 0x00431a30
 void FUN_00431a30(struct sUnk0042eb90* a, struct sUnk0042ca50* b, int c)
 {

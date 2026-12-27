@@ -24,16 +24,16 @@ void FUN_006a5840()
 int FUN_006a584f(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
 	struct sUnk006a584f* pThis = (struct sUnk006a584f*) b;
-	float distSq;
-	float angle;
+	float gap;
+	float range;
 	float dist;
 
 	if (!g_unk0x05d4e1b4 && !pThis->unk0x18) {
-		angle = pThis->unk0x14;
+		range = pThis->unk0x14;
 		dist = a->unk0x0c.z - g_unk0x00975e44[335].unk0x0c.z;
-		if (-angle < dist && dist < angle) {
-			distSq = a->unk0x0c.x - g_unk0x00975e44[335].unk0x0c.x;
-			if (-angle < distSq && distSq < angle) {
+		if (-range < dist && dist < range) {
+			gap = a->unk0x0c.x - g_unk0x00975e44[335].unk0x0c.x;
+			if (-range < gap && gap < range) {
 				FUN_004114b7(252, 1);
 				g_unk0x05d4e1b4 = a;
 				FUN_004299a0(g_unk0x008fde7c, &a->unk0x0c);
@@ -44,15 +44,15 @@ int FUN_006a584f(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		}
 	}
 	else if (g_unk0x05d4e1b4 == a) {
-		angle = pThis->unk0x14;
+		range = pThis->unk0x14;
 		dist = a->unk0x0c.x - g_unk0x00975e44[335].unk0x0c.x;
-		if (-angle > dist || dist > angle) {
+		if (-range > dist || dist > range) {
 			g_unk0x05d4e1b4 = 0;
 			FUN_004114b7(252, 0);
 		}
 		else {
-			distSq = a->unk0x0c.z - g_unk0x00975e44[335].unk0x0c.z;
-			if (-angle > distSq || distSq > angle) {
+			gap = a->unk0x0c.z - g_unk0x00975e44[335].unk0x0c.z;
+			if (-range > gap || gap > range) {
 				g_unk0x05d4e1b4 = 0;
 				FUN_004114b7(252, 0);
 				FUN_0042a0b0(g_unk0x05d4e0a4);

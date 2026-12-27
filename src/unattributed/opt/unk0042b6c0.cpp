@@ -150,13 +150,9 @@ int g_unk0x05ca7978;
 // GLOBAL: ISLAND2 0x05ca797c
 int g_unk0x05ca797c;
 // The dictionaries of the bricks, the parts, the colours and the kinds of part.
-// GLOBAL: ISLAND2 0x05ca7984
 void* g_unk0x05ca7984;
-// GLOBAL: ISLAND2 0x05d0458c
 void* g_unk0x05d0458c;
-// GLOBAL: ISLAND2 0x05d04590
 void* g_unk0x05d04590;
-// GLOBAL: ISLAND2 0x05d04594
 void* g_unk0x05d04594;
 
 // FUNCTION: ISLAND2 0x0042b6c0

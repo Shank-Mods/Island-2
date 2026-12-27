@@ -82,6 +82,7 @@ void FUN_007e6941()
 		FUN_00421cc4(g_unk0x05d50dfc, g_unk0x05d50e20, "BPK1", 1, 0, 320, 150, 20);
 }
 
+// The name of the trick.
 // FUNCTION: ISLAND2 0x007e6a8d
 void FUN_007e6a8d()
 {
@@ -194,18 +195,6 @@ void FUN_007e6de7(struct Matrix4* a)
 // FUNCTION: ISLAND2 0x007e6e1f
 int FUN_007e6e1f(int* a)
 {
-	int vb4;
-	int vb0;
-	int vac;
-	int va8;
-	int va4;
-	int pull;
-	int dy;
-	int fAngle;
-	int nResult;
-	int target;
-	int mode;
-	int kind;
 	int menuRes;
 	float fadeTime;
 	struct Matrix4 camMatrix;
