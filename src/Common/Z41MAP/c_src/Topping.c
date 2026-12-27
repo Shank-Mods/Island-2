@@ -23,10 +23,10 @@
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z41MAP\\c_src\\Topping.c"
 
+struct sUnk0041af55 g_unk0x0090a0c0 = {FUN_00710d76, FUN_00711511, FUN_007116f4, FUN_0071152b, FUN_007115de, FUN_007115b9};
+struct Matrix4 g_unk0x0090a0d8 = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.094f, -0.429f, 0.135f, 1.0f};
 struct sUnk00710d76* g_unk0x05d50330;
 int g_unk0x05d50334;
-struct Matrix4 g_unk0x0090a0d8 = {1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.094f, -0.429f, 0.135f, 1.0f};
-struct sUnk0041af55 g_unk0x0090a0c0 = {FUN_00710d76, FUN_00711511, FUN_007116f4, FUN_0071152b, FUN_007115de, FUN_007115b9};
 
 // FUNCTION: ISLAND2 0x00710bc0
 void FUN_00710bc0(struct Vector3* a)
@@ -75,35 +75,35 @@ void FUN_00710c3e(struct sUnk00710c3e* a, struct Vector3* b)
 // FUNCTION: ISLAND2 0x00710d76
 int FUN_00710d76(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
-	struct Matrix4 transform;  // inner
+	struct Matrix4 rot;
 	struct sUnk00710d76* pThis = (struct sUnk00710d76*) b;
 	struct Matrix4 matrix;
 	struct Vector3 from;
-	struct sUnk00710c3e* pActor;
+	struct sUnk00710c3e* pItem;
 	struct Vector3 vec;
 	struct Vector3 to;
-	int state;
+	int type;
 	float number;
-	int loop;
-	unsigned int nLoop;
+	int state;
+	unsigned int count;
 	float dist;
 	struct Matrix4* mat;
 
-	nLoop = 0;
-	for (nLoop = 0; nLoop < 10; nLoop++) {
-		pActor = &pThis->unk0x1c[nLoop];
-		if (pActor->unk0x04) {
-			switch (pActor->unk0x00) {
+	count = 0;
+	for (count = 0; count < 10; count++) {
+		pItem = &pThis->unk0x1c[count];
+		if (pItem->unk0x04) {
+			switch (pItem->unk0x00) {
 			case 1:
 				mat = FUN_00423858(g_unk0x00975e44[1].unk0x08, 14);
 				FUN_004225e5(&matrix, mat, &g_unk0x0090a0d8);
-				FUN_004225e5(&pActor->unk0x1c, &g_unk0x00975e44[1].unk0x0c, &matrix);
-				pActor->unk0x5c.x = pActor->unk0x1c.x;
-				pActor->unk0x5c.y = pActor->unk0x1c.y;
-				pActor->unk0x5c.z = pActor->unk0x1c.z;
+				FUN_004225e5(&pItem->unk0x1c, &g_unk0x00975e44[1].unk0x0c, &matrix);
+				pItem->unk0x5c.x = pItem->unk0x1c.x;
+				pItem->unk0x5c.y = pItem->unk0x1c.y;
+				pItem->unk0x5c.z = pItem->unk0x1c.z;
 				break;
 			case 2:
-				FUN_00710c3e(pActor, &vec);
+				FUN_00710c3e(pItem, &vec);
 				FUN_00429ff0(g_unk0x05d502ec, &vec.x);
 				if (vec.z > -1.0f) {
 					FUN_0042a0b0(g_unk0x05d502ec);
@@ -115,8 +115,8 @@ int FUN_00710d76(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 					if (dist < 1.0f) {
 						int i;
 
-						g_unk0x05d50270->unk0x84 |= pActor->unk0x08;
-						switch (pActor->unk0x08) {
+						g_unk0x05d50270->unk0x84 |= pItem->unk0x08;
+						switch (pItem->unk0x08) {
 						case 1:
 							FUN_0042a1a0(g_unk0x05d50284);
 							break;
@@ -131,18 +131,18 @@ int FUN_00710d76(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 							break;
 						}
 						i = g_unk0x05d50270->unk0x90;
-						g_unk0x05d50270->unk0x98[i].unk0x04 = pActor->unk0x08;
+						g_unk0x05d50270->unk0x98[i].unk0x04 = pItem->unk0x08;
 						g_unk0x05d50270->unk0x98[i].unk0x08 = 0;
-						if (g_unk0x05d50270->unk0x98[i].unk0x00 == pActor->unk0x08) {
+						if (g_unk0x05d50270->unk0x98[i].unk0x00 == pItem->unk0x08) {
 							FUN_0042a1a0(g_unk0x05d50290);
 							g_unk0x05d50270->unk0xcc += 250;
 						}
 						else
 							FUN_0042a1a0(g_unk0x05d502a4);
 						i++;
-						loop = i != g_unk0x05d50270->unk0x94;
+						state = i != g_unk0x05d50270->unk0x94;
 						g_unk0x05d50270->unk0x90 = i;
-						if (!loop) {
+						if (!state) {
 							g_unk0x05d50270->unk0x18 = 6;
 							if (g_unk0x05d5033c->unk0x18 != 4)
 								g_unk0x05d5033c->unk0x18 = 1;
@@ -150,13 +150,13 @@ int FUN_00710d76(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 							if (g_unk0x05d5033c->unk0x1c) {
 								g_unk0x05d5033c->unk0x1c->unk0x04 = 0;
 								g_unk0x05d5033c->unk0x1c->unk0x00 = 0;
-								g_unk0x05d5033c->unk0x1c = 0;
+								g_unk0x05d5033c->unk0x1c = NULL;
 							}
 							FUN_0042a1a0(g_unk0x05d502c8);
 						}
 						FUN_00710bc0(&vec);
-						pActor->unk0x00 = 4;
-						pActor->unk0x6c = 12;
+						pItem->unk0x00 = 4;
+						pItem->unk0x6c = 12;
 						g_unk0x05d50338->unk0x18 = 2;
 						FUN_0042a1a0(g_unk0x05d502f8);
 						number = FUN_004209ae(5.0f);
@@ -170,8 +170,8 @@ int FUN_00710d76(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 
 						g_unk0x05d50270->unk0x18 = 4;
 						FUN_00710bc0(&vec);
-						pActor->unk0x00 = 4;
-						pActor->unk0x6c = 12;
+						pItem->unk0x00 = 4;
+						pItem->unk0x6c = 12;
 						g_unk0x05d50338->unk0x18 = 3;
 						FUN_0042a1a0(g_unk0x05d50304);
 						j = (int) FUN_004209ae(FUN_0041df61()) % 3;
@@ -188,13 +188,13 @@ int FUN_00710d76(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 						}
 					}
 					else {
-						pActor->unk0x00 = 3;
+						pItem->unk0x00 = 3;
 						g_unk0x05d50338->unk0x18 = 3;
 					}
 				}
 				break;
 			case 3:
-				FUN_00710c3e(pActor, &vec);
+				FUN_00710c3e(pItem, &vec);
 				if (vec.z > 2.5f) {
 					number = FUN_004209ae(4.0f);
 					if (number <= 1.0f) {
@@ -208,9 +208,9 @@ int FUN_00710d76(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 						FUN_0041dd01(g_unk0x05d5025c, -1);
 					}
 					FUN_00710bc0(&vec);
-					pActor->unk0x00 = 4;
-					pActor->unk0x6c = 12;
-					if (!pActor->unk0x0c && pActor->unk0x08 == 2) {
+					pItem->unk0x00 = 4;
+					pItem->unk0x6c = 12;
+					if (!pItem->unk0x0c && pItem->unk0x08 == 2) {
 						if (FUN_0070f603()) {
 							if (!pThis->unk0x18) {
 								pThis->unk0x18 = 1;
@@ -228,11 +228,11 @@ int FUN_00710d76(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				}
 				break;
 			case 4:
-				pActor->unk0x6c = (int) (pActor->unk0x6c - PER_FRAME(1.0f));
-				if (pActor->unk0x6c <= 0) {
+				pItem->unk0x6c = (int) (pItem->unk0x6c - PER_FRAME(1.0f));
+				if (pItem->unk0x6c <= 0) {
 					FUN_004299c0(g_unk0x05d50270->unk0x88, 1, 1, 1);
-					pActor->unk0x00 = 0;
-					pActor->unk0x04 = 0;
+					pItem->unk0x00 = 0;
+					pItem->unk0x04 = 0;
 					g_unk0x05d50334--;
 				}
 				break;
@@ -254,13 +254,13 @@ int FUN_00711511(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 int FUN_0071152b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {
 	struct sUnk00710d76* pThis = (struct sUnk00710d76*) b;
-	struct sUnk00710c3e* actor;
+	struct sUnk00710c3e* pItem;
 	unsigned int i;
 
 	for (i = 0; i < 10; i++) {
-		actor = &pThis->unk0x1c[i];
-		if (actor->unk0x04 && actor->unk0x00 != 4)
-			FUN_00426140(actor->unk0x14, &actor->unk0x1c, actor->unk0x18, 0);
+		pItem = &pThis->unk0x1c[i];
+		if (pItem->unk0x04 && pItem->unk0x00 != 4)
+			FUN_00426140(pItem->unk0x14, &pItem->unk0x1c, pItem->unk0x18, 0);
 	}
 	return 1;
 }
@@ -288,7 +288,7 @@ struct sUnk0041abfe* FUN_0071161a(struct sUnk00401b8e* a, void* b, struct sUnk00
 {
 	void* pData = b;
 	struct sUnk00710d76* pThis;
-	struct sUnk00710c3e* actor;
+	struct sUnk00710c3e* pItem;
 	unsigned int i;
 
 	if (!c) {
@@ -302,10 +302,10 @@ struct sUnk0041abfe* FUN_0071161a(struct sUnk00401b8e* a, void* b, struct sUnk00
 	pThis->unk0x00.unk0x0e = f;
 	pThis->unk0x18 = 0;
 	for (i = 0; i < 10; i++) {
-		actor = &pThis->unk0x1c[i];
+		pItem = &pThis->unk0x1c[i];
 		g_unk0x05d50330 = pThis;
-		actor->unk0x00 = 0;
-		actor->unk0x04 = 0;
+		pItem->unk0x00 = 0;
+		pItem->unk0x04 = 0;
 	}
 	g_unk0x05d50334 = 0;
 	return &pThis->unk0x00;

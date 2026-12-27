@@ -69,6 +69,7 @@ int FUN_00426310(char* name);
 int FUN_004266a0(char* name);
 void FUN_00429580(struct sUnk00401b8e* a);
 int FUN_00428210(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, struct Vector3* d, struct Vector3* e, int f, float g, float h);
+int FUN_00428a30(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, struct Vector3* d, struct Vector3* e, int f);
 int FUN_00428a60(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, struct Vector3* d, struct Vector3* e, int f);
 int FUN_00428ab0(struct sUnk00401b8e* a, struct sUnk00428ab0* b, int c);
 float FUN_00429590(struct Vector3* a, struct Vector3* b);

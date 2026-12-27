@@ -56,4 +56,5 @@ read tools or other areas out of curiosity. Take the files in the given order an
 ## Report
 
 At most 25 lines: functions matched of how many; not matched, with the reason; assembly functions; unproven matches; globals you declared for other files, with type (the lead defines them); foreign functions whose return type matters. Plain
-signatures need no list, `tools/sync_stubs.py` reads them from the headers. Also C runtime functions without a name (address, what you think it is, and why); anything learned about the compiler that `docs/matching.md` does not have. Run `python tools/audit_source.py` before you report.
+signatures need no list, `tools/sync_stubs.py` reads them from the headers. Also C runtime functions without a name (address, what you think it is, and why); anything learned about the compiler that `docs/matching.md` does not have. Run `python tools/audit_source.py` and
+`python tools/compare_data.py <your files>` (the first values of your globals) before you report.

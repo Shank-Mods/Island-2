@@ -1,6 +1,8 @@
 #ifndef UNK006011E0_Z14OSD_H
 #define UNK006011E0_Z14OSD_H
 
+struct sUnk00456da0;
+
 // GLOBAL: ISLAND2 0x05d4da64
 extern int g_unk0x05d4da64;
 // GLOBAL: ISLAND2 0x05d4da68

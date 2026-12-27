@@ -28,7 +28,7 @@
 
 float g_unk0x05d4a370;
 int g_unk0x05d4a374;
-int g_unk0x008b9d70 = 291;
+int g_unk0x008b9d70 = 289;
 float g_unk0x008b9da8 = 4.0f;
 short g_unk0x008b9de0[8] = { 369, 370, 371, 372, 373, 374, 375 };
 struct sUnk0041af55 g_unk0x008b9d78 = {FUN_004cb510, FUN_004cb916, FUN_004cc4f7, FUN_004cc233, FUN_004cc329, FUN_004cc24d};

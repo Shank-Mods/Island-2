@@ -31,7 +31,7 @@ int g_unk0x05d4a340;
 int g_unk0x05d4a344;
 int g_unk0x05d4a348;
 struct sUnk00401b8e* g_unk0x05d4a34c;
-short g_unk0x008aa32c = 115;
+int g_unk0x008aa32c = 115;
 float g_unk0x008aa330 = 1.0f;
 
 // FUNCTION: ISLAND2 0x0045c6a0

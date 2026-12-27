@@ -22,7 +22,7 @@ extern int g_unk0x05d4a348;
 // GLOBAL: ISLAND2 0x05d4a34c
 extern struct sUnk00401b8e* g_unk0x05d4a34c;
 // GLOBAL: ISLAND2 0x008aa32c
-extern short g_unk0x008aa32c;
+extern int g_unk0x008aa32c;
 // GLOBAL: ISLAND2 0x008aa330
 extern float g_unk0x008aa330;
 

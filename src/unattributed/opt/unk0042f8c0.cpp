@@ -50,21 +50,6 @@
 	} \
 	(action)->unk0x04 = 1
 
-// Fills in an action that turns a brick. The amount to turn in a frame gets a random part.
-#define NEW_TURN(action, number) \
-	(action)->unk0x00 = number; \
-	(action)->unk0x04 = 0; \
-	(action)->unk0x14 = b; \
-	(action)->unk3.unk0x3c = 0; \
-	(action)->unk3.unk0x18.unk0x00 = d->unk0x00; \
-	(action)->unk3.unk0x18.unk0x0c = d->unk0x0c; \
-	(action)->unk3.unk0x18.unk0x18 = d->unk0x18; \
-	(action)->unk3.unk0x18.unk0x0c.x += FUN_004209ae((action)->unk3.unk0x18.unk0x18.x * 2) + -(action)->unk3.unk0x18.unk0x18.x; \
-	(action)->unk3.unk0x18.unk0x0c.y += FUN_004209ae((action)->unk3.unk0x18.unk0x18.y) + -(action)->unk3.unk0x18.unk0x18.y; \
-	(action)->unk3.unk0x18.unk0x0c.z += FUN_004209ae((action)->unk3.unk0x18.unk0x18.z) + -(action)->unk3.unk0x18.unk0x18.z; \
-	(action)->unk0x10 = c; \
-	ADD_ACTION(a, action)
-
 // Finishes the turns that stand behind this one in the list and do not have to wait.
 #define STOP_OTHERS(action, number) \
 	if (!(action)->unk3.unk0x3c) { \
@@ -90,7 +75,7 @@
 
 // Stops the turn of a brick when it has nearly the right angle. unk0x36 says how many angles look the same.
 #define END_TURN(action, axis) \
-	angle = (action)->unk0x10->unk0xf4.axis; \
+	angle = (action)->unk0x10->unk0xf4[0].axis; \
 	switch ((action)->unk0x10->unk0x00.unk0x36) { \
 	case 1: \
 		if (angle < 0.0f) \
@@ -106,12 +91,12 @@
 			angle -= PI * 0.5f; \
 		break; \
 	default: \
-		angle = (float) fabs((action)->unk0x10->unk0xf4.axis + PI - PI); \
+		angle = (float) fabs((action)->unk0x10->unk0xf4[0].axis + PI - PI); \
 		break; \
 	} \
-	if (angle <= (action)->unk0x10->unk0x100.axis) { \
-		(action)->unk0x10->unk0x100.axis = 0; \
-		(action)->unk0x10->unk0xf4.axis = 0; \
+	if (angle <= (action)->unk0x10->unk0xf4[1].axis) { \
+		(action)->unk0x10->unk0xf4[1].axis = 0; \
+		(action)->unk0x10->unk0xf4[0].axis = 0; \
 		(action)->unk0x10->unk0xdc = 1; \
 	} \
 	else { \
@@ -129,9 +114,9 @@
 // Puts a brick back to its place in the model.
 #define RESET_BRICK(brick) \
 	SET_ZERO((brick)->unk0x160); \
-	SET_ZERO((brick)->unk0xf4); \
-	SET_ZERO((brick)->unk0x100); \
-	SET_ZERO((brick)->unk0x10c)
+	memset(&(brick)->unk0xf4[0], 0, sizeof(struct Vector3)); \
+	memset(&(brick)->unk0xf4[1], 0, sizeof(struct Vector3)); \
+	memset(&(brick)->unk0x10c[0], 0, sizeof(struct Vector3))
 #define SET_ZERO(vector) \
 	(vector).x = 0; \
 	(vector).y = 0; \
@@ -238,7 +223,17 @@ int FUN_0042fa50(struct sUnk0042f970* a)
 	float time;
 
 	WAIT_FOR_ACTION(a);
-	if (!a->unk0x10->unk0x58 && a->unk1.unk0x19 && a->unk0x08 && a->unk0x08->unk0x04 != 2)
+	if (a->unk0x10->unk0x58) {
+		a->unk0x10->unk0xde = a->unk1.unk0x18;
+		a->unk0x04 = 2;
+		return a->unk0x04;
+	}
+	if (!a->unk1.unk0x19) {
+		a->unk0x10->unk0xde = a->unk1.unk0x18;
+		a->unk0x04 = 2;
+		return a->unk0x04;
+	}
+	if (a->unk0x08 && a->unk0x08->unk0x04 != 2)
 		return a->unk0x04;
 	a->unk0x10->unk0xde = a->unk1.unk0x18;
 	a->unk0x04 = 2;
@@ -313,7 +308,8 @@ void FUN_0042fcc0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, stru
 	}
 }
 
-// FUNCTION: ISLAND2 0x0042fd10
+// Not matched yet: the registers in the four sound calls.
+// STUB: ISLAND2 0x0042fd10
 int FUN_0042fd10(struct sUnk0042f970* a)
 {
 	float time;
@@ -330,10 +326,9 @@ int FUN_0042fd10(struct sUnk0042f970* a)
 		FUN_00432000(a->unk0x10);
 		way = a->unk0x10->unk0x160;
 		FUN_00881810(&way);
-		speed = -a->unk5.unk0x20;
-		a->unk5.unk0x24.x = speed * way.x;
-		a->unk5.unk0x24.y = speed * way.y;
-		a->unk5.unk0x24.z = speed * way.z;
+		a->unk5.unk0x24.x = (-a->unk5.unk0x20) * way.x;
+		a->unk5.unk0x24.y = (-a->unk5.unk0x20) * way.y;
+		a->unk5.unk0x24.z = (-a->unk5.unk0x20) * way.z;
 		a->unk0x10->unk0xdf = 1;
 		a->unk0x10->unk0xde = 1;
 		a->unk5.unk0x18 = 1;
@@ -376,6 +371,7 @@ int FUN_0042fd10(struct sUnk0042f970* a)
 void FUN_0042ffa0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, struct sUnk0042ffa0* d)
 {
 	struct sUnk0042f970* action = FUN_0042f970();
+	float random;
 
 	if (action) {
 		action->unk0x00 = 3;
@@ -385,9 +381,10 @@ void FUN_0042ffa0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, stru
 		action->unk3.unk0x18.unk0x00 = d->unk0x00;
 		action->unk3.unk0x18.unk0x0c = d->unk0x0c;
 		action->unk3.unk0x18.unk0x18 = d->unk0x18;
-		action->unk3.unk0x18.unk0x0c.x = FUN_004209ae(action->unk3.unk0x18.unk0x18.x + action->unk3.unk0x18.unk0x18.x) - action->unk3.unk0x18.unk0x18.x + action->unk3.unk0x18.unk0x0c.x;
-		action->unk3.unk0x18.unk0x0c.y = FUN_004209ae(action->unk3.unk0x18.unk0x18.y) - action->unk3.unk0x18.unk0x18.y + action->unk3.unk0x18.unk0x0c.y;
-		action->unk3.unk0x18.unk0x0c.z = FUN_004209ae(action->unk3.unk0x18.unk0x18.z) - action->unk3.unk0x18.unk0x18.z + action->unk3.unk0x18.unk0x0c.z;
+		random = FUN_004209ae(action->unk3.unk0x18.unk0x18.x * 2);
+		action->unk3.unk0x18.unk0x0c.x = (-action->unk3.unk0x18.unk0x18.x) + action->unk3.unk0x18.unk0x0c.x + random;
+		action->unk3.unk0x18.unk0x0c.y += (-action->unk3.unk0x18.unk0x18.y) + (FUN_004209ae(action->unk3.unk0x18.unk0x18.y));
+		action->unk3.unk0x18.unk0x0c.z += (-action->unk3.unk0x18.unk0x18.z) + (FUN_004209ae(action->unk3.unk0x18.unk0x18.z));
 		action->unk0x10 = c;
 		ADD_ACTION(a, action);
 	}
@@ -401,9 +398,9 @@ int FUN_00430090(struct sUnk0042f970* a)
 	WAIT_FOR_ACTION(a);
 	STOP_OTHERS(a, 3);
 	a->unk0x04 = 2;
-	TURN(a, unk0x100, x);
-	TURN(a, unk0x100, y);
-	TURN(a, unk0x100, z);
+	TURN(a, unk0xf4[1], x);
+	TURN(a, unk0xf4[1], y);
+	TURN(a, unk0xf4[1], z);
 	a->unk0x10->unk0xdc = 1;
 	return a->unk0x04;
 }
@@ -477,10 +474,10 @@ int FUN_004305e0(struct sUnk0042f970* a, char b, char* c)
 			a->unk0x10->unk0x160.x = a->unk9.unk0x18->unk0x5c.x - a->unk0x10->unk0x148.x;
 			a->unk0x10->unk0x160.y = a->unk9.unk0x18->unk0x5c.y - a->unk0x10->unk0x148.y;
 			a->unk0x10->unk0x160.z = a->unk9.unk0x18->unk0x5c.z - a->unk0x10->unk0x148.z;
-			a->unk0x10->unk0xf4 = a->unk9.unk0x18->unk0xf4;
-			a->unk0x10->unk0x100 = a->unk9.unk0x18->unk0x100;
-			a->unk0x10->unk0x10c = a->unk9.unk0x18->unk0x10c;
-			a->unk0x10->unk0x118 = a->unk9.unk0x18->unk0x118;
+			a->unk0x10->unk0xf4[0] = a->unk9.unk0x18->unk0xf4[0];
+			a->unk0x10->unk0xf4[1] = a->unk9.unk0x18->unk0xf4[1];
+			a->unk0x10->unk0x10c[0] = a->unk9.unk0x18->unk0x10c[0];
+			a->unk0x10->unk0x10c[1] = a->unk9.unk0x18->unk0x10c[1];
 			a->unk0x10->unk0xdc = 0;
 			a->unk0x10->unk0xdd = 1;
 			a->unk0x10->unk0xdf = 1;
@@ -570,8 +567,7 @@ int FUN_004308b0(struct sUnk0042f970* a)
 void FUN_004309d0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, struct sUnk0042ffa0* d)
 {
 	struct sUnk0042f970* action = FUN_0042f970();
-	float r;
-	float low;
+	float random;
 
 	if (action) {
 		action->unk0x00 = 7;
@@ -581,9 +577,10 @@ void FUN_004309d0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, stru
 		action->unk3.unk0x18.unk0x00 = d->unk0x00;
 		action->unk3.unk0x18.unk0x0c = d->unk0x0c;
 		action->unk3.unk0x18.unk0x18 = d->unk0x18;
-		action->unk3.unk0x18.unk0x0c.x += action->unk3.unk0x18.unk0x18.x * -1.0f + FUN_004209ae(action->unk3.unk0x18.unk0x18.x * 2);
-		action->unk3.unk0x18.unk0x0c.y += action->unk3.unk0x18.unk0x18.y * -1.0f + FUN_004209ae(action->unk3.unk0x18.unk0x18.y);
-		action->unk3.unk0x18.unk0x0c.z += action->unk3.unk0x18.unk0x18.z * -1.0f + FUN_004209ae(action->unk3.unk0x18.unk0x18.z);
+		random = FUN_004209ae(action->unk3.unk0x18.unk0x18.x * 2);
+		action->unk3.unk0x18.unk0x0c.x = (-action->unk3.unk0x18.unk0x18.x) + action->unk3.unk0x18.unk0x0c.x + random;
+		action->unk3.unk0x18.unk0x0c.y += (-action->unk3.unk0x18.unk0x18.y) + (FUN_004209ae(action->unk3.unk0x18.unk0x18.y));
+		action->unk3.unk0x18.unk0x0c.z += (-action->unk3.unk0x18.unk0x18.z) + (FUN_004209ae(action->unk3.unk0x18.unk0x18.z));
 		action->unk0x10 = c;
 		ADD_ACTION(a, action);
 	}
@@ -597,9 +594,9 @@ int FUN_00430ac0(struct sUnk0042f970* a)
 	WAIT_FOR_ACTION(a);
 	STOP_OTHERS(a, 7);
 	a->unk0x04 = 2;
-	TURN(a, unk0x118, x);
-	TURN(a, unk0x118, y);
-	TURN(a, unk0x118, z);
+	TURN(a, unk0x10c[1], x);
+	TURN(a, unk0x10c[1], y);
+	TURN(a, unk0x10c[1], z);
 	a->unk0x10->unk0xdc = 1;
 	return a->unk0x04;
 }
@@ -628,21 +625,21 @@ int FUN_00430d00(struct sUnk0042f970* a)
 	STOP_OTHERS(a, 7);
 	a->unk0x04 = 2;
 	a->unk0x10->unk0xdc = 1;
-	if ((float) fabs(a->unk0x10->unk0x10c.x + PI - PI) <= a->unk0x10->unk0x118.x) {
-		a->unk0x10->unk0x118.x = 0;
-		a->unk0x10->unk0x10c.x = 0;
+	if ((float) fabs(a->unk0x10->unk0x10c[0].x + PI - PI) <= a->unk0x10->unk0x10c[1].x) {
+		a->unk0x10->unk0x10c[1].x = 0;
+		a->unk0x10->unk0x10c[0].x = 0;
 	}
 	else
 		a->unk0x04 = 1;
-	if ((float) fabs(a->unk0x10->unk0x10c.y + PI - PI) <= a->unk0x10->unk0x118.y) {
-		a->unk0x10->unk0x118.y = 0;
-		a->unk0x10->unk0x10c.y = 0;
+	if ((float) fabs(a->unk0x10->unk0x10c[0].y + PI - PI) <= a->unk0x10->unk0x10c[1].y) {
+		a->unk0x10->unk0x10c[1].y = 0;
+		a->unk0x10->unk0x10c[0].y = 0;
 	}
 	else
 		a->unk0x04 = 1;
-	if ((float) fabs(a->unk0x10->unk0x10c.z + PI - PI) <= a->unk0x10->unk0x118.z) {
-		a->unk0x10->unk0x118.z = 0;
-		a->unk0x10->unk0x10c.z = 0;
+	if ((float) fabs(a->unk0x10->unk0x10c[0].z + PI - PI) <= a->unk0x10->unk0x10c[1].z) {
+		a->unk0x10->unk0x10c[1].z = 0;
+		a->unk0x10->unk0x10c[0].z = 0;
 	}
 	else
 		a->unk0x04 = 1;
@@ -986,7 +983,7 @@ void FUN_004318b0(struct sUnk0042eb90* a, struct sUnk0042ca50* b, int c)
 	while (brick) {
 		brick->unk0xdd = 1;
 		brick->unk0xde = 1;
-		delay = FUN_004209ae(step) + (a->unk0x16c0[c]->unk0x68 - brick->unk0xf0) * step;
+		delay = (FUN_004209ae(step) + ((a->unk0x16c0[c]->unk0x68 - brick->unk0xf0) * step));
 		RESET_BRICK(brick);
 		FUN_0042ffa0(&brick->unk0x54, delay, brick, &b->unk004318b0.unk0x08);
 		FUN_00430840(&brick->unk0x54, delay, brick, &b->unk004318b0.unk0x2c, b->unk004318b0.unk0x38);
@@ -1024,7 +1021,7 @@ void FUN_00431a30(struct sUnk0042eb90* a, struct sUnk0042ca50* b, int c)
 	while (brick) {
 		brick->unk0xdd = 1;
 		brick->unk0xde = 1;
-		delay = FUN_004209ae(step) + (a->unk0x16c0[c]->unk0x68 - brick->unk0xf0) * step;
+		delay = FUN_004209ae(step) + ((a->unk0x16c0[c]->unk0x68 - brick->unk0xf0) * step);
 		RESET_BRICK(brick);
 		FUN_0042ffa0(&brick->unk0x54, delay, brick, &b->unk0042fae0.unk0x08);
 		FUN_004309d0(&brick->unk0x54, delay, brick, &b->unk0042fae0.unk0x2c);
@@ -1054,10 +1051,9 @@ void FUN_00431ba0(struct sUnk0042eb90* a, struct sUnk0042ca50* b, int c)
 		brick = brick->unk0x48;
 	}
 	if (b->unk0x00 > 0.0f)
-		step = b->unk0x00 / a->unk0x16c0[c]->unk0x64;
+		delay = step = b->unk0x00 / a->unk0x16c0[c]->unk0x64;
 	else
-		step = b->unk0x04;
-	delay = step;
+		delay = step = b->unk0x04;
 	brick = a->unk0x16c0[c]->unk0x04;
 	while (brick) {
 		data.unk0x00 = FUN_004209ae(b->unk00431ba0.unk0x0c) + b->unk00431ba0.unk0x08;

@@ -110,6 +110,7 @@ void FUN_0080c0bc(struct sUnk0080e98a* a)
 }
 
 // Draws the hook, or the fish that is on it.
+// Unproven: the parentheses around unk0xb4.
 // FUNCTION: ISLAND2 0x0080c18b
 void FUN_0080c18b(struct sUnk0080e98a* a, struct sUnk00401b8e* b)
 {
@@ -200,7 +201,7 @@ void FUN_0080c18b(struct sUnk0080e98a* a, struct sUnk00401b8e* b)
 			a->unk0xb4 -= PER_FRAME(0.02f);
 		else
 			a->unk0xb4 = 0.0f;
-		wave = a->unk0xb4 * wave;
+		wave *= (a->unk0xb4);
 		pos = a->unk0x60;
 		pos.y = wave;
 		COPY_VECTOR(top, pos);
@@ -439,9 +440,7 @@ int FUN_0080c95b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 					COPY_POSITION(here, a);
 					pThis->unk0x60 = here;
 					pThis->unk0x60.y += 6.0f;
-					dir.x = pThis->unk0xb0 * dir.x;
-					dir.y = pThis->unk0xb0 * dir.y;
-					dir.z = pThis->unk0xb0 * dir.z;
+					SCALE_VECTOR(dir, pThis->unk0xb0);
 					pThis->unk0x6c.x = here.x + dir.x;
 					pThis->unk0x6c.y = here.y + dir.y;
 					pThis->unk0x6c.z = here.z + dir.z;
@@ -510,9 +509,7 @@ int FUN_0080c95b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		COPY_ROW(dir, a->unk0x0c, 2);
 		accel = PER_FRAME(0.4f);
 		COPY_POSITION(here, a);
-		dir.x *= accel;
-		dir.y *= accel;
-		dir.z *= accel;
+		SCALE_VECTOR(dir, accel);
 		pThis->unk0x60.x -= dir.x;
 		pThis->unk0x60.y -= dir.y;
 		pThis->unk0x60.z -= dir.z;
@@ -576,9 +573,7 @@ int FUN_0080c95b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		COPY_ROW(dir, a->unk0x0c, 2);
 		accel = PER_FRAME(0.4f);
 		COPY_POSITION(here, a);
-		dir.x *= accel;
-		dir.y *= accel;
-		dir.z *= accel;
+		SCALE_VECTOR(dir, accel);
 		pThis->unk0x60.x -= dir.x;
 		pThis->unk0x60.y -= dir.y;
 		pThis->unk0x60.z -= dir.z;

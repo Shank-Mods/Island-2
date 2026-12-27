@@ -27,7 +27,7 @@ void FUN_0062e650()
 
 // Prepares the actors that are built from bricks and fall apart again.
 // FUNCTION: ISLAND2 0x0062e673
-void FUN_0062e673()
+void FUN_0062e673(struct sUnk00401b8e* a)
 {
 	struct sUnk0042ca50 pieces;
 	int j;	// not used
@@ -118,7 +118,7 @@ void FUN_0062eb0e(struct sUnk00401b8e* a)
 }
 
 // FUNCTION: ISLAND2 0x0062eb57
-void FUN_0062eb57()
+void FUN_0062eb57(struct sUnk00401b8e* a)
 {
 	FUN_004190b2(g_unk0x008ef0d8);
 }

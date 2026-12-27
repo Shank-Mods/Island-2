@@ -13,11 +13,6 @@
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z21FSH\\c_src\\Shoal.c"
 
 #define PI 3.1415927f
-// Evidence: the scale is loaded before the vector, which shows its parentheses (docs/matching.md).
-#define SCALE_VECTOR(vector, scale) \
-	(vector).x = (scale) * (vector).x; \
-	(vector).y = (scale) * (vector).y; \
-	(vector).z = (scale) * (vector).z
 
 struct sUnk0041af55 g_unk0x00949bc8 = {FUN_0080b8dc, FUN_0080b9a3, FUN_0080bf9d, FUN_0080b9bd, FUN_0080bb2b, FUN_0080bb06};
 

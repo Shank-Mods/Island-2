@@ -47,7 +47,7 @@ def main():
                 (SNAP / f).write_bytes(old.stdout)
         if not broken:
             break
-    for tool, *options in (("build.py", "--partial"), ("match.py", "--all"), ("compare.py",), ("audit_source.py",)):
+    for tool, *options in (("build.py", "--partial"), ("match.py", "--all"), ("compare.py",), ("compare_data.py",), ("audit_source.py",)):
         python = sys.argv[1] if tool == "compare.py" and sys.argv[1:] else sys.executable
         r = run(python, str(SNAP / "tools" / tool), *options, cwd=SNAP, env=dict(os.environ, PYTHONIOENCODING="utf-8"))
         lines = [x for x in (r.stdout + r.stderr).splitlines() if x.strip()]

@@ -53,7 +53,7 @@ extern float g_unk0x00909d3c;
 // GLOBAL: ISLAND2 0x00909d00
 extern struct sUnk0041af55 g_unk0x00909d00;
 
-void FUN_0070daa0(struct sUnk0070db99* a);
+int FUN_0070daa0(struct sUnk0070db99* a);
 int FUN_0070db99(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d);
 int FUN_0070e5bb(int a);
 int FUN_0070e68b(struct sUnk00401b8e* a, struct sUnk0041abfe* b);

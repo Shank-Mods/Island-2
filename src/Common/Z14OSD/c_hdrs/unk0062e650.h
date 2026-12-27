@@ -12,9 +12,9 @@ extern struct sUnk00418d7f g_unk0x008ef0d8[2];
 extern int g_unk0x008ef108[15];
 
 void FUN_0062e650();
-void FUN_0062e673();
 void FUN_0062ea79(struct sUnk00401b8e* a);
 void FUN_0062eb0e(struct sUnk00401b8e* a);
-void FUN_0062eb57();
+void FUN_0062e673(struct sUnk00401b8e* a);
+void FUN_0062eb57(struct sUnk00401b8e* a);
 
 #endif

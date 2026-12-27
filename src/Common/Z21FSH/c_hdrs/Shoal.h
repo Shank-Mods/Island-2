@@ -8,6 +8,11 @@ struct Matrix4;
 
 // The value is loaded before the 1 in both places, which shows its parentheses (docs/matching.md).
 #define INVERSE(value) (1.0f / (value))
+// So is the scale before the vector in Shoal.c and Fishing.c.
+#define SCALE_VECTOR(v, scale) \
+	(v).x *= (scale); \
+	(v).y *= (scale); \
+	(v).z *= (scale)
 
 // The way of a fish, or of the middle of a shoal, from point to point.
 struct sUnk0080b680 {

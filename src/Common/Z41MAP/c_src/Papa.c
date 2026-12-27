@@ -23,25 +23,25 @@
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z41MAP\\c_src\\Papa.c"
 
-struct sUnk0070db99* g_unk0x05d50270;
-float g_unk0x05d50274;
-int g_unk0x05d50278;
+struct sUnk0041af55 g_unk0x00909d00 = {FUN_0070db99, FUN_0070e68b, FUN_0070eca8, FUN_0070e6a5, FUN_0070eaa4, FUN_0070ea7f};
 int g_unk0x00909d18[5] = {2, 3, 4, 4, 4};
 struct Vector3 g_unk0x00909d30 = {-0.3f, -1.0f, 0.3f};
 float g_unk0x00909d3c = 2.1991031f;
-struct sUnk0041af55 g_unk0x00909d00 = {FUN_0070db99, FUN_0070e68b, FUN_0070eca8, FUN_0070e6a5, FUN_0070eaa4, FUN_0070ea7f};
+struct sUnk0070db99* g_unk0x05d50270;
+float g_unk0x05d50274;
+int g_unk0x05d50278;
 
 // FUNCTION: ISLAND2 0x0070daa0
-void FUN_0070daa0(struct sUnk0070db99* a)
+int FUN_0070daa0(struct sUnk0070db99* a)
 {
 	int j;
 	int i;
-	int loop;
+	int count;
 
-	loop = g_unk0x00909d18[a->unk0x1c];
-	a->unk0x94 = loop;
+	count = g_unk0x00909d18[a->unk0x1c];
+	a->unk0x94 = count;
 	for (i = 0; i < 4; i++) {
-		if (i < loop) {
+		if (i < count) {
 			j = (int) FUN_004209ae(4.0f);
 			a->unk0x98[i].unk0x00 = 1 << j;
 			a->unk0x98[i].unk0x08 = 1;
@@ -53,34 +53,35 @@ void FUN_0070daa0(struct sUnk0070db99* a)
 			g_unk0x05d3fde0.unk0x42c.unk0x08[i].unk0x00 = -1;
 		}
 	}
+	return count;
 }
 
 // FUNCTION: ISLAND2 0x0070db99
 int FUN_0070db99(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
-	struct Matrix4 transform;  // inner
-	int state;  // inner
+	struct Matrix4 rot;
+	int nResult;
 	struct sUnk0070db99* pThis = (struct sUnk0070db99*) b;
-	float dirAngle;
+	float nextAngle;
 	struct Matrix4 spin;
 	struct Matrix4 rotation;
 	struct Matrix4* matrix;
 	int j;
-	int bHit;
+	int mismatch;
 	int ended;
-	int loop;
+	int current;
 	float angle;
 	int flag;
 	int count;
 
 	ended = FUN_0042336a(a->unk0x08, 1.0f);
-	loop = (int) FUN_0042333f(a->unk0x08);
+	current = (int) FUN_0042333f(a->unk0x08);
 	FUN_00422878(&rotation);
 	FUN_00422b16(&rotation, g_unk0x00909d3c);
 	COPY_VECTOR(rotation, g_unk0x00909d30);
 	if (ended)
 		FUN_0042a1a0(g_unk0x05d502a8);
-	state = FUN_0042367a(g_unk0x00975e44[3].unk0x08, &g_unk0x00975e44[3].unk0x0c);
+	nResult = FUN_0042367a(g_unk0x00975e44[3].unk0x08, &g_unk0x00975e44[3].unk0x0c);
 	matrix = FUN_00423822(g_unk0x00975e44[3].unk0x08);
 	FUN_004225e5(&pThis->unk0x38, &matrix[14], &rotation);
 	switch (g_unk0x05d50270->unk0x18) {
@@ -99,16 +100,16 @@ int FUN_0070db99(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	case 2:
 		pThis->unk0x30 = (float) sin(pThis->unk0x34) * 3.0f;
 		angle = pThis->unk0x8c;
-		dirAngle = PER_FRAME(angle) + pThis->unk0x34;
-		if (dirAngle < -PI)
-			dirAngle += 2 * PI;
-		else if (dirAngle > PI)
-			dirAngle -= 2 * PI;
-		if ((dirAngle < 0.0f && pThis->unk0x34 >= 0.0f || dirAngle >= 0.0f && pThis->unk0x34 < 0.0f) && !((int) FUN_004209ae(FUN_0041df61()) & 1)) {
+		nextAngle = PER_FRAME(angle) + pThis->unk0x34;
+		if (nextAngle < -PI)
+			nextAngle += 2 * PI;
+		else if (nextAngle > PI)
+			nextAngle -= 2 * PI;
+		if ((nextAngle < 0.0f && pThis->unk0x34 >= 0.0f || nextAngle >= 0.0f && pThis->unk0x34 < 0.0f) && !((int) FUN_004209ae(FUN_0041df61()) & 1)) {
 			pThis->unk0x18 = 3;
 			pThis->unk0x78 = 1;
 		}
-		pThis->unk0x34 = dirAngle;
+		pThis->unk0x34 = nextAngle;
 		pThis->unk0x24.x = pThis->unk0x30;
 		pThis->unk0xc8 -= PER_FRAME(0.005f);
 		if (pThis->unk0xc8 < 0.0f)
@@ -118,20 +119,20 @@ int FUN_0070db99(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	case 3:
 		pThis->unk0x30 = (float) sin(pThis->unk0x34) * 0.75f;
 		angle = pThis->unk0x8c;
-		dirAngle = pThis->unk0x34;
+		nextAngle = pThis->unk0x34;
 		for (j = 0; j < 4; j++) {
-			dirAngle += PER_FRAME(angle);
-			if (dirAngle < -PI)
-				dirAngle += 2 * PI;
-			else if (dirAngle > PI)
-				dirAngle -= 2 * PI;
-			if (dirAngle < 0.0f && pThis->unk0x34 >= 0.0f || dirAngle >= 0.0f && pThis->unk0x34 < 0.0f) {
+			nextAngle += PER_FRAME(angle);
+			if (nextAngle < -PI)
+				nextAngle += 2 * PI;
+			else if (nextAngle > PI)
+				nextAngle -= 2 * PI;
+			if (nextAngle < 0.0f && pThis->unk0x34 >= 0.0f || nextAngle >= 0.0f && pThis->unk0x34 < 0.0f) {
 				pThis->unk0x18 = 2;
 				pThis->unk0x78 = 0;
 				break;
 			}
 		}
-		pThis->unk0x34 = dirAngle;
+		pThis->unk0x34 = nextAngle;
 		pThis->unk0x24.x = pThis->unk0x30;
 		pThis->unk0xc8 -= PER_FRAME(0.005f);
 		if (pThis->unk0xc8 < 0.0f)
@@ -159,7 +160,7 @@ int FUN_0070db99(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		break;
 	case 5:
 		if (ended) {
-			pThis->unk0x18 = !!pThis->unk0x78 + 2;
+			pThis->unk0x18 = pThis->unk0x78 ? 3 : 2;
 			FUN_004232a3(a->unk0x08, 10, 0.0f);
 			FUN_004299c0(pThis->unk0x88, 1, 1, 1);
 		}
@@ -169,13 +170,13 @@ int FUN_0070db99(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		g_unk0x05d3fde0.unk0x3a8.unk0x80 = pThis->unk0xc8;
 		break;
 	case 6:
-		bHit = 0;
+		mismatch = 0;
 		pThis->unk0xcc += 250;
 		for (j = 0; j < pThis->unk0x94; j++) {
 			if (pThis->unk0x98[j].unk0x04 != pThis->unk0x98[j].unk0x00)
-				bHit = 1;
+				mismatch = 1;
 		}
-		if (!bHit) {
+		if (!mismatch) {
 			pThis->unk0xcc += (int) pThis->unk0xc8 * 100 >> 1;
 			count = (int) FUN_004209ae(FUN_0041df61()) % 5;
 			if (count < 3)
@@ -188,7 +189,7 @@ int FUN_0070db99(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		FUN_004232a3(a->unk0x08, 5, 0.0f);
 		break;
 	case 7:
-		if (loop >= 24.0f) {
+		if (current >= 24.0f) {
 			FUN_0070f66c();
 			pThis->unk0x20 = 0;
 			pThis->unk0x84 = 0;
@@ -204,8 +205,8 @@ int FUN_0070db99(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			}
 		}
 		else {
-			if (loop >= 62.0f) {
-				pThis->unk0xd4[pThis->unk0x1c + -1]->unk0x60 &= ~2;
+			if (current >= 62.0f) {
+				pThis->unk0xd4[pThis->unk0x1c - 1]->unk0x60 &= ~2;
 				pThis->unk0x20 = 1;
 			}
 			if (ended == 2) {
@@ -232,29 +233,29 @@ int FUN_0070db99(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 int FUN_0070e5bb(int a)
 {
 	int status;
-	int loop;
+	int place;
 	int value;
 
 	status = FUN_00411495(218);
 	if (a > 7500)
-		loop = 3;
+		place = 3;
 	else if (a > 5000)
-		loop = 2;
+		place = 2;
 	else if (a > 2500)
-		loop = 1;
+		place = 1;
 	else
-		loop = 0;
+		place = 0;
 	value = FUN_00411495(63);
-	if (loop > value) {
-		value = loop;
+	if (place > value) {
+		value = place;
 		FUN_004114b7(63, value);
 	}
-	g_unk0x05d5026c = -(int) !!value + 2;
+	g_unk0x05d5026c = value ? 1 : 2;
 	if (a > status) {
 		status = a;
 		FUN_004114b7(218, status);
 	}
-	return loop;
+	return place;
 }
 
 // FUNCTION: ISLAND2 0x0070e68b
@@ -270,8 +271,8 @@ int FUN_0070e6a5(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 {
 	struct sUnk0070db99* pThis = (struct sUnk0070db99*) b;
 	struct Vector3 pos;
-	void* pActor;
-	void* other;
+	void* mesh;
+	void* pTextures;
 	struct Matrix4 turned;
 	struct Matrix4 mat;
 
@@ -282,39 +283,39 @@ int FUN_0070e6a5(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	if (!(a->unk0x60 & 1))
 		return 1;
 	if (pThis->unk0x20) {
-		pActor = FUN_00426100(g_unk0x00975e44[14].unk0x04, 0);
-		other = FUN_00426120(g_unk0x00975e44[14].unk0x04, 0);
-		FUN_00426140(pActor, &pThis->unk0x38, other, 0);
+		mesh = FUN_00426100(g_unk0x00975e44[14].unk0x04, 0);
+		pTextures = FUN_00426120(g_unk0x00975e44[14].unk0x04, 0);
+		FUN_00426140(mesh, &pThis->unk0x38, pTextures, 0);
 		COPY_VECTOR(pos, pThis->unk0x38);
-		mat = pThis->unk0x38; /* 0x40 */
+		mat = pThis->unk0x38;
 		pos.z -= 0.1f;
 		if (pThis->unk0x84 & 4) {
-			pActor = FUN_00426100(g_unk0x00975e44[29].unk0x04, 0);
-			other = FUN_00426120(g_unk0x00975e44[29].unk0x04, 0);
+			mesh = FUN_00426100(g_unk0x00975e44[29].unk0x04, 0);
+			pTextures = FUN_00426120(g_unk0x00975e44[29].unk0x04, 0);
 			pos.z -= 0.1f;
 			COPY_VECTOR(mat, pos);
-			FUN_00426140(pActor, &mat, other, 0);
+			FUN_00426140(mesh, &mat, pTextures, 0);
 		}
 		if (pThis->unk0x84 & 8) {
-			pActor = FUN_00426100(g_unk0x00975e44[30].unk0x04, 0);
-			other = FUN_00426120(g_unk0x00975e44[30].unk0x04, 0);
+			mesh = FUN_00426100(g_unk0x00975e44[30].unk0x04, 0);
+			pTextures = FUN_00426120(g_unk0x00975e44[30].unk0x04, 0);
 			pos.z -= 0.05f;
 			COPY_VECTOR(mat, pos);
-			FUN_00426140(pActor, &mat, other, 0);
+			FUN_00426140(mesh, &mat, pTextures, 0);
 		}
 		if (pThis->unk0x84 & 2) {
-			pActor = FUN_00426100(g_unk0x00975e44[31].unk0x04, 0);
-			other = FUN_00426120(g_unk0x00975e44[31].unk0x04, 0);
+			mesh = FUN_00426100(g_unk0x00975e44[31].unk0x04, 0);
+			pTextures = FUN_00426120(g_unk0x00975e44[31].unk0x04, 0);
 			pos.z -= 0.05f;
 			COPY_VECTOR(mat, pos);
-			FUN_00426140(pActor, &mat, other, 0);
+			FUN_00426140(mesh, &mat, pTextures, 0);
 		}
 		if (pThis->unk0x84 & 1) {
-			pActor = FUN_00426100(g_unk0x00975e44[32].unk0x04, 0);
-			other = FUN_00426120(g_unk0x00975e44[32].unk0x04, 0);
+			mesh = FUN_00426100(g_unk0x00975e44[32].unk0x04, 0);
+			pTextures = FUN_00426120(g_unk0x00975e44[32].unk0x04, 0);
 			pos.z -= 0.05f;
 			COPY_VECTOR(mat, pos);
-			FUN_00426140(pActor, &mat, other, 0);
+			FUN_00426140(mesh, &mat, pTextures, 0);
 		}
 	}
 	return 1;

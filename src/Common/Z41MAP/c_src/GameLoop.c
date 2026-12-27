@@ -83,22 +83,22 @@ void FUN_0070ce7c()
 	sprintf(g_unk0x05d3fde0.unk0x0c.unk0x04, "%d", 5 - g_unk0x05d50270->unk0x1c);
 	FUN_00445ecf();
 	g_unk0x05d50268 += 16;
-	g_unk0x05d50268 = g_unk0x05d50268;
+	g_unk0x05d50268 &= 0xff;
 }
 
 // FUNCTION: ISLAND2 0x0070cf90
 void FUN_0070cf90()
 {
 	char buffer[12];
-	int loop;
+	int place;
 
 	FUN_0044472d(22, 20, 0);
 	sprintf(buffer, "%5d", g_unk0x05d50270->unk0xcc);
 	FUN_00421cc4(0, g_unk0x05d502e0, buffer, 1, 0, 320, 100, 30);
-	loop = g_unk0x05d50270->unk0xd0;
+	place = g_unk0x05d50270->unk0xd0;
 	if (!g_unk0x05d50264)
 		FUN_0041ddd0(0);
-	switch (loop) {
+	switch (place) {
 	case 3:
 		FUN_00421cc4(g_unk0x00976054, g_unk0x05d502e0, "SGGOLD", 1, 0, 320, 150, 30);
 		FUN_00421cc4(g_unk0x05d502a0, g_unk0x05d502e0, "OGSGMP01", 3, 0, 320, 200, 32);
@@ -138,22 +138,10 @@ void FUN_0070cf90()
 }
 
 // Runs the zone and returns the next one.
-// Unproven: the goto. The code jumps back behind the setup without a loop of its own.
+// Unproven: the goto. The code jumps back behind the setup without a place of its own.
 // FUNCTION: ISLAND2 0x0070d2bc
 int FUN_0070d2bc(int* a)
 {
-	int va4;
-	int va0;
-	int v9c;
-	int v98;
-	int v94;
-	int pull;
-	int dy;
-	int fAngle;
-	int nResult;
-	int target;
-	int mode;
-	int kind;
 	int menuRes;
 	float fadeTime;
 	struct Vector3 pos;
@@ -163,7 +151,7 @@ int FUN_0070d2bc(int* a)
 	int handle;
 	int exitCode;
 	int prevStatus;
-	int loop;
+	int count;
 	int zoneState;
 
 	exitCode = 1;

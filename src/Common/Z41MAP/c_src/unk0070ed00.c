@@ -19,6 +19,7 @@
 #include "unk004296d0.h"
 #include "unk00440fe0.h"
 
+struct sUnk00909e98 g_unk0x00909e98 = {4, 4, 2, 7, 10};
 int g_unk0x05d50284;
 int g_unk0x05d50288;
 int g_unk0x05d5028c;
@@ -37,6 +38,7 @@ int g_unk0x05d502bc;
 int g_unk0x05d502c0;
 int g_unk0x05d502c4;
 int g_unk0x05d502c8;
+struct sUnk00401b8e* g_unk0x05d502cc[5];
 int g_unk0x05d502e0;
 int g_unk0x05d502e4;
 int g_unk0x05d502e8;
@@ -51,8 +53,6 @@ int g_unk0x05d50308;
 int g_unk0x05d5030c;
 int g_unk0x05d50310;
 int g_unk0x05d50314;
-struct sUnk00401b8e* g_unk0x05d502cc[5];
-struct sUnk00909e98 g_unk0x00909e98 = {4, 4, 2, 7, 10};
 
 // FUNCTION: ISLAND2 0x0070ed00
 void FUN_0070ed00()

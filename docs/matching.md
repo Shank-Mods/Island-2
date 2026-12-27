@@ -78,6 +78,10 @@ do not do this. What was tested cannot be seen, so mark it `// Unproven:`. Seen 
   if/else chain.
 - A global array with an entry that is not constant is filled at start by two functions of the compiler: `_$E<3n+2>`, 17 bytes, calls `_$E<3n+1>`, which
   assigns every entry from the first such one. Annotate them `// SYNTHETIC: ISLAND2 0x...` and `// $E2`. The numbers count per file.
+- `memset(p, 0, 1)` before a create function: its data structure is empty, `sizeof` is 1 in C++. `setge; dec; and K; add -1` is `x < n ? K - 1 : -1`,
+  also when both values are equal.
+- A last `case N: break;` leaves nothing, but `case N: if (x) { } break;` keeps the entry in the switch, which can turn comparisons into a jump table.
+- `v *= (p->m)` loads the member first, `v *= p->m` loads `v` first; only the parentheses decide, not the order.
 
 ## Behaviours of actors
 

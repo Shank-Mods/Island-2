@@ -11,25 +11,25 @@
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z41MAP\\c_src\\mama.c"
 
-struct sUnk00711730* g_unk0x05d50338;
 struct sUnk0041af55 g_unk0x0090a180 = {FUN_00711730, FUN_00711824, FUN_007119e2, FUN_0071183e, FUN_007118e6, FUN_007118c1};
+struct sUnk00711730* g_unk0x05d50338;
 
 // FUNCTION: ISLAND2 0x00711730
 int FUN_00711730(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
 	struct sUnk00711730* pThis = (struct sUnk00711730*) b;
-	int ended;
-	int loop;
+	int bEnded;
+	int frame;
 
-	ended = FUN_0042336a(a->unk0x08, 1.0f);
-	loop = (int) FUN_0042333f(a->unk0x08);
+	bEnded = FUN_0042336a(a->unk0x08, 1.0f);
+	frame = (int) FUN_0042333f(a->unk0x08);
 	switch (pThis->unk0x18) {
 	case 0:
 		FUN_004232a3(a->unk0x08, 11, 0.0f);
 		pThis->unk0x18 = 1;
 		break;
 	case 1:
-		if (ended == 2)
+		if (bEnded == 2)
 			pThis->unk0x18 = 0;
 		break;
 	case 2:

@@ -10,8 +10,8 @@
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z41MAP\\c_src\\Planet.c"
 
-float g_unk0x05d50328;
 struct sUnk0041af55 g_unk0x00909ff8 = {FUN_00710130, FUN_0071014a, FUN_00710393, FUN_00710164, FUN_007102d6, FUN_007102b1};
+float g_unk0x05d50328;
 
 // FUNCTION: ISLAND2 0x00710130
 int FUN_00710130(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)

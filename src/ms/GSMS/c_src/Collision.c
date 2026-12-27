@@ -75,7 +75,7 @@ float g_unk0x008a0ba4 = 4.0f;
 // GLOBAL: ISLAND2 0x008a0bac
 int g_unk0x008a0bac = 1;
 // GLOBAL: ISLAND2 0x008a0bb0
-int g_unk0x008a0bb0;
+int g_unk0x008a0bb0 = -1;
 // GLOBAL: ISLAND2 0x009d0c58
 struct sUnk004277b0* g_unk0x009d0c58;
 // GLOBAL: ISLAND2 0x009d0c60
