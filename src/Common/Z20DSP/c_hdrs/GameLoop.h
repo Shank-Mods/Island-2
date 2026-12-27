@@ -14,14 +14,14 @@ extern struct Vector3 g_unk0x05d4dd18;
 // GLOBAL: ISLAND2 0x05d4dd28
 extern struct sUnk00421226* g_unk0x05d4dd28;
 // GLOBAL: ISLAND2 0x05d4dd2c
-extern int g_unk0x05d4dd2c;
-// The bonus.
+extern float g_unk0x05d4dd2c;
 // The speed of the car.
 // GLOBAL: ISLAND2 0x05d4dd24
 extern float g_unk0x05d4dd24;
 // How far the car moved.
 // GLOBAL: ISLAND2 0x05d4dd38
 extern struct Vector3 g_unk0x05d4dd38;
+// The bonus.
 // GLOBAL: ISLAND2 0x05d4dd44
 extern int g_unk0x05d4dd44;
 // The font.

@@ -124,6 +124,9 @@ struct sUnk00676435 {
 extern int g_unk0x008f9e08;
 // GLOBAL: ISLAND2 0x008f9e10
 extern struct sUnk0041af55 g_unk0x008f9e10;
+// The times for the three medals.
+// GLOBAL: ISLAND2 0x008f9e28
+extern float g_unk0x008f9e28[3];
 // Where the smoke of each wheel comes from: on the car, and in the world.
 // GLOBAL: ISLAND2 0x05d4de60
 extern struct Matrix4 g_unk0x05d4de60;

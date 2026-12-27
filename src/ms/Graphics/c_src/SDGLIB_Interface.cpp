@@ -12,7 +12,7 @@
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\Graphics\\c_src\\SDGLIB_Interface.cpp"
 
-int g_unk0x00892a24;
+int g_unk0x00892a24 = 1;
 
 // FUNCTION: ISLAND2 0x008619e0
 void* FUN_008619e0(char* name, int b)

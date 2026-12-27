@@ -8,6 +8,7 @@
 #include "SDMem2.h"
 #include "debugbreak.h"
 #include "unk00404210.h"
+#include "unk0041aa00.h"
 #include "unk004391a0.h"
 #include "unk0043b790.h"
 
@@ -74,9 +75,149 @@ void cUnk4393b0::FUN_00439430(struct sUnk008613f8* a, class cUnk436d20* b)
 	FUN_0043a3d0(a, b);
 }
 
-// STUB: ISLAND2 0x00439450
+// Does the actions of this frame. Those for all particles also change the ones that are out.
+// FUNCTION: ISLAND2 0x00439450
 void cUnk4393b0::FUN_00439450()
 {
+	class cUnk439350* time;
+	class cUnk887180* action;
+	struct sUnk00436bc0* p;
+	float value;
+	struct Vector3 vector;
+	struct sUnk0043c940 colour;
+
+	for (time = unk0x08; time; time = time->unk0x00) {
+		for (action = time->unk0x0c; action; action = action->unk0x04) {
+			if (g_unk0x009ccafc < action->unk0x10 || g_unk0x009ccafc > action->unk0x14)
+				continue;
+			action->FUN_0043c100();
+			if (action->unk0x1c != 44)
+				continue;
+			switch (action->unk0x18) {
+			case 18:
+				value = ((class cUnk8871b4*) action)->unk0x34;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c)
+					p->unk0xf8.unk0x64 = value;
+				break;
+			case 19:
+				value = ((class cUnk8871b4*) action)->unk0x34;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c)
+					p->unk0xf8.unk0x68 = value;
+				break;
+			case 24:
+				vector = ((class cUnk8871cc*) action)->unk0x4c;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c)
+					p->unk0xf8.unk0x11c = vector;
+				break;
+			case 25:
+				vector = ((class cUnk8871cc*) action)->unk0x4c;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c)
+					p->unk0xf8.unk0x128 = vector;
+				break;
+			case 20:
+				value = ((class cUnk8871b4*) action)->unk0x34;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c)
+					p->unk0xf8.unk0x54 = value;
+				break;
+			case 21:
+				value = ((class cUnk8871b4*) action)->unk0x34;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c)
+					p->unk0xf8.unk0x58 = value;
+				break;
+			case 22:
+				value = ((class cUnk8871b4*) action)->unk0x34;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c)
+					p->unk0xf8.unk0x5c = value;
+				break;
+			case 23:
+				value = ((class cUnk8871b4*) action)->unk0x34;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c)
+					p->unk0xf8.unk0x60 = value;
+				break;
+			case 5:
+				value = ((class cUnk8871b4*) action)->unk0x34;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c) {
+					p->unk0x10.unk0xa4 = value;
+					p->unk0x10.FUN_00438030(1.0f / p->unk0x2f4);
+				}
+				break;
+			case 6:
+				value = ((class cUnk8871b4*) action)->unk0x34;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c) {
+					p->unk0x10.unk0xa8 = value;
+					p->unk0x10.FUN_00438030(1.0f / p->unk0x2f4);
+				}
+				break;
+			case 13:
+				value = ((class cUnk8871b4*) action)->unk0x34;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c) {
+					p->unk0x10.unk0xac = value;
+					p->unk0x10.FUN_00438030(1.0f / p->unk0x2f4);
+				}
+				break;
+			case 14:
+				value = ((class cUnk8871b4*) action)->unk0x34;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c) {
+					p->unk0x10.unk0xb0 = value;
+					p->unk0x10.FUN_00438030(1.0f / p->unk0x2f4);
+				}
+				break;
+			case 7:
+				colour = ((class cUnk8871d8*) action)->unk0x58;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c) {
+					*(struct sUnk0043c940*) p->unk0x10.unk0x64 = colour;
+					p->unk0x10.FUN_00437ef0(1.0f / p->unk0x2f4);
+				}
+				break;
+			case 8:
+				colour = ((class cUnk8871d8*) action)->unk0x58;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c) {
+					*(struct sUnk0043c940*) p->unk0x10.unk0x74 = colour;
+					p->unk0x10.FUN_00437ef0(1.0f / p->unk0x2f4);
+				}
+				break;
+			case 9:
+				value = ((class cUnk8871b4*) action)->unk0x34;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c) {
+					p->unk0x10.unk0x94 = value;
+					p->unk0x10.FUN_00437ef0(1.0f / p->unk0x2f4);
+				}
+				break;
+			case 10:
+				value = ((class cUnk8871b4*) action)->unk0x34;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c) {
+					p->unk0x10.unk0x98 = value;
+					p->unk0x10.FUN_00437ef0(1.0f / p->unk0x2f4);
+				}
+				break;
+			case 11:
+				value = ((class cUnk8871b4*) action)->unk0x34;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c) {
+					p->unk0x10.unk0x9c = value;
+					p->unk0x10.UnkInline0x90(1.0f / p->unk0x2f4);
+				}
+				break;
+			case 12:
+				value = ((class cUnk8871b4*) action)->unk0x34;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c) {
+					p->unk0x10.unk0xa0 = value;
+					p->unk0x10.UnkInline0x90(1.0f / p->unk0x2f4);
+				}
+				break;
+			case 36:
+				value = ((class cUnk8871b4*) action)->unk0x34;
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c) {
+					p->unk0xf8.unk0x50 = value;
+					p->unk0xf8.UnkInline0xf8();
+				}
+				break;
+			case 47:
+				for (p = unk0x0c->unk0x348; p; p = p->unk0x0c)
+					((class cUnk8871a8*) action)->FUN_0043b430(p);
+				break;
+			}
+		}
+	}
 }
 
 // Starts the script again.

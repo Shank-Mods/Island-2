@@ -86,7 +86,7 @@ void FUN_00721104(struct sUnk007213a7* a, struct sUnk00401b8e* b)
 			pos.x = PER_FRAME(1.0f) * pShot->unk0x04.x;
 			pos.y = PER_FRAME(1.0f) * pShot->unk0x04.y;
 			pos.z = PER_FRAME(1.0f) * pShot->unk0x04.z;
-			thing = (struct sUnk00401b8e*) FUN_00428210(b, &pShot->unk0x10, &pShot->unk0x04, &cross, &collPos, 3, 1.6f, 1.6f);
+			thing = FUN_00428210(b, &pShot->unk0x10, &pShot->unk0x04, &cross, &collPos, 3, 1.6f, 1.6f);
 			if (thing) {
 				pShot->unk0x04.x *= -1.0f;
 				pShot->unk0x04.y *= -1.0f;

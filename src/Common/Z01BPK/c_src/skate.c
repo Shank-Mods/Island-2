@@ -52,14 +52,14 @@ void FUN_007e83f0(struct sUnk00401b8e* a)
 	float limit1;
 	struct Vector3 ray;
 	float radius;
-	int hitLeft2;
+	struct sUnk00401b8e* hitLeft2;
 	float height2;
 	float dot1;
 	struct Vector3 tmpNormal;
 	struct Vector3 dirVec;
-	int onFront;
-	int onBack;
-	int hitRight1;
+	struct sUnk00401b8e* onFront;
+	struct sUnk00401b8e* onBack;
+	struct sUnk00401b8e* hitRight1;
 	struct Vector3 theCross;
 	struct Vector3 contact1;
 	struct Vector3 curLeft;
@@ -891,7 +891,7 @@ unsigned char FUN_007ea341(struct sUnk007e8a80* a, struct sUnk00401b8e* b)
 		if ((float) fabs(curHeight - from.y) > 4.0f && curHeight - from.y < 0.0f)
 			curHeight = from.y - 4.0f;
 		if (curHeight >= from.y) {
-			int blocked;
+			struct sUnk00401b8e* blocked;
 			struct Vector3 ray;
 
 			blocked = 0;
@@ -1099,12 +1099,12 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 myPos;
 	struct Vector3 impact;
 	float myY;
-	int hitWall;
+	struct sUnk00401b8e* hitWall;
 	float floor;
-	int hitGround;
+	struct sUnk00401b8e* hitGround;
 	unsigned char enabled;
 	struct Vector3 nextPos;
-	int hitFront;
+	struct sUnk00401b8e* hitFront;
 	float hFloor;
 	struct Vector3 norm;
 	struct Vector3 forward;
@@ -1175,12 +1175,12 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		else
 			hitGround = FUN_00428210(a, &rayStart, &down, &contact, &hitNormal, 3, g_unk0x00942a30, g_unk0x00942a34);
 		if (hitGround) {
-			kind = *(int*) ((struct sUnk00401b8e*) hitGround)->unk0x00;
+			kind = *(int*) (hitGround)->unk0x00;
 			g_unk0x05de1d98 = FUN_00429560();
 			switch (kind) {
 			case 'PIPQ':
 				pThis->unk0x18.unk0x03 = 1;
-				pThis->unk0x18.unk0x98 = (struct sUnk00401b8e*) hitGround;
+				pThis->unk0x18.unk0x98 = hitGround;
 				pThis->unk0x18.unk0x80 = contact;
 				break;
 			default:
@@ -1300,7 +1300,7 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		struct Vector3 across;
 		struct Vector3 move;
 		float dot;
-		int type = *(int*) ((struct sUnk00401b8e*) hitWall)->unk0x00;
+		int type = *(int*) (hitWall)->unk0x00;
 
 		switch (type) {
 		case 'PIPQ':
@@ -1565,7 +1565,7 @@ int FUN_007eb09d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 // FUNCTION: ISLAND2 0x007ecb5d
 int FUN_007ecb5d(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 {
-	int hitSomething;
+	struct sUnk00401b8e* hitSomething;
 	struct sUnk007eb09d* pThis;
 	int mask;
 	struct Vector3 from;

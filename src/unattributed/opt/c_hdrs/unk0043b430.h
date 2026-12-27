@@ -17,6 +17,12 @@ public:
 	void FUN_0043b5b0(struct sUnk00436bc0* a);
 	struct sUnk00436bc0* FUN_0043b630();
 
+	// Goes back to the first particle. The original has no copy of its own of this one, so also no address to name it by.
+	void UnkInline0x340()
+	{
+		unk0x344 = unk0x340 = unk0x348;
+	}
+
 	char unk0x000[80];
 	struct sUnk0043bab0 unk0x050;
 	class cUnk43b800 unk0x104;

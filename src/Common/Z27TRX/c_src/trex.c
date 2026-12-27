@@ -394,11 +394,11 @@ struct sUnk00401b8e* FUN_006a7381(struct sUnk00401b8e* a, struct sUnk006a847b* b
 	here.x = c->x;
 	here.y = c->y + 0.4f;
 	here.z = c->z + 6.0f;
-	pHit = (struct sUnk00401b8e*) FUN_00428a30(a, &here, &dir, &contact, &vec, 3);
+	pHit = FUN_00428a30(a, &here, &dir, &contact, &vec, 3);
 	if (pHit && !b->unk0xb8) {
 		if (e != b->unk0x70) {
 			here.x = e + b->unk0x2c.x;
-			pActor = (struct sUnk00401b8e*) FUN_00428a30(a, &here, &dir, &contact, &vec, 3);
+			pActor = FUN_00428a30(a, &here, &dir, &contact, &vec, 3);
 			if (!pActor) {
 				kind = *(int*) pHit->unk0x00;
 				if (kind != 'DNAL') {
@@ -522,7 +522,7 @@ struct sUnk00401b8e* FUN_006a79af(struct sUnk00401b8e* a, struct sUnk006a847b* b
 
 	dir = g_unk0x008fe1b0;
 	here = *c;
-	pHit = (struct sUnk00401b8e*) FUN_00428210(a, &here, &dir, &contact, &vec, 3, 2.0f, 0.08f);
+	pHit = FUN_00428210(a, &here, &dir, &contact, &vec, 3, 2.0f, 0.08f);
 	if (pHit && !b->unk0xb8) {
 		kind = *(int*) pHit->unk0x00;
 		if (kind != 'DNAL')

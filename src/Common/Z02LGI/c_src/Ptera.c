@@ -66,7 +66,7 @@ int FUN_004507d0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct sUnk00424c9c* pView;
 	struct Matrix4 mat1;
 	float rate;
-	int hitWall;
+	struct sUnk00401b8e* hitWall;
 	struct Vector3 rightVec;
 	struct Vector3 direction;
 	struct Vector3 vec2;

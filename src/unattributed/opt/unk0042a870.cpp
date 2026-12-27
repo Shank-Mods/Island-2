@@ -426,7 +426,7 @@ void FUN_0042b100(float a)
 }
 
 // FUNCTION: ISLAND2 0x0042b110
-void FUN_0042b110(int a, int b)
+void FUN_0042b110(float a, float b)
 {
 	FUN_008631b0(a, b);
 }

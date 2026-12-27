@@ -216,7 +216,7 @@ int FUN_007cf234(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		here.x = pThis->unk0xac.x;
 		here.y = pThis->unk0xac.y + 0.8f;
 		here.z = pThis->unk0xac.z;
-		bumped = (struct sUnk00401b8e*) FUN_00428210(a, &here, &pThis->unk0xc0, &normal, &hitPos, 3, 0.16f, 0.4f);
+		bumped = FUN_00428210(a, &here, &pThis->unk0xc0, &normal, &hitPos, 3, 0.16f, 0.4f);
 		if (bumped == &g_unk0x00975e44[21]) {
 			COPY_VECTOR(a->unk0x0c, pThis->unk0xac);
 			next.x = pThis->unk0xac.x;
@@ -232,7 +232,7 @@ int FUN_007cf234(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	vFloor.x = 0.0f;
 	vFloor.y = -40.0f;
 	vFloor.z = 0.0f;
-	bumped = (struct sUnk00401b8e*) FUN_00428210(a, &start, &vFloor, &normal, &hitPos, 3, 0.16f, 0.4f);
+	bumped = FUN_00428210(a, &start, &vFloor, &normal, &hitPos, 3, 0.16f, 0.4f);
 	if (!bumped || hitPos.y < pThis->unk0x98) {
 		pThis->unk0xf4++;
 		next.y -= 4.0f;
@@ -262,7 +262,7 @@ int FUN_007cf234(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		pThis->unk0xec += 1.0f;
 		pThis->unk0xf0 += 0.31415927f;
 		FUN_004221e4(&pThis->unk0x9c->unk0x0c, PI / 2, pThis->unk0xf0, 0.0f, pThis->unk0x9c->unk0x0c.x, pThis->unk0x9c->unk0x0c.y, pThis->unk0x9c->unk0x0c.z);
-		bumped = (struct sUnk00401b8e*) FUN_00428210(pThis->unk0x9c, &pThis->unk0xdc, &pThis->unk0xcc, &normal, &hitPos, 3, 0.08f, 0.4f);
+		bumped = FUN_00428210(pThis->unk0x9c, &pThis->unk0xdc, &pThis->unk0xcc, &normal, &hitPos, 3, 0.08f, 0.4f);
 		if (bumped == &g_unk0x00975e44[92] || bumped == &g_unk0x00975e44[93] || bumped == &g_unk0x00975e44[94] || bumped == &g_unk0x00975e44[95]) {
 			struct Vector3 from;
 

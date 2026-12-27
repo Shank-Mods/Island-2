@@ -464,7 +464,7 @@ int FUN_0077c588(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 offset;
 	struct Vector3 upward;
 	struct Vector3 probe;
-	int res;
+	struct sUnk00401b8e* res;
 	int flag;
 	struct Vector3 end;
 	struct Vector3 towards;

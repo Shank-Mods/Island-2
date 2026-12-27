@@ -733,7 +733,7 @@ int FUN_00428080(struct sUnk00401b8e* a, struct sUnk00427ca0* b, struct Vector3*
 }
 
 // FUNCTION: ISLAND2 0x00428210
-int FUN_00428210(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, struct Vector3* d, struct Vector3* e, int f, float g, float h)
+struct sUnk00401b8e* FUN_00428210(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, struct Vector3* d, struct Vector3* e, int f, float g, float h)
 {
 	struct sUnk00401b8e* actor;
 	struct sUnk00426310* col;
@@ -882,19 +882,19 @@ int FUN_00428210(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, s
 			break;
 		}
 	}
-	return (int) hit.unk0x24;
+	return hit.unk0x24;
 }
 
 // FUNCTION: ISLAND2 0x00428a30
-int FUN_00428a30(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, struct Vector3* d, struct Vector3* e, int f)
+struct sUnk00401b8e* FUN_00428a30(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, struct Vector3* d, struct Vector3* e, int f)
 {
 	return FUN_00428210(a, b, c, d, e, f, 0.01f, 0.0f);
 }
 
 // FUNCTION: ISLAND2 0x00428a60
-int FUN_00428a60(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, struct Vector3* d, struct Vector3* e, int f)
+struct sUnk00401b8e* FUN_00428a60(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, struct Vector3* d, struct Vector3* e, int f)
 {
-	int result;
+	struct sUnk00401b8e* result;
 
 	g_unk0x009d0cfc = 1;
 	result = FUN_00428210(a, b, c, d, e, f, 0.01f, 0.0f);

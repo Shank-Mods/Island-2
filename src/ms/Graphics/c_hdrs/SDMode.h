@@ -21,7 +21,15 @@ struct sUnk004095c0 {
 	GUID unk0x2c;
 };
 
-// 1 in a window, 0 on the full screen, -1 at first.
+// The chosen numbers of the driver, the device and the mode; FUN_004065a0 writes it to a file.
+struct sUnk00976710 {
+	int unk0x00;
+	int unk0x04;
+	int unk0x08;
+	int unk0x0c;			// the full screen
+};
+
+// 1 on the full screen, 0 in the full screen, -1 at first.
 // GLOBAL: ISLAND2 0x0089285c
 extern int g_unk0x0089285c;
 // GLOBAL: ISLAND2 0x008927a8
@@ -43,11 +51,11 @@ extern class cUnk40f790* g_unk0x009765e0;
 // GLOBAL: ISLAND2 0x009765e8
 extern DDSURFACEDESC2 g_unk0x009765e8;
 // GLOBAL: ISLAND2 0x00976674
-extern int g_unk0x00976674;
+extern float g_unk0x00976674;
 // GLOBAL: ISLAND2 0x00976678
 extern float g_unk0x00976678;
 // GLOBAL: ISLAND2 0x0097667c
-extern int g_unk0x0097667c;
+extern float g_unk0x0097667c;
 // GLOBAL: ISLAND2 0x00976680
 extern float g_unk0x00976680;
 // GLOBAL: ISLAND2 0x00976684
@@ -75,13 +83,8 @@ extern RECT g_unk0x009766d8;
 extern class cUnk40f790* g_unk0x00976708;
 // GLOBAL: ISLAND2 0x0097670c
 extern class cUnk40f790* g_unk0x0097670c;
-// The numbers of the chosen driver, device (0x00976714) and mode.
 // GLOBAL: ISLAND2 0x00976710
-extern int g_unk0x00976710;
-// GLOBAL: ISLAND2 0x00976718
-extern int g_unk0x00976718;
-// GLOBAL: ISLAND2 0x0097671c
-extern int g_unk0x0097671c;
+extern struct sUnk00976710 g_unk0x00976710;
 // GLOBAL: ISLAND2 0x00976720
 extern RECT g_unk0x00976720;
 // GLOBAL: ISLAND2 0x00976730
@@ -121,6 +124,10 @@ extern int g_unk0x00979468;
 extern int g_unk0x00979480;
 // GLOBAL: ISLAND2 0x00979c84
 extern int g_unk0x00979c84;
+// GLOBAL: ISLAND2 0x00979c8c
+extern int g_unk0x00979c8c;
+// GLOBAL: ISLAND2 0x00979c98
+extern int g_unk0x00979c98;
 
 void FUN_004081d0();
 void FUN_00408310();
@@ -139,5 +146,16 @@ void FUN_0040a200(struct Vector3* a, struct Vector3* b, struct Vector3* c);
 float FUN_0040a260(struct Vector3* a);
 void FUN_0040a510();
 void FUN_0040a3a0(int a);
+void FUN_00408370();
+void FUN_00408770();
+int FUN_00408880();
+int FUN_00409580(HWND window);
+struct sUnk004095c0* FUN_004095c0(HWND window);
+void FUN_004096c0(HWND window, struct sUnk004095c0* setup);
+int FUN_00409700(HWND window, struct sUnk004095c0* setup);
+void* FUN_0040a2b0();
+void FUN_0040a300();
+void FUN_0040a4f0();
+void FUN_0040a500();
 
 #endif

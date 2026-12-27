@@ -38,7 +38,7 @@ struct sUnk0041af55 g_unk0x008bac18 = {FUN_004df67f, FUN_004df72e, FUN_004df889,
 // FUNCTION: ISLAND2 0x004dc6f0
 int FUN_004dc6f0(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, struct Vector3* d, struct Vector3* e, int f, float g, float h)
 {
-	int hit;
+	struct sUnk00401b8e* hit;
 	int result;
 	float level;
 
@@ -58,7 +58,7 @@ int FUN_004dc6f0(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, s
 		e->y = level;
 		return result;
 	}
-	if (hit == (int) &g_unk0x00975e44[4])
+	if (hit == &g_unk0x00975e44[4])
 		g_unk0x05de1d9c = 1;
 	return 2;
 }
@@ -95,7 +95,7 @@ int FUN_004dc858(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 vRay;
 	struct Vector3 start;
 	struct Vector3 vNewPos;
-	int hitActor;
+	struct sUnk00401b8e* hitActor;
 	char bEnded;
 	unsigned char noGround;
 	short curAnim;
@@ -456,7 +456,7 @@ int FUN_004dc858(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 					vRay.y = step.y * 8.0f;
 					vRay.z = step.z * 8.0f;
 					hitActor = FUN_00428210(a, &frontFeet, &vRay, &vNormal, &contact, 3, 1.04f, 1.04f);
-					if (hitActor && hitActor != (int) &g_unk0x00975e44[3]) {
+					if (hitActor && hitActor != &g_unk0x00975e44[3]) {
 						float yaw;
 						float angle = (float) atan2(vNormal.x, vNormal.z);
 

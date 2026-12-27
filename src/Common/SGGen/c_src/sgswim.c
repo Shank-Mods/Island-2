@@ -57,7 +57,7 @@ int FUN_00878f70(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 from;
 	struct Vector3 hitPos;
 	struct Vector3 spare;
-	int collided = 0;
+	struct sUnk00401b8e* collided = 0;
 	float depth;
 	struct Vector3 norm;
 	struct Vector3 vel;

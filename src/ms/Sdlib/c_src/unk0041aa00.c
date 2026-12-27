@@ -324,7 +324,7 @@ void FUN_0041b330(struct Matrix4* a, struct sUnk00424c9c* b)
 	struct Vector3 hitNormal;
 	struct Vector3 diff;
 	struct Vector3 temp;
-	int ret;
+	struct sUnk00401b8e* ret;
 	struct Vector3 newpos;
 
 	if (g_unk0x0088f8b0[current].unk0x04 != 1)

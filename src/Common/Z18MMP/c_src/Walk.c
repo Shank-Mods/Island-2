@@ -42,7 +42,7 @@ int FUN_00654f70(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	int soundId;
 	struct Vector3 dirMove;
 	float moveSpeed;
-	int bHit;
+	struct sUnk00401b8e* bHit;
 	struct sUnk0041f9c9 stick;
 	struct Vector3 side;
 	int pressed;

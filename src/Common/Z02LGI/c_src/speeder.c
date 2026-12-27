@@ -145,7 +145,7 @@ float FUN_004d1a36(struct sUnk00401b8e* a, struct sUnk004d1d19* b, struct Vector
 	struct Vector3 here;
 	float floor;
 	int onBack;
-	int loop;
+	struct sUnk00401b8e* loop;
 	struct Vector3 front;
 	struct Vector3 hitNormal;
 

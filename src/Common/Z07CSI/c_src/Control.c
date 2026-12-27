@@ -47,7 +47,7 @@ int FUN_004df946(struct sUnk00401b8e* a, struct Vector3* b, float c, int d)
 	int floorType;
 	float ground;
 	int i;
-	int bHit;
+	struct sUnk00401b8e* bHit;
 	struct Vector3 ahead;
 	struct Vector3 here;
 	struct Vector3 vHit;

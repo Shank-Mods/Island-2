@@ -899,7 +899,7 @@ int FUN_004d6baa(struct sUnk00401b8e* a, struct Vector3* b, float c)
 	struct Vector3 hitPos;
 	struct Vector3 vec;
 	struct Vector3 place;
-	int hitActor;
+	struct sUnk00401b8e* hitActor;
 	struct Vector3 ray;
 	struct Vector3 step;
 
@@ -914,7 +914,7 @@ int FUN_004d6baa(struct sUnk00401b8e* a, struct Vector3* b, float c)
 	b->y = place.y + step.y;
 	b->z = place.z + step.z;
 	hitActor = FUN_00428a60(a, b, &ray, &vec, &hitPos, 3);
-	if (hitActor == (int) &g_unk0x00975e44[5] || hitActor == (int) &g_unk0x00975e44[6]) {
+	if (hitActor == &g_unk0x00975e44[5] || hitActor == &g_unk0x00975e44[6]) {
 		b->y = hitPos.y;
 		return 1;
 	}
@@ -922,7 +922,7 @@ int FUN_004d6baa(struct sUnk00401b8e* a, struct Vector3* b, float c)
 	b->y = place.y - step.y;
 	b->z = place.z - step.z;
 	hitActor = FUN_00428a60(a, b, &ray, &vec, &hitPos, 3);
-	if (hitActor == (int) &g_unk0x00975e44[5] || hitActor == (int) &g_unk0x00975e44[6]) {
+	if (hitActor == &g_unk0x00975e44[5] || hitActor == &g_unk0x00975e44[6]) {
 		b->y = hitPos.y;
 		return 1;
 	}
@@ -1093,7 +1093,7 @@ int FUN_004d6d30(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			struct Vector3 drop;
 			struct Vector3 posVec;
 			struct Vector3 v;
-			int act;
+			struct sUnk00401b8e* act;
 			struct Vector3 hitPos;
 
 			drop.x = 0;
@@ -1102,14 +1102,14 @@ int FUN_004d6d30(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			COPY_POSITION(posVec, g_unk0x009ccb00);
 			posVec.y += 4.0f;
 			act = FUN_00428a60(g_unk0x009ccb00, &posVec, &drop, &hitPos, &v, 3);
-			if (act == (int) &g_unk0x00975e44[5] || act == (int) &g_unk0x00975e44[6])
+			if (act == &g_unk0x00975e44[5] || act == &g_unk0x00975e44[6])
 				FUN_0041153b(12, 16);
 		}
 	}
 	else if (pThis->unk0x28 && FUN_004d6baa(a, &ground, 8.0f))
 		FUN_0041153b(12, 64);
 	if (g_unk0x00975e80 & 0x10 && !pThis->unk0x14 && FUN_00411495(94) & 1 && c->unk0x18 < g_unk0x00974cf8) {
-		int pUnder;
+		struct sUnk00401b8e* pUnder;
 		struct Vector3 vec;
 		struct Vector3 from;
 		struct Vector3 ray;
@@ -1121,7 +1121,7 @@ int FUN_004d6d30(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		COPY_POSITION(from, g_unk0x009ccb00);
 		from.y += 4.0f;
 		pUnder = FUN_00428a60(g_unk0x009ccb00, &from, &ray, &struck, &vec, 3);
-		if (pUnder == (int) &g_unk0x00975e44[5] || pUnder == (int) &g_unk0x00975e44[6]) {
+		if (pUnder == &g_unk0x00975e44[5] || pUnder == &g_unk0x00975e44[6]) {
 			g_unk0x05de1e80 = a;
 			g_unk0x00974cf8 = c->unk0x18;
 			FUN_004232a3(g_unk0x009ccb00->unk0x08, 67, 0.0f);

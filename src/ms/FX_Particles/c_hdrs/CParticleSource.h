@@ -31,6 +31,7 @@ public:
 	void FUN_004380e0(struct sUnk00436bc0* a, class cUnk43b750* b);
 	int FUN_00438cd0();
 	void FUN_00438ce0(int a);
+	void FUN_00438fd0(struct Vector3* a, struct Matrix4* b);
 	bool FUN_00438cf0(class cUnk43b4e0* a, struct Matrix4* b, struct Vector3* c, struct Vector3* d);
 
 	char unk0x000;				// whether it is in use
@@ -104,6 +105,59 @@ extern float g_unk0x008a754c[9];
 // GLOBAL: ISLAND2 0x05d399b8
 extern int g_unk0x05d399b8;
 
+#define SPRITE_LEFT(sprite) g_unk0x008a7528[(sprite) & 7]
+#define SPRITE_RIGHT(sprite) g_unk0x008a7528[((sprite) & 7) + 1]
+#define SPRITE_TOP(sprite) g_unk0x008a754c[(sprite) >> 3]
+#define SPRITE_BOTTOM(sprite) g_unk0x008a754c[((sprite) >> 3) + 1]
+
+// Chooses a sprite between the first and the last, and gives the corners its texture coordinates.
+inline void cUnk436970::FUN_00436970()
+{
+	float swap;
+
+	unk0x54 = (int) ((unk0x58 - unk0x54 + 1) * NEXT_RANDOM()) + unk0x54;
+	unk0xc8[6] = unk0xc8[0] = SPRITE_LEFT(unk0x54);
+	unk0xc8[4] = unk0xc8[2] = SPRITE_RIGHT(unk0x54);
+	unk0xc8[3] = unk0xc8[1] = SPRITE_TOP(unk0x54);
+	unk0xc8[5] = unk0xc8[7] = SPRITE_BOTTOM(unk0x54);
+	if (unk0xb8) {
+		switch (g_unk0x05d399b8 & 3) {
+		case 3:
+			unk0xc8[4] = unk0xc8[6] = SPRITE_LEFT(unk0x54);
+			unk0xc8[1] = unk0xc8[7] = SPRITE_TOP(unk0x54);
+			unk0xc8[2] = unk0xc8[0] = SPRITE_RIGHT(unk0x54);
+			unk0xc8[5] = unk0xc8[3] = SPRITE_BOTTOM(unk0x54);
+			break;
+		case 2:
+			unk0xc8[2] = unk0xc8[4] = SPRITE_LEFT(unk0x54);
+			unk0xc8[7] = unk0xc8[5] = SPRITE_TOP(unk0x54);
+			unk0xc8[0] = unk0xc8[6] = SPRITE_RIGHT(unk0x54);
+			unk0xc8[1] = unk0xc8[3] = SPRITE_BOTTOM(unk0x54);
+			break;
+		case 1:
+			unk0xc8[0] = unk0xc8[2] = SPRITE_LEFT(unk0x54);
+			unk0xc8[5] = unk0xc8[3] = SPRITE_TOP(unk0x54);
+			unk0xc8[6] = unk0xc8[4] = SPRITE_RIGHT(unk0x54);
+			unk0xc8[1] = unk0xc8[7] = SPRITE_BOTTOM(unk0x54);
+			break;
+		}
+		if (g_unk0x05d399b8 & 4) {
+			swap = unk0xc8[6];
+			unk0xc8[6] = unk0xc8[0];
+			unk0xc8[0] = swap;
+			swap = unk0xc8[4];
+			unk0xc8[4] = unk0xc8[2];
+			unk0xc8[2] = swap;
+			swap = unk0xc8[2];
+			unk0xc8[2] = unk0xc8[0];
+			unk0xc8[0] = swap;
+			swap = unk0xc8[4];
+			unk0xc8[4] = unk0xc8[6];
+			unk0xc8[6] = swap;
+		}
+	}
+}
+
 // Changes the colours by a random part, and spreads the change over the life of the particle: a is 1 divided by its frames.
 inline void cUnk436970::FUN_00437ef0(float a)
 {
@@ -158,7 +212,6 @@ inline void cUnk436970::FUN_00438030(float a)
 	unk0xb4 = (unk0xa8 - unk0xa4) * a;
 }
 
-void FUN_00438fd0(struct Vector3* a, struct Matrix4* b);
 void FUN_00439130();
 
 #endif

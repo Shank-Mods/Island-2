@@ -29,7 +29,7 @@ void FUN_0042acd0(struct Matrix4* a);
 void FUN_0042acf0(struct sUnk00401b8e* a, struct Matrix4* b);
 void FUN_0042ae80(struct sUnk00401b8e* a, int b);
 void FUN_0042b100(float a);
-void FUN_0042b110(int a, int b);
+void FUN_0042b110(float a, float b);
 void FUN_0042b130(void* a, int b, int c, int d);
 void FUN_0042b1a0(int a);
 int FUN_0042b1c0(struct Vector3* a, struct Vector3* b, float* c);

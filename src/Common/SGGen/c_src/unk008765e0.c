@@ -178,9 +178,9 @@ void FUN_00876813(struct sUnk00401b8e* a, int b)
 		if (!(check->unk0x3c & 0x40)) {
 			g_unk0x009d0cf4 = 1;
 			if (check->unk0x3c & 0x30)
-				check->unk0x44 = FUN_00428a60(&a[i], &check->unk0x00, &check->unk0x18, &norm, &hitPos, check->unk0x2c);
+				check->unk0x44 = (int) FUN_00428a60(&a[i], &check->unk0x00, &check->unk0x18, &norm, &hitPos, check->unk0x2c);
 			else
-				check->unk0x44 = FUN_00428210(&a[i], &check->unk0x00, &check->unk0x18, &norm, &hitPos, check->unk0x2c, check->unk0x28, check->unk0x24);
+				check->unk0x44 = (int) FUN_00428210(&a[i], &check->unk0x00, &check->unk0x18, &norm, &hitPos, check->unk0x2c, check->unk0x28, check->unk0x24);
 			if (check->unk0x44) {
 				if ((check->unk0x3c & 0x1000) && (((struct sUnk00401b8e*) check->unk0x44)->unk0x60 & 0x40) && found) {
 					check->unk0x44 = 0;

@@ -405,7 +405,7 @@ void FUN_00537421(struct sUnk00537327* a)
 	dir.x = -dir.x;
 	dir.y = -dir.y;
 	dir.z = -dir.z;
-	a->unk0x44 = (struct sUnk00401b8e*) FUN_00428a30(a->unk0x00, (struct Vector3*) &a->unk0x00->unk0x0c.x, &dir, &vNormal, &point, 2);
+	a->unk0x44 = FUN_00428a30(a->unk0x00, (struct Vector3*) &a->unk0x00->unk0x0c.x, &dir, &vNormal, &point, 2);
 	if (a->unk0x44)
 		a->unk0x00->unk0x60 &= ~2;
 	found = !!FUN_00428ab0(&g_unk0x00975e44[4], &g_unk0x008c7fe0, 0) | !!FUN_00428ab0(&g_unk0x00975e44[124], &g_unk0x008c7fe0, 0);

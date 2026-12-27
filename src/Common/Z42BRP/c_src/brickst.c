@@ -33,7 +33,7 @@ int FUN_007d4670(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 {
 	struct sUnk007d4670* pThis = (struct sUnk007d4670*) b;
 	struct Vector3 vStep;
-	int object;
+	struct sUnk00401b8e* object;
 	struct Vector3 vDir;
 	int nFrame;
 	struct Vector3 normal;
@@ -204,7 +204,7 @@ struct sUnk0041abfe* FUN_007d4c7a(struct sUnk00401b8e* a, void* b, struct sUnk00
 {
 	void* pData = b;
 	struct sUnk007d4670* pThis;
-	int object;
+	struct sUnk00401b8e* object;
 	struct Vector3 normal;
 	struct Vector3 start;
 	struct Vector3 dir;

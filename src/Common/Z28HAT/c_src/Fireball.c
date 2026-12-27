@@ -77,7 +77,7 @@ int FUN_0055c0d0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		position.x += pThis->unk0x20.x;
 		position.y += pThis->unk0x20.y;
 		position.z += pThis->unk0x20.z;
-		pHit = (struct sUnk00401b8e*) FUN_00428210(a, &position, &pThis->unk0x20, &vNormal, &contact, 3, 0.08f, 0.0f);
+		pHit = FUN_00428210(a, &position, &pThis->unk0x20, &vNormal, &contact, 3, 0.08f, 0.0f);
 		if (pHit) {
 			if (!strncmp((char*) pHit, "HOTB", 4) || !strncmp((char*) pHit, "WNCH", 4)) {
 				FUN_00420610(0, 100, 100);

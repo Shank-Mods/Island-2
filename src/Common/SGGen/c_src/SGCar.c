@@ -52,7 +52,7 @@ int FUN_0087ee00(struct sUnk00401b8e* a, struct Vector3* b, float c, int d)
 	int theGround;
 	float floor;
 	int count;
-	int collided;
+	struct sUnk00401b8e* collided;
 	struct Vector3 theDir;
 	struct Vector3 thePos;
 	struct Vector3 contact;
@@ -163,13 +163,13 @@ void FUN_0087f210(struct sUnk00401b8e* a)
 	struct Vector3 side1;
 	struct Vector3 dir;
 	struct Vector3 ray;
-	int hitLeft2;
+	struct sUnk00401b8e* hitLeft2;
 	float height2;
 	float dot;
 	struct Vector3 norm1;
-	int onFront;
-	int myHitBack;
-	int hitRight1;
+	struct sUnk00401b8e* onFront;
+	struct sUnk00401b8e* myHitBack;
+	struct sUnk00401b8e* hitRight1;
 	struct Vector3 theCross;
 	struct Vector3 contact1;
 	struct Vector3 curLeft;

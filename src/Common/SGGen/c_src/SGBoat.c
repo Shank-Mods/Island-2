@@ -356,8 +356,8 @@ int FUN_00879e62(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		struct Vector3 hitPos;
 		struct Vector3 tmpBottom;
 		struct Vector3 start1;
-		int hitFront;
-		int hitDown;
+		struct sUnk00401b8e* hitFront;
+		struct sUnk00401b8e* hitDown;
 		struct Vector3 velocityVec;
 		struct Vector3 friction1;
 		struct Vector3 oldPos1;

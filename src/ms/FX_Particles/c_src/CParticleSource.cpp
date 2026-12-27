@@ -34,60 +34,6 @@ int g_unk0x05d399b8;
 float g_unk0x008a7528[9] = {0.0f, 0.125f, 0.25f, 0.375f, 0.5f, 0.6125f, 0.75f, 0.875f, 1.0f};
 float g_unk0x008a754c[9] = {1.0f, 0.875f, 0.75f, 0.6125f, 0.5f, 0.375f, 0.25f, 0.125f, 0.0f};
 
-#define SPRITE_LEFT(sprite) g_unk0x008a7528[(sprite) & 7]
-#define SPRITE_RIGHT(sprite) g_unk0x008a7528[((sprite) & 7) + 1]
-#define SPRITE_TOP(sprite) g_unk0x008a754c[(sprite) >> 3]
-#define SPRITE_BOTTOM(sprite) g_unk0x008a754c[((sprite) >> 3) + 1]
-
-// Chooses a sprite between the first and the last, and gives the corners its texture coordinates.
-// FUNCTION: ISLAND2 0x00436970
-void cUnk436970::FUN_00436970()
-{
-	float swap;
-
-	unk0x54 = (int) ((unk0x58 - unk0x54 + 1) * NEXT_RANDOM()) + unk0x54;
-	unk0xc8[6] = unk0xc8[0] = SPRITE_LEFT(unk0x54);
-	unk0xc8[4] = unk0xc8[2] = SPRITE_RIGHT(unk0x54);
-	unk0xc8[3] = unk0xc8[1] = SPRITE_TOP(unk0x54);
-	unk0xc8[5] = unk0xc8[7] = SPRITE_BOTTOM(unk0x54);
-	if (unk0xb8) {
-		switch (g_unk0x05d399b8 & 3) {
-		case 3:
-			unk0xc8[4] = unk0xc8[6] = SPRITE_LEFT(unk0x54);
-			unk0xc8[1] = unk0xc8[7] = SPRITE_TOP(unk0x54);
-			unk0xc8[2] = unk0xc8[0] = SPRITE_RIGHT(unk0x54);
-			unk0xc8[5] = unk0xc8[3] = SPRITE_BOTTOM(unk0x54);
-			break;
-		case 2:
-			unk0xc8[2] = unk0xc8[4] = SPRITE_LEFT(unk0x54);
-			unk0xc8[7] = unk0xc8[5] = SPRITE_TOP(unk0x54);
-			unk0xc8[0] = unk0xc8[6] = SPRITE_RIGHT(unk0x54);
-			unk0xc8[1] = unk0xc8[3] = SPRITE_BOTTOM(unk0x54);
-			break;
-		case 1:
-			unk0xc8[0] = unk0xc8[2] = SPRITE_LEFT(unk0x54);
-			unk0xc8[5] = unk0xc8[3] = SPRITE_TOP(unk0x54);
-			unk0xc8[6] = unk0xc8[4] = SPRITE_RIGHT(unk0x54);
-			unk0xc8[1] = unk0xc8[7] = SPRITE_BOTTOM(unk0x54);
-			break;
-		}
-		if (g_unk0x05d399b8 & 4) {
-			swap = unk0xc8[6];
-			unk0xc8[6] = unk0xc8[0];
-			unk0xc8[0] = swap;
-			swap = unk0xc8[4];
-			unk0xc8[4] = unk0xc8[2];
-			unk0xc8[2] = swap;
-			swap = unk0xc8[2];
-			unk0xc8[2] = unk0xc8[0];
-			unk0xc8[0] = swap;
-			swap = unk0xc8[4];
-			unk0xc8[4] = unk0xc8[6];
-			unk0xc8[6] = swap;
-		}
-	}
-}
-
 // Moves a particle around the middle of its ring.
 // FUNCTION: ISLAND2 0x00436bc0
 void cUnk436260::FUN_00436bc0(struct sUnk00436bc0* a, struct Matrix4* b)
@@ -198,10 +144,9 @@ void cUnk436d20::FUN_00436f60(struct sUnk00401b8e* a)
 // FUNCTION: ISLAND2 0x00436f80
 void cUnk436d20::FUN_00436f80()
 {
-	class cUnk43b540* emitter = unk0x534;
 	struct sUnk00436bc0* p;
 
-	emitter->unk0x344 = emitter->unk0x340 = emitter->unk0x348;
+	unk0x534->UnkInline0x340();
 	p = unk0x534->unk0x340;
 	while (p) {
 		g_unk0x05d2d15c->FUN_00434390(p);
@@ -223,19 +168,28 @@ void cUnk436d20::FUN_00436f80()
 void cUnk436d20::FUN_00436fd0()
 {
 	struct sUnk00436bc0* p;
+	struct sUnk00436bc0* q;
 	class cUnk436970* app;
 	struct sUnk0043bab0* emi;
 	class cUnk43b800* mov;
 	class cUnk436d20* splash;
-	class cUnk43b540* emitter;
 	struct Vector3 v;
 	struct Vector3 w;
+	struct Vector3 u;
 	struct Matrix4 m;
+	struct Matrix4 n;
 	float part;
 	float force;
+	float distance;
+	float x;
+	float y;
+	float z;
 	int state;
+	int wanted;
 	int count;
 	int i;
+	int j;
+	int k;
 
 	unk0x534 = &unk0x07c;
 	state = FUN_00411495(unk0x618);
@@ -260,15 +214,15 @@ void cUnk436d20::FUN_00436fd0()
 			SCALE_VECTOR(unk0x5fc, 15.0f);
 		}
 		if (g_unk0x05d2d160) {
-			v.x = unk0x538->x - g_unk0x009ccb18.unk0x00.x;
-			v.y = unk0x538->y - g_unk0x009ccb18.unk0x00.y;
-			v.z = unk0x538->z - g_unk0x009ccb18.unk0x00.z;
-			force = (float) sqrt(v.x * v.x + v.y * v.y + v.z * v.z);
-			if (force > g_unk0x05d29130 * 8.0f)
+			x = unk0x538->x - g_unk0x009ccb18.unk0x00.x;
+			y = unk0x538->y - g_unk0x009ccb18.unk0x00.y;
+			z = unk0x538->z - g_unk0x009ccb18.unk0x00.z;
+			distance = (float) sqrt(x * x + y * y + z * z);
+			if (distance > g_unk0x05d29130 * 8.0f)
 				part = 0.0f;
-			else if (force > g_unk0x05d29134 * 8.0f)
+			else if (distance > g_unk0x05d29134 * 8.0f)
 				part = 0.25f;
-			else if (force > g_unk0x05d29138 * 8.0f)
+			else if (distance > g_unk0x05d29138 * 8.0f)
 				part = 0.5f;
 			else
 				part = 1.0f;
@@ -323,11 +277,11 @@ void cUnk436d20::FUN_00436fd0()
 		unk0x05c->FUN_00439450();
 		if (!unk0x05c->unk0x10 && !unk0x002 && unk0x534->unk0x050.unk0x50 > unk0x534->unk0x330) {
 			unk0x534->unk0x34c += PER_FRAME(RANDOM_OF(unk0x534->unk0x050.unk0x64) + unk0x534->unk0x050.unk0x60);
-			count = (int) (unk0x534->unk0x34c * part);
-			count = min(count, unk0x534->unk0x050.unk0x50 - unk0x534->unk0x330);
+			wanted = (int) (unk0x534->unk0x34c * part);
+			count = min(wanted, unk0x534->unk0x050.unk0x50 - unk0x534->unk0x330);
 			unk0x534->unk0x34c -= count;
-			count += (int) ((PER_FRAME(unk0x534->unk0x050.unk0x60) + count) * unk0x608);
-			count = min(count, unk0x534->unk0x050.unk0x50);
+			wanted = (int) ((PER_FRAME(unk0x534->unk0x050.unk0x60) + count) * unk0x608) + count;
+			count = min(wanted, unk0x534->unk0x050.unk0x50);
 			for (; count > 0; count--) {
 				p = unk0x534->FUN_0043b570();
 				if (!p)
@@ -341,8 +295,8 @@ void cUnk436d20::FUN_00436fd0()
 				FUN_00422878(&mov->unk0xac);
 				if (app->unk0x5c) {
 					if (mov->unk0x138) {
-						m = FUN_00439240(1);
-						mov->unk0xac = m;
+						n = FUN_00439240(1);
+						mov->unk0xac = n;
 					}
 					else
 						FUN_00422878(&mov->unk0xac);
@@ -356,13 +310,14 @@ void cUnk436d20::FUN_00436fd0()
 				app->FUN_00438030(p->unk0x2f8);
 				app->FUN_00436970();
 				p->unk0xf8.unk0x137 = 1;
-				p->unk0x304 = &unk0x070[p->unk0x08 * unk0x068];
-				for (i = 0; i < unk0x068; i++) {
-					p->unk0x304[i].unk0x248 = unk0x074[i].unk0x248;
-					p->unk0x304[i].unk0x104 = unk0x074[i].unk0x104;
-					p->unk0x304[i].unk0x050 = unk0x074[i].unk0x050;
-					p->unk0x304[i].unk0x33c = unk0x06c[p->unk0x08];
-					p->unk0x304[i].unk0x33c->FUN_0043b700();
+				j = p->unk0x08 * unk0x068;
+				p->unk0x304 = &unk0x070[j];
+				for (j = 0; j < unk0x068; j++) {
+					p->unk0x304[j].unk0x248 = unk0x074[j].unk0x248;
+					p->unk0x304[j].unk0x104 = unk0x074[j].unk0x104;
+					p->unk0x304[j].unk0x050 = unk0x074[j].unk0x050;
+					p->unk0x304[j].unk0x33c = unk0x06c[p->unk0x08];
+					p->unk0x304[j].unk0x33c->FUN_0043b700();
 				}
 				if (app->unk0xb8) {
 					if (rand() % 2)
@@ -379,60 +334,62 @@ void cUnk436d20::FUN_00436fd0()
 				mov->unk0xf8.x = mov->unk0x110.x * force;
 				mov->unk0xf8.y = mov->unk0x110.y * force;
 				mov->unk0xf8.z = mov->unk0x110.z * force;
-				w.x = RANDOM_OF(mov->unk0xf8.x);
-				w.y = RANDOM_OF(mov->unk0xf8.y);
-				w.z = RANDOM_OF(mov->unk0xf8.z);
-				w.x = PER_FRAME(w.x);
-				w.y = PER_FRAME(w.y);
-				w.z = PER_FRAME(w.z);
+				w.x = mov->unk0xf8.x * NEXT_RANDOM();
+				w.y = mov->unk0xf8.y * NEXT_RANDOM();
+				w.z = mov->unk0xf8.z * NEXT_RANDOM();
+				w.x = w.x * PER_FRAME(1.0f);
+				w.y = w.y * PER_FRAME(1.0f);
+				w.z = w.z * PER_FRAME(1.0f);
 				ADD_VECTOR(mov->unk0xac, w);
 				force = NEXT_RANDOM();
 				v.x = unk0x5fc.x * force;
 				v.y = unk0x5fc.y * force;
 				v.z = unk0x5fc.z * force;
 				ADD_VECTOR(mov->unk0xac, v);
-				mov->unk0x64 += RANDOM_OF(mov->unk0x68);
-				mov->unk0x5c += RANDOM_OF(mov->unk0x60);
-				mov->unk0x54 += RANDOM_OF(mov->unk0x58);
-				v.x = RANDOM_OF(mov->unk0x128.x);
-				v.y = RANDOM_OF(mov->unk0x128.y);
-				v.z = RANDOM_OF(mov->unk0x128.z);
-				w.x = RANDOM_OF(mov->unk0x128.x);
-				w.y = RANDOM_OF(mov->unk0x128.y);
-				w.z = RANDOM_OF(mov->unk0x128.z);
-				v.x -= w.x;
-				v.y -= w.y;
-				v.z -= w.z;
+				force = RANDOM_OF(mov->unk0x68);
+				mov->unk0x64 += force;
+				force = RANDOM_OF(mov->unk0x60);
+				mov->unk0x5c += force;
+				force = RANDOM_OF(mov->unk0x58);
+				mov->unk0x54 += force;
+				v.x = mov->unk0x128.x * NEXT_RANDOM();
+				v.y = mov->unk0x128.y * NEXT_RANDOM();
+				v.z = mov->unk0x128.z * NEXT_RANDOM();
+				u.x = mov->unk0x128.x * NEXT_RANDOM();
+				u.y = mov->unk0x128.y * NEXT_RANDOM();
+				u.z = mov->unk0x128.z * NEXT_RANDOM();
+				v.x -= u.x;
+				v.y -= u.y;
+				v.z -= u.z;
 				ADD_VECTOR(mov->unk0x11c, v);
 			}
 		}
 	}
-	emitter = unk0x534;
-	emitter->unk0x344 = emitter->unk0x340 = emitter->unk0x348;
-	p = unk0x534->unk0x340;
-	while (p) {
-		if (!(p->unk0x2f4 > FLT_EPSILON) && !p->unk0x23c.unk0x54) {
+	unk0x534->UnkInline0x340();
+	q = unk0x534->unk0x340;
+	while (q) {
+		if (!(q->unk0x2f4 > FLT_EPSILON) && !q->unk0x23c.unk0x54) {
 			if (unk0x06c) {
-				if (!unk0x06c[p->unk0x08]->unk0x04) {
-					unk0x534->FUN_0043b5b0(p);
-					p = unk0x534->unk0x340;
+				if (!unk0x06c[q->unk0x08]->unk0x04) {
+					unk0x534->FUN_0043b5b0(q);
+					q = unk0x534->unk0x340;
 				}
 				else {
-					FUN_004380e0(p, &unk0x60c);
-					p = unk0x534->FUN_0043b630();
+					FUN_004380e0(q, &unk0x60c);
+					q = unk0x534->FUN_0043b630();
 				}
 			}
 			else {
-				unk0x534->FUN_0043b5b0(p);
+				unk0x534->FUN_0043b5b0(q);
 				if (unk0x002 && !unk0x534->unk0x330)
 					g_unk0x05d2d15c->FUN_00433ec0(this);
-				p = unk0x534->unk0x340;
+				q = unk0x534->unk0x340;
 			}
 		}
 		else {
-			if (p->unk0x2f4 > FLT_EPSILON) {
-				p->unk0x2f4 -= g_unk0x008a0850;
-				app = &p->unk0x10;
+			if (q->unk0x2f4 > FLT_EPSILON) {
+				q->unk0x2f4 -= PER_FRAME(1.0f);
+				app = &q->unk0x10;
 				app->unk0x64[0] += (int) PER_FRAME(app->unk0x84[0]);
 				app->unk0x64[1] += (int) PER_FRAME(app->unk0x84[1]);
 				app->unk0x64[2] += (int) PER_FRAME(app->unk0x84[2]);
@@ -443,18 +400,19 @@ void cUnk436d20::FUN_00436fd0()
 				app->unk0x64[3] = app->unk0x84[3] > 0 ? min(app->unk0x74[3], app->unk0x64[3]) : max(app->unk0x74[3], app->unk0x64[3]);
 				app->unk0xa4 += PER_FRAME(app->unk0xb4);
 			}
-			mov = &p->unk0xf8;
-			v.x = PER_FRAME(mov->unk0x11c.x);
-			v.y = PER_FRAME(mov->unk0x11c.y);
-			v.z = PER_FRAME(mov->unk0x11c.z);
-			ADD_VECTOR(mov->unk0xf8, v);
-			SCALE_VECTOR(mov->unk0xf8, mov->unk0x64);
-			v.x = PER_FRAME(mov->unk0xf8.x);
-			v.y = PER_FRAME(mov->unk0xf8.y);
-			v.z = PER_FRAME(mov->unk0xf8.z);
-			ADD_VECTOR(mov->unk0xac, v);
-			if (unk0x60c.unk0x00 && mov->FUN_0043b800(&unk0x60c, app, p)) {
-				for (i = 0; i < unk0x064; i++) {
+			mov = &q->unk0xf8;
+			u.x = mov->unk0x11c.x * PER_FRAME(1.0f);
+			u.y = mov->unk0x11c.y * PER_FRAME(1.0f);
+			u.z = mov->unk0x11c.z * PER_FRAME(1.0f);
+			mov->unk0xf8.x = (mov->unk0xf8.x + u.x) * mov->unk0x64;
+			mov->unk0xf8.y = (mov->unk0xf8.y + u.y) * mov->unk0x64;
+			mov->unk0xf8.z = (mov->unk0xf8.z + u.z) * mov->unk0x64;
+			w.x = mov->unk0xf8.x * PER_FRAME(1.0f);
+			w.y = mov->unk0xf8.y * PER_FRAME(1.0f);
+			w.z = mov->unk0xf8.z * PER_FRAME(1.0f);
+			ADD_VECTOR(mov->unk0xac, w);
+			if (unk0x60c.unk0x00 && mov->FUN_0043b800(&unk0x60c, app, q)) {
+				for (k = 0; k < unk0x064; k++) {
 					splash = g_unk0x05d2d15c->FUN_00433ea0();
 					if (splash) {
 						FUN_004225e5(splash->unk0x538, &mov->unk0xac, &splash->unk0x53c);
@@ -462,14 +420,14 @@ void cUnk436d20::FUN_00436fd0()
 						splash->unk0x5fc.x = 0.0f;
 						splash->unk0x5fc.y = 0.0f;
 						splash->unk0x5fc.z = 0.0f;
-						splash->unk0x078 = &unk0x078->unk0x64[i];
+						splash->unk0x078 = &unk0x078->unk0x64[k];
 					}
 				}
 			}
-			g_unk0x05d2d15c->FUN_00434390(p);
+			g_unk0x05d2d15c->FUN_00434390(q);
 			if (unk0x068)
-				FUN_004380e0(p, &unk0x60c);
-			p = unk0x534->FUN_0043b630();
+				FUN_004380e0(q, &unk0x60c);
+			q = unk0x534->FUN_0043b630();
 		}
 	}
 }
@@ -489,72 +447,81 @@ void cUnk436d20::FUN_004380e0(struct sUnk00436bc0* a, class cUnk43b750* b)
 	struct sUnk0043bab0* emi;
 	class cUnk43b800* mov;
 	struct Vector3 v;
+	struct Vector3 w;
+	struct Vector3 u;
+	float amount;
+	int wanted;
 	int count;
 	int i;
 
 	if (a->unk0x2f4 > FLT_EPSILON) {
 		for (i = 0; i < unk0x068; i++) {
 			if (emitter->unk0x050.unk0x50 > emitter->unk0x330) {
-				emitter->unk0x34c += RANDOM_OF(emitter->unk0x050.unk0x64) + emitter->unk0x050.unk0x60;
-				count = min((int) emitter->unk0x34c, emitter->unk0x050.unk0x50 - emitter->unk0x330);
+				amount = RANDOM_OF(emitter->unk0x050.unk0x64) + emitter->unk0x050.unk0x60;
+				emitter->unk0x34c += amount;
+				wanted = (int) emitter->unk0x34c;
+				count = min(wanted, emitter->unk0x050.unk0x50 - emitter->unk0x330);
 				emitter->unk0x34c -= count;
-				for (; count > 0; count--) {
-					p = emitter->FUN_0043b570();
-					if (!p)
-						break;
-					app = &p->unk0x10;
-					mov = &p->unk0xf8;
-					emi = &p->unk0x23c;
-					*app = emitter->unk0x248;
-					*emi = emitter->unk0x050;
-					*mov = emitter->unk0x104;
-					p->unk0x2f4 = ((int) RANDOM_OF(emi->unk0x5c) + p->unk0x23c.unk0x58) * 30.0f;
-					p->unk0x2f8 = 1.0f / ((int) p->unk0x2f4 - 1);
-					app->FUN_00437ef0(p->unk0x2f8);
-					app->UnkInline0x90(p->unk0x2f8);
-					app->FUN_00438030(p->unk0x2f8);
-					app->FUN_00436970();
-					if (app->unk0xb8) {
-						if (rand() % 2)
-							app->unk0xc0 = 256.0f - RANDOM_OF(app->unk0xc0);
-						else
-							app->unk0xc0 = RANDOM_OF(app->unk0xc0);
-					}
-					mov->unk0x135 = 0;
-					mov->unk0x13c = 0;
-					FUN_00422878(&p->unk0xf8.unk0xac);
-					emitter->unk0x050.unk0x78.FUN_0043ba20(emi, mov);
-					v = *(struct Vector3*) &mov->unk0xac.x;
-					FUN_00422772((struct Vector3*) &mov->unk0xac.x, &a->unk0xf8.unk0xac, &v);
-					v.x = RANDOM_OF(a->unk0xf8.unk0xf8.x);
-					v.y = RANDOM_OF(a->unk0xf8.unk0xf8.y);
-					v.z = RANDOM_OF(a->unk0xf8.unk0xf8.z);
-					ADD_VECTOR(mov->unk0xac, v);
-					v = mov->unk0x110;
-					FUN_004227e6(&mov->unk0x110, &a->unk0xf8.unk0xac, &v);
-					p->unk0xf8.unk0xf8.x *= RANDOM_OF(emi->unk0x6c) + emi->unk0x68;
-					p->unk0xf8.unk0xf8.y *= RANDOM_OF(emi->unk0x6c) + emi->unk0x68;
-					p->unk0xf8.unk0xf8.z *= RANDOM_OF(emi->unk0x6c) + emi->unk0x68;
-					v = a->unk0xf8.unk0xf8;
-					v.x *= NEXT_RANDOM();
-					v.y *= NEXT_RANDOM();
-					v.z *= NEXT_RANDOM();
-					ADD_VECTOR(mov->unk0xac, v);
-					mov->unk0x64 += RANDOM_OF(mov->unk0x68);
+			}
+			for (; count > 0; count--) {
+				p = emitter->FUN_0043b570();
+				if (!p)
+					break;
+				app = &p->unk0x10;
+				mov = &p->unk0xf8;
+				emi = &p->unk0x23c;
+				*app = emitter->unk0x248;
+				*emi = emitter->unk0x050;
+				*mov = emitter->unk0x104;
+				p->unk0x2f4 = ((int) RANDOM_OF(emi->unk0x5c) + emi->unk0x58) * 30.0f;
+				p->unk0x2f8 = 1.0f / ((int) p->unk0x2f4 - 1);
+				app->FUN_00437ef0(p->unk0x2f8);
+				app->UnkInline0x90(p->unk0x2f8);
+				app->FUN_00438030(p->unk0x2f8);
+				app->FUN_00436970();
+				if (app->unk0xb8) {
+					if (rand() % 2)
+						app->unk0xc0 = 256.0f - RANDOM_OF(app->unk0xc0);
+					else
+						app->unk0xc0 = RANDOM_OF(app->unk0xc0);
 				}
+				mov->unk0x135 = 0;
+				mov->unk0x13c = 0;
+				FUN_00422878(&p->unk0xf8.unk0xac);
+				emitter->unk0x050.unk0x78.FUN_0043ba20(emi, mov);
+				v = *(struct Vector3*) &mov->unk0xac.x;
+				FUN_00422772((struct Vector3*) &mov->unk0xac.x, &a->unk0xf8.unk0xac, &v);
+				v.x = a->unk0xf8.unk0xf8.x * NEXT_RANDOM();
+				v.y = a->unk0xf8.unk0xf8.y * NEXT_RANDOM();
+				v.z = a->unk0xf8.unk0xf8.z * NEXT_RANDOM();
+				ADD_VECTOR(mov->unk0xac, v);
+				v = mov->unk0x110;
+				FUN_004227e6(&mov->unk0x110, &a->unk0xf8.unk0xac, &v);
+				p->unk0xf8.unk0xf8.x *= RANDOM_OF(emi->unk0x6c) + emi->unk0x68;
+				p->unk0xf8.unk0xf8.y *= RANDOM_OF(emi->unk0x6c) + emi->unk0x68;
+				p->unk0xf8.unk0xf8.z *= RANDOM_OF(emi->unk0x6c) + emi->unk0x68;
+				w = a->unk0xf8.unk0xf8;
+				w.x *= NEXT_RANDOM();
+				w.y *= NEXT_RANDOM();
+				w.z *= NEXT_RANDOM();
+				ADD_VECTOR(mov->unk0xac, w);
+				amount = RANDOM_OF(mov->unk0x68);
+				mov->unk0x64 += amount;
 			}
 			emitter++;
 		}
 	}
 	emitter = a->unk0x304;
 	for (i = unk0x068 - 1; i >= 0; i--) {
-		emitter->unk0x344 = emitter->unk0x340 = emitter->unk0x348;
+		emitter->UnkInline0x340();
 		p = emitter->unk0x340;
 		while (p) {
-			p->unk0x2f4 -= g_unk0x008a0850;
-			if (!(p->unk0x2f4 > FLT_EPSILON) && !p->unk0x23c.unk0x54) {
-				emitter->FUN_0043b5b0(p);
-				p = emitter->unk0x340;
+			p->unk0x2f4 -= PER_FRAME(1.0f);
+			if (p->unk0x2f4 <= FLT_EPSILON) {
+				if (!p->unk0x23c.unk0x54) {
+					emitter->FUN_0043b5b0(p);
+					p = emitter->unk0x340;
+				}
 			}
 			else {
 				app = &p->unk0x10;
@@ -568,16 +535,17 @@ void cUnk436d20::FUN_004380e0(struct sUnk00436bc0* a, class cUnk43b750* b)
 				app->unk0x64[3] += (int) PER_FRAME(app->unk0x84[3]);
 				app->unk0x64[3] = app->unk0x84[3] > 0 ? min(app->unk0x74[3], app->unk0x64[3]) : max(app->unk0x74[3], app->unk0x64[3]);
 				app->unk0xa4 += PER_FRAME(app->unk0xb4);
-				v.x = PER_FRAME(mov->unk0x11c.x);
-				v.y = PER_FRAME(mov->unk0x11c.y);
-				v.z = PER_FRAME(mov->unk0x11c.z);
-				ADD_VECTOR(mov->unk0xf8, v);
-				SCALE_VECTOR(mov->unk0xf8, mov->unk0x64);
+				w.x = mov->unk0x11c.x * PER_FRAME(1.0f);
+				w.y = mov->unk0x11c.y * PER_FRAME(1.0f);
+				w.z = mov->unk0x11c.z * PER_FRAME(1.0f);
+				mov->unk0xf8.x = (mov->unk0xf8.x + w.x) * mov->unk0x64;
+				mov->unk0xf8.y = (mov->unk0xf8.y + w.y) * mov->unk0x64;
+				mov->unk0xf8.z = (mov->unk0xf8.z + w.z) * mov->unk0x64;
 				mov->FUN_0043b800(b, app, p);
-				v.x = PER_FRAME(mov->unk0xf8.x);
-				v.y = PER_FRAME(mov->unk0xf8.y);
-				v.z = PER_FRAME(mov->unk0xf8.z);
-				ADD_VECTOR(mov->unk0xac, v);
+				u.x = mov->unk0xf8.x * PER_FRAME(1.0f);
+				u.y = mov->unk0xf8.y * PER_FRAME(1.0f);
+				u.z = mov->unk0xf8.z * PER_FRAME(1.0f);
+				ADD_VECTOR(mov->unk0xac, u);
 				g_unk0x05d2d15c->FUN_00434390(p);
 				p = emitter->FUN_0043b630();
 			}
@@ -645,9 +613,43 @@ bool cUnk436d20::FUN_00438cf0(class cUnk43b4e0* a, struct Matrix4* b, struct Vec
 	return true;
 }
 
-// STUB: ISLAND2 0x00438fd0
-void FUN_00438fd0(struct Vector3* a, struct Matrix4* b)
+// Makes a matrix that looks along a direction.
+// FUNCTION: ISLAND2 0x00438fd0
+void cUnk436d20::FUN_00438fd0(struct Vector3* a, struct Matrix4* b)
 {
+	struct Vector3 direction = *a;
+	struct Vector3 up = {0.0f, 1.0f, 0.0f};
+	struct Vector3 side = {1.0f, 0.0f, 0.0f};
+	struct Vector3 v;
+	struct Vector3* p = &up;
+	float dot;
+
+	b->m[2][1] = direction.y;
+	b->m[2][2] = direction.z;
+	b->m[2][0] = direction.x;
+	b->m[2][3] = 0.0f;
+	if (direction.y == 1.0 || direction.y == -1.0)
+		p = &side;
+	dot = p->x * direction.x + p->y * direction.y + p->z * direction.z;
+	v.x = p->x - direction.x * dot;
+	v.y = p->y - direction.y * dot;
+	v.z = p->z - direction.z * dot;
+	FUN_00881810(&v);
+	up.x = v.y * direction.z - v.z * direction.y;
+	up.y = v.z * direction.x - v.x * direction.z;
+	up.z = v.x * direction.y - v.y * direction.x;
+	b->m[1][0] = v.x;
+	b->m[1][1] = v.y;
+	b->m[1][2] = v.z;
+	b->m[1][3] = 0.0f;
+	b->m[0][0] = up.x;
+	b->m[0][1] = up.y;
+	b->m[0][2] = up.z;
+	b->m[0][3] = 0.0f;
+	b->x = 0.0f;
+	b->y = 0.0f;
+	b->z = 0.0f;
+	b->w = 1.0f;
 }
 
 // Fills the tables.

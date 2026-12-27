@@ -6,6 +6,15 @@
 class cUnk85b523;
 struct sUnk00401b8e;
 
+// GLOBAL: ISLAND2 0x009d0d10
+extern int g_unk0x009d0d10;
+// GLOBAL: ISLAND2 0x009d0d14
+extern int g_unk0x009d0d14;
+// GLOBAL: ISLAND2 0x009d0d18
+extern int g_unk0x009d0d18;
+// GLOBAL: ISLAND2 0x009d0d1c
+extern unsigned int g_unk0x009d0d1c;
+
 int FUN_004298a0(char* name);
 void FUN_004298d0(struct Matrix4* a);
 int FUN_00429900(char* name, struct Matrix4* b, float c, float d, float e, float f, float g, float h, int i, int j, int k);

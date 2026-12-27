@@ -163,7 +163,7 @@ int FUN_007d06d8(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		vFloor.x = 0.0f;
 		vFloor.y = -80.0f;
 		vFloor.z = 0.0f;
-		object = (struct sUnk00401b8e*) FUN_00428210(a, &highPos, &vFloor, &normal, &hitPos, 3, 0.16f, 0.4f);
+		object = FUN_00428210(a, &highPos, &vFloor, &normal, &hitPos, 3, 0.16f, 0.4f);
 		if (object && object != &g_unk0x00975e44[15] && object != &g_unk0x00975e44[16] && object != &g_unk0x00975e44[73] && object != &g_unk0x00975e44[74] && object != &g_unk0x00975e44[75] && object != &g_unk0x00975e44[88] && object != &g_unk0x00975e44[89] && object != &g_unk0x00975e44[76])
 			pepPos.y = hitPos.y;
 	}
@@ -181,7 +181,7 @@ int FUN_007d06d8(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		if (-(float) cos(PI / 4) > cosine1)
 			step.y = 0.0f;
 	}
-	object = (struct sUnk00401b8e*) FUN_00428210(a, &pThis->unk0x60, &step, &normal, &hitPos, 3, 0.08f, 0.4f);
+	object = FUN_00428210(a, &pThis->unk0x60, &step, &normal, &hitPos, 3, 0.08f, 0.4f);
 	if (object && object != &g_unk0x00975e44[15] && object != &g_unk0x00975e44[16]) {
 		COPY_ROW(aheadVec, a->unk0x0c, 2);
 		cosine1 = aheadVec.x * normal.x + aheadVec.y * normal.y + aheadVec.z * normal.z;
@@ -216,7 +216,7 @@ int FUN_007d06d8(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	vFloor.x = 0.0f;
 	vFloor.y = -80.0f;
 	vFloor.z = 0.0f;
-	object = (struct sUnk00401b8e*) FUN_00428210(a, &highPos, &vFloor, &normal, &hitPos, 3, 0.16f, 0.4f);
+	object = FUN_00428210(a, &highPos, &vFloor, &normal, &hitPos, 3, 0.16f, 0.4f);
 	if (object == &g_unk0x00975e44[15]) {
 		pThis->unk0x8a = 1;
 		COPY_VECTOR(place, g_unk0x00975e44[28].unk0x0c);

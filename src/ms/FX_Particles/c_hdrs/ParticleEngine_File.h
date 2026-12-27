@@ -40,10 +40,22 @@ public:
 	float unk0xc8[8];	// texture coordinates of the four corners
 };
 
+// The scale is loaded first, which shows its parentheses.
+#define MULTIPLY_VECTOR(to, v, scale) \
+	(to).x = (v).x * (scale); \
+	(to).y = (v).y * (scale); \
+	(to).z = (v).z * (scale)
+
 // How a particle moves: the contents of a .mov file.
 class cUnk43b800 {
 public:
 	int FUN_0043b800(class cUnk43b750* a, class cUnk436970* b, struct sUnk00436bc0* c);
+
+	// Makes the speed from the direction. The original has no copy of its own of this one, so also no address to name it by.
+	void UnkInline0xf8()
+	{
+		MULTIPLY_VECTOR(unk0xf8, unk0x110, unk0x50);
+	}
 
 	char unk0x00[80];	// name of the file
 	float unk0x50;		// fSpeedScale

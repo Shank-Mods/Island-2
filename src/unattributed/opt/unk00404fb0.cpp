@@ -238,12 +238,12 @@ void FUN_00405640(int a, int b)
 			}
 		}
 		for (i = 0; i < g_unk0x00976058.unk0x00; i++) {
-			g_unk0x00976710 = i;
+			g_unk0x00976710.unk0x00 = i;
 			for (j = 0; j < g_unk0x00976058.unk0x04[i].unk0x11c.unk0x00; j++) {
-				g_unk0x00976714 = j;
+				g_unk0x00976710.unk0x04 = j;
 				if (g_unk0x00976058.unk0x04[i].unk0x11c.unk0x04->unk0x14.unk0x00) {
 					for (k = 0; k < g_unk0x00976058.unk0x04[i].unk0x114.unk0x00; k++) {
-						g_unk0x00976718 = k;
+						g_unk0x00976710.unk0x08 = k;
 						g_unk0x00976058.unk0x04[i].unk0x114.unk0x04[k].unk0x10 = g_unk0x00976058.unk0x04[i].unk0x11c.unk0x04->unk0x14.unk0x04->dwZBufferBitDepth;
 					}
 				}
@@ -251,11 +251,11 @@ void FUN_00405640(int a, int b)
 		}
 		found = 0;
 		for (i = 0; i < g_unk0x00976058.unk0x00 && !found; i++) {
-			g_unk0x00976710 = i;
+			g_unk0x00976710.unk0x00 = i;
 			for (j = 0; j < g_unk0x00976058.unk0x04[i].unk0x11c.unk0x00 && !found; j++) {
-				g_unk0x00976714 = j;
+				g_unk0x00976710.unk0x04 = j;
 				for (k = 0; k < g_unk0x00976058.unk0x04[i].unk0x114.unk0x00 && !found; k++) {
-					g_unk0x00976718 = k;
+					g_unk0x00976710.unk0x08 = k;
 					found = g_unk0x00976058.unk0x04[i].unk0x114.unk0x04[k].unk0x10 != 0;
 				}
 			}
@@ -264,13 +264,13 @@ void FUN_00405640(int a, int b)
 
 	if (a) {
 		found = 0;
-		g_unk0x0097671c = 0;
+		g_unk0x00976710.unk0x0c = 0;
 		for (i = 0; i < g_unk0x00976058.unk0x00 && !found; i++) {
-			g_unk0x00976710 = i;
+			g_unk0x00976710.unk0x00 = i;
 			for (j = 0; j < g_unk0x00976058.unk0x04[i].unk0x11c.unk0x00 && !found; j++) {
-				g_unk0x00976714 = j;
+				g_unk0x00976710.unk0x04 = j;
 				for (k = 0; k < g_unk0x00976058.unk0x04[i].unk0x114.unk0x00 && !found; k++) {
-					g_unk0x00976718 = k;
+					g_unk0x00976710.unk0x08 = k;
 					if (g_unk0x00976058.unk0x04[i].unk0x114.unk0x04[k].unk0x10 && g_unk0x00976058.unk0x04[i].unk0x114.unk0x04[k].unk0x08 == g_unk0x0097630c)
 						found = 1;
 				}
@@ -280,16 +280,16 @@ void FUN_00405640(int a, int b)
 		FUN_004088c0(g_unk0x00975b90);
 	}
 	else {
-		g_unk0x0097671c = 1;
+		g_unk0x00976710.unk0x0c = 1;
 		SetFocus(g_unk0x00975b90);
 		if (!FUN_00408ef0(g_unk0x00975b90)) {
 			found = 0;
 			for (i = 0; i < g_unk0x00976058.unk0x00 && !found; i++) {
-				g_unk0x00976710 = i;
+				g_unk0x00976710.unk0x00 = i;
 				for (j = 0; j < g_unk0x00976058.unk0x04[i].unk0x11c.unk0x00 && !found; j++) {
-					g_unk0x00976714 = j;
+					g_unk0x00976710.unk0x04 = j;
 					for (k = 0; k < g_unk0x00976058.unk0x04[i].unk0x114.unk0x00 && !found; k++) {
-						g_unk0x00976718 = k;
+						g_unk0x00976710.unk0x08 = k;
 						if (g_unk0x00976058.unk0x04[i].unk0x114.unk0x04[k].unk0x08 == 16 && g_unk0x00976058.unk0x04[i].unk0x114.unk0x04[k].unk0x04 == 480 && g_unk0x00976058.unk0x04[i].unk0x114.unk0x04[k].unk0x00 == 640)
 							found = 1;
 					}

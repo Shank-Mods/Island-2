@@ -146,6 +146,7 @@ extern int g_unk0x00976328;
 // GLOBAL: ISLAND2 0x00976330
 extern int g_unk0x00976330;
 
+HRESULT CALLBACK FUN_00405420(LPDDPIXELFORMAT format, LPVOID context);
 void FUN_00405630();
 void FUN_00405640(int a, int b);
 void FUN_00405c20();

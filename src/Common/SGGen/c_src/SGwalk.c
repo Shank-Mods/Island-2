@@ -95,14 +95,14 @@ void FUN_0086e6a0(struct sUnk00401b8e* a)
 	float limit1;
 	struct Vector3 ray;
 	float radius;
-	int hitLeft2;
+	struct sUnk00401b8e* hitLeft2;
 	float height2;
 	float dot1;
 	struct Vector3 tmpNormal;
 	struct Vector3 dirVec;
-	int onFront;
-	int onBack;
-	int hitRight1;
+	struct sUnk00401b8e* onFront;
+	struct sUnk00401b8e* onBack;
+	struct sUnk00401b8e* hitRight1;
 	struct Vector3 theCross;
 	struct Vector3 contact1;
 	struct Vector3 curLeft;
@@ -577,7 +577,7 @@ unsigned char FUN_0086f12f(struct sUnk0086ed27* a, struct sUnk00401b8e* b)
 		break;
 	case 1:
 		{
-			int blocked;
+			struct sUnk00401b8e* blocked;
 			struct Vector3 ray;
 			int mask;
 			struct Vector3 myPos;
@@ -646,7 +646,7 @@ unsigned char FUN_0086f12f(struct sUnk0086ed27* a, struct sUnk00401b8e* b)
 		break;
 	case 31:
 		{
-			int blocked;
+			struct sUnk00401b8e* blocked;
 			struct Vector3 ray;
 			int mask;
 			struct Vector3 myPos;
@@ -1252,22 +1252,22 @@ void FUN_00870ac7(struct sUnk00424c9c* a, struct Matrix4* b, int c, unsigned cha
 	a->unk0x0c.y = g_unk0x00974ad0.y + b->y;
 	a->unk0x0c.z = g_unk0x00974ad0.z + b->z;
 	{
-		int me;
+		struct sUnk00401b8e* me;
 		struct Vector3 theHighPos;
 		float ground;
-		int across;
-		int hitLow;
+		struct sUnk00401b8e* across;
+		struct sUnk00401b8e* hitLow;
 		struct Vector3 contact3;
 		int state;
 		int follows;
 		float oldY;
 		struct Vector3 contact2;
-		int blocked1;
+		struct sUnk00401b8e* blocked1;
 		float rise;
 		float factor;
 		struct Vector3 copy;
 		int isPlayer1;
-		int hitHigh;
+		struct sUnk00401b8e* hitHigh;
 		int theOver;
 		float change;
 		int rises;
@@ -1326,7 +1326,7 @@ void FUN_00870ac7(struct sUnk00424c9c* a, struct Matrix4* b, int c, unsigned cha
 		step.z = a->unk0x00.z - theTarget.z;
 		oldY = step.y;
 		blocked1 = FUN_00428210(g_unk0x009ccb00, &theTarget, &step, &norm, &contact2, 0xc3, 1.0f, 1.0f);
-		me = (int) FUN_00429570();
+		me = FUN_00429570();
 		if (blocked1) {
 			isPlayer1 = blocked1 == me;
 			if (isPlayer1)
@@ -1542,12 +1542,12 @@ int FUN_00871db4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	float myHeight;
 	unsigned char theCamera;
 	struct Vector3 down;
-	int hitDown;
+	struct sUnk00401b8e* hitDown;
 	float ground2;
 	float dist;
 	struct Vector3 contact;
 	struct Vector3 theMove;
-	int myHit;
+	struct sUnk00401b8e* myHit;
 	struct Vector3 look;
 
 	newAnim = 0;
@@ -1780,7 +1780,7 @@ int FUN_00871db4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 					a->unk0x0c.y = tmpPos.y;
 				}
 			}
-			if (myHit == (int) FUN_00429570())
+			if (myHit == FUN_00429570())
 				g_unk0x05de1d9c = 0;
 			else
 				g_unk0x05de1d9c = 1;
@@ -1897,7 +1897,7 @@ int FUN_00871db4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	g_unk0x009d0cf4 = 1;
 	theMove.x = PER_FRAME(pThis->unk0x18.unk0x50.x);
 	theMove.z = PER_FRAME(pThis->unk0x18.unk0x50.z);
-	obstacle = (struct sUnk00401b8e*) FUN_00428210(a, &tmpPos, &theMove, &tmpNorm, &contact, one1, g_unk0x00974998, g_unk0x0097499c);
+	obstacle = FUN_00428210(a, &tmpPos, &theMove, &tmpNorm, &contact, one1, g_unk0x00974998, g_unk0x0097499c);
 	if (obstacle && tmpNorm.y < 1.0f) {
 		if (obstacle->unk0x00[0] == 'P' && obstacle->unk0x00[1] == 'A' && obstacle->unk0x00[2] == 'G') {
 		}
@@ -1926,7 +1926,7 @@ int FUN_00871db4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	theMove.z = 0.0f;
 	theMove.x += PER_FRAME(pThis->unk0x18.unk0x50.x);
 	theMove.z += PER_FRAME(pThis->unk0x18.unk0x50.z);
-	obstacle = (struct sUnk00401b8e*) FUN_00428210(a, &tmpPos, &theMove, &tmpNorm, &contact, one1, g_unk0x00974998, g_unk0x0097499c);
+	obstacle = FUN_00428210(a, &tmpPos, &theMove, &tmpNorm, &contact, one1, g_unk0x00974998, g_unk0x0097499c);
 	if (obstacle && tmpNorm.y < 0.0f) {
 		struct Vector3 velocity;
 		float dot;

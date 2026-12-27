@@ -69,7 +69,7 @@ int FUN_0055bbc0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	else {
 		a->unk0x60 |= 2;
 		FUN_0042a1a0(g_unk0x05d4d288);
-		bHit = (struct sUnk00401b8e*) FUN_00428210(a, &position, &down, &vNormal, &vHit, 1, 16.0f, 0.0f);
+		bHit = FUN_00428210(a, &position, &down, &vNormal, &vHit, 1, 16.0f, 0.0f);
 		if (bHit && strncmp((char*) bHit, "HOTB", 4) && strncmp((char*) bHit, "WNCH", 4) && strncmp((char*) bHit, "SDB", 3)) {
 			int distSq;
 

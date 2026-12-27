@@ -18,13 +18,13 @@ struct sUnk0041af55 g_unk0x00974cc8 = {FUN_00878b9a, FUN_00878bbc, FUN_00878c5e,
 void FUN_00878340(struct sUnk00401b8e* a)
 {
 	struct Vector3 ray;
-	int gotLeft = 0;
+	struct sUnk00401b8e* gotLeft = 0;
 	float h;
 	float dot;
 	struct Vector3 nVec;
-	int hasRight = 0;
-	int onBack = 0;
-	int onFront = 0;
+	struct sUnk00401b8e* hasRight = 0;
+	struct sUnk00401b8e* onBack = 0;
+	struct sUnk00401b8e* onFront = 0;
 	struct Vector3 vUp;
 	struct Vector3 surface;
 	struct Vector3 leftSide;

@@ -8,6 +8,15 @@ struct sUnk00861f00 {
 	int unk0x04;
 };
 
+struct sUnk00970060 {
+	float unk0x00;
+	float unk0x04;
+};
+
+// Where each of the 16 faces is in the texture.
+// GLOBAL: ISLAND2 0x00970060
+extern struct sUnk00970060 g_unk0x00970060[16];
+
 // VTABLE: ISLAND2 0x0088d95c
 class cUnk88d95c {
 public:

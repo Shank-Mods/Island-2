@@ -540,7 +540,7 @@ struct sUnk00401b8e* FUN_0071e5ff(struct sUnk00401b8e* a, struct Vector3* b)
 		ray.x = shape[pairs[i][0]].x - shape[pairs[i][1]].x;
 		ray.y = shape[pairs[i][0]].y - shape[pairs[i][1]].y;
 		ray.z = shape[pairs[i][0]].z - shape[pairs[i][1]].z;
-		hit = (struct sUnk00401b8e*) FUN_00428210(a, &shape[pairs[i][0]], &ray, &vNorm, &vHit, 3, 1.0f, 1.0f);
+		hit = FUN_00428210(a, &shape[pairs[i][0]], &ray, &vNorm, &vHit, 3, 1.0f, 1.0f);
 		if (hit)
 			return hit;
 	}

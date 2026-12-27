@@ -15,7 +15,7 @@ public:
 
 	void* FUN_0040f8a0(int a);
 	void FUN_0040f8d0();
-	void FUN_0040f8e0(int a, struct Vector3** b);
+	void FUN_0040f8e0(int a, void** b);
 
 	int unk0x00;			// the number of vertices
 	LPDIRECT3DVERTEXBUFFER7 unk0x04;

@@ -33,7 +33,9 @@ public:
 	int unk0x00;
 	char unk0x04[128];
 	int unk0x84;
-	int unk0x88[3];
+	int unk0x88;
+	int unk0x8c;
+	float unk0x90;			// if it is not 0, Clear sets the colour g_unk0x00979464
 	struct sUnk0040ca40 unk0x94;
 	struct sUnk0040ca40 unk0x16c;
 	int unk0x244;

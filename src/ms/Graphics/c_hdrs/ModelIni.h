@@ -35,12 +35,13 @@ public:
 	cUnk8620c0(struct sUnk008620c0* a, D3DVERTEX* b, unsigned short* c, int d, int e, int f, struct Vector3* g, int* h, int* i, char* j);
 	cUnk8620c0(int a, char** b);
 	cUnk8620c0(FILE* a, char* b);
+	cUnk8620c0();
 	~cUnk8620c0();
 
 	char* FUN_00861d50();
 	void FUN_008620c0(int a, float b, float c);
 	void FUN_008621d0(int a, float b, float c);
-	void FUN_008638c0(void* a, struct Vector3* b, int c, int d);
+	void FUN_008638c0(D3DVERTEX* a, int b, int c, int d);
 	void FUN_00864e00(int a, int b, int c);
 	void FUN_00864e60();
 	void FUN_00865000(int a);

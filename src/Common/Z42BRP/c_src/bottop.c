@@ -113,7 +113,7 @@ int FUN_007d1f15(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		dir.x = 0.0f;
 		dir.y = -40.0f;
 		dir.z = 0.0f;
-		object = (struct sUnk00401b8e*) FUN_00428210(a, &here, &dir, &normVec, &hitPos, 3, 0.16f, 0.4f);
+		object = FUN_00428210(a, &here, &dir, &normVec, &hitPos, 3, 0.16f, 0.4f);
 		if (!object || object == &g_unk0x00975e44[92] || object == &g_unk0x00975e44[93] || object == &g_unk0x00975e44[94] || object == &g_unk0x00975e44[95] || pThis->unk0x14 - 5.0f > hitPos.y) {
 			a->unk0x60 = 0;
 			a->unk0x60 |= 0x40;

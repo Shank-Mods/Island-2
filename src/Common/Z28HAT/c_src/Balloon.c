@@ -296,9 +296,9 @@ int FUN_0055fb74(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	under.x = position.x;
 	under.y = position.y - 12.8f;
 	under.z = position.z;
-	bHit = (struct sUnk00401b8e*) FUN_00428210(a, &under, &g_unk0x05d4d208, &vNormal, &contact, 1, 3.2f, 4.0f);
+	bHit = FUN_00428210(a, &under, &g_unk0x05d4d208, &vNormal, &contact, 1, 3.2f, 4.0f);
 	if (!bHit)
-		bHit = (struct sUnk00401b8e*) FUN_00428210(a, &position, &g_unk0x05d4d208, &vNormal, &contact, 1, 5.6f, 5.6f);
+		bHit = FUN_00428210(a, &position, &g_unk0x05d4d208, &vNormal, &contact, 1, 5.6f, 5.6f);
 	if (bHit && strncmp((char*) bHit, "WNCH", 4)) {
 		FUN_0042a1a0(g_unk0x05d4d28c);
 		if (vNormal.x == 0.0f && vNormal.z == 0.0f) {
