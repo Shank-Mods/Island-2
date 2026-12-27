@@ -326,8 +326,8 @@ void FUN_004d93d7(int a)
 		FUN_004232a3(g_unk0x00975e44[7].unk0x08, 67, 0.0f);
 		FUN_004114b7(94, 8);
 		COPY_VECTOR(spot, g_unk0x00975e44[165].unk0x0c);
-		FUN_004478a9(1, 90, (struct Vector3*) &g_unk0x00975e44[48].unk0x0c.x);
-		FUN_004478a9(1, 90, (struct Vector3*) &g_unk0x00975e44[46].unk0x0c.x);
+		FUN_004478a9(1, 90, &g_unk0x00975e44[48].unk0x0c.position);
+		FUN_004478a9(1, 90, &g_unk0x00975e44[46].unk0x0c.position);
 		vAhead.x = g_unk0x00975e44[3].unk0x0c.x - spot.x;
 		vAhead.y = g_unk0x00975e44[3].unk0x0c.y - spot.y;
 		vAhead.z = g_unk0x00975e44[3].unk0x0c.z - spot.z;
@@ -361,7 +361,7 @@ void FUN_004d93d7(int a)
 		FUN_004114b7(130, 0);
 		FUN_004114b7(274, 0);
 		g_unk0x05de1e80 = NULL;
-		FUN_004478a9(1, 111, (struct Vector3*) &vehicle->unk0x0c.x);
+		FUN_004478a9(1, 111, &vehicle->unk0x0c.position);
 		FUN_004232a3(g_unk0x00975e44[7].unk0x08, 27, 0.0f);
 		if (value == 8) {
 			g_unk0x00975e44[46].unk0x60 |= 2;
@@ -369,33 +369,33 @@ void FUN_004d93d7(int a)
 			FUN_004114b7(274, 1);
 			g_unk0x05de1e80 = &g_unk0x00975e44[48];
 			if (level > 23) {
-				FUN_004478a9(1, 6, (struct Vector3*) &g_unk0x00975e44[48].unk0x0c.x);
-				FUN_004478a9(1, 6, (struct Vector3*) &g_unk0x00975e44[46].unk0x0c.x);
+				FUN_004478a9(1, 6, &g_unk0x00975e44[48].unk0x0c.position);
+				FUN_004478a9(1, 6, &g_unk0x00975e44[46].unk0x0c.position);
 				g_unk0x00975e44[7].unk0x0c = g_unk0x00975e44[48].unk0x0c;
 				*(struct Vector3*) &g_unk0x00975e44[7].unk0x4c = *(struct Vector3*) &g_unk0x00975e44[48].unk0x4c;
 				g_unk0x00975e44[46].unk0x0c = g_unk0x00975e44[48].unk0x0c;
 				*(struct Vector3*) &g_unk0x00975e44[46].unk0x4c = *(struct Vector3*) &g_unk0x00975e44[48].unk0x4c;
 			}
 			else {
-				FUN_004478a9(1, 34, (struct Vector3*) &g_unk0x00975e44[7].unk0x0c.x);
-				FUN_004478a9(1, 34, (struct Vector3*) &g_unk0x00975e44[48].unk0x0c.x);
-				FUN_004478a9(1, 34, (struct Vector3*) &g_unk0x00975e44[46].unk0x0c.x);
+				FUN_004478a9(1, 34, &g_unk0x00975e44[7].unk0x0c.position);
+				FUN_004478a9(1, 34, &g_unk0x00975e44[48].unk0x0c.position);
+				FUN_004478a9(1, 34, &g_unk0x00975e44[46].unk0x0c.position);
 			}
 		}
 		else if (value == 7) {
 			if (level > 18)
-				FUN_004478a9(1, 94, (struct Vector3*) &g_unk0x00975e44[7].unk0x0c.x);
+				FUN_004478a9(1, 94, &g_unk0x00975e44[7].unk0x0c.position);
 			else
-				FUN_004478a9(1, 90, (struct Vector3*) &g_unk0x00975e44[7].unk0x0c.x);
+				FUN_004478a9(1, 90, &g_unk0x00975e44[7].unk0x0c.position);
 		}
 		else if (value == 9) {
 			if (level < 26)
-				FUN_004478a9(1, 94, (struct Vector3*) &g_unk0x00975e44[7].unk0x0c.x);
+				FUN_004478a9(1, 94, &g_unk0x00975e44[7].unk0x0c.position);
 			else
-				FUN_004478a9(1, 80, (struct Vector3*) &g_unk0x00975e44[7].unk0x0c.x);
+				FUN_004478a9(1, 80, &g_unk0x00975e44[7].unk0x0c.position);
 		}
 		else
-			FUN_004478a9(1, 114, (struct Vector3*) &g_unk0x00975e44[7].unk0x0c.x);
+			FUN_004478a9(1, 114, &g_unk0x00975e44[7].unk0x0c.position);
 		COPY_ROW(dir, g_unk0x00975e44[7].unk0x0c, 2);
 		dir.x *= 4.0f;
 		dir.y *= 4.0f;
@@ -406,13 +406,13 @@ void FUN_004d93d7(int a)
 	}
 	if (level == 22) {
 		g_unk0x00975e44[24].unk0x60 |= 2;
-		FUN_004478a9(1, 150, (struct Vector3*) &g_unk0x00975e44[24].unk0x0c.x);
+		FUN_004478a9(1, 150, &g_unk0x00975e44[24].unk0x0c.position);
 		g_unk0x00975e44[24].unk0x50 = DEGREES(90);
 		FUN_004220a1(&g_unk0x00975e44[24].unk0x0c, g_unk0x00975e44[24].unk0x4c, g_unk0x00975e44[24].unk0x50, g_unk0x00975e44[24].unk0x54);
 		FUN_004232a3(g_unk0x00975e44[24].unk0x08, 184, 0.0f);
 		g_unk0x00975e44[50].unk0x60 |= 2;
 		FUN_004232a3(g_unk0x00975e44[50].unk0x08, 2, 0.0f);
-		FUN_004478a9(1, 150, (struct Vector3*) &g_unk0x00975e44[50].unk0x0c.x);
+		FUN_004478a9(1, 150, &g_unk0x00975e44[50].unk0x0c.position);
 		FUN_004220a1(&g_unk0x00975e44[50].unk0x0c, g_unk0x00975e44[24].unk0x4c, g_unk0x00975e44[24].unk0x50, g_unk0x00975e44[24].unk0x54);
 	}
 	FUN_0086d47c(vehicle);

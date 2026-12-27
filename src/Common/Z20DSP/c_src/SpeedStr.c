@@ -627,7 +627,7 @@ int FUN_006725c7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x3a4 = 1.0f;
 		}
 	}
-	FUN_0066d280((struct Vector3*) &a->unk0x0c.x);
+	FUN_0066d280(&a->unk0x0c.position);
 	if (onTrack) {
 		struct Vector3 nearest;
 		struct Vector3 sideLeft;
@@ -1611,12 +1611,12 @@ struct sUnk0041abfe* FUN_00676435(struct sUnk00401b8e* a, void* b, struct sUnk00
 	FUN_0042b150(pWheel[3].unk0x28, 255, 1);
 	FUN_0042b150(pWheel[2].unk0x28, 255, 1);
 	FUN_0042b150(&g_unk0x00975e44[13], 255, 1);
-	FUN_00881b65((struct Vector3*) &a->unk0x0c.x, 4.0f, &a->unk0x64);
+	FUN_00881b65(&a->unk0x0c.position, 4.0f, &a->unk0x64);
 	pThis->unk0x3a4 = 1.0f;
 	dir.x = dir.z = 0.0f;
 	dir.y = 100.0f;
 	pGround = &norm;
-	if (FUN_00428a60(a, (struct Vector3*) &a->unk0x0c.x, &dir, &norm, &dest, 3))
+	if (FUN_00428a60(a, &a->unk0x0c.position, &dir, &norm, &dest, 3))
 		pGround = &norm;
 	else {
 		pGround->x = 0.0f;

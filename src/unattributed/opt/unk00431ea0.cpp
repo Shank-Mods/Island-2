@@ -59,7 +59,7 @@ void FUN_00432000(struct sUnk00431e40* a)
 		FUN_00431ea0(a, a->unk0x124);
 		FUN_00431fc0(a, &a->unk0x13c);
 		FUN_00431ea0(a, a->unk0x10c);
-		a->unk0x148 = *(struct Vector3*) &a->unk0x5c.x;
+		a->unk0x148 = *&a->unk0x5c.position;
 		FUN_00431fc0(a, &a->unk0x160);
 		a->unk0xdc = 0;
 	}

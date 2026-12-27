@@ -152,7 +152,7 @@ int FUN_004572ab(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		a->unk0x54 = 0.0f;
 	}
 	if (pThis->unk0x24 != 2) {
-		fHeight = FUN_00881a12((struct Vector3*) &a->unk0x0c.x, 8.0f);
+		fHeight = FUN_00881a12(&a->unk0x0c.position, 8.0f);
 		if (fHeight > g_unk0x05de1ca0)
 			a->unk0x0c.y = fHeight;
 	}

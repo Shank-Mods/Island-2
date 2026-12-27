@@ -759,14 +759,14 @@ int FUN_0071e94c(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	from.y = pThis->unk0x4c;
 	ok = 0;
 	step = 0.01f;
-	tilt = FUN_008823b0((struct Vector3*) &a->unk0x0c.x, g_unk0x05d5037c);
+	tilt = FUN_008823b0(&a->unk0x0c.position, g_unk0x05d5037c);
 	tilt += step;
 	FUN_00882140(g_unk0x05d5037c, tilt, &mat);
 	way.x = mat.m[2][0];
 	way.y = mat.m[2][1];
 	way.z = mat.m[2][2];
 	COPY_VECTOR(pathPos, mat);
-	old = *(struct Vector3*) &a->unk0x0c.x;
+	old = *&a->unk0x0c.position;
 	old.x -= vMove.x;
 	old.y -= vMove.y;
 	old.z -= vMove.z;

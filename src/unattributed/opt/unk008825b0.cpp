@@ -69,7 +69,7 @@ void FUN_00882630(int* a, struct Matrix4* b, struct sUnk00424c9c* c, int d)
 // FUNCTION: ISLAND2 0x00882640
 unsigned char FUN_00882640(struct sUnk00401b8e* a, int b)
 {
-	return FUN_008823d0(g_unk0x05de2138, (struct Vector3*) &a->unk0x0c.x);
+	return FUN_008823d0(g_unk0x05de2138, &a->unk0x0c.position);
 }
 
 // FUNCTION: ISLAND2 0x00882660
@@ -100,7 +100,7 @@ void FUN_008826a0(int a, struct Vector3* b, struct Matrix4* c)
 // FUNCTION: ISLAND2 0x00882710
 float FUN_00882710(struct sUnk00401b8e* a)
 {
-	return FUN_008823b0((struct Vector3*) &a->unk0x0c.x, g_unk0x05de2138);
+	return FUN_008823b0(&a->unk0x0c.position, g_unk0x05de2138);
 }
 
 // FUNCTION: ISLAND2 0x00882730
@@ -145,7 +145,7 @@ int FUN_00882750(struct sUnk00401b8e* a, struct Vector3* b, int c, int d, int e,
 	below.y = -4.0f;
 	below.z = 0.0f;
 	speed = *b;
-	time = FUN_008823b0((struct Vector3*) &a->unk0x0c.x, g_unk0x05de2138) ;
+	time = FUN_008823b0(&a->unk0x0c.position, g_unk0x05de2138) ;
 	time += 0.01;
 	if (f == 19)
 		return 0;
@@ -364,7 +364,8 @@ inline float Sum(float w0, float w1, float w2, float w3, float a, float b, float
 	return w0 * a + w1 * b + w2 * c + w3 * d;
 }
 
-// Not matched yet: the order of the sums
+// Not matched yet: the order of the sums. It depends on how many variables the function has, also those of inline functions, not on the
+// order of the terms or of the arguments of Sum. So a variable or an inline function is still missing here, or one is too many.
 // STUB: ISLAND2 0x00883010
 void cUnk88da58::FUN_008833e0(struct Matrix4* a, float b)
 {
@@ -471,7 +472,7 @@ void cUnk88da58::FUN_008833e0(struct Matrix4* a, float b)
 }
 
 // The position on a curve and its axes.
-// Not matched yet: the order of the sums
+// Not matched yet: the order of the sums, as in 0x883010
 // STUB: ISLAND2 0x008833e0
 void cUnk88da4c::FUN_008833e0(struct Matrix4* a, float b)
 {
@@ -581,7 +582,7 @@ void cUnk88da4c::FUN_008833e0(struct Matrix4* a, float b)
 }
 
 // The same with the direction in which the curve bends.
-// Not matched yet: the order of the sums
+// Not matched yet: the order of the sums, as in 0x883010
 // STUB: ISLAND2 0x008837e0
 void cUnk88da4c::FUN_008837e0(struct Matrix4* a, struct Vector3* b, float c)
 {

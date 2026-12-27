@@ -47,7 +47,7 @@ void FUN_00558db0(struct sUnk005591fa* a)
 
 	FUN_004221e4(&mat, 0.0f, 0.0f, 0.0f, 0.0f, 4.8f, 11.2f);
 	FUN_004225e5(&rot, a->unk0x14, &mat);
-	a->unk0x58 = *(struct Vector3*) &rot.x;
+	a->unk0x58 = *&rot.position;
 }
 
 // FUNCTION: ISLAND2 0x00558e27
@@ -141,7 +141,7 @@ int FUN_005591fa(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	float angle;
 
 	pThis->unk0x18++;
-	g_unk0x05d4c8e0 = *(struct Vector3*) &g_unk0x00975e44[146].unk0x0c.x;
+	g_unk0x05d4c8e0 = *&g_unk0x00975e44[146].unk0x0c.position;
 	switch (pThis->unk0x20) {
 	case 0:
 		if (pThis->unk0x18 > pThis->unk0x1c) {

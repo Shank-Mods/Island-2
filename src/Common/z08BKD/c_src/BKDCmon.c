@@ -66,7 +66,7 @@ void FUN_005205a7()
 
 	for (i = 0; i < g_unk0x05d4c658; i++) {
 		pSet = &g_unk0x05d4a7d0[i];
-		pPosition = (struct Vector3*) &pSet->unk0x00->unk0x0c.x;
+		pPosition = &pSet->unk0x00->unk0x0c.position;
 		centre = pSet->unk0x04.unk0x00.unk0x00;
 		FUN_004227e6(&here, &pSet->unk0x00->unk0x0c, &centre);
 		here.x += pPosition->x;
@@ -674,7 +674,7 @@ void FUN_00521d32(struct sUnk00401b8e* a, struct sUnk00521cd4* b, struct Vector3
 	struct Matrix4 world;
 
 	timeGone = FUN_00520fc2();
-	end = *(struct Vector3*) &a->unk0x0c.x;
+	end = *&a->unk0x0c.position;
 	delta.x = c->x - end.x;
 	delta.y = c->y - end.y;
 	delta.z = c->z - end.z;

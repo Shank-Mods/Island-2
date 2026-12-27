@@ -90,7 +90,7 @@ int FUN_00525c91(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	dt = FUN_00520fc2();
 	pThis->unk0xa4 += dt;
 	if (pThis->unk0xa0) {
-		pPos = (struct Vector3*) &a->unk0x0c.x;
+		pPos = &a->unk0x0c.position;
 		FUN_00520880(pThis->unk0x4c, pThis->unk0x1c, pThis->unk0x18, a->unk0x54 + PI / 2);
 		for (i = 0; i < pThis->unk0x18; i++) {
 			pThis->unk0x4c[i].x += pPos->x;
@@ -211,5 +211,5 @@ void FUN_005262f1(struct sUnk00401b8e* a, struct sUnk00525c91* b)
 	b->unk0x1c[3].x = 1.6f;
 	b->unk0x1c[3].y = 0.1f;
 	b->unk0x1c[3].z = 10.0f;
-	pPos = (struct Vector3*) &a->unk0x0c.x;
+	pPos = &a->unk0x0c.position;
 }

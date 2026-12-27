@@ -279,8 +279,8 @@ void cUnk436d20::FUN_00436fd0()
 						app->unk0xc0 = RANDOM_OF(app->unk0xc0);
 				}
 				unk0x534->unk0x050.unk0x78.FUN_0043ba20(emi, mov);
-				v = *(struct Vector3*) &mov->unk0xac.x;
-				FUN_00422772((struct Vector3*) &mov->unk0xac.x, &unk0x57c, &v);
+				v = *&mov->unk0xac.position;
+				FUN_00422772(&mov->unk0xac.position, &unk0x57c, &v);
 				v = mov->unk0x110;
 				FUN_004227e6(&mov->unk0x110, &unk0x57c, &v);
 				force = emi->unk0x6c * NEXT_RANDOM() + emi->unk0x68;
@@ -439,8 +439,8 @@ void cUnk436d20::FUN_004380e0(struct sUnk00436bc0* a, class cUnk43b750* b)
 				mov->unk0x13c = 0;
 				FUN_00422878(&p->unk0xf8.unk0xac);
 				emitter->unk0x050.unk0x78.FUN_0043ba20(emi, mov);
-				v = *(struct Vector3*) &mov->unk0xac.x;
-				FUN_00422772((struct Vector3*) &mov->unk0xac.x, &a->unk0xf8.unk0xac, &v);
+				v = *&mov->unk0xac.position;
+				FUN_00422772(&mov->unk0xac.position, &a->unk0xf8.unk0xac, &v);
 				v.x = a->unk0xf8.unk0xf8.x * NEXT_RANDOM();
 				v.y = a->unk0xf8.unk0xf8.y * NEXT_RANDOM();
 				v.z = a->unk0xf8.unk0xf8.z * NEXT_RANDOM();

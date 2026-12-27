@@ -94,9 +94,9 @@ int FUN_00557d36(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				FUN_00429ff0(g_unk0x05d4c920, &a->unk0x0c.x);
 			pThis->unk0x11c = g_unk0x008ce1c0 * 8.0f;
 			if (FUN_00411495(251) == 4)
-				g_unk0x05d4c8d0 = *(struct Vector3*) &g_unk0x05d4c904->unk0x0c.x;
+				g_unk0x05d4c8d0 = *&g_unk0x05d4c904->unk0x0c.position;
 			else
-				g_unk0x05d4c8d0 = *(struct Vector3*) &g_unk0x00975e44[146].unk0x0c.x;
+				g_unk0x05d4c8d0 = *&g_unk0x00975e44[146].unk0x0c.position;
 			g_unk0x05d4c8d0.x += FUN_004209ae(pThis->unk0x11c) - pThis->unk0x11c * 0.5f;
 			g_unk0x05d4c8d0.z += FUN_004209ae(pThis->unk0x11c) - pThis->unk0x11c * 0.5f;
 			pThis->unk0xf4 = 0.0f;
@@ -152,7 +152,7 @@ int FUN_00557d36(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			g_unk0x05d4c900->unk0x50 -= 2 * PI;
 		FUN_004221e4(&g_unk0x05d4c900->unk0x0c, g_unk0x05d4c900->unk0x4c, g_unk0x05d4c900->unk0x50, g_unk0x05d4c900->unk0x54, g_unk0x05d4c900->unk0x0c.x, g_unk0x05d4c900->unk0x0c.y, g_unk0x05d4c900->unk0x0c.z);
 		a->unk0x0c = g_unk0x05d4c900->unk0x0c;
-		FUN_00422772((struct Vector3*) &a->unk0x0c.x, &g_unk0x05d4c900->unk0x0c, &g_unk0x008ce198);
+		FUN_00422772(&a->unk0x0c.position, &g_unk0x05d4c900->unk0x0c, &g_unk0x008ce198);
 		COPY_POSITION(pThis->unk0x18[pThis->unk0xfc].unk0x04, a);
 		*(struct Vector3*) &a->unk0x4c = *(struct Vector3*) &g_unk0x05d4c900->unk0x4c;
 		if ((float) fabs(angle) < 0.001f) {

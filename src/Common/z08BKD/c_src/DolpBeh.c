@@ -59,7 +59,7 @@ int FUN_00524a20(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		pThis->unk0x18.unk0x0c = -1;
 		pThis->unk0x18.unk0x10 = *FUN_00521a4a(pThis->unk0x100[pThis->unk0x118][1]);
 	}
-	oldPos = *(struct Vector3*) &a->unk0x0c.x;
+	oldPos = *&a->unk0x0c.position;
 	pThis->unk0x18.unk0x00 = oldPos;
 	switch (pThis->unk0xe8) {
 	case 0:
@@ -336,7 +336,7 @@ struct sUnk0041abfe* FUN_0052576e(struct sUnk00401b8e* a, void* b, struct sUnk00
 	pThis->unk0x18.unk0x1c = pThis->unk0x100[0][1];
 	pThis->unk0x18.unk0x0c = -1;
 	pThis->unk0x18.unk0x00 = *FUN_00521a4a(pThis->unk0x18.unk0x1c);
-	*(struct Vector3*) &a->unk0x0c.x = pThis->unk0x18.unk0x00;
+	*&a->unk0x0c.position = pThis->unk0x18.unk0x00;
 	pThis->unk0xe8 = 0;
 	pThis->unk0xe8 = 0;
 	pThis->unk0xf4 = 4.0f;

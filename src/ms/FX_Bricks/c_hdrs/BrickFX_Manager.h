@@ -4,15 +4,6 @@
 #include "unattributed/opt/c_hdrs/unk0042b6c0.h"
 #include "vector.h"
 
-// Lists of textures.
-// GLOBAL: ISLAND2 0x05ca77f8
-extern int g_unk0x05ca77f8[9];
-// GLOBAL: ISLAND2 0x05ca7820
-extern struct Matrix4 g_unk0x05ca7820;
-// A mesh of five points that is drawn again and again with other points.
-// GLOBAL: ISLAND2 0x05ca7964
-extern void* g_unk0x05ca7964;
-
 struct sUnk00401b8e;
 struct sUnk00432240;
 
@@ -43,11 +34,14 @@ struct sUnk0042eb90 {
 	float unk0x172c;
 };
 
-// The number of morphs in use.
+// The morphs.
+struct sUnk0042e600 {
+	int unk0x00; // the number in use
+	struct sUnk0042eb90 unk0x04[NUM_MORPHS];
+};
+
 // GLOBAL: ISLAND2 0x05ca7988
-extern int g_unk0x05ca7988;
-// GLOBAL: ISLAND2 0x05ca798c
-extern struct sUnk0042eb90 g_unk0x05ca798c[NUM_MORPHS];
+extern struct sUnk0042e600 g_unk0x05ca7988;
 // Room for the points and the normals of the largest kind of brick.
 // GLOBAL: ISLAND2 0x05d04598
 extern struct Vector3* g_unk0x05d04598;

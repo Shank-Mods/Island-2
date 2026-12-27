@@ -27,6 +27,7 @@ struct sUnk00428ab0 g_unk0x008a0c48 = {0, 0, 0, 0, 3, 0.01f, 0.0f};
 int g_unk0x008a0c64 = -1;
 // GLOBAL: ISLAND2 0x009d0d0c
 int g_unk0x009d0d0c;
+int g_unk0x009d0d10;
 int g_unk0x009d0d14;
 int g_unk0x009d0d18;
 unsigned int g_unk0x009d0d1c;

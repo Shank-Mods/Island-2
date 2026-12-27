@@ -946,7 +946,7 @@ int FUN_00456399(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x38 -= PER_FRAME(1.0f);
 		break;
 	case 4:
-		if (FUN_0045610d(a, &diff, (struct Vector3*) &pPath->unk0x40.x, pThis->unk0x18, pPath->unk0x2c))
+		if (FUN_0045610d(a, &diff, &pPath->unk0x40.position, pThis->unk0x18, pPath->unk0x2c))
 			pThis->unk0x2c = 0;
 		else if (!pThis->unk0x2c) {
 			pThis->unk0x2c = 1;

@@ -399,13 +399,13 @@ void FUN_00537421(struct sUnk00537327* a)
 	g_unk0x008c7fe0.unk0x0c = &point;
 	g_unk0x008c7fe0.unk0x08 = &vNormal;
 	g_unk0x008c7fe0.unk0x04 = &a->unk0x20;
-	g_unk0x008c7fe0.unk0x00 = (struct Vector3*) &a->unk0x00->unk0x0c.x;
+	g_unk0x008c7fe0.unk0x00 = &a->unk0x00->unk0x0c.position;
 	dir = a->unk0x20;
 	g_unk0x009d0cf4 = 1;
 	dir.x = -dir.x;
 	dir.y = -dir.y;
 	dir.z = -dir.z;
-	a->unk0x44 = FUN_00428a30(a->unk0x00, (struct Vector3*) &a->unk0x00->unk0x0c.x, &dir, &vNormal, &point, 2);
+	a->unk0x44 = FUN_00428a30(a->unk0x00, &a->unk0x00->unk0x0c.position, &dir, &vNormal, &point, 2);
 	if (a->unk0x44)
 		a->unk0x00->unk0x60 &= ~2;
 	found = !!FUN_00428ab0(&g_unk0x00975e44[4], &g_unk0x008c7fe0, 0) | !!FUN_00428ab0(&g_unk0x00975e44[124], &g_unk0x008c7fe0, 0);
@@ -503,7 +503,7 @@ int FUN_00537971(struct Vector3* a, struct Vector3* b, float c, float* d, float*
 void FUN_00537aed(struct sUnk00537327* a, struct sUnk00401b8e* b, float c, float d)
 {
 	a->unk0x40 = 0.0f;
-	a->unk0x2c = *(struct Vector3*) &a->unk0x00->unk0x0c.x;
+	a->unk0x2c = *&a->unk0x00->unk0x0c.position;
 	a->unk0x38 = cos(c);
 	a->unk0x3c = sin(c);
 	a->unk0x04 = 2;

@@ -77,13 +77,13 @@ int FUN_004dacf0(int* a, int* b, int c)
 		g_unk0x00975e44[52].unk0x60 |= 2;
 		g_unk0x00975e44[51].unk0x60 &= ~2;
 		g_unk0x00975e44[24].unk0x60 |= 2;
-		FUN_004478a9(1, 150, (struct Vector3*) &g_unk0x00975e44[24].unk0x0c.x);
+		FUN_004478a9(1, 150, &g_unk0x00975e44[24].unk0x0c.position);
 		g_unk0x00975e44[24].unk0x50 = DEGREES(90);
 		FUN_004220a1(&g_unk0x00975e44[24].unk0x0c, g_unk0x00975e44[24].unk0x4c, g_unk0x00975e44[24].unk0x50, g_unk0x00975e44[24].unk0x54);
 		FUN_004232a3(g_unk0x00975e44[24].unk0x08, 184, 0.0f);
 		g_unk0x00975e44[50].unk0x60 |= 2;
 		FUN_004232a3(g_unk0x00975e44[50].unk0x08, 2, 0.0f);
-		FUN_004478a9(1, 150, (struct Vector3*) &g_unk0x00975e44[50].unk0x0c.x);
+		FUN_004478a9(1, 150, &g_unk0x00975e44[50].unk0x0c.position);
 		FUN_004220a1(&g_unk0x00975e44[50].unk0x0c, g_unk0x00975e44[24].unk0x4c, g_unk0x00975e44[24].unk0x50, g_unk0x00975e44[24].unk0x54);
 		g_unk0x00975e44[48].unk0x60 = 2;
 		FUN_0087b720("_DATA/messages/ci/English/csifsm4.str");

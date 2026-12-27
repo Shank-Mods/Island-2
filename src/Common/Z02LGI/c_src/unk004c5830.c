@@ -322,7 +322,7 @@ void FUN_004c632b(void* a)
 		DATA(sUnk004b90cc)->unk0x14 = 2;
 		DATA(sUnk004b90cc)->unk0x18 = 10;
 		FUN_0086d182(&g_unk0x00975e44[161], FUN_004b90cc, g_unk0x05d4a338, 0, 2, 1, 1);
-		FUN_004478a9(1, 421, (struct Vector3*) &g_unk0x00975e44[370].unk0x0c.x);
+		FUN_004478a9(1, 421, &g_unk0x00975e44[370].unk0x0c.position);
 		FUN_0086d47c(&g_unk0x00975e44[370]);
 		FUN_0086d507(g_unk0x00975e44[370].unk0x5c, 38);
 		memset(g_unk0x05d4a338, 0, sizeof(struct sUnk004b90cc));

@@ -623,8 +623,8 @@ void FUN_004c1118(void* a)
 	FUN_004c08b8();
 	FUN_004beede();
 	g_unk0x00975e44[156].unk0x60 &= ~2;
-	FUN_004478a9(2, 63, (struct Vector3*) &g_unk0x00975e44[69].unk0x0c.x);
-	FUN_004478a9(2, 64, (struct Vector3*) &g_unk0x00975e44[70].unk0x0c.x);
+	FUN_004478a9(2, 63, &g_unk0x00975e44[69].unk0x0c.position);
+	FUN_004478a9(2, 64, &g_unk0x00975e44[70].unk0x0c.position);
 	FUN_0086d47c(&g_unk0x00975e44[69]);
 	loop = 0;
 	FUN_0086d507(g_unk0x00975e44[69].unk0x5c, 134);

@@ -102,7 +102,7 @@ int FUN_00522870(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			FUN_00522e40(&g_unk0x00975e44[57], a);
 			return 1;
 		}
-		pPos = (struct Vector3*) &a->unk0x0c.x;
+		pPos = &a->unk0x0c.position;
 		FUN_00520880(pThis->unk0x4c, pThis->unk0x1c, pThis->unk0x18, a->unk0x54 + PI / 2);
 		for (i = 0; i < pThis->unk0x18; i++) {
 			pThis->unk0x4c[i].x += pPos->x;

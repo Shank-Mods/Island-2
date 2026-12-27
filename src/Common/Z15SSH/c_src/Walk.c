@@ -81,7 +81,7 @@ void FUN_0075b430(struct sUnk0075c7e6* a, struct sUnk00401b8e* b)
 				vec.z *= a->unk0x34;
 				pAct->unk0x0c.x += PER_FRAME(vec.x * 8.0f * 0.2f);
 				pAct->unk0x0c.z += PER_FRAME(vec.z * 8.0f * 0.2f);
-				vec.y = FUN_00881b65((struct Vector3*) &pAct->unk0x0c.x, 4.0f, &b->unk0x64);
+				vec.y = FUN_00881b65(&pAct->unk0x0c.position, 4.0f, &b->unk0x64);
 				if (vec.y == NO_GROUND)
 					vec.y = (float) oldHeight;
 				pAct->unk0x0c.y = vec.y;
@@ -163,7 +163,7 @@ void FUN_0075b600(struct sUnk0075c7e6* a, struct sUnk00401b8e* b)
 				pAct->unk0x0c.z += vec.z;
 			}
 		}
-		vec.y = FUN_00881b65((struct Vector3*) &pAct->unk0x0c.x, 8.0f, &pAct->unk0x64);
+		vec.y = FUN_00881b65(&pAct->unk0x0c.position, 8.0f, &pAct->unk0x64);
 		if (vec.y == NO_GROUND)
 			vec.y = (float) oldHeight;
 		pAct->unk0x0c.y = vec.y;

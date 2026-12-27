@@ -75,6 +75,8 @@ int g_unk0x00979464;
 int g_unk0x00979468;
 int g_unk0x00979480;
 int g_unk0x00979c84;
+int g_unk0x00979c8c;
+int g_unk0x00979c98;
 
 // FUNCTION: ISLAND2 0x004081d0
 void FUN_004081d0()
@@ -820,6 +822,7 @@ int FUN_00409ba0(HWND window)
 	return 1;
 }
 
+// Unproven: the members and the size of the object, whose address is not known.
 // A global object whose constructor is empty. No code uses the object.
 // Evidence: 0x0040a1e0 is in the table of start-up functions and only calls 0x0040a1f0, which only returns.
 class cUnk40a1f0 {
@@ -828,7 +831,6 @@ public:
 };
 
 cUnk40a1f0 g_unk40a1f0;
-// Unproven: the members and the size of the object.
 // SYNTHETIC: ISLAND2 0x0040a1e0
 // $E2
 // SYNTHETIC: ISLAND2 0x0040a1f0

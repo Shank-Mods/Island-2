@@ -516,7 +516,7 @@ int FUN_004d29d6(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 
 	if ((d & pThis->unk0x1c) != pThis->unk0x1e) {
 		if (!pThis->unk0x24) {
-			FUN_004478a9(1, pThis->unk0x18, (struct Vector3*) &a->unk0x0c.x);
+			FUN_004478a9(1, pThis->unk0x18, &a->unk0x0c.position);
 			pThis->unk0x24 = 1;
 		}
 		return 0;

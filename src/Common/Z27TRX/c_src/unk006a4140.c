@@ -238,7 +238,7 @@ void FUN_006a457a(int a)
 		case 'FDLB':
 			break;
 		case 'RDLB':
-			g_unk0x05d4e0a8.unk0x00 = (struct Vector3*) &g_unk0x00975e44[335].unk0x0c.x;
+			g_unk0x05d4e0a8.unk0x00 = &g_unk0x00975e44[335].unk0x0c.position;
 			FUN_0086d47c(pActor);
 			FUN_0086d182(pActor, FUN_006a5e0e, &g_unk0x05d4e0a8, 0, 2, 0, 0);
 			break;
@@ -266,7 +266,7 @@ void FUN_006a457a(int a)
 			g_unk0x05d4e170.unk0x04 = FUN_00425a90(g_unk0x00975e4c, 46);
 			g_unk0x05d4e170.unk0x00 = FUN_00425a90(g_unk0x00975e4c, 289);
 			g_unk0x05d4e170.unk0x08 = FUN_00425a90(g_unk0x00975e4c, 45);
-			g_unk0x05d4e170.unk0x0c = (struct Vector3*) &g_unk0x00975e44[335].unk0x0c.x;
+			g_unk0x05d4e170.unk0x0c = &g_unk0x00975e44[335].unk0x0c.position;
 			FUN_0086d47c(pActor);
 			FUN_0086d182(pActor, FUN_006a5466, &g_unk0x05d4e170, 0, 2, 0, 0);
 			break;

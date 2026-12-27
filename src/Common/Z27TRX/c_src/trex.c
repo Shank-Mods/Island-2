@@ -652,7 +652,7 @@ int FUN_006a7e4e(struct sUnk00401b8e* a, struct sUnk006a847b* b)
 		b->unk0x6c += PER_FRAME(b->unk0x18);
 		a->unk0x0c.x = b->unk0x2c.x;
 		a->unk0x0c.z = b->unk0x6c;
-		a->unk0x0c.y = FUN_00881b65((struct Vector3*) &a->unk0x0c.x, 4.0f, &a->unk0x64);
+		a->unk0x0c.y = FUN_00881b65(&a->unk0x0c.position, 4.0f, &a->unk0x64);
 		FUN_0042336a(a->unk0x08, 1.0f);
 		FUN_006a7c06(a, b);
 	}
@@ -1134,7 +1134,7 @@ struct sUnk0041abfe* FUN_006a8ea5(struct sUnk00401b8e* a, void* b, struct sUnk00
 	pThis->unk0xc0 = 0;
 	pThis->unk0xbc = 0.0f;
 	pThis->unk0xb8 = 0;
-	pos = (struct Vector3*) &g_unk0x00975e44[335].unk0x0c.x;
+	pos = &g_unk0x00975e44[335].unk0x0c.position;
 	pThis->unk0xc8 = 0;
 	pThis->unk0xcc = 0.0f;
 	pThis->unk0xd0 = 0;

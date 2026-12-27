@@ -44,7 +44,6 @@ cUnk43b750::~cUnk43b750()
 }
 
 // The first angle of a rotation.
-// Matches except for the name of the runtime function 0x008428c0 (__CIasin), which include/library.h lacks.
 // FUNCTION: ISLAND2 0x0043b7b0
 float FUN_0043b7b0(struct Matrix4* a)
 {
@@ -71,7 +70,7 @@ int cUnk43b800::FUN_0043b800(class cUnk43b750* a, class cUnk436970* b, struct sU
 
 	hit.x = hit.y = hit.z = 0.0f;
 	for (; p; p = p->unk0x08) {
-		g_unk0x008a75b8.unk0x00 = (struct Vector3*) &unk0xac.x;
+		g_unk0x008a75b8.unk0x00 = &unk0xac.position;
 		g_unk0x008a75b8.unk0x04 = &unk0xf8;
 		g_unk0x008a75b8.unk0x0c = &hit;
 		g_unk0x008a75b8.unk0x08 = &normal;
@@ -147,7 +146,7 @@ void cUnk43ba20::FUN_0043bab0(struct sUnk0043bab0* a, class cUnk43b800* b)
 	v.x = NEXT_RANDOM() * box.unk0x1c.x * 2.0f - box.unk0x1c.x;
 	v.y = NEXT_RANDOM() * box.unk0x1c.y * 2.0f - box.unk0x1c.y;
 	v.z = NEXT_RANDOM() * box.unk0x1c.z * 2.0f - box.unk0x1c.z;
-	*(struct Vector3*) &b->unk0xac.x = v;
+	*&b->unk0xac.position = v;
 	FUN_00422878(&m);
 	FUN_00422929(&m, RANDOM_BETWEEN(a->unk0x74, a->unk0x70));
 	FUN_00422b16(&m, RANDOM_OF(2.0f * PI));
@@ -250,7 +249,7 @@ void cUnk43ba20::FUN_0043bf60(struct sUnk0043bab0* a, class cUnk43b800* b)
 	v.x = (float) sin(angle) * radius;
 	v.y = (float) cos(angle) * radius;
 	v.z = 0;
-	*(struct Vector3*) &b->unk0xac.x = v;
+	*&b->unk0xac.position = v;
 	FUN_00422878(&m);
 	FUN_00422929(&m, RANDOM_BETWEEN(a->unk0x74, a->unk0x70));
 	FUN_00422b16(&m, RANDOM_OF(2.0f * PI));

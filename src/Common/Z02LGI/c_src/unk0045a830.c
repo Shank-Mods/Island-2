@@ -25,7 +25,7 @@ void FUN_0045a830(int a)
 		FUN_00884370(3, "_Data\\z02LGI\\Waypoints\\W_OTH");
 	}
 	FUN_00429900("twinkle01.par", &g_unk0x00975e44[4].unk0x0c, 8.0f, 51.3f, 158.0f, -PI / 2, 0.0f, 0.0f, 149, 9, 9);
-	FUN_004478a9(1, 409, (struct Vector3*) &g_unk0x00975e44[16].unk0x0c.x);
+	FUN_004478a9(1, 409, &g_unk0x00975e44[16].unk0x0c.position);
 	g_unk0x00975e44[16].unk0x0c.x += g_unk0x00975e44[16].unk0x0c.m[2][0];
 	g_unk0x00975e44[16].unk0x0c.y += g_unk0x00975e44[16].unk0x0c.m[2][1];
 	g_unk0x00975e44[16].unk0x0c.z += g_unk0x00975e44[16].unk0x0c.m[2][2];

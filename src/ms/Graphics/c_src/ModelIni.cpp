@@ -212,15 +212,18 @@ void cUnk8620c0::FUN_00869a80()
 }
 
 // Packs a vector into 10 bits for each coordinate.
-// Not matched yet: x and y are shifted by 20 and 10 on their own; here the compiler joins the shifts.
+// Not matched yet: x and y are shifted by 20 and 10 on their own; here the compiler joins the shifts. It does not join them when something
+// ends the block between the statements: n = x; n |= y; n |= z; matches with any test without code before each of them. What stood there
+// cannot be seen.
 // STUB: ISLAND2 0x00869af0
 int FUN_00869af0(struct Vector3* a)
 {
-	int x = ((int) (a->x * COORDINATE_SCALE) & COORDINATE_MASK) << 20;
-	int y = ((int) (a->y * COORDINATE_SCALE) & COORDINATE_MASK) << 10;
-	int z = (int) (a->z * COORDINATE_SCALE) & COORDINATE_MASK;
+	int n;
 
-	return x | y | z;
+	n = ((int) (a->x * COORDINATE_SCALE) & COORDINATE_MASK) << 20;
+	n |= ((int) (a->y * COORDINATE_SCALE) & COORDINATE_MASK) << 10;
+	n |= (int) (a->z * COORDINATE_SCALE) & COORDINATE_MASK;
+	return n;
 }
 
 // The opposite.
@@ -243,14 +246,21 @@ void FUN_00869b40(struct Vector3* a, unsigned int b)
 	a->x = n * (1.0f / COORDINATE_SCALE);
 }
 
+// Puts a byte behind the others.
+inline int AddByte(int n, unsigned int c)
+{
+	return (n << 8) + c;
+}
+
 // The four bytes of a colour as Direct3D wants them.
 inline int Pack(unsigned char r, unsigned char g, unsigned char b, int a)
 {
-	return (((((a << 8) + r) << 8) + g) << 8) + b;
+	return AddByte(AddByte(AddByte(a, r), g), b);
 }
 
 // A mesh from its file.
-// Not matched yet: 0xff00 is added for the opaque colour, here 0x100 is subtracted; the operand order of a few addresses.
+// Not matched yet: 0xff00 is added for the opaque colour, here 0x100 is subtracted; the operand order of one address in 'LPRG'.
+// A colour kept in a local gives the addition, but in eax instead of ecx. The nested inline functions set the order of the other addresses.
 // STUB: ISLAND2 0x00869bd0
 cUnk8620c0::cUnk8620c0(FILE* a, char* b)
 {

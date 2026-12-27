@@ -30,7 +30,7 @@ void FUN_005240d0(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c)
 	float distance;
 
 	pThis = (struct sUnk00524268*) g_unk0x00975e44[25].unk0x5c->unk0x00;
-	position = (struct Vector3*) &a->unk0x0c.x;
+	position = &a->unk0x0c.position;
 	normal.x = cos(a->unk0x54 + PI / 2);
 	normal.y = sin(a->unk0x54 + PI / 2);
 	normal.z = 0.0f;

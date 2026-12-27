@@ -140,7 +140,7 @@ void cUnk436260::FUN_00436bc0(struct sUnk00436bc0* a, struct Matrix4* b)
 	v.x = (float) sin(a->unk0xf8.unk0x5c) * a->unk0xf8.unk0x54;
 	v.y = (float) cos(a->unk0xf8.unk0x5c) * a->unk0xf8.unk0x54;
 	v.z = 0.0f;
-	FUN_00422772((struct Vector3*) &a->unk0xf8.unk0xac.x, b, &v);
+	FUN_00422772(&a->unk0xf8.unk0xac.position, b, &v);
 	a->unk0xf8.unk0x5c += PER_FRAME(a->unk0xf8.unk0x60);
 }
 

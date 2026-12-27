@@ -22,6 +22,7 @@ def main():
     problems, unproven, with_break = [], 0, 0
     approved = {int(r["address"], 16) for r in csv.DictReader((s.INVENTORY.parent / "asm-approved.csv").open())}
     types, globals_ = defaultdict(set), defaultdict(list)
+    defined, declared = defaultdict(set), {}
     for path in sorted(p for root in (s.SRC, s.INCLUDE) for p in root.rglob("*") if p.suffix.lower() in (".c", ".cpp", ".h")):
         name = path.relative_to(s.ROOT).as_posix()
         text = path.read_text(encoding="latin1")
@@ -45,11 +46,18 @@ def main():
             m = re.match(r"\s*(?:typedef\s+)?(?:struct|class|union)\s+(\w+)[^;()=]*\{?\s*$", code)
             if m and ("{" in code or n < len(lines) and lines[n].strip() == "{"):
                 types[m[1]].add(name)
+            m = re.match(r"(extern\s+)?(?!typedef|return)(?:\w+[\s*]+)+(g_unk\w+)\s*(?:\[[^=;]*\]\s*)*[=;(]", code)
+            if m and m[1]:
+                declared.setdefault(m[2], f"{name}:{n}")
+            elif m:
+                defined[m[2]].add(name)
             m = re.search(rf"// GLOBAL: {s.TARGET} 0x([0-9a-fA-F]+)", line)
             if m:
                 globals_[int(m[1], 16)].append(f"{name}:{n}")
     problems += [f"type {t} is defined in {', '.join(sorted(f))}" for t, f in types.items() if len(f) > 1]
     problems += [f"global 0x{a:08x} is annotated at {', '.join(w)}" for a, w in globals_.items() if len(w) > 1]
+    problems += [f"global {g} is defined in {', '.join(sorted(f))}" for g, f in defined.items() if len(f) > 1]
+    problems += [f"global {g} is declared at {where} and defined nowhere" for g, where in declared.items() if g not in defined]
     print("\n".join(problems) or "no problems")
     print(f"{unproven} unproven matches, {with_break} functions with the approved breakpoint")
     raise SystemExit(bool(problems))

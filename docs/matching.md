@@ -157,3 +157,13 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - The first function of a file can compile differently (its common end copied into every case, more equal code merged). If a stub is the first function of
   its file, try it with the function before it: it may prove a file border (0x43cc50).
 - The budget for inlining grows with the size of the caller. Nested inline calls count too, and a small call can still fit after a larger one was refused.
+- Copies of floats to locals, or casts to float, that leave no code still count for the scheduler and move later pushes and loads. Copies of integers and
+  pointers do not.
+- Taking the address of a local struct once keeps its members in memory; otherwise they go to registers. Locals grouped in a struct keep their room in the
+  frame even if unused.
+- `found = 1; ... return found;` allots the return value earlier than `return 1;`. A statement at the end of both arms of an `if`, or once behind it, gives
+  the same code with other registers.
+- Members of one global struct keep the order of their stores; between separate globals a store can move. A pair of swapped stores to neighbouring globals
+  suggests that they are one struct (0x42eb90).
+- The order of a float sum of products depends on the number of assigned variables and inline parameters, not on how the terms are written.
+- Shifts in successive `|=` are joined, unless a block ends between them.

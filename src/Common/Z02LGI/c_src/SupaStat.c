@@ -279,7 +279,7 @@ void FUN_004d4d52(struct sUnk00401b8e* a)
 	a->unk0x0c.y -= delta.y;
 	a->unk0x0c.z -= delta.z;
 	a->unk0x0c.y += 8.0f;
-	FUN_004d4c7a(a, (struct Vector3*) &g_unk0x009ccb00->unk0x0c.x, &a->unk0x50, &a->unk0x4c);
+	FUN_004d4c7a(a, &g_unk0x009ccb00->unk0x0c.position, &a->unk0x50, &a->unk0x4c);
 }
 
 // FUNCTION: ISLAND2 0x004d4e68
@@ -646,7 +646,7 @@ int FUN_004d5453(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			FUN_004114b7(94, 1);
 			FUN_004232a3(g_unk0x009ccb00->unk0x08, 27, 0.0f);
 			g_unk0x009749b8 = 27;
-			g_unk0x009ccb00->unk0x0c.y = FUN_00881a12((struct Vector3*) &g_unk0x009ccb00->unk0x0c.x, 4.0f);
+			g_unk0x009ccb00->unk0x0c.y = FUN_00881a12(&g_unk0x009ccb00->unk0x0c.position, 4.0f);
 			g_unk0x009ccb00->unk0x50 = a->unk0x50;
 			FUN_004220a1(&g_unk0x009ccb00->unk0x0c, 0.0f, a->unk0x50, 0.0f);
 			pThis->unk0x38 = 16;
@@ -661,7 +661,7 @@ int FUN_004d5453(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			FUN_004232a3(g_unk0x009ccb00->unk0x08, 140, FUN_0042333f(a->unk0x08));
 			FUN_004d5309(a);
 		}
-		length = FUN_00881a12((struct Vector3*) &g_unk0x009ccb00->unk0x0c.x, 40.0f);
+		length = FUN_00881a12(&g_unk0x009ccb00->unk0x0c.position, 40.0f);
 		if (g_unk0x009ccb00->unk0x0c.y < length)
 			g_unk0x009ccb00->unk0x0c.y = length;
 		if (a->unk0x0c.y < length)
@@ -686,7 +686,7 @@ int FUN_004d5453(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		float ground;
 		struct Vector3 ray;
 
-		ground = FUN_00881a12((struct Vector3*) &a->unk0x0c.x, 8.0f);
+		ground = FUN_00881a12(&a->unk0x0c.position, 8.0f);
 		COPY_POSITION(from, a);
 		from.y += 4.0f;
 		ray.z = 0;
@@ -1021,7 +1021,7 @@ int FUN_004d6d30(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				turn = g_unk0x008ba494;
 			FUN_00421f40(&mat, 0.0f, 0.0f, turn);
 			FUN_004225e5(&g_unk0x009ccb00->unk0x0c, &a->unk0x0c, &mat);
-			FUN_00422772((struct Vector3*) &g_unk0x009ccb00->unk0x0c.x, &a->unk0x0c, &pThis->unk0x2c);
+			FUN_00422772(&g_unk0x009ccb00->unk0x0c.position, &a->unk0x0c, &pThis->unk0x2c);
 			g_unk0x009ccb00->unk0x4c = 0;
 			g_unk0x009ccb00->unk0x50 = a->unk0x50;
 			g_unk0x009ccb00->unk0x54 = 0;

@@ -997,7 +997,7 @@ int FUN_00875fea(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 				FUN_00422342(&a->unk0x0c, pThis->unk0x24->unk0x4c, pThis->unk0x24->unk0x50, pThis->unk0x24->unk0x54, pThis->unk0x24->unk0x0c.x, pThis->unk0x24->unk0x0c.y, pThis->unk0x24->unk0x0c.z, pThis->unk0x30, pThis->unk0x30, pThis->unk0x30);
 			else
 				a->unk0x0c = pThis->unk0x24->unk0x0c;
-			FUN_00422772((struct Vector3*) &a->unk0x0c.x, &pThis->unk0x24->unk0x0c, &pThis->unk0x14);
+			FUN_00422772(&a->unk0x0c.position, &pThis->unk0x24->unk0x0c, &pThis->unk0x14);
 		}
 	}
 	FUN_0042b080(a, b, c, d);

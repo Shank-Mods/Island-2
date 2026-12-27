@@ -970,7 +970,7 @@ int FUN_0077d682(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			pThis->unk0x28 = 0;
 		}
 	}
-	FUN_0042ba00((struct Vector3*) &a->unk0x0c.x, 0, 3.0f, 0xffff00ff);
+	FUN_0042ba00(&a->unk0x0c.position, 0, 3.0f, 0xffff00ff);
 	if (g_unk0x05d50a5c == 1) {
 		if (!pThis->unk0x28)
 			FUN_00429ff0(pThis->unk0x1c, &a->unk0x0c.x);

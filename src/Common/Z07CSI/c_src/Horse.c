@@ -160,7 +160,7 @@ int FUN_004dc858(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				pThis->unk0x50 -= PER_FRAME(1.0f);
 				if (pThis->unk0x50 <= 0.0f) {
 					pThis->unk0x54 = 0;
-					FUN_004478a9(1, 90, (struct Vector3*) &a->unk0x0c.x);
+					FUN_004478a9(1, 90, &a->unk0x0c.position);
 				}
 			}
 		}

@@ -353,7 +353,7 @@ int FUN_0045d3b2(struct sUnk00401b8e* a)
 		break;
 	}
 	if (wp != -1) {
-		FUN_004478a9(1, wp, (struct Vector3*) &a->unk0x0c.x);
+		FUN_004478a9(1, wp, &a->unk0x0c.position);
 		delta.x = a->unk0x0c.x - other->unk0x0c.x;
 		delta.y = a->unk0x0c.y - other->unk0x0c.y;
 		delta.z = a->unk0x0c.z - other->unk0x0c.z;

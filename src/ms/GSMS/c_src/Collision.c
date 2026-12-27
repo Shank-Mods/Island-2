@@ -332,7 +332,7 @@ void FUN_00426c20(struct sUnk004277b0* a, struct sUnk00401b8e* b, int c, int d, 
 			FUN_00426ac0((float*) &hit, (float*) &a->unk0x08, (float*) &a->unk0x18[i], (float*) &a->unk0x18[j], 2, 0, 1) &&
 			FUN_00426ac0((float*) &hit, (float*) &a->unk0x08, (float*) &a->unk0x18[i], (float*) &a->unk0x18[j], 2, 1, 0))
 			return;
-		t = (DOT_PRODUCT(a->unk0x18[i].unk0x00, g_unk0x009d0c60[i])) - a->unk0x18[i].unk0x0c;
+		t = DOT_PRODUCT(a->unk0x18[i].unk0x00, g_unk0x009d0c60[i]) - a->unk0x18[i].unk0x0c;
 		distance[i][0] = t;
 		t = (DOT_PRODUCT(a->unk0x18[j].unk0x00, g_unk0x009d0c60[i])) - a->unk0x18[j].unk0x0c;
 		distance[i][1] = t;
@@ -355,8 +355,7 @@ void FUN_00426c20(struct sUnk004277b0* a, struct sUnk00401b8e* b, int c, int d, 
 	g_unk0x008a0ba4 += 1.0f;
 }
 
-// Not matched yet: registers and schedule of the first three copies of low; one register more is saved.
-// STUB: ISLAND2 0x00427230
+// FUNCTION: ISLAND2 0x00427230
 void FUN_00427230(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c)
 {
 	struct Vector3 center, size, low, high, from, to;
@@ -400,15 +399,15 @@ void FUN_00427230(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c)
 	to = low;
 	from.z = high.z;
 	FUN_0042b930(&from, &to, 0xff00ff00, 0xff00ff00);
-	from.y = high.y;
 	to.y = high.y;
+	from.y = high.y;
 	FUN_0042b930(&from, &to, 0xff00ff00, 0xff00ff00);
-	from.x = high.x;
 	to.x = high.x;
+	from.x = high.x;
 	FUN_0042b930(&from, &to, 0xff00ff00, 0xff00ff00);
-	from.y = low.y;
 	to.y = low.y;
-	FUN_0042b930(&from, &to, 0xff00ff00, 0xff00ff00);
+	from.y = low.y;
+	FUN_0042b930(&low, &to, 0xff00ff00, 0xff00ff00);
 }
 
 // FUNCTION: ISLAND2 0x00427500
@@ -900,7 +899,7 @@ struct sUnk00401b8e* FUN_00428a60(struct sUnk00401b8e* a, struct Vector3* b, str
 	return result;
 }
 
-// Not matched yet: a load in the grid loop, and the zero that case 2 of the last switch keeps in a register.
+// Not matched yet: case 2 of the last switch keeps its zero in esi across the call, so its end is not joined with that of case 1.
 // STUB: ISLAND2 0x00428ab0
 int FUN_00428ab0(struct sUnk00401b8e* a, struct sUnk00428ab0* b, int c)
 {
@@ -911,7 +910,7 @@ int FUN_00428ab0(struct sUnk00401b8e* a, struct sUnk00428ab0* b, int c)
 	struct Vector3 point, normal;
 	int low[3], high[3];
 	int x, y, z;
-	float radius, length, scale;
+	float fx, radius, length, scale;
 	int result, same, found, simple;
 	int index, n, k;
 
@@ -1027,7 +1026,8 @@ int FUN_00428ab0(struct sUnk00401b8e* a, struct sUnk00428ab0* b, int c)
 				for (y = low[1]; y <= high[1]; y++) {
 					for (z = low[2]; z <= high[2]; z++) {
 						index = (x * col->unk0x40 + y) * col->unk0x44 + z;
-						center.x = (float) x * col->unk0x30.x + half.x + corner.x;
+						fx = (float) x;
+						center.x = fx * col->unk0x30.x + half.x + corner.x;
 						center.y = (float) y * col->unk0x30.y + half.y + corner.y;
 						center.z = (float) z * col->unk0x30.z + half.z + corner.z;
 						if (FUN_004267b0(&start, &end, &center, &half)) {

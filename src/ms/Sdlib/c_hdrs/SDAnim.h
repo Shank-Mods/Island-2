@@ -14,9 +14,6 @@ extern float g_unk0x008a0854;
 // Scales an amount per frame. The value is loaded before the factor in 150 places, which shows its parentheses (docs/matching.md).
 #define PER_FRAME(value) ((value) * g_unk0x008a0850)
 
-void* FUN_00422dff(char* name);
-void* FUN_004230e2(void* a, int b);
-int FUN_0042324d(void* a, float b);
 // 1 or -1: the sign of the x of the bones, FUN_00422d50 sets it.
 // GLOBAL: ISLAND2 0x008a0858
 extern int g_unk0x008a0858;

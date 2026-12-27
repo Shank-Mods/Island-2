@@ -174,7 +174,7 @@ void FUN_00809a1c(int a)
 	}
 	FUN_008098a0(a);
 	FUN_00429580(&g_unk0x00975e44[4]);
-	bottom = FUN_00881a12((struct Vector3*) &g_unk0x00975e44[6].unk0x0c.x, 8.0f);
+	bottom = FUN_00881a12(&g_unk0x00975e44[6].unk0x0c.position, 8.0f);
 	if (bottom > -1e38f)
 		g_unk0x00975e44[6].unk0x0c.y = bottom;
 	local.x = 52.7f;

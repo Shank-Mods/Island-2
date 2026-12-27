@@ -243,7 +243,7 @@ struct sUnk0041abfe* FUN_0081ec52(struct sUnk00401b8e* a, void* b, struct sUnk00
 	FUN_004232a3(a->unk0x08, g_unk0x0094c378[pThis->unk0x14].unk0x10, 0.0f);
 	dir.x = dir.z = 0.0f;
 	dir.y = -80.0f;
-	if (FUN_00428210(a, (struct Vector3*) &a->unk0x0c.x, &dir, &offset, &vHit, 3, 1.0f, 0.0f)) {
+	if (FUN_00428210(a, &a->unk0x0c.position, &dir, &offset, &vHit, 3, 1.0f, 0.0f)) {
 		COPY_VECTOR(a->unk0x0c, vHit);
 	}
 	pThis->unk0x18 = FUN_004335f0("TWINKLE01.par", &a->unk0x0c, 0.0f, 2.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1, 1, 1);

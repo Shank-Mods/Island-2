@@ -594,8 +594,8 @@ void FUN_00863530(struct sUnk00863530* a, struct sUnk00863530* b, float c, struc
 	d->unk0x0c.z = BETWEEN(a->unk0x0c.z, b->unk0x0c.z, c);
 }
 
-// Not matched yet: a few registers before the loop, and the order of one product.
-// STUB: ISLAND2 0x008635e0
+// Unproven: the two distances written out, with parentheses around the last product of the second one only.
+// FUNCTION: ISLAND2 0x008635e0
 int FUN_008635e0(int a, struct sUnk00970178* b, int* c, struct sUnk00863530* d, struct sUnk00863530* e, int* f)
 {
 	struct sUnk00863530** from = &d;
@@ -607,30 +607,28 @@ int FUN_008635e0(int a, struct sUnk00970178* b, int* c, struct sUnk00863530* d, 
 	float before;
 	float now;
 	struct sUnk00863530** swap;
-	struct sUnk00863530* v;
 	struct sUnk00863530* p;
 
 	for (i = 0; i < 6; i++) {
 		if (a & 1 << i) {
 			count = 0;
 			*f ^= 1;
-			v = *from;
 			last = *c - 1;
-			now = DOT(v[last].unk0x00, b[i].unk0x00) - b[i].unk0x0c;
+			now = ((*from)[last].unk0x00.x * b[i].unk0x00.x + (*from)[last].unk0x00.y * b[i].unk0x00.y + (*from)[last].unk0x00.z * b[i].unk0x00.z) - b[i].unk0x0c;
 			for (j = 0; j < *c; j++) {
 				before = now;
-				p = &v[last];
-				now = DOT(v[j].unk0x00, b[i].unk0x00) - b[i].unk0x0c;
+				p = &(*from)[last];
+				now = ((*from)[j].unk0x00.x * b[i].unk0x00.x + (*from)[j].unk0x00.y * b[i].unk0x00.y + ((*from)[j].unk0x00.z * b[i].unk0x00.z)) - b[i].unk0x0c;
 				if (before < 0.0) {
-					(*to)[count] = *p;
+					(*to)[count] = (*from)[last];
 					count++;
 					if (now >= 0.0) {
-						FUN_00863530(p, &v[j], before / (before - now), &(*to)[count]);
+						FUN_00863530(p, &(*from)[j], before / (before - now), &(*to)[count]);
 						count++;
 					}
 				}
 				else if (now < 0.0) {
-					FUN_00863530(&v[j], p, now / (now - before), &(*to)[count]);
+					FUN_00863530(&(*from)[j], p, now / (now - before), &(*to)[count]);
 					count++;
 				}
 				last = j;

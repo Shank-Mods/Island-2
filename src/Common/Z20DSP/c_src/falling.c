@@ -119,7 +119,7 @@ struct sUnk0041abfe* FUN_0066feae(struct sUnk00401b8e* a, void* b, struct sUnk00
 		pThis->unk0x00.unk0x04 = &g_unk0x008f9b78;
 		COPY_POSITION(pThis->unk0x1c, a);
 		FUN_00429580(&g_unk0x00975e44[3]);
-		pThis->unk0x14 = FUN_00881b65((struct Vector3*) &a->unk0x0c.x, 4.0f, &a->unk0x64);
+		pThis->unk0x14 = FUN_00881b65(&a->unk0x0c.position, 4.0f, &a->unk0x64);
 		FUN_00429580(0);
 		pThis->unk0x18 = 160.0f;
 	}

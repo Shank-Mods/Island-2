@@ -52,7 +52,7 @@ void (*FUN_0042ec20(int a))(struct sUnk0042eb90* a, struct sUnk0042ca50* b, int 
 // FUNCTION: ISLAND2 0x0042ecb0
 void FUN_0042ecb0(int a, int b, int c, struct sUnk0042ca50* d, int e)
 {
-	struct sUnk0042eb90* morph = &g_unk0x05ca798c[a];
+	struct sUnk0042eb90* morph = &g_unk0x05ca7988.unk0x04[a];
 
 	morph->unk0x1708 = 0;
 	morph->unk0x80[b] = *d;
@@ -70,7 +70,7 @@ void FUN_0042ed40(int a, char* b, struct Matrix4* c)
 
 	if (a == NOT_SET)
 		return;
-	morph = &g_unk0x05ca798c[a];
+	morph = &g_unk0x05ca7988.unk0x04[a];
 	if (morph->unk0x1723 == MORPH_STEPS)
 		return;
 	strcpy(morph->unk0x680[morph->unk0x1723], b);
@@ -92,7 +92,7 @@ void FUN_0042ee50()
 	int i;
 
 	for (i = 0; i < NUM_MORPHS; i++) {
-		struct sUnk0042eb90* morph = &g_unk0x05ca798c[i];
+		struct sUnk0042eb90* morph = &g_unk0x05ca7988.unk0x04[i];
 
 		if (morph->unk0x1710) {
 			int step = FUN_00411495(morph->unk0x170c);
@@ -153,7 +153,7 @@ void FUN_0042ee50()
 // FUNCTION: ISLAND2 0x0042efd0
 int FUN_0042efd0(int a)
 {
-	struct sUnk0042eb90* morph = &g_unk0x05ca798c[a];
+	struct sUnk0042eb90* morph = &g_unk0x05ca7988.unk0x04[a];
 
 	if (morph == (struct sUnk0042eb90*) NOT_SET)
 		return 2;
@@ -165,7 +165,7 @@ int FUN_0042efd0(int a)
 // FUNCTION: ISLAND2 0x0042f020
 void FUN_0042f020(int a, struct Matrix4* b)
 {
-	struct sUnk0042eb90* morph = &g_unk0x05ca798c[a];
+	struct sUnk0042eb90* morph = &g_unk0x05ca7988.unk0x04[a];
 	int i;
 
 	if (morph != (struct sUnk0042eb90*) NOT_SET && b) {
@@ -200,7 +200,7 @@ void FUN_0042f080(struct sUnk00401b8e* a, int b)
 	data.unk0x44.y = 0.0f;
 	data.unk0x44.z = 0.0f;
 	for (i = 0; i < NUM_MORPHS; i++) {
-		struct sUnk0042eb90* morph = &g_unk0x05ca798c[i];
+		struct sUnk0042eb90* morph = &g_unk0x05ca7988.unk0x04[i];
 
 		if (morph->unk0x1710 && morph->unk0x1704 == a && !morph->unk0x1722) {
 			morph->unk0x1726 = 0;
@@ -229,7 +229,7 @@ void FUN_0042f080(struct sUnk00401b8e* a, int b)
 // FUNCTION: ISLAND2 0x0042f230
 void FUN_0042f230(int a, int b)
 {
-	struct sUnk0042eb90* morph = &g_unk0x05ca798c[a];
+	struct sUnk0042eb90* morph = &g_unk0x05ca7988.unk0x04[a];
 
 	if (morph != (struct sUnk0042eb90*) NOT_SET)
 		morph->unk0x1727 = b % morph->unk0x1723;
@@ -238,7 +238,7 @@ void FUN_0042f230(int a, int b)
 // FUNCTION: ISLAND2 0x0042f270
 void FUN_0042f270(int a, float b)
 {
-	struct sUnk0042eb90* morph = &g_unk0x05ca798c[a];
+	struct sUnk0042eb90* morph = &g_unk0x05ca7988.unk0x04[a];
 
 	if (morph != (struct sUnk0042eb90*) NOT_SET)
 		morph->unk0x172c = b;

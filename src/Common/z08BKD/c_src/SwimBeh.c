@@ -569,9 +569,9 @@ void FUN_0052818a(struct sUnk00401b8e* a)
 		bricks[2] = &g_unk0x00975e44[90];
 		bricks[3] = &g_unk0x00975e44[91];
 		bricks[4] = &g_unk0x00975e44[92];
-		position = (struct Vector3*) &a->unk0x0c.x;
+		position = &a->unk0x0c.position;
 		for (i = 0; i < 5; i++) {
-			pTarget = (struct Vector3*) &bricks[i]->unk0x0c.x;
+			pTarget = &bricks[i]->unk0x0c.position;
 			delta.x = pTarget->x - position->x;
 			delta.y = pTarget->y - position->y;
 			delta.z = pTarget->z - position->z;

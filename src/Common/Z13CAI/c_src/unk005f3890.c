@@ -128,7 +128,7 @@ void FUN_005f3a84(int a)
 		COPY_VECTOR(pActor->unk0x0c, here);
 	}
 	else if (where == 11) {
-		FUN_004478a9(1, 0, (struct Vector3*) &pActor->unk0x0c.x);
+		FUN_004478a9(1, 0, &pActor->unk0x0c.position);
 		pActor->unk0x0c.y += 16.0f;
 	}
 	else {

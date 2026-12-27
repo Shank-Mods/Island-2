@@ -63,8 +63,8 @@ int FUN_00523410(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 
 	pThis = (struct sUnk00523410*) a->unk0x5c->unk0x00;
 	if (pThis->unk0x18 && !pThis->unk0x1c) {
-		pPos = (struct Vector3*) &a->unk0x0c.x;
-		pPlayer = (struct Vector3*) &g_unk0x00975e44[5].unk0x0c.x;
+		pPos = &a->unk0x0c.position;
+		pPlayer = &g_unk0x00975e44[5].unk0x0c.position;
 		delta.x = pPos->x - pPlayer->x;
 		delta.y = pPos->y - pPlayer->y;
 		delta.z = pPos->z - pPlayer->z;
@@ -85,8 +85,8 @@ int FUN_00523410(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			if (pThis->unk0x28 < 0.0f)
 				pThis->unk0x28 = 0.0f;
 		}
-		pPos = (struct Vector3*) &a->unk0x0c.x;
-		pPlayer = (struct Vector3*) &g_unk0x00975e44[5].unk0x0c.x;
+		pPos = &a->unk0x0c.position;
+		pPlayer = &g_unk0x00975e44[5].unk0x0c.position;
 		delta.x = pPlayer->x - pPos->x;
 		delta.y = pPlayer->y - pPos->y;
 		delta.z = pPlayer->z - pPos->z;

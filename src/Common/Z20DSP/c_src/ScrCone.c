@@ -15,7 +15,7 @@ struct sUnk0041af55 g_unk0x008f9d08 = {FUN_00671000, FUN_00671432, 0, 0, FUN_006
 int FUN_00671000(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
 	struct sUnk00671000* pThis = (struct sUnk00671000*) b;
-	struct Vector3* pPos = (struct Vector3*) &pThis->unk0x18->unk0x0c.x;
+	struct Vector3* pPos = &pThis->unk0x18->unk0x0c.position;
 	float dx;
 	float dz;
 	float dist;

@@ -52,8 +52,8 @@ int FUN_00522eaf(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct Vector3 vUp;
 	float distance;
 
-	pPosition = (struct Vector3*) &a->unk0x0c.x;
-	pHero = (struct Vector3*) &g_unk0x00975e44[5].unk0x0c.x;
+	pPosition = &a->unk0x0c.position;
+	pHero = &g_unk0x00975e44[5].unk0x0c.position;
 	COPY_POSITION(here, a);
 	COPY_ROW(direction, a->unk0x0c, 2);
 	COPY_ROW(vUp, a->unk0x0c, 1);

@@ -521,7 +521,7 @@ int FUN_0087c534(struct Matrix4** a, struct sUnk00401b8e* b)
 				}
 			}
 			if (bestWay >= 0) {
-				FUN_004478a9(1, bestWay, (struct Vector3*) &g_unk0x05de1f38.x);
+				FUN_004478a9(1, bestWay, &g_unk0x05de1f38.position);
 				*a = &g_unk0x05de1f38;
 				return 1;
 			}
@@ -547,7 +547,7 @@ int FUN_0087c534(struct Matrix4** a, struct sUnk00401b8e* b)
 		found = 1;
 	}
 	else if (g_unk0x05de20d4 == 3) {
-		FUN_004478a9(1, g_unk0x00974f18, (struct Vector3*) &g_unk0x05de1f38.x);
+		FUN_004478a9(1, g_unk0x00974f18, &g_unk0x05de1f38.position);
 		*a = &g_unk0x05de1f38;
 	}
 	else if (g_unk0x05de20d4 == 4) {
@@ -676,7 +676,7 @@ void FUN_0087cba2(struct sUnk00401b8e* a, struct sUnk0087d84e* b, int c)
 		start.x = g_unk0x009ccb00->unk0x0c.x;
 		start.y = g_unk0x009ccb00->unk0x0c.y + 4.0f;
 		start.z = g_unk0x009ccb00->unk0x0c.z;
-		floor = FUN_00881a12((struct Vector3*) &g_unk0x009ccb00->unk0x0c.x, 4.0f);
+		floor = FUN_00881a12(&g_unk0x009ccb00->unk0x0c.position, 4.0f);
 		if (floor < -80.0f) {
 			floor = g_unk0x009ccb00->unk0x0c.y;
 			fall.x = 0.0f;

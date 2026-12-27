@@ -486,7 +486,7 @@ void FUN_0042c090()
 	g_unk0x05ca796c = 1;
 }
 
-// Not matched yet: the stack place of angle2 and the moment at which the counter of the corner loop is cleared.
+// Not matched yet: the stack place of angle2, four bytes before start and not after it.
 // STUB: ISLAND2 0x0042c180
 void FUN_0042c180(struct sUnk00401b8e* a)
 {
@@ -555,7 +555,9 @@ void FUN_0042c180(struct sUnk00401b8e* a)
 		if (FUN_00428ab0(&g_unk0x00975e44[g_unk0x05ca7864[i]], &g_unk0x008a4a18, 0) && hit.y > highest)
 			highest = hit.y;
 	}
-	angle = (float) atan2(direction.x, direction.z);
+	x = direction.x;
+	z = direction.z;
+	angle = (float) atan2(x, z);
 	hit.y = highest;
 	points[1] = hit;
 	angle0 = angle + 2.356f;
@@ -637,7 +639,8 @@ void FUN_0042c710(int a)
 	(out).y = ((a).z * (b).x) - ((a).x * (b).z); \
 	(out).z = ((a).x * (b).y) - ((a).y * (b).x)
 
-// Not matched yet: the arguments of the first FUN_00422772 are pushed earlier, between the products.
+// Not matched yet: the arguments of the first FUN_00422772 are pushed earlier, between the products. Ten or more float values
+// that leave no code, before the products, put them right, but what they were is not known.
 // STUB: ISLAND2 0x0042c730
 void FUN_0042c730(struct sUnk00401b8e* a)
 {

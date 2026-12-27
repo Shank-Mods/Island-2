@@ -74,7 +74,7 @@ int FUN_00671930(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				FUN_0041dd01(textLen, -1);
 			}
 			else if (!pThis->unk0x34 && range * range > dist) {
-				struct Vector3* pPos = (struct Vector3*) &pPlayer->unk0x0c.x;
+				struct Vector3* pPos = &pPlayer->unk0x0c.position;
 				float force;
 
 				dist = FUN_004209e7(dist);

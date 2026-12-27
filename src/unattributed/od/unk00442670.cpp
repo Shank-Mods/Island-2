@@ -70,7 +70,7 @@ int FUN_004427cf(struct sUnk0043e267* a)
 {
 	switch (a->unk0x24Set.unk0x00) {
 	case ACTOR:
-		g_unk0x009ccb18.unk0x0c = *(struct Vector3*) &a->unk0x24Set.unk0x04Actor->unk0x0c.x;
+		g_unk0x009ccb18.unk0x0c = *&a->unk0x24Set.unk0x04Actor->unk0x0c.position;
 		g_unk0x009ccb18.unk0x0c.y += 3.37f;
 		g_unk0x05d3a3dc = a->unk0x24Set.unk0x04Actor;
 		break;
@@ -149,7 +149,7 @@ int FUN_00442a2a(struct sUnk0043e267* a)
 		case ACTOR:
 			if (!a->unk0x24Move.unk0x10)
 				return 2;
-			a->unk0x24Move.unk0x04 = *(struct Vector3*) &a->unk0x24Move.unk0x10->unk0x0c.x;
+			a->unk0x24Move.unk0x04 = *&a->unk0x24Move.unk0x10->unk0x0c.position;
 			a->unk0x24Move.unk0x04.y += 3.37f;
 			FUN_0044292e(a, &g_unk0x009ccb18.unk0x0c, g_unk0x05d3a3c4, g_unk0x05d3a3c0);
 			break;
@@ -179,7 +179,7 @@ void FUN_00442b79(struct sUnk0043e267* a, struct Vector3* b)
 	case SPLINE:
 		follow = &a->unk0x24Move.unk0x14Spline;
 		FUN_00882140(follow->unk0x00, follow->unk0x08, &mat);
-		*b = *(struct Vector3*) &mat.x;
+		*b = *&mat.position;
 		follow->unk0x08 += PER_FRAME(follow->unk0x04);
 		break;
 	default:
@@ -241,7 +241,7 @@ int FUN_00442e74(struct sUnk0043e267* a, struct Vector3* b, float* c)
 		case SPLINE:
 			follow = &a->unk0x24Move.unk0x14Spline;
 			FUN_00882140(follow->unk0x00, 1.0f, &mat);
-			*b = *(struct Vector3*) &mat.x;
+			*b = *&mat.position;
 			break;
 		}
 		a->unk0x10 = 0.0f;
@@ -278,7 +278,7 @@ int FUN_00442e74(struct sUnk0043e267* a, struct Vector3* b, float* c)
 	case SPLINE:
 		follow = &a->unk0x24Move.unk0x14Spline;
 		FUN_00882140(follow->unk0x00, follow->unk0x08, &mat);
-		*b = *(struct Vector3*) &mat.x;
+		*b = *&mat.position;
 		follow->unk0x08 += PER_FRAME(follow->unk0x04);
 		if (follow->unk0x08 >= 1.0f)
 			done = 1;

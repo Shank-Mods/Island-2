@@ -13,12 +13,6 @@
 
 #define CLIP_FILE "c:\\windows\\temp\\h2d2h.clp"
 
-// Evidence: the values are copied with fld and fstp, which needs parentheses around them (docs/matching.md).
-#define COPY_ROW(to, matrix, row) \
-	(to).x = ((matrix).m[row][0]); \
-	(to).y = ((matrix).m[row][1]); \
-	(to).z = ((matrix).m[row][2])
-
 // The selected actor, or -1.
 // GLOBAL: ISLAND2 0x0088f110
 int g_unk0x0088f110 = -1;

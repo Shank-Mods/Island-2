@@ -1004,7 +1004,7 @@ int FUN_004cd241(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		break;
 	case 2:
 		FUN_008765e0(c);
-		n = FUN_00447390(c->unk0x10, (struct Vector3*) &a->unk0x0c.x, &a->unk0x50, &distNext);
+		n = FUN_00447390(c->unk0x10, &a->unk0x0c.position, &a->unk0x50, &distNext);
 		FUN_004220a1(&a->unk0x0c, a->unk0x4c, a->unk0x50, a->unk0x54);
 		if (n == -1) {
 			FUN_004232a3(a->unk0x08, 180, 0.0f);

@@ -27,11 +27,7 @@
 	from += size
 
 float g_unk0x008a4b48 = 10.0f;
-int g_unk0x05ca77f8[9];
-struct Matrix4 g_unk0x05ca7820;
-void* g_unk0x05ca7964;
-int g_unk0x05ca7988;
-struct sUnk0042eb90 g_unk0x05ca798c[NUM_MORPHS];
+struct sUnk0042e600 g_unk0x05ca7988;
 struct Vector3* g_unk0x05d04598;
 struct Vector3* g_unk0x05d0459c;
 
@@ -41,12 +37,12 @@ void FUN_0042e600(int a)
 	int i;
 
 	for (i = 0; i < NUM_MORPHS; i++) {
-		g_unk0x05ca798c[i].unk0x1710 = 0;
-		g_unk0x05ca798c[i].unk0x1723 = 0;
-		g_unk0x05ca798c[i].unk0x1727 = 0;
-		g_unk0x05ca798c[i].unk0x1726 = 0;
+		g_unk0x05ca7988.unk0x04[i].unk0x1710 = 0;
+		g_unk0x05ca7988.unk0x04[i].unk0x1723 = 0;
+		g_unk0x05ca7988.unk0x04[i].unk0x1727 = 0;
+		g_unk0x05ca7988.unk0x04[i].unk0x1726 = 0;
 	}
-	g_unk0x05ca7988 = 0;
+	g_unk0x05ca7988.unk0x00 = 0;
 	FUN_0042f940();
 	g_unk0x05d04598 = (struct Vector3*) FUN_0041c028(a * sizeof(struct Vector3), 1, FILE_NAME, 423);
 	g_unk0x05d0459c = (struct Vector3*) FUN_0041c028(a * sizeof(struct Vector3), 1, FILE_NAME, 424);
@@ -64,9 +60,9 @@ void FUN_0042e670()
 	FUN_00440c95(g_unk0x05d0458c);
 	FUN_00440c95(g_unk0x05d04594);
 	for (i = 0; i < NUM_MORPHS; i++) {
-		if (g_unk0x05ca798c[i].unk0x1710) {
-			FUN_00430f50(&g_unk0x05ca798c[i]);
-			g_unk0x05ca798c[i].unk0x1710 = 0;
+		if (g_unk0x05ca7988.unk0x04[i].unk0x1710) {
+			FUN_00430f50(&g_unk0x05ca7988.unk0x04[i]);
+			g_unk0x05ca7988.unk0x04[i].unk0x1710 = 0;
 		}
 	}
 }
@@ -80,7 +76,7 @@ int FUN_0042e6f0(void* a)
 	int i;
 
 	for (i = 0; i < NUM_MORPHS; i++) {
-		struct sUnk0042eb90* morph = &g_unk0x05ca798c[i];
+		struct sUnk0042eb90* morph = &g_unk0x05ca7988.unk0x04[i];
 
 		WRITE(p, &morph->unk0x1710, 1);
 		if (morph->unk0x1710) {
@@ -106,7 +102,7 @@ int FUN_0042e6f0(void* a)
 // FUNCTION: ISLAND2 0x0042e7e0
 void FUN_0042e7e0(int a)
 {
-	struct sUnk0042eb90* morph = &g_unk0x05ca798c[a];
+	struct sUnk0042eb90* morph = &g_unk0x05ca7988.unk0x04[a];
 	float speed = g_unk0x008a0850;
 	int busy;
 	int i;
@@ -141,7 +137,7 @@ void FUN_0042e8c0(void* a, int b)
 	int i;
 
 	for (i = 0; i < NUM_MORPHS; i++) {
-		struct sUnk0042eb90* morph = &g_unk0x05ca798c[i];
+		struct sUnk0042eb90* morph = &g_unk0x05ca7988.unk0x04[i];
 
 		morph->unk0x1710 = *p++;
 		if (morph->unk0x1710) {
@@ -211,22 +207,21 @@ void FUN_0042e8c0(void* a, int b)
 	}
 }
 
-// Not matched yet: the stores of unk0x1700 and unk0x1711 are swapped.
-// STUB: ISLAND2 0x0042eb90
+// FUNCTION: ISLAND2 0x0042eb90
 int FUN_0042eb90(struct sUnk00401b8e* a, int b, char c)
 {
 	int i;
 
-	if (g_unk0x05ca7988 < NUM_MORPHS) {
+	if (g_unk0x05ca7988.unk0x00 < NUM_MORPHS) {
 		for (i = 0; i < NUM_MORPHS; i++) {
-			if (!g_unk0x05ca798c[i].unk0x1710) {
-				memset(&g_unk0x05ca798c[i], 0, sizeof(struct sUnk0042eb90));
-				g_unk0x05ca798c[i].unk0x1710 = 1;
-				g_unk0x05ca798c[i].unk0x170c = b;
-				g_unk0x05ca798c[i].unk0x1704 = a;
-				g_unk0x05ca798c[i].unk0x1700 = NOT_SET;
-				g_unk0x05ca798c[i].unk0x1711 = c;
-				g_unk0x05ca7988++;
+			if (!g_unk0x05ca7988.unk0x04[i].unk0x1710) {
+				memset(&g_unk0x05ca7988.unk0x04[i], 0, sizeof(struct sUnk0042eb90));
+				g_unk0x05ca7988.unk0x04[i].unk0x1710 = 1;
+				g_unk0x05ca7988.unk0x04[i].unk0x170c = b;
+				g_unk0x05ca7988.unk0x04[i].unk0x1704 = a;
+				g_unk0x05ca7988.unk0x04[i].unk0x1711 = c;
+				g_unk0x05ca7988.unk0x04[i].unk0x1700 = NOT_SET;
+				g_unk0x05ca7988.unk0x00++;
 				return i;
 			}
 		}

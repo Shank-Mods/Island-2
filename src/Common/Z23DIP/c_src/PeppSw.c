@@ -138,7 +138,7 @@ int FUN_00579611(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 		}
 		ground = (a->unk0x0c.y);
 		if (ground <= g_unk0x05de1ca0) {
-			ground = FUN_00881a12((struct Vector3*) &a->unk0x0c.x, 4.0f);
+			ground = FUN_00881a12(&a->unk0x0c.position, 4.0f);
 			if (ground > -1e38f)
 				a->unk0x0c.y = ground;
 			else {
@@ -150,7 +150,7 @@ int FUN_00579611(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 		}
 		break;
 	case 2:
-		ground = FUN_00881a12((struct Vector3*) &a->unk0x0c.x, 4.0f);
+		ground = FUN_00881a12(&a->unk0x0c.position, 4.0f);
 		if (ground > -1e38f)
 			a->unk0x0c.y = ground;
 		else {

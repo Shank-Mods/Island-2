@@ -117,7 +117,7 @@ struct sUnk0041abfe* FUN_0080eead(struct sUnk00401b8e* a, void* b, struct sUnk00
 	pThis->unk0x00.unk0x0c = e;
 	pThis->unk0x00.unk0x0e = f;
 	pThis->unk0x28 = 0;
-	pThis->unk0x18 = *(struct Vector3*) &a->unk0x0c.x;
+	pThis->unk0x18 = *&a->unk0x0c.position;
 	pThis->unk0x24 = 0.0f;
 	pThis->unk0x30 = 0;
 	pThis->unk0x34 = 0;

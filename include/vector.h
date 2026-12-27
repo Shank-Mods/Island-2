@@ -8,7 +8,12 @@ struct Vector3 {
 
 struct Matrix4 {
 	float m[3][4];
-	float x, y, z, w; // the position, at 0x30
+	union {
+		struct {
+			float x, y, z, w;
+		};
+		struct Vector3 position;
+	}; // at 0x30
 };
 
 #endif

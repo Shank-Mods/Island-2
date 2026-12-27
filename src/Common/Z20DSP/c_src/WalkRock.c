@@ -39,9 +39,9 @@ int FUN_006701f0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	FUN_00429580(&g_unk0x00975e44[3]);
 	switch (pThis->unk0x58) {
 		case 0: {
-			struct Vector3* pFrom = (struct Vector3*) &a->unk0x0c.x;
+			struct Vector3* pFrom = &a->unk0x0c.position;
 			float dist2;
-			struct Vector3* pTarget = (struct Vector3*) &pThis->unk0x18->unk0x0c.x;
+			struct Vector3* pTarget = &pThis->unk0x18->unk0x0c.position;
 			float range = pThis->unk0x48;
 			float dx;
 			float dz;

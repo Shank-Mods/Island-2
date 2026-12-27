@@ -47,7 +47,7 @@ void FUN_005574f0(struct sUnk00557882* a)
 	}
 	g_unk0x009ccb18.unk0x00.x += a->unk0x20.x;
 	g_unk0x009ccb18.unk0x00.z += a->unk0x20.z;
-	floor = FUN_00881a12((struct Vector3*) &g_unk0x00975e44[146].unk0x0c.x, 4.0f);
+	floor = FUN_00881a12(&g_unk0x00975e44[146].unk0x0c.position, 4.0f);
 	if (g_unk0x00975e44[146].unk0x0c.y <= floor) {
 		g_unk0x00975e44[146].unk0x0c.y = floor;
 		a->unk0x20.y *= -0.4f;

@@ -29,7 +29,7 @@ void FUN_00524630(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c)
 	float dist;
 
 	pThis = (struct sUnk005247b7*) a->unk0x5c->unk0x00;
-	pPosition = (struct Vector3*) &a->unk0x0c.x;
+	pPosition = &a->unk0x0c.position;
 	normal.x = cos(a->unk0x54);
 	normal.y = sin(a->unk0x54);
 	normal.z = 0.0f;

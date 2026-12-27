@@ -109,7 +109,7 @@ struct sUnk0041abfe* FUN_00522562(struct sUnk00401b8e* a, void* b, struct sUnk00
 	g_unk0x05d4c6e4 = thePath;
 	thePath->unk0x98 = FUN_005215d0(pData->unk0x00, FUN_00521837(pData->unk0x00), pData->unk0x04, thePath->unk0x20, &stepIndex, &foundNode, pData->unk0x08);
 	thePath->unk0x0c = stepIndex;
-	*(struct Vector3*) &a->unk0x0c.x = *FUN_00521a4a(foundNode);
+	*&a->unk0x0c.position = *FUN_00521a4a(foundNode);
 	pThis->unk0xe8 = pData->unk0x00;
 	pThis->unk0x18 = pData->unk0x0c;
 	FUN_00521cd4(&pThis->unk0x18);

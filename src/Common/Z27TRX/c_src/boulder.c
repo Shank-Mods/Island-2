@@ -107,7 +107,7 @@ struct sUnk0041abfe* FUN_006a5e0e(struct sUnk00401b8e* a, void* b, struct sUnk00
 		pThis = (struct sUnk006a5b60*) FUN_0041c028(sizeof(struct sUnk006a5b60), 1, FILE_NAME, 264);
 		pThis->unk0x00.unk0x04 = &g_unk0x008fe020;
 		COPY_POSITION(pThis->unk0x18, a);
-		pThis->unk0x14 = FUN_00881b65((struct Vector3*) &a->unk0x0c.x, 4.0f, &a->unk0x64);
+		pThis->unk0x14 = FUN_00881b65(&a->unk0x0c.position, 4.0f, &a->unk0x64);
 		pThis->unk0x24 = pData->unk0x00;
 	}
 	else

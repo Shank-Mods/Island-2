@@ -34,9 +34,6 @@
 	(v).y *= (a); \
 	(v).z *= (a)
 
-struct sUnk00428ab0 g_unk0x008a75b8 = {0, 0, 0, 0, 3, 0.0f, 0.0f};
-float g_unk0x008a75e4[11] = {0.0f, 0.0f, 2.0f * PI / 2.0f, 2.0f * PI / 3.0f, 2.0f * PI / 4.0f, 2.0f * PI / 5.0f, 2.0f * PI / 6.0f, 2.0f * PI / 7.0f, 2.0f * PI / 8.0f, 2.0f * PI / 9.0f, PI / 10.0f};
-
 // FUNCTION: ISLAND2 0x0043c060
 cUnk887180::cUnk887180(float a, float b)
 {

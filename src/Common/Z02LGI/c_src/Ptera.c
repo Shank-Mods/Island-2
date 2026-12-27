@@ -379,7 +379,7 @@ int FUN_004507d0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			FUN_00421f40(&mat1, 0.0f, 0.0f, a->unk0x54);
 			FUN_004221e4(&local, a->unk0x4c, a->unk0x50, 0.0f, loc.x, loc.y, loc.z);
 			FUN_004225e5(&a->unk0x0c, &local, &mat1);
-			FUN_004478a9(1, info->unk0x14, (struct Vector3*) &a->unk0x0c.x);
+			FUN_004478a9(1, info->unk0x14, &a->unk0x0c.position);
 			info->unk0x23 = 3;
 			if (a->unk0x08)
 				FUN_004232a3(a->unk0x08, 3, 0.0f);

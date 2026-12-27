@@ -779,10 +779,10 @@ void FUN_004bccf4(void* a)
 	g_unk0x00975e44[303].unk0x60 &= ~2;
 	g_unk0x00975e44[304].unk0x60 &= ~2;
 	g_unk0x00975e44[154].unk0x60 &= ~2;
-	FUN_004478a9(2, 62, (struct Vector3*) &g_unk0x00975e44[69].unk0x0c.x);
-	FUN_004478a9(2, 65, (struct Vector3*) &g_unk0x00975e44[70].unk0x0c.x);
-	FUN_004478a9(2, 66, (struct Vector3*) &g_unk0x00975e44[71].unk0x0c.x);
-	FUN_004478a9(2, 67, (struct Vector3*) &g_unk0x00975e44[72].unk0x0c.x);
+	FUN_004478a9(2, 62, &g_unk0x00975e44[69].unk0x0c.position);
+	FUN_004478a9(2, 65, &g_unk0x00975e44[70].unk0x0c.position);
+	FUN_004478a9(2, 66, &g_unk0x00975e44[71].unk0x0c.position);
+	FUN_004478a9(2, 67, &g_unk0x00975e44[72].unk0x0c.position);
 	FUN_0086d47c(&g_unk0x00975e44[69]);
 	g_unk0x05d4a348 = 0;
 	FUN_0086d507(g_unk0x00975e44[69].unk0x5c, 134);
