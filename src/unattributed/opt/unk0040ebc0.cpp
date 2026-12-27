@@ -409,6 +409,13 @@ int FUN_004109c0(struct Vector3* a, float b)
 	return FUN_004108d0(a, b);
 }
 
+inline void SetIdentity(struct Matrix4* a)
+{
+	a->m[0][1] = a->m[0][2] = a->m[0][3] = a->m[1][0] = a->m[1][2] = a->m[1][3] = 0.0f;
+	a->m[2][0] = a->m[2][1] = a->m[2][3] = a->x = a->y = a->z = 0.0f;
+	a->m[0][0] = a->m[1][1] = a->m[2][2] = a->w = 1.0f;
+}
+
 // FUNCTION: ISLAND2 0x004109e0
 HRESULT FUN_004109e0(struct Matrix4* a, struct Vector3* b, struct Vector3* c, struct Vector3* d)
 {
@@ -433,10 +440,9 @@ HRESULT FUN_004109e0(struct Matrix4* a, struct Vector3* b, struct Vector3* c, st
 		}
 	}
 	up /= length;
-	D3DVECTOR right = CrossProduct(up, view);
-	a->m[0][1] = a->m[0][2] = a->m[0][3] = a->m[1][0] = a->m[1][2] = a->m[1][3] = 0.0f;
-	a->m[2][0] = a->m[2][1] = a->m[2][3] = a->x = a->y = a->z = 0.0f;
-	a->m[0][0] = a->m[1][1] = a->m[2][2] = a->w = 1.0f;
+	D3DVECTOR right;
+	right = CrossProduct(up, view);
+	SetIdentity(a);
 	a->m[0][0] = right.x;
 	a->m[0][1] = up.x;
 	a->m[0][2] = view.x;

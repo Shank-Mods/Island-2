@@ -309,8 +309,7 @@ void FUN_0042fcc0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, stru
 	}
 }
 
-// Not matched yet: the registers in the four sound calls.
-// STUB: ISLAND2 0x0042fd10
+// FUNCTION: ISLAND2 0x0042fd10
 int FUN_0042fd10(struct sUnk0042f970* a)
 {
 	float time;
@@ -341,7 +340,6 @@ int FUN_0042fd10(struct sUnk0042f970* a)
 		a->unk0x10->unk0x160.x += step.x;
 		a->unk0x10->unk0x160.y += step.y;
 		a->unk0x10->unk0x160.z += step.z;
-		a->unk0x10->unk0xdc = 1;
 	}
 	else {
 		switch (++g_unk0x05d290dc % 4) {
@@ -363,8 +361,8 @@ int FUN_0042fd10(struct sUnk0042f970* a)
 		a->unk0x10->unk0x160.z = 0.0f;
 		a->unk0x04 = 2;
 		a->unk0x10->unk0xdf = 0;
-		a->unk0x10->unk0xdc = 1;
 	}
+	a->unk0x10->unk0xdc = 1;
 	return a->unk0x04;
 }
 

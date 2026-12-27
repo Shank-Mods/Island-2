@@ -12,6 +12,7 @@ int g_unk0x00892a18 = 'LDNI';
 int g_unk0x00892a1c = 'LPRG';
 int g_unk0x00892a20 = 'BIMC';
 
+// Unproven: the difference of the indices in a variable of its own.
 // FUNCTION: ISLAND2 0x008651f0
 void cUnk8620c0::FUN_008651f0(char* a)
 {

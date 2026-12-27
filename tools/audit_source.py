@@ -29,9 +29,9 @@ def main():
         lines = text.splitlines()
         if path.suffix.lower() != ".h":
             for part in re.split(rf"(?=// (?:FUNCTION|STUB): {s.TARGET} )", re.sub(r"(?m)^\s*#.*", "", text)):
-                m = re.match(rf"// FUNCTION: {s.TARGET} 0x([0-9a-fA-F]+)", part)
+                m = re.match(rf"// (?:FUNCTION|STUB): {s.TARGET} 0x([0-9a-fA-F]+)", part)
                 if re.search(BREAKS, re.sub(r"//.*", "", part)):
-                    with_break += 1
+                    with_break += part.startswith("// FUNCTION")
                     if not m or int(m[1], 16) not in approved:
                         problems.append(f"{name}: breakpoint in 0x{m[1] if m else '?'}, which is not in asm-approved.csv")
         for n, line in enumerate(lines, 1):

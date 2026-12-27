@@ -142,3 +142,7 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - A local that is set after the last use of a parameter can take the parameter's stack slot, so the order of initialisation shows.
 - `ring = &array[i]` decides the base of a loop's pointer. Two loops that share a variable get another slot than two variables.
 - The budget for inlining is used up in order of position; an `inline` function that is then refused is emitted after its first user.
+- Case labels whose equal bodies are written out one by one give a chain of `sub`, `dec`, `je`; labels that share a body give range compares.
+- `[a+b]` and `[b+a]` can change places through something elsewhere in the function: one more used local, or loops that share a counter.
+- Dot and cross products need each product in parentheses. Copying a vector member by member changes the order of later operands.
+- `push edx; push eax; ... pop eax; pop edx` round one copy of a number, or `fistp` for a conversion, is inline assembly: leave an empty stub.

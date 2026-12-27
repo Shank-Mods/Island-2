@@ -55,6 +55,7 @@ void FUN_00865e00()
 	fclose(fp);
 }
 
+// Unproven: the order in which the colour is copied, the opacity first.
 // FUNCTION: ISLAND2 0x00865ed0
 void cUnk865de0::FUN_00865ed0(int a, D3DCOLORVALUE* b)
 {
@@ -70,6 +71,7 @@ void cUnk865de0::FUN_00865ed0(int a, D3DCOLORVALUE* b)
 	FUN_0040a8f0(g_unk0x00976078->SetLight(a, &light));
 }
 
+// Unproven: the order in which the colour is copied, the opacity first.
 // FUNCTION: ISLAND2 0x00865f50
 void cUnk865de0::FUN_00865f50(int a, D3DCOLORVALUE* b)
 {
@@ -85,6 +87,7 @@ void cUnk865de0::FUN_00865f50(int a, D3DCOLORVALUE* b)
 	FUN_0040a8f0(g_unk0x00976078->SetLight(a, &light));
 }
 
+// Unproven: the order in which the colour is copied, the opacity first.
 // FUNCTION: ISLAND2 0x00865fd0
 void cUnk865de0::FUN_00865fd0(int a, D3DCOLORVALUE* b)
 {
