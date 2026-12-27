@@ -24,7 +24,7 @@ struct sUnk00863440 {
 	float unk0x00;			// position
 	float unk0x04;
 	float unk0x08;
-	int unk0x0c;			// colour
+	unsigned int unk0x0c;			// colour
 	float unk0x10;			// texture coordinates
 	float unk0x14;
 	float unk0x18;

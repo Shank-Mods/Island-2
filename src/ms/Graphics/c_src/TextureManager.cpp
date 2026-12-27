@@ -445,9 +445,8 @@ int FUN_0040b460(int a)
 	return found;
 }
 
-// Not matched yet: the original loads the fifth parameter again before the jump at the end of the inner loop, this after it; everything else is the same.
-// The compiler does that only if this load comes first on both ways. With (float) (1.0 / count) in case 24 it does, but then the constant is a double.
-// STUB: ISLAND2 0x0040b560
+// Unproven: the first value of inX, which is always overwritten. It leaves no code, but without it the fifth parameter is loaded elsewhere.
+// FUNCTION: ISLAND2 0x0040b560
 void FUN_0040b560(char* a, char* b, int c, int d, int e, int f, int g, struct sUnk0040b460* h, char* palette)
 {
 	unsigned char* in = (unsigned char*) a;
@@ -458,7 +457,7 @@ void FUN_0040b560(char* a, char* b, int c, int d, int e, int f, int g, struct sU
 	float realX = (float) c / f;
 	int stepY = d / g;
 	float realY = (float) d / g;
-	float inX;
+	float inX = 0.0f;
 	float inY = 0.0f;
 	int halfX = stepX / 2;
 	int halfY = stepY / 2;

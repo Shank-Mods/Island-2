@@ -57,8 +57,10 @@
 	SET_CORNER((box)[6], x2, y2, z2); \
 	SET_CORNER((box)[7], x1, y2, z2)
 
-// Not matched yet: in the first loop over the meshes, the order of the registers in the two loads of the mesh and in the address of `+= 3`, which the
-// original computes with `lea`. Written without `part` the loads can match, depending on which loops share a counter, but the registers after it differ.
+// Not matched yet: ten lines in the first loop over the meshes: the operand order in the two loads of the mesh, and the address of `+= 3`. The
+// original adds the part first and the array last, with `lea eax, [eax + ecx + 4]` and `add [eax], 3`. Written without `part` there is a `lea`,
+// but the array is added first and the sum is loaded and stored apart. The functions before and behind it in memory change nothing, nor do first
+// values for the locals; an unsigned k turns the two loads round, but not the rest.
 // STUB: ISLAND2 0x008638c0
 void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 {

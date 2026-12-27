@@ -149,7 +149,7 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - `push edx; push eax; ... pop eax; pop edx` round one copy of a number, or `fistp` for a conversion, is inline assembly: leave an empty stub.
 - `x = f(); x += 0.01;` is scheduled otherwise than `x = f() + 0.01`; an index with `count++` otherwise than `*out++`.
 - `if (p) delete p;` instead of `delete p;` changes the order of operands in later array accesses.
-- A colour built by statements in a local gives `add 0xff00`, the same in one expression `sub 0x100`.
+- The sign of the member shows in the arithmetic: `((0xff << 8) + r) << 16` stored in an `int` gives `sub 0x100`, in an `unsigned int` `add 0xff00`.
 - The initialiser list of a constructor stores the vtable after the members, assignments in its body store it before.
 - `*p++` four times and `p[0]` to `p[3]` with `p += 4` differ. A global read directly and one copied to a local are loaded at different places.
 - An initialised local that is declared last can reuse the slot of a parameter. `return count;` in every branch differs from one at the end.
@@ -167,7 +167,7 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - Members of one global struct keep the order of their stores; between separate globals a store can move. A pair of swapped stores to neighbouring globals
   suggests that they are one struct (0x42eb90).
 - The order of a float sum of products depends on the number of assigned variables and inline parameters, not on how the terms are written.
-- Shifts in successive `|=` are joined, unless a block ends between them.
+- Shifts in successive `|=` are joined, unless a block ends between them or each value goes to a local first and that is shifted (0x869af0).
 - A local that is set, with a test without code between it and its only use, is not folded into that use and gets its register first.
 - Parentheses round the products of a cross product can leave its instructions as they are and still move the push of a later argument.
 - Before calling a load "the parameter is read again", count the pushes: `[esp+0x40]` with 0x34 bytes on the stack is the third parameter.
@@ -177,3 +177,5 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
   (`[esp+0x13]`), a struct of three starts at the bottom (0x40e2d0).
 - In a dot product the grouping `x + (y + z)`, parentheses round the whole, and a temporary change the code; `a*b` or `b*a` does not.
 - Two scalars grouped in a local struct change the place of register reloads, even those of other variables.
+- A first value of a local that is always overwritten, or a constant that is folded, leaves no code, but can move a reload or turn `[a+b]` into
+  `[b+a]` (0x40b560, 0x869bd0). Try first values on the existing locals early. One more float constant in a function can do the same.

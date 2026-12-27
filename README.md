@@ -3,7 +3,7 @@
 A matching decompilation of the PC version of *LEGO Island 2: The Brickster's Revenge* (Silicon Dreams, 2001): C++ source
 that Visual C++ 6.0 SP3 compiles to the original instructions, checked per function.
 
-Status: more than 95% of the 4,627 functions match, and all of the zones in `src/Common/` but one function. What is left is marked `STUB` with the
+Status: more than 97% of the 4,627 functions match, and all of the zones in `src/Common/` but one function. What is left is marked `STUB` with the
 reason: functions with inline assembly, and optimised functions that almost match. `python tools/match.py --all` and `python tools/compare.py` give the
 counts.
 
@@ -36,6 +36,7 @@ python tools/audit_source.py                   # check the source rules
 - [docs/attribution.md](docs/attribution.md): which source file each function belongs to
 - [docs/source-tree.md](docs/source-tree.md): how `src/` is laid out, linked and compared
 - [docs/matching.md](docs/matching.md): what the compiler reveals about the source
+- [docs/open.md](docs/open.md): what is not matched, and why
 - [docs/source-rules.md](docs/source-rules.md): what may be written
 
 Several tools come from [racers2](https://github.com/Shank-Mods/racers2). LGPL-3.0.

@@ -487,7 +487,7 @@ void FUN_0042c090()
 }
 
 // Not matched yet: the stack place of angle2, four bytes before start and not after it. Order of declaration and of assignment,
-// reuse of variables, parentheses and casts do not move it.
+// reuse of variables, parentheses and casts do not move it. Written without the variables for the angles, or point by point, it is much further off.
 // STUB: ISLAND2 0x0042c180
 void FUN_0042c180(struct sUnk00401b8e* a)
 {

@@ -212,17 +212,19 @@ void cUnk8620c0::FUN_00869a80()
 }
 
 // Packs a vector into 10 bits for each coordinate.
-// Not matched yet: x and y are shifted by 20 and 10 on their own; here the compiler joins the shifts. It does not join them when something
-// ends the block between the statements: n = x; n |= y; n |= z; matches with any test without code before each of them. What stood there
-// cannot be seen.
-// STUB: ISLAND2 0x00869af0
+// Unproven: the second local, which holds each coordinate before it is shifted, and n starting at 0. Without them the compiler joins the shifts.
+// FUNCTION: ISLAND2 0x00869af0
 int FUN_00869af0(struct Vector3* a)
 {
-	int n;
+	int n = 0;
+	int coordinate;
 
-	n = ((int) (a->x * COORDINATE_SCALE) & COORDINATE_MASK) << 20;
-	n |= ((int) (a->y * COORDINATE_SCALE) & COORDINATE_MASK) << 10;
-	n |= (int) (a->z * COORDINATE_SCALE) & COORDINATE_MASK;
+	coordinate = (int) (a->x * COORDINATE_SCALE) & COORDINATE_MASK;
+	n |= coordinate << 20;
+	coordinate = (int) (a->y * COORDINATE_SCALE) & COORDINATE_MASK;
+	n |= coordinate << 10;
+	coordinate = (int) (a->z * COORDINATE_SCALE) & COORDINATE_MASK;
+	n |= coordinate;
 	return n;
 }
 
@@ -246,22 +248,15 @@ void FUN_00869b40(struct Vector3* a, unsigned int b)
 	a->x = n * (1.0f / COORDINATE_SCALE);
 }
 
-// Puts a byte behind the others.
-inline int AddByte(int n, unsigned int c)
-{
-	return (n << 8) + c;
-}
-
 // The four bytes of a colour as Direct3D wants them.
 inline int Pack(unsigned char r, unsigned char g, unsigned char b, int a)
 {
-	return AddByte(AddByte(AddByte(a, r), g), b);
+	return (((((a << 8) + r) << 8) + g) << 8) + b;
 }
 
 // A mesh from its file.
-// Not matched yet: 0xff00 is added for the opaque colour, here 0x100 is subtracted; the operand order of one address in 'LPRG'.
-// A colour kept in a local gives the addition, but in eax instead of ecx. The nested inline functions set the order of the other addresses.
-// STUB: ISLAND2 0x00869bd0
+// Unproven: the opaque alpha as a local with a first value. With the constant in the call, nine addresses have their operands the other way round.
+// FUNCTION: ISLAND2 0x00869bd0
 cUnk8620c0::cUnk8620c0(FILE* a, char* b)
 {
 	char text[256];
@@ -273,6 +268,7 @@ cUnk8620c0::cUnk8620c0(FILE* a, char* b)
 	unsigned char red;
 	unsigned char green;
 	unsigned char blue;
+	unsigned char alpha = 0xff;
 	struct Vector3 place[3];
 	int i;
 
@@ -336,7 +332,7 @@ cUnk8620c0::cUnk8620c0(FILE* a, char* b)
 					blue = (unsigned char) (light * 240.0f);
 					green = (unsigned char) (light * 240.0f);
 					red = (unsigned char) (light * 255.0f);
-					COLOURED(i).unk0x0c = Pack(red, green, blue, 0xff);
+					COLOURED(i).unk0x0c = Pack(red, green, blue, alpha);
 					*(struct sUnk008694c0*) &COLOURED(i).unk0x10 = from[i].unk0x1c[0];
 					*(struct sUnk008694c0*) &COLOURED(i).unk0x18 = from[i].unk0x1c[1];
 				}
