@@ -13,9 +13,6 @@
 #include "unk00881810.h"
 
 #define FAR_AWAY 99999.0f
-// Evidence: every sine and cosine in here and in Fishing.c is multiplied by 1.0 as a double and then becomes a float.
-#define FSIN(x) ((float) (sin((double) (x)) * 1.0))
-#define FCOS(x) ((float) (cos((double) (x)) * 1.0))
 
 float g_unk0x0094be14 = FAR_AWAY;
 struct sUnk0081bd1e* g_unk0x05d516e4;
@@ -110,8 +107,8 @@ void FUN_0081bd1e(struct sUnk0081bd1e* a, struct sUnk0080b680* b, struct sUnk004
 			a->unk0xb4 = 0;
 		else {
 			a->unk0xa0 += PER_FRAME(a->unk0xa4);
-			bend = FSIN(a->unk0xa0) * (a->unk0xa8 * 1.0f);
-			wave = FSIN(a->unk0xa0 * 2.0f) * (a->unk0x94 * 1.0f);
+			bend = SCALED_SIN(a->unk0xa0) * (a->unk0xa8 * 1.0f);
+			wave = SCALED_SIN(a->unk0xa0 * 2.0f) * (a->unk0x94 * 1.0f);
 			dir.x = bend * a->unk0x24.x;
 			dir.y = bend * a->unk0x24.y;
 			dir.z = bend * a->unk0x24.z;
@@ -132,8 +129,8 @@ void FUN_0081bd1e(struct sUnk0081bd1e* a, struct sUnk0080b680* b, struct sUnk004
 				a->unk0x00.z += a->unk0x30.z;
 			}
 			a->unk0x48 = pos;
-			bend = FCOS(a->unk0xa0) * (a->unk0xa8 * 1.0f);
-			wave = FCOS(a->unk0xa0 * 2.0f) * (a->unk0x94 * 1.0f);
+			bend = SCALED_COS(a->unk0xa0) * (a->unk0xa8 * 1.0f);
+			wave = SCALED_COS(a->unk0xa0 * 2.0f) * (a->unk0x94 * 1.0f);
 			dir.x = bend * a->unk0x24.x;
 			dir.y = bend * a->unk0x24.y;
 			dir.z = bend * a->unk0x24.z;
@@ -173,7 +170,7 @@ void FUN_0081bd1e(struct sUnk0081bd1e* a, struct sUnk0080b680* b, struct sUnk004
 		}
 	} else {
 		if (a->unk0x84 == 0) {
-			a->unk0x64 = FSIN(a->unk0x54) * 0.8f + a->unk0x00.y;
+			a->unk0x64 = SCALED_SIN(a->unk0x54) * 0.8f + a->unk0x00.y;
 			a->unk0x54 += PER_FRAME(a->unk0x58);
 			if (a->unk0x64 > -0.5f)
 				a->unk0x64 = -0.5f;

@@ -1,5 +1,6 @@
 #include <string.h>
 
+#include "notset.h"
 #include "SDMem2.h"
 #include "unk00401a20.h"
 #include "unk00411490.h"
@@ -11,7 +12,6 @@
 #include "Common/Z14OSD/c_hdrs/Gems.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z14OSD\\c_src\\Gems.c"
-#define NOT_SET 0xbabababa
 
 struct sUnk0041af55 g_unk0x008e7998 = {FUN_00600c50, FUN_00600d7c, FUN_00600f77, FUN_00600d96, FUN_00600df7, FUN_00600dd2};
 float g_unk0x008e79b0 = 4.0f;

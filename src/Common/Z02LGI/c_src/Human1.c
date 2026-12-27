@@ -5,6 +5,7 @@
 #include "Common/Z02LGI/c_hdrs/Human1.h"
 #include "Common/Z02LGI/c_hdrs/StartCSM.h"
 #include "DrawHUD.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGGen.h"
@@ -18,9 +19,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\Human1.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SCALED(value, factor) ((value) * (factor))
 
 int g_unk0x008a95e8[2][6] = {{26, 31, 96, 99, 307, 345}, {44, 46, 47, 113, 119, 282}};
 

@@ -95,6 +95,9 @@ struct sUnk00975e78 {
 	(to).y = ((matrix).m[row][1]); \
 	(to).z = ((matrix).m[row][2])
 
+// The names of actors have four letters.
+#define SAME_NAME(a, b) (*(int*) (a) == *(int*) (b))
+
 // What a behaviour saves is the end of its structure, from one member on.
 #define SAVED_SIZE(type, member) (sizeof(type) - offsetof(type, member))
 

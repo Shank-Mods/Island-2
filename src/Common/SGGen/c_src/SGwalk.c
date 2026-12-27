@@ -1,6 +1,7 @@
 #include <math.h>
 #include <string.h>
 
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGwalk.h"
@@ -26,10 +27,6 @@
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\SGwalk.c"
-#define FSIN(x) ((float) sin((double) (x)))
-#define FCOS(x) ((float) cos((double) (x)))
-#define FSQRT(x) ((float) sqrt((double) (x)))
-#define FABS(x) ((float) fabs((double) (x)))
 
 struct sUnk0041af55 g_unk0x00974978 = {FUN_00871db4, FUN_008737c4, FUN_00873e6f, FUN_008737d7, FUN_00873aad, FUN_00873802};
 // The smallest and the largest distance of the camera.

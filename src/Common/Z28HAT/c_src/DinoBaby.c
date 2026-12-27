@@ -9,6 +9,7 @@
 #include "Common/Z28HAT/c_hdrs/unk0055a6a0.h"
 #include "Common/Z28HAT/c_hdrs/unk0055b6b0.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDPad.h"
@@ -27,12 +28,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z28HAT\\c_src\\DinoBaby.c"
-
-// math.h has fabsf like this, but only for C.
-#define FABS(x) ((float) fabs((double) (x)))
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SCALED(value, factor) ((value) * (factor))
 
 float g_unk0x008ce49c = 24.0f;
 float g_unk0x008ce4a0 = 2.4f;

@@ -25,16 +25,13 @@
 #include "unk0087ea40.h"
 #include "unk00881810.h"
 #include "unk008819f0.h"
+#include "vectormaths.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\Ptera.c"
 
 // Evidence: the fld and fstp of plain copies in FUN_004507d0 show macros with their values in parentheses.
 #define ANIMATE(actor, speed) FUN_0042336a((actor)->unk0x08, (speed))
-#define SCALE_VECTOR(v, scale) \
-	(v).x *= (scale); \
-	(v).y *= (scale); \
-	(v).z *= (scale)
 
 float g_unk0x05d4a2fc;
 int g_unk0x05d4a300;

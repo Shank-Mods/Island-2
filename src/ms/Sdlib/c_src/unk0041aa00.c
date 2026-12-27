@@ -1,6 +1,7 @@
 // No assert names this file.
 #include "Collision.h"
 #include "DrawHUD.h"
+#include "maths.h"
 #include "SDMode.h"
 #include "unk00401a20.h"
 #include "unk00404a40.h"
@@ -11,8 +12,6 @@
 #include "unk0041b4e0.h"
 #include "unk0042a870.h"
 #include "unk00440fe0.h"
-
-#define SQUARE(a) ((a) * (a))
 
 int g_unk0x009ccaf8;
 int g_unk0x009ccafc;

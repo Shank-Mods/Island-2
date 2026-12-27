@@ -18,6 +18,10 @@ extern int g_unk0x0089974c;
 // 480 at first.
 // GLOBAL: ISLAND2 0x00899750
 extern int g_unk0x00899750;
+// Menus and windows are made of tiles of 24 pixels each way, on a screen of 640 by 480.
+#define TILE 24
+#define SCREEN_X(x) ((x) * g_unk0x0089974c / 640)
+#define SCREEN_Y(y) ((y) * g_unk0x00899750 / 480)
 // GLOBAL: ISLAND2 0x00899744
 extern int g_unk0x00899744;
 // GLOBAL: ISLAND2 0x00899748

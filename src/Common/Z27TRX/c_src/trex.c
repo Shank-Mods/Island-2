@@ -11,6 +11,7 @@
 #include "CParticleManager.h"
 #include "DrawHUD.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDPad.h"
@@ -32,14 +33,8 @@
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z27TRX\\c_src\\trex.c"
 
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define DIVIDED(value, divisor) ((value) / (divisor))
-
 // Evidence: the speeds are loaded before the time, which shows their parentheses.
 #define JUMP_HEIGHT(start, speed, gravity, time) ((speed) * (time) + (gravity) * (time) * (time) * 0.5f + (start))
-
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
 
 float g_unk0x008fe160[6] = {30.0f, 20.0f, 25.0f, 15.0f, 40.0f, 15.0f};
 int g_unk0x008fe178[6] = {60, 40, 60, 110, 60, 30};

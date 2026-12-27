@@ -17,10 +17,7 @@
 #include "unk004296d0.h"
 #include "vector.h"
 
-// The menus. They are made of tiles of 24 pixels each way, on a screen of 640 by 480 with x = 0 in the middle.
-#define TILE 24
-#define SCREEN_X(x) ((x) * g_unk0x0089974c / 640)
-#define SCREEN_Y(y) ((y) * g_unk0x00899750 / 480)
+// The menus. Their tiles are counted from the middle of the screen, x = 0.
 #define TILE_X(x) SCREEN_X((x) * TILE + 320)
 
 // The page the menu shows, and the line with a number: from 10 on, tens stand for the visible saved games.

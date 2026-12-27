@@ -5,6 +5,7 @@
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
 #include "GSMS_MI.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "unk00411490.h"
@@ -20,8 +21,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\building.c"
-
-#define SQUARE(a) ((a) * (a))
 
 struct sUnk00401b8e* g_unk0x05d4a384[4];
 int g_unk0x05d4a394[4];

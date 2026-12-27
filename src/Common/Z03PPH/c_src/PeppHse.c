@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "DrawHUD.h"
+#include "maths.h"
 #include "SDMem2.h"
 #include "SGGen.h"
 #include "unk00401a20.h"
@@ -13,19 +14,13 @@
 #include "unk0042a870.h"
 #include "unk00881810.h"
 #include "unk008809f0.h"
+#include "vectormaths.h"
 
 #include "Common/Z03PPH/c_hdrs/PeppComp.h"
 #include "Common/Z03PPH/c_hdrs/PeppHse.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z03PPH\\c_src\\PeppHse.c"
-
-#define FABS(x) ((float) fabs((double) (x)))
-// Evidence: the order in which the two values are loaded shows the parentheses (docs/matching.md). Z02LGI/c_src/SupaStat.c has the same macro.
-#define ADD_TO_VECTOR(to, v) \
-	(to).x += ((v).x); \
-	(to).y += ((v).y); \
-	(to).z += ((v).z)
 
 struct sUnk0041af55 g_unk0x008dad30 = {FUN_005b964d, FUN_005b9953, FUN_005b9d86, FUN_005b9a0b, FUN_005b9aa8, FUN_005b9a80};
 struct sUnk0041af55 g_unk0x008dad60 = {FUN_005b9db6, FUN_005b9f0c, FUN_005ba05f, FUN_005b9f26, FUN_005b9f98, FUN_005b9f73};

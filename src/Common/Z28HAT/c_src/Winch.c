@@ -6,6 +6,7 @@
 #include "Common/Z28HAT/c_hdrs/unk0055b6b0.h"
 #include "Common/Z28HAT/c_hdrs/Winch.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "unk00411490.h"
@@ -17,9 +18,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z28HAT\\c_src\\Winch.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SCALED(value, factor) ((value) * (factor))
 
 float g_unk0x008ce484 = 18.4f;
 float g_unk0x008ce488 = 1.6f;

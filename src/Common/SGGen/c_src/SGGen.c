@@ -2,6 +2,7 @@
 
 #include "F_CurveMgr.h"
 #include "GSMS_MI.h"
+#include "notset.h"
 #include "PCDBG_File.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -18,9 +19,6 @@
 #include "Common/WayPt/c_hdrs/Load.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\SGGen.c"
-
-// The memory manager fills new memory with this.
-#define NOT_SET 0xbabababa
 
 int g_unk0x009747d8 = -1;
 int g_unk0x05de1c8c;

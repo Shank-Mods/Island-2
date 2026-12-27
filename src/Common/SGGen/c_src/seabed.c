@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "GSMS_MI.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "seabed.h"
@@ -12,13 +13,6 @@
 #include "unk0042a870.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\seabed.c"
-
-#define PI 3.1415927f
-#define DEGREES(a) ((a) * 0.0174532f)
-// Evidence: the float is stored twice, which takes both casts and parentheses around the whole, as a macro has.
-#define FABS(x) ((float) fabs((double) (x)))
-#define FSIN(x) ((float) sin((double) (x)))
-#define FCOS(x) ((float) cos((double) (x)))
 
 struct sUnk0041af55 g_unk0x00974848 = {FUN_0086dcd3, FUN_0086dce6, FUN_0086ddf9, FUN_0086dcf9, FUN_0086dd42, FUN_0086dd24};
 struct sUnk0041af55 g_unk0x00974860 = {FUN_0086de4c, FUN_0086de5f, FUN_0086e08a, FUN_0086de72, FUN_0086df8d, FUN_0086df6f};

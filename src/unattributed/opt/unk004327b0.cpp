@@ -1,6 +1,7 @@
 // Lies next to ms\FX_Bricks\c_src\TBrickModel.c or ms\FX_Bricks\c_src\BrickRead.c. Can hold parts of that, or files without a name.
 #include <float.h>
 
+#include "maths.h"
 #include "SDMem2.h"
 #include "TBrick.h"
 #include "TBrickModel.h"
@@ -8,9 +9,6 @@
 #include "unk0042f8c0.h"
 #include "unk00431ea0.h"
 #include "unk004327b0.h"
-
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 // Draws the bricks of a model.
 // FUNCTION: ISLAND2 0x004327b0

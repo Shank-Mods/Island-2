@@ -3,6 +3,8 @@
 #include <string.h>
 
 #include "Collision.h"
+#include "maths.h"
+#include "notset.h"
 #include "Pizza.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -21,14 +23,6 @@
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\Pizza.c"
-// The number of an effect that is not there.
-#define NO_EFFECT 0xbabababa
-#define FABS(x) ((float) fabs((double) (x)))
-#define WRAP_ANGLE(a) \
-	if (a < -PI) \
-		a += PI * 2.0f; \
-	else if (a > PI) \
-		a -= PI * 2.0f
 
 struct sUnk0041af55 g_unk0x00974b10 = {FUN_008744c2, FUN_00874be0, FUN_00875089, FUN_00874c70, FUN_00874e60, FUN_00874d54};
 // GLOBAL: ISLAND2 0x00974b28
@@ -564,7 +558,7 @@ int FUN_0087511f(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		a->unk0x60 &= ~2;
 		g_unk0x05de1db8 = NULL;
 		FUN_0041158c(pThis->unk0x00.unk0x00, pThis->unk0x00.unk0x0e);
-		if (pThis->unk0x14 != NO_EFFECT)
+		if (pThis->unk0x14 != NOT_SET)
 			FUN_00433730(pThis->unk0x14, 1, 0, 1);
 		pThis->unk0x30 = -1;
 	}
@@ -578,7 +572,7 @@ int FUN_0087511f(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		if (pThis->unk0x30 > g_unk0x00974b50) {
 			a->unk0x60 &= ~2;
 			pThis->unk0x2c = 1;
-			if (pThis->unk0x14 != NO_EFFECT) {
+			if (pThis->unk0x14 != NOT_SET) {
 				FUN_00429ff0(g_unk0x05de1cdc, &a->unk0x0c.x);
 				FUN_00421f40(&rot, 0.0f, PI / 2.0f, 0.0f);
 				FUN_004225e5(&mat, &a->unk0x0c, &rot);
@@ -718,7 +712,7 @@ struct sUnk0041abfe* FUN_008756cb(struct sUnk00401b8e* a, void* b, struct sUnk00
 		g_unk0x05de1dd8 = a;
 		g_unk0x05de1de0 = pThis;
 		pThis->unk0x1c = 14;
-		pThis->unk0x14 = NO_EFFECT;
+		pThis->unk0x14 = NOT_SET;
 	}
 	pThis->unk0x2c = 0;
 	pThis->unk0x18 = FUN_00433880("throwpizza.par", 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1, 1, 1);

@@ -6,6 +6,7 @@
 #include "Common/z22bip/c_hdrs/Walk.h"
 #include "GSMS_MI.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGGen.h"
@@ -19,9 +20,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z22bip\\c_src\\monkey.c"
-
-// Evidence: the float is stored twice, which takes both casts and parentheses around the whole, as a macro has.
-#define FABS(x) ((float) fabs((double) (x)))
 
 struct sUnk0041af55 g_unk0x0090d638 = {FUN_00723dc3, FUN_00724062, 0, FUN_0072407c, FUN_0072444f, FUN_0072442a};
 

@@ -4,6 +4,7 @@
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
 #include "Common/Z07CSI/c_hdrs/Rattus.h"
 #include "Manager.h"
+#include "notset.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "unk00411490.h"
@@ -17,8 +18,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z07CSI\\c_src\\Rattus.c"
-
-#define NOT_SET 0xbabababa
 
 float g_unk0x008bab28 = 256.0f;
 float g_unk0x008bab2c = 0.16f;

@@ -12,6 +12,7 @@
 #include "DrawHUD.h"
 #include "GSMS_MI.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDText.h"
@@ -29,9 +30,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z10RGB\\c_src\\rgbgame.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SCALED(value, factor) ((value) * (factor))
 
 float g_unk0x008c7ed0 = -1.0f;
 struct sUnk0041af55 g_unk0x008c7ed8 = {FUN_00536450, FUN_0053687f, FUN_005369cd, FUN_00536899, FUN_00536904, FUN_005368df};

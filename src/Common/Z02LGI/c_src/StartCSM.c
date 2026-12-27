@@ -4,6 +4,7 @@
 #include "Common/Z02LGI/c_hdrs/StartCSM.h"
 #include "DrawHUD.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGBoat.h"
@@ -19,8 +20,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\StartCSM.c"
-
-#define SQUARE(a) ((a) * (a))
 
 struct sUnk00401b8e* g_unk0x05d4a358[2][3];
 struct sUnk0041af55 g_unk0x008b9358 = {FUN_004b840e, FUN_004b8778, FUN_004b8abd, FUN_004b8792, FUN_004b87f3, FUN_004b87ce};

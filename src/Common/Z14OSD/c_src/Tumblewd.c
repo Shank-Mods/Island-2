@@ -3,6 +3,7 @@
 
 #include "Collision.h"
 #include "GSMS_MI.h"
+#include "notset.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "unk00401a20.h"
@@ -16,7 +17,6 @@
 #include "Common/Z14OSD/c_hdrs/unk006011e0.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z14OSD\\c_src\\Tumblewd.c"
-#define NOT_SET 0xbabababa
 
 struct sUnk0041af55 g_unk0x008e7ab0 = {FUN_00602430, FUN_0060266e, FUN_00602ab5, FUN_006028e4, FUN_00602945, FUN_00602920};
 float g_unk0x008e7ac8 = -0.4f;

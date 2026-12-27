@@ -1,9 +1,7 @@
 // No assert names this file.
+#include "maths.h"
 #include "unk0044a0e0.h"
 #include "unk00421f40.h"
-
-// Evidence: the parentheses show in the order of the loads in FUN_0044a0f6.
-#define SQUARE(a) ((a) * (a))
 
 // FUNCTION: ISLAND2 0x0044a0e0
 float FUN_0044a0e0(float a)

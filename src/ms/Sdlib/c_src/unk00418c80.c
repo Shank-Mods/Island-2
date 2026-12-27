@@ -3,6 +3,7 @@
 
 #include "Collision.h"
 #include "GSMS_MI.h"
+#include "notset.h"
 #include "SwapText.h"
 #include "unk00401a20.h"
 #include "unk00411490.h"
@@ -11,8 +12,6 @@
 #include "unk004296d0.h"
 #include "unk0042a870.h"
 #include "unk0042b6c0.h"
-
-#define NOT_SET 0xbabababa
 
 #define max(a, b) (((a) > (b)) ? (a) : (b))
 

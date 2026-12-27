@@ -4,6 +4,7 @@
 #include "CParticleActionManager.h"
 #include "CParticleCollList.h"
 #include "CParticleSource.h"
+#include "maths.h"
 #include "SDMem2.h"
 #include "unk0041aa00.h"
 #include "unk00420990.h"
@@ -14,10 +15,7 @@
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\FX_Particles\\c_src\\CParticleAction.cpp"
 
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define CLAMP(a, low, high) MAX(low, MIN(high, a))
-
 
 #define FRAMES_PER_SECOND 30.0f
 

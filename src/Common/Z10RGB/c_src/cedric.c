@@ -8,6 +8,7 @@
 #include "Common/Z10RGB/c_hdrs/unk005354d0.h"
 #include "Common/Z10RGB/c_hdrs/unk00535600.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDPad.h"
@@ -24,10 +25,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z10RGB\\c_src\\cedric.c"
-
-// Evidence: the order of the loads shows the parentheses around the first factor and around the divisor (docs/matching.md).
-#define SCALED(value, factor) ((value) * (factor))
-#define DIVIDED(value, divisor) ((value) / (divisor))
 
 float g_unk0x008ce050[9][9] = {
 	{12.32f, 1.6f, 1.84f, 2.4f, 2.4f, 2.4f, 2.4f, 2.4f, 2.4f},

@@ -6,6 +6,7 @@
 #include "DrawHUD.h"
 #include "F_CurveMgr.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "unk00412d60.h"
@@ -14,9 +15,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z09JST\\c_src\\mfigman.c"
-
-// Evidence: the divisor is loaded before the value, which shows its parentheses (docs/matching.md).
-#define DIVIDED(value, divisor) ((value) / (divisor))
 
 struct Vector3 g_unk0x008e4b70 = {184.0f, 24.0f, -96.0f};
 int g_unk0x008e4b7c = 5;

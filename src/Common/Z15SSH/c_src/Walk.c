@@ -5,6 +5,7 @@
 #include "DrawHUD.h"
 #include "F_CurveMgr.h"
 #include "GSMS_MI.h"
+#include "maths.h"
 #include "SD2d.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -29,9 +30,6 @@
 #include "Common/Z15SSH/c_hdrs/unk0075e040.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z15SSH\\c_src\\Walk.c"
-#define DEGREES(a) ((a) * 0.0174532f)
-#define PI 3.1415927f
-#define FABS(x) ((float) fabs((double) (x)))
 // What FUN_00881b65 returns where there is no ground.
 #define NO_GROUND -1.0e38f
 

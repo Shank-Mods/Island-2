@@ -21,9 +21,6 @@
 #include "unk0087ea40.h"
 #include "unk00881810.h"
 
-// The data of the behaviour that is made next.
-#define DATA(type) ((struct type*) g_unk0x05d4a338)
-
 int g_unk0x05d4a334;
 void* g_unk0x05d4a338;
 int g_unk0x05d4a33c;

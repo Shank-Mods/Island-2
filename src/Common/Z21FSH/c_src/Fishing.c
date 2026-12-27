@@ -12,6 +12,7 @@
 #include "DrawHUD.h"
 #include "GSMS_MI.h"
 #include "Material2.h"
+#include "maths.h"
 #include "SD2d.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -32,14 +33,9 @@
 #include "unk00444330.h"
 #include "unk00881810.h"
 #include "unk008819f0.h"
+#include "vectormaths.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z21FSH\\c_src\\Fishing.c"
-
-#define PI 3.1415927f
-#define FABS(x) ((float) fabs((double) (x)))
-#define FSQRT(x) ((float) sqrt((double) (x)))
-// Evidence: every sine and cosine in here and in unk0081b930.c is multiplied by 1.0 as a double and then becomes a float.
-#define FSIN(x) ((float) (sin((double) (x)) * 1.0))
 
 float g_unk0x00949c80 = 0.01f;
 struct Matrix4 g_unk0x00949c88 = {
@@ -135,7 +131,7 @@ void FUN_0080c18b(struct sUnk0080e98a* a, struct sUnk00401b8e* b)
 	float wave;
 	struct Vector3 sway;
 
-	wave = FSIN(a->unk0xb8);
+	wave = SCALED_SIN(a->unk0xb8);
 	local.x = 0.0f;
 	local.y = 1.0f;
 	local.z = 0.0f;

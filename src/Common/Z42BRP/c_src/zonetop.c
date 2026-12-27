@@ -5,6 +5,7 @@
 #include "Common/Z42BRP/c_hdrs/zonetop.h"
 #include "Manager.h"
 #include "Material2.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "unk00411490.h"
@@ -16,9 +17,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z42BRP\\c_src\\zonetop.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SCALED(value, factor) ((value) * (factor))
 
 struct sUnk0041af55 g_unk0x0093e040 = {FUN_007d27b0, FUN_007d2dee, FUN_007d3345, FUN_007d2e08, FUN_007d2e6c, FUN_007d2e44};
 int g_unk0x05d50d74;

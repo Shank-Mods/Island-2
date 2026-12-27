@@ -6,6 +6,10 @@
 
 struct sUnk0081bd1e;
 
+// Evidence: every sine and cosine in Fishing.c and unk0081b930.c is multiplied by 1.0 as a double and then becomes a float.
+#define SCALED_SIN(x) ((float) (sin((double) (x)) * 1.0))
+#define SCALED_COS(x) ((float) (cos((double) (x)) * 1.0))
+
 // The behaviour that fishes.
 struct sUnk0080e98a {
 	struct sUnk0041abfe unk0x00;

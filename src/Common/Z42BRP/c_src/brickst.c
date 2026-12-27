@@ -7,6 +7,7 @@
 #include "Common/Z42BRP/c_hdrs/unk007ce6a0.h"
 #include "DrawHUD.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "unk00412d60.h"
@@ -16,10 +17,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z42BRP\\c_src\\brickst.c"
-
-// Evidence: the order of the loads shows the parentheses around the first factor and around the divisor (docs/matching.md).
-#define SCALED(value, factor) ((value) * (factor))
-#define DIVIDED(value, divisor) ((value) / (divisor))
 
 struct sUnk0041af55 g_unk0x0093e0e0 = {FUN_007d4670, FUN_007d4bc6, FUN_007d51e6, FUN_007d4be0, FUN_007d4c41, FUN_007d4c1c};
 int g_unk0x05d50d78;

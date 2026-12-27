@@ -4,6 +4,7 @@
 #include "Common/z09JST/c_hdrs/GameLoop.h"
 #include "Common/z09JST/c_hdrs/JSTGame.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDMem2.h"
 #include "unk00412d60.h"
 #include "unk00421f40.h"
@@ -13,9 +14,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z09JST\\C_Src\\Drkk.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SQUARE(value) ((value) * (value))
 
 int g_unk0x05d4d4a0;
 struct Vector3 g_unk0x05d4d4a8[16];

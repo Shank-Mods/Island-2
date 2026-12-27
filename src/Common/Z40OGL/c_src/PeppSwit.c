@@ -4,6 +4,7 @@
 #include "Collision.h"
 #include "DrawHUD.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGMFIG.h"
@@ -34,9 +35,6 @@
 #include "Common/Z40OGL/c_hdrs/unk007a8530.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z40OGL\\c_src\\PeppSwit.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SCALED(value, factor) ((value) * (factor))
 
 struct sUnk0041af55 g_unk0x0091bc78 = {FUN_0077b9db, FUN_0077bc52, FUN_0077c18c, FUN_0077bf76, FUN_0077c05a, FUN_0077bfb2};
 struct sUnk0041af55 g_unk0x0091bc90 = {FUN_0077c278, FUN_0077c42a, FUN_0077c558, FUN_0077c444, FUN_0077c4a5, FUN_0077c480};

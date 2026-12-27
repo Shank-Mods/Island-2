@@ -4,6 +4,7 @@
 #include "Common/Z41MAP/c_hdrs/citizen.h"
 #include "Common/Z41MAP/c_hdrs/unk0070ed00.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGGen.h"
@@ -13,10 +14,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z41MAP\\c_src\\citizen.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SCALED(value, factor) ((value) * (factor))
-#define DIVIDED(value, divisor) ((value) / (divisor))
 
 struct sUnk0041af55 g_unk0x00909f20 = {FUN_0070f8cc, FUN_0070fed0, FUN_007100f5, FUN_0070feea, FUN_00710004, FUN_0070ffdf};
 struct sUnk00909f38 g_unk0x00909f38[6] = {

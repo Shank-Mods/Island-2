@@ -1,3 +1,4 @@
+#include "notset.h"
 #include "unk00401a20.h"
 #include "unk00418c80.h"
 #include "unk0042b6c0.h"
@@ -5,8 +6,6 @@
 #include "Common/Z13CAI/c_hdrs/unk00600030.h"
 
 // No assert names this file.
-
-#define NOT_SET 0xbabababa
 
 struct sUnk00418d7f g_unk0x008e7838[2] = {
 	{50, 0, (void*) NOT_SET, 46, 210, NOT_SET},

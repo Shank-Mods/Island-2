@@ -13,6 +13,7 @@
 #include "unk00424c90.h"
 #include "unk004296d0.h"
 #include "unk00881810.h"
+#include "vectormaths.h"
 
 #include "Common/Z03PPH/c_hdrs/PeppComp.h"
 #include "Common/Z03PPH/c_hdrs/Trophy.h"
@@ -20,12 +21,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z03PPH\\c_src\\Trophy.c"
-
-// Evidence: the order in which the two values are loaded shows the parentheses (docs/matching.md). Z02LGI/c_src/SupaStat.c has the same macro.
-#define ADD_TO_VECTOR(to, v) \
-	(to).x += ((v).x); \
-	(to).y += ((v).y); \
-	(to).z += ((v).z)
 
 struct sUnk0041af55 g_unk0x008dae38 = {FUN_005ba220, FUN_005ba23a, FUN_005ba448, FUN_005ba254, FUN_005ba353, FUN_005ba32e};
 struct sUnk0041af55 g_unk0x008dae50 = {FUN_005ba478, FUN_005ba492, FUN_005ba6a0, FUN_005ba4ac, FUN_005ba5ab, FUN_005ba586};

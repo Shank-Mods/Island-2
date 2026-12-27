@@ -9,6 +9,8 @@ extern int g_unk0x05d4a334;
 // The memory where the data of a behaviour is put together.
 // GLOBAL: ISLAND2 0x05d4a338
 extern void* g_unk0x05d4a338;
+// The same memory as the data of the behaviour that is made next.
+#define DATA(type) ((struct type*) g_unk0x05d4a338)
 // GLOBAL: ISLAND2 0x05d4a33c
 extern int g_unk0x05d4a33c;
 // GLOBAL: ISLAND2 0x05d4a340

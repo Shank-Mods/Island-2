@@ -85,10 +85,9 @@ void FUN_0040e2c0()
 	FUN_0040e2d0();
 }
 
-// Not matched yet: the green of a pixel lies in another place of the stack, which moves four other variables.
 // The second value and the size of the memset are exchanged in the original.
 // Writes what is on the screen to the first free file Lego0000.bmp, Lego0001.bmp and so on.
-// STUB: ISLAND2 0x0040e2d0
+// FUNCTION: ISLAND2 0x0040e2d0
 void FUN_0040e2d0()
 {
 	char name[MAX_PATH];
@@ -101,13 +100,12 @@ void FUN_0040e2d0()
 	char* pixels;
 	char* source;
 	char* target;
-	RGBTRIPLE color;
+	char r, g, b;
 	int total;
 	int last;
 	int size;
 	int stride;
 	char* row;
-	unsigned int pixel;
 	unsigned int x, i;
 	DWORD mask;
 
@@ -222,13 +220,13 @@ void FUN_0040e2d0()
 
 			out = line;
 			for (x = 0; x < surface.dwWidth; x++) {
-				pixel = *in++;
-				color.rgbtRed = (char) ((pixel & format.unk0x18[0]) >> format.unk0x00[0]) << format.unk0x0c[0];
-				color.rgbtGreen = (char) ((pixel & format.unk0x18[1]) >> format.unk0x00[1]) << format.unk0x0c[1];
-				color.rgbtBlue = (char) ((pixel & format.unk0x18[2]) >> format.unk0x00[2]) << format.unk0x0c[2];
-				*out++ = color.rgbtBlue;
-				*out++ = color.rgbtGreen;
-				*out++ = color.rgbtRed;
+				r = (char) ((*in & format.unk0x18[0]) >> format.unk0x00[0]) << format.unk0x0c[0];
+				g = (char) ((*in & format.unk0x18[1]) >> format.unk0x00[1]) << format.unk0x0c[1];
+				b = (char) ((*in & format.unk0x18[2]) >> format.unk0x00[2]) << format.unk0x0c[2];
+				*out++ = b;
+				*out++ = g;
+				*out++ = r;
+				in++;
 			}
 			fwrite(line, 1, stride, fp);
 			row -= surface.lPitch;
@@ -241,13 +239,13 @@ void FUN_0040e2d0()
 
 			out = line;
 			for (x = 0; x < surface.dwWidth; x++) {
-				pixel = *in++;
-				color.rgbtRed = (char) ((pixel & format.unk0x18[0]) >> format.unk0x00[0]);
-				color.rgbtGreen = (char) ((pixel & format.unk0x18[1]) >> format.unk0x00[1]);
-				color.rgbtBlue = (char) ((pixel & format.unk0x18[2]) >> format.unk0x00[2]);
-				*out++ = color.rgbtBlue;
-				*out++ = color.rgbtGreen;
-				*out++ = color.rgbtRed;
+				r = (char) ((*in & format.unk0x18[0]) >> format.unk0x00[0]);
+				g = (char) ((*in & format.unk0x18[1]) >> format.unk0x00[1]);
+				b = (char) ((*in & format.unk0x18[2]) >> format.unk0x00[2]);
+				*out++ = b;
+				*out++ = g;
+				*out++ = r;
+				in++;
 			}
 			fwrite(line, 1, stride, fp);
 			row -= surface.lPitch;

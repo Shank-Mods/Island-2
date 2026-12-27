@@ -1,11 +1,11 @@
 // Lies next to ms\FX_Particles\c_src\FX_Particle.c or ms\FX_Particles\c_src\CParticleManager.cpp. Can hold parts of that, or files without a name.
 #include "CParticleManager.h"
 #include "FX_Particle.h"
+#include "notset.h"
 #include "ParticleEngine_File.h"
 #include "unk004335a0.h"
 #include "unk00411490.h"
 
-#define NOT_SET 0xbabababa
 // Swirls have numbers from this one on.
 #define FIRST_SWIRL 0x1000
 #define NUM_SOURCES 150

@@ -2,6 +2,7 @@
 
 #include "GSMS_MI.h"
 #include "GSMS_TXT.h"
+#include "notset.h"
 #include "PCDBG_File.h"
 #include "SDMem2.h"
 #include "SwapText.h"
@@ -11,8 +12,6 @@
 
 // The path the original was compiled at, as its asserts have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\GSMS\\c_src\\SwapText.c"
-
-#define NOT_SET 0xbabababa
 
 struct sUnk0042a410 {
 	int unk0x00;

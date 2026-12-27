@@ -14,6 +14,7 @@
 #include "DrawHUD.h"
 #include "GSMS_MI.h"
 #include "Material2.h"
+#include "notset.h"
 #include "SDText.h"
 #include "SGGen.h"
 #include "unk0040a640.h"
@@ -24,9 +25,6 @@
 #include "unk004296d0.h"
 #include "unk0042a870.h"
 #include "unk00440fe0.h"
-
-// The effects that are not loaded.
-#define NOT_SET 0xbabababa
 
 int g_unk0x008fde78 = NOT_SET;
 int g_unk0x008fde7c = NOT_SET;

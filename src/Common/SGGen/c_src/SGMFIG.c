@@ -4,6 +4,7 @@
 
 #include "Collision.h"
 #include "Material2.h"
+#include "maths.h"
 #include "Pizza.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -35,16 +36,6 @@
 #include "Common/HUD/c_hdrs/DrawHUD.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\SGMFIG.c"
-
-#define PI 3.1415927f
-#define FABS(x) ((float) fabs((double) (x)))
-// Evidence: the first factor is loaded before the address of the second, which takes parentheses.
-#define SQUARE(x) ((x) * (x))
-#define WRAP_ANGLE(a) \
-	if (a < -PI) \
-		a += PI * 2.0f; \
-	else if (a > PI) \
-		a -= PI * 2.0f
 
 struct sUnk0041af55 g_unk0x00974e88 = {FUN_0087d310, FUN_0087d711, FUN_0087dc1b, FUN_0087d7d3, FUN_0087d826, FUN_0087d808};
 struct sUnk0087b769 g_unk0x00974ea0[6] = {

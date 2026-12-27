@@ -6,6 +6,7 @@
 #include "Common/Z17WAS/c_hdrs/zonewas.h"
 #include "DrawHUD.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDText.h"
@@ -18,9 +19,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z17WAS\\c_src\\zonewas.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define DIVIDED(value, divisor) ((value) / (divisor))
 
 int g_unk0x05d50c1c;
 int g_unk0x05d50c20;

@@ -5,14 +5,12 @@
 #include "Common/z08BKD/c_hdrs/CannBeh.h"
 #include "Common/z08BKD/c_hdrs/CBallBeh.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDMem2.h"
 #include "unk00421f40.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z08BKD\\c_src\\CBallBeh.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SCALED(value, factor) ((value) * (factor))
 
 struct sUnk00401b8e* g_unk0x05d4c668[30];
 int g_unk0x05d4c6e0;

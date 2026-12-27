@@ -4,6 +4,7 @@
 #include "BrickFX_Manager.h"
 #include "GSMS_MI.h"
 #include "Material2.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDText.h"
@@ -26,8 +27,6 @@
 #include "Common/z36CNT/c_hdrs/unk006cf530.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z36CNT\\c_src\\Walk.c"
-
-#define PI 3.1415927f
 
 struct sUnk00900618 g_unk0x00900618[9] = {
 	{0, 0},

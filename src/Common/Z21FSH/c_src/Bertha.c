@@ -2,6 +2,7 @@
 
 #include "Common/Z21FSH/c_hdrs/Bertha.h"
 #include "Common/Z21FSH/c_hdrs/unk0081b930.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "unk00401a20.h"
@@ -11,8 +12,6 @@
 #include "unk0042a870.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z21FSH\\c_src\\Bertha.c"
-
-#define PI 3.1415927f
 
 struct sUnk0041af55 g_unk0x00949b28 = {FUN_0080aff0, FUN_0080b069, FUN_0080b4a6, FUN_0080b083, FUN_0080b1af, FUN_0080b14f};
 int g_unk0x05d51578;

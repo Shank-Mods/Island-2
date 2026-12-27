@@ -1,13 +1,11 @@
 // No assert names this file.
 #include "Collision.h"
+#include "notset.h"
 #include "SDAnim.h"
 #include "unk00401a20.h"
 #include "unk008765e0.h"
 #include "unk008819f0.h"
 #include "unk00881b60.h"
-
-// The memory manager fills new memory with this.
-#define NOT_SET 0xbabababa
 
 // GLOBAL: ISLAND2 0x00974c4c
 int g_unk0x00974c4c = 67;

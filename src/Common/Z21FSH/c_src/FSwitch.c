@@ -7,6 +7,7 @@
 #include "Common/Z21FSH/c_hdrs/GameLoop.h"
 #include "Common/Z21FSH/c_hdrs/Init.h"
 #include "Common/Z21FSH/c_hdrs/unk0081b690.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDText.h"
@@ -18,9 +19,6 @@
 #include "unk00440fe0.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z21FSH\\c_src\\FSwitch.c"
-
-#define PI 3.1415927f
-#define FABS(x) ((float) fabs((double) (x)))
 
 struct sUnk0041af55 g_unk0x00949ad8 = {FUN_0080a72a, FUN_0080ac62, FUN_0080ad9f, FUN_0080ac7c, FUN_0080acfc, FUN_0080acda};
 struct sUnk05d50ff0 g_unk0x05d50ff0[32];

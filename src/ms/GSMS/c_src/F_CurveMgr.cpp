@@ -2,6 +2,7 @@
 
 #include "F_CurveMgr.h"
 #include "GSMS_MI.h"
+#include "notset.h"
 #include "SDMem2.h"
 #include "Track.h"
 #include "unk00401a20.h"
@@ -9,7 +10,6 @@
 #include "unattributed/opt/c_hdrs/unk008825b0.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\GSMS\\c_src\\F_CurveMgr.cpp"
-#define NOT_SET 0xbabababa
 
 struct Vector3 g_unk0x00975160[4][2] = {
 	{ { -1.0f, -1.0f, -1.0f }, { 1.0f, 1.0f, 1.0f } },

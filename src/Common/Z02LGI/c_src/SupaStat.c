@@ -10,6 +10,7 @@
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
 #include "GSMS_MI.h"
 #include "Material2.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGBoat.h"
@@ -29,21 +30,12 @@
 #include "unk0087ea40.h"
 #include "unk00881810.h"
 #include "unk008819f0.h"
+#include "vectormaths.h"
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\SupaStat.c"
 
-#define FABS(x) ((float) fabs((double) (x)))
-#define SCALED(value) ((value) * g_unk0x008ba3f0)
-// Evidence: the fld and fstp of plain values show macros with their values in parentheses.
-#define SCALE_VECTOR(v, scale) \
-	(v).x *= (scale); \
-	(v).y *= (scale); \
-	(v).z *= (scale)
-#define ADD_TO_VECTOR(to, v) \
-	(to).x += ((v).x); \
-	(to).y += ((v).y); \
-	(to).z += ((v).z)
+#define RANGE(value) ((value) * g_unk0x008ba3f0)
 
 float g_unk0x05d4a3b4;
 int g_unk0x05d4a3b8;
@@ -110,7 +102,7 @@ void FUN_004d4541(struct sUnk00401b8e* a, struct sUnk004d5453* b)
 		offset.y = place.y - a->unk0x0c.y;
 		offset.z = place.z - a->unk0x0c.z;
 	}
-	else if (SCALED(b->unk0x34) * SCALED(b->unk0x34) > dist) {
+	else if (RANGE(b->unk0x34) * RANGE(b->unk0x34) > dist) {
 		b->unk0x2c = FUN_00447890(3, b->unk0x2c, b->unk0x28);
 		b->unk0x30 = FUN_00447890(3, b->unk0x2c, b->unk0x28);
 		b->unk0x3a = 7;

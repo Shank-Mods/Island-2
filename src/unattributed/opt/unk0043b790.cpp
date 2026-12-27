@@ -176,6 +176,7 @@ void cUnk43ba20::FUN_0043bbd0(struct sUnk0043bab0* a, class cUnk43b800* b)
 	b->unk0x110 = *(struct Vector3*) m.m[2];
 }
 
+// Unproven: the parentheses around the angles and the speed. The order of the loads shows them, but not the macro they belong to.
 // FUNCTION: ISLAND2 0x0043bce0
 void cUnk43ba20::FUN_0043bce0(struct sUnk0043bab0* a, class cUnk43b800* b)
 {

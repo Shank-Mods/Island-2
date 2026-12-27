@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "GSMS_MI.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGCar.h"
@@ -25,10 +26,6 @@
 #include "Common/HUD/c_hdrs/DrawHUD.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\SGCar.c"
-#define FSIN(x) ((float) sin((double) (x)))
-#define FCOS(x) ((float) cos((double) (x)))
-#define FSQRT(x) ((float) sqrt((double) (x)))
-#define FABS(x) ((float) fabs((double) (x)))
 
 struct sUnk0041af55 g_unk0x00975060 = {FUN_0087fb26, FUN_008805e6, FUN_008809cb, FUN_008806af, FUN_008808dd, FUN_008808bf};
 // The positions of the wheel.

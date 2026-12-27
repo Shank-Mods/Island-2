@@ -6,6 +6,7 @@
 #include "Common/Z39ASB/c_hdrs/unk006e2140.h"
 #include "DrawHUD.h"
 #include "Manager.h"
+#include "notset.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDPad.h"
@@ -24,8 +25,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z39ASB\\c_src\\Shuttle.c"
-
-#define NOT_SET 0xbabababa
 
 int g_unk0x05d4e4ac;
 int g_unk0x05d4e4b0;

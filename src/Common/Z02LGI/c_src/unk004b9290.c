@@ -17,6 +17,7 @@
 #include "Common/Z02LGI/c_hdrs/unk0045c6a0.h"
 #include "Common/Z02LGI/c_hdrs/unk004b9290.h"
 #include "hOLO.h"
+#include "maths.h"
 #include "Pizza.h"
 #include "SGBoat.h"
 #include "SGCar.h"
@@ -30,11 +31,6 @@
 
 // No assert names this file.
 // Evidence for "g_unk0x05d4a350 < 59 ? -1 : -1": the code still has the choice, and FUN_004c7230 has the same with 20 and -1.
-
-// The data of the behaviour that is made next.
-#define DATA(type) ((struct type*) g_unk0x05d4a338)
-
-#define PI 3.1415927f
 
 int g_unk0x05d4a350;
 

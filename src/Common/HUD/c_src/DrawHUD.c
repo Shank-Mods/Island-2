@@ -4,6 +4,7 @@
 
 #include "DrawHUD.h"
 #include "GSMS_TXT.h"
+#include "maths.h"
 #include "SD2d.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -26,9 +27,6 @@
 // A place on a screen of 800 by 600.
 #define SCREEN_X(x) ((int) ((x) * g_unk0x05d3fdd4 / 800.0f))
 #define SCREEN_Y(y) ((int) ((y) * g_unk0x05d4026c / 600.0f))
-
-// Evidence: the result of fabs is stored in a temporary as a float. MATH.H has this macro for C, as fabsf.
-#define FABS(x) ((float) fabs((double) (x)))
 
 // GLOBAL: ISLAND2 0x008a825c
 int g_unk0x008a825c = 640;

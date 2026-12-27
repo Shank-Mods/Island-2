@@ -6,6 +6,7 @@
 #include "Common/Z42BRP/c_hdrs/unk007ce6a0.h"
 #include "DrawHUD.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGGen.h"
@@ -20,10 +21,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z42BRP\\c_src\\pepbrp.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SQUARE(value) ((value) * (value))
-#define SCALED(value, factor) ((value) * (factor))
 
 struct sUnk0041af55 g_unk0x0093df78 = {FUN_007d06d8, FUN_007d1984, FUN_007d1dc5, FUN_007d199e, FUN_007d19ff, FUN_007d19da};
 int g_unk0x0093df90 = 1;

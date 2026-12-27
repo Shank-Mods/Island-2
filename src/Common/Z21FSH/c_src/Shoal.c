@@ -3,16 +3,16 @@
 #include "Common/Z21FSH/c_hdrs/Shoal.h"
 #include "Common/Z21FSH/c_hdrs/unk0081b930.h"
 #include "GSMS_MI.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "unk00401a20.h"
 #include "unk00420990.h"
 #include "unk00421f40.h"
 #include "unk0042a870.h"
+#include "vectormaths.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\common\\Z21FSH\\c_src\\Shoal.c"
-
-#define PI 3.1415927f
 
 struct sUnk0041af55 g_unk0x00949bc8 = {FUN_0080b8dc, FUN_0080b9a3, FUN_0080bf9d, FUN_0080b9bd, FUN_0080bb2b, FUN_0080bb06};
 

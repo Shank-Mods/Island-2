@@ -14,6 +14,7 @@
 #include "F_CurveMgr.h"
 #include "GSMS_MI.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDPad.h"
@@ -33,13 +34,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z22bip\\c_src\\Walk.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SCALED(value, factor) ((value) * (factor))
-#define DIVIDED(value, divisor) ((value) / (divisor))
-
-// Evidence: the float is stored twice, which takes both casts and parentheses around the whole, as a macro has.
-#define FABS(x) ((float) fabs((double) (x)))
 
 float g_unk0x0090cfd0 = 6825.0f;
 int g_unk0x0090cfd4 = 5;

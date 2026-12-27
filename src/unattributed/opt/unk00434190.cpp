@@ -4,6 +4,7 @@
 #include "CParticleSource.h"
 #include "CParticleSwirl.h"
 #include "Effects.h"
+#include "notset.h"
 #include "SDAnim.h"
 #include "unk00421f40.h"
 #include "unk004335a0.h"
@@ -15,7 +16,6 @@
 #define MAX_OTHERS 0x400
 
 // What FUN_004343e0 and FUN_00434490 return when nothing is free.
-#define NONE 0xbabababa
 // The number of a swirl has this in it, that of a source has not.
 #define SWIRL 0x1000
 
@@ -101,7 +101,7 @@ int cUnk887150::FUN_004343e0(char* name, struct Matrix4* b, struct Vector3* c, s
 	for (i = 0; i < NUM_SOURCES; i++) {
 		if (!unk0x04[i].unk0x000) {
 			if (!unk0x04[i].FUN_00438cf0(FUN_00434870(name), b, c, d))
-				return NONE;
+				return NOT_SET;
 			unk0x04[i].unk0x001 = 1;
 			unk0x04[i].unk0x614 = 1;
 			unk0x04[i].unk0x618 = e;
@@ -110,7 +110,7 @@ int cUnk887150::FUN_004343e0(char* name, struct Matrix4* b, struct Vector3* c, s
 			return i;
 		}
 	}
-	return NONE;
+	return NOT_SET;
 }
 
 // Starts a swirl; gives its number.
@@ -129,7 +129,7 @@ int cUnk887150::FUN_00434490(char* name, struct Matrix4* b, struct Vector3* c, s
 			return i + SWIRL;
 		}
 	}
-	return NONE;
+	return NOT_SET;
 }
 
 // Places a source or a swirl.

@@ -4,6 +4,7 @@
 
 #include "BrickFX_Manager.h"
 #include "Common/CSM/c_hdrs/TDict.h"
+#include "maths.h"
 #include "PCDBG_File.h"
 #include "SDMem2.h"
 #include "TBrick.h"
@@ -22,9 +23,6 @@
 	(vector).x *= 0.8f; \
 	(vector).y *= 0.96f; \
 	(vector).z *= 0.8f
-
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 // Reads a model from a text file.
 // FUNCTION: ISLAND2 0x00432240

@@ -5,6 +5,17 @@
 #include "unk00412d60.h"
 #include "vector.h"
 
+// z40APO/c_src/Parogel.c, the same game in another zone, uses these two as well.
+// What a landing in a ring is worth, more near its middle.
+#define RING_SCORE(radius, distance, score) (((radius) - (distance)) * ((score) / (radius)))
+
+// The distance from the jumper to a ring. The vectors are locals of the function.
+#define TO_RING(distance) \
+	toRing.x = jumpVec.x - markPos.x; \
+	toRing.y = jumpVec.y - markPos.y; \
+	toRing.z = jumpVec.z - markPos.z; \
+	distance = (float) sqrt(toRing.x * toRing.x + toRing.y * toRing.y + toRing.z * toRing.z)
+
 struct sUnk006d8843 {
 	struct sUnk0041abfe unk0x00;
 	float unk0x14; // the height of the plane

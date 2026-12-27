@@ -1,5 +1,7 @@
 #include <string.h>
 
+#include "maths.h"
+#include "notset.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "unk00401a20.h"
@@ -11,9 +13,6 @@
 #include "Common/z60FRE/c_hdrs/Walk.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z60FRE\\c_src\\Walk.c"
-
-#define PI 3.1415927f
-#define NOT_SET 0xbabababa
 
 int g_unk0x009338f8[18] = {21, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20};
 struct sUnk00933940 g_unk0x00933940[10] = {

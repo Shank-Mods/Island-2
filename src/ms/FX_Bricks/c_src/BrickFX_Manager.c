@@ -3,6 +3,7 @@
 #include "BrickFX_Manager.h"
 #include "Common/CSM/c_hdrs/Loader.h"
 #include "Common/CSM/c_hdrs/TDict.h"
+#include "notset.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "TBrickModel.h"
@@ -14,8 +15,6 @@
 
 // The path the original was compiled at, as its asserts have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\FX_Bricks\\c_src\\BrickFX_Manager.c"
-
-#define NOT_SET 0xbabababa
 
 // Copies between a morph and the place in a buffer, and moves on to the next place.
 #define WRITE(to, from, size) \

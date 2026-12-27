@@ -3,6 +3,7 @@
 
 #include "Collision.h"
 #include "DrawHUD.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGVehic.h"
@@ -20,8 +21,6 @@
 #include "Common/Z50LTC/c_hdrs/People.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z50LTC\\c_src\\People.c"
-
-#define PI 3.1415927f
 
 struct sUnk0041af55 g_unk0x0094ca48 = {FUN_0081e2a0, FUN_0081e712, FUN_0081ee24, FUN_0081ebb5, FUN_0081ec16, FUN_0081ebf1};
 int g_unk0x05d517a4;

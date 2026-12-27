@@ -1,15 +1,12 @@
 // No assert names this file.
 #include <math.h>
 
+#include "maths.h"
 #include "unk00401a20.h"
 #include "unk00411490.h"
 #include "unk0041aa00.h"
 #include "unk0041b4e0.h"
 #include "unk0087ea40.h"
-
-#define PI 3.1415927f
-// Evidence: the float is stored twice, which takes both casts and parentheses around the whole, as a macro has.
-#define FABS(x) ((float) fabs((double) (x)))
 
 // The edges of the three open areas: a position over one edge comes in again at the opposite one.
 // GLOBAL: ISLAND2 0x00974fd0

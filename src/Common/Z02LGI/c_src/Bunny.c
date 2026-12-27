@@ -6,6 +6,7 @@
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
 #include "F_CurveMgr.h"
 #include "GSMS_MI.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGGen.h"
@@ -23,9 +24,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\Bunny.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SQUARE(value) ((value) * (value))
 
 struct sUnk0041af55 g_unk0x008a8fa0 = {FUN_0045469b, FUN_00454d9b, FUN_0045514c, FUN_00454e4f, FUN_00454eb0, FUN_00454e8b};
 

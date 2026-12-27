@@ -11,15 +11,12 @@
 #include "DrawHUD.h"
 #include "hOLO.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SGGen.h"
 #include "SGMFIG.h"
 #include "unk00411490.h"
 #include "unk00421f40.h"
-
-#define DEGREES(a) ((a) * 0.0174532f)
-
-#define PI 3.1415927f
 
 // Gives the figures and the hidden places their behaviours in the later parts of the story.
 // Unproven: the union. The code shows one buffer of 92 bytes for the data of all behaviours, but not how it was declared.

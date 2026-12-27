@@ -7,6 +7,7 @@
 #include "GSMS_MI.h"
 #include "Loader.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDFile.h"
 #include "SDMem2.h"
 #include "SDText.h"
@@ -18,8 +19,6 @@
 
 // The path the original was compiled at, as its asserts have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\COMMON\\CSM\\c_src\\Loader.c"
-
-#define AT_MOST(a, b) ((a) > (b) ? (b) : (a))
 
 // GLOBAL: ISLAND2 0x05d3fd50
 char g_unk0x05d3fd50[5];

@@ -2,6 +2,7 @@
 #include <math.h>
 
 #include "DrawHUD.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "unk0044a0e0.h"
 #include "unk00421f40.h"
@@ -9,22 +10,16 @@
 
 // How something follows a path of waypoints: it drives from one to the next and turns in an arc before it gets there.
 
-#define SQUARE(a) ((a) * (a))
-
 // The upper bits of the flags, which tell what it goes to, and the state of the turn.
 #define MODE_MASK 0xf0000000
 #define TURN_MASK 0x7000
 
-// Evidence: the result of each call is stored in a temporary as a float. MATH.H has these macros for C, as fabsf and so on.
-#define FABS(x) ((float) fabs((double) (x)))
-#define SIN(x) ((float) sin((double) (x)))
-#define COS(x) ((float) cos((double) (x)))
+// Evidence: the result is stored in a temporary as a float, like that of FABS in maths.h.
 #define ATAN2(x, y) ((float) atan2((double) (x), (double) (y)))
 
 // Evidence: the first value is loaded on its own, which shows its parentheses, in FUN_004488fe, FUN_00448a17, FUN_00448e18 and FUN_0044947a.
-#define TURN_SPEED(speed, radius) ((speed) / (radius))
-#define ARC_SPEED(speed, b, c) ((speed) * COS(b) * COS(c))
-#define SCALED(a, speed) ((speed) * (a)->unk0x80 * g_unk0x008a0850)
+#define ARC_SPEED(speed, b, c) ((speed) * FCOS(b) * FCOS(c))
+#define SPEED_PER_FRAME(a, speed) ((speed) * (a)->unk0x80 * g_unk0x008a0850)
 
 // Evidence: a block stands between the values and the call of atan2 after them; without one, the last value stays in the FPU.
 #define SET_PLACE(place, x, z) \
@@ -191,12 +186,12 @@ void FUN_004488fe(struct sUnk05d40270* a)
 		a->unk0x48 = 0.0f;
 	}
 	else {
-		turn = TURN_SPEED(a->unk0x44, FABS(a->unk0x20));
+		turn = DIVIDED(a->unk0x44, FABS(a->unk0x20));
 		a->unk0x54 = turn;
 		part = a->unk0x54 * 0.25f;
 		quarter = a->unk0x54 * 0.125f;
 		a->unk0x48 = ARC_SPEED(a->unk0x44, part, quarter);
-		turn = TURN_SPEED(a->unk0x48, FABS(a->unk0x20));
+		turn = DIVIDED(a->unk0x48, FABS(a->unk0x20));
 		a->unk0x54 = turn;
 	}
 }
@@ -224,7 +219,7 @@ int FUN_00448a17(struct sUnk05d40270* a, struct sUnk00449a5e* b, int c)
 	WRAP_ANGLE(turn);
 	if (FABS(turn) < DEGREES(10)) {
 		a->unk0x70 = 0.0f;
-		speed = TURN_SPEED(a->unk0x44, a->unk0x4c);
+		speed = DIVIDED(a->unk0x44, a->unk0x4c);
 		a->unk0x54 = speed;
 		return 2;
 	}
@@ -280,12 +275,12 @@ int FUN_00448a17(struct sUnk05d40270* a, struct sUnk00449a5e* b, int c)
 	if (area > a->unk0x68)
 		return 0;
 	a->unk0x6c = 1.0f + start;
-	speed = TURN_SPEED(a->unk0x44, r);
+	speed = DIVIDED(a->unk0x44, r);
 	a->unk0x54 = speed;
 	turn = a->unk0x54 * 0.25f;
 	h = a->unk0x54 * 0.125f;
 	a->unk0x48 = ARC_SPEED(FABS(a->unk0x44), turn, h);
-	speed = TURN_SPEED(a->unk0x48, r);
+	speed = DIVIDED(a->unk0x48, r);
 	a->unk0x54 = speed;
 	if (!a->unk0x04) {
 		if (g_unk0x05d42178[a->unk0x04].unk0x1ef8[a->unk0x1a].unk0x10 == 2)
@@ -300,7 +295,7 @@ int FUN_00448a17(struct sUnk05d40270* a, struct sUnk00449a5e* b, int c)
 // FUNCTION: ISLAND2 0x00448e18
 int FUN_00448e18(struct sUnk05d40270* a, struct sUnk00449a5e* b)
 {
-	float step = SCALED(a, a->unk0x54);
+	float step = SPEED_PER_FRAME(a, a->unk0x54);
 
 	if (b->unk0x14 > step)
 		b->unk0x00 -= step;
@@ -491,10 +486,10 @@ void FUN_0044947a(struct sUnk05d40270* a, struct sUnk00449a5e* b)
 	}
 	if (which) {
 		if (which == 2)
-			s = SCALED(a, a->unk0x48);
+			s = SPEED_PER_FRAME(a, a->unk0x48);
 		else
-			s = SCALED(a, a->unk0x44);
-		SET_PLACE(delta, SIN(b->unk0x00) * s, COS(b->unk0x00) * s);
+			s = SPEED_PER_FRAME(a, a->unk0x44);
+		SET_PLACE(delta, FSIN(b->unk0x00) * s, FCOS(b->unk0x00) * s);
 		b->unk0x18 += s;
 		b->unk0x04.unk0x00 += delta.unk0x00;
 		b->unk0x04.unk0x04 += delta.unk0x04;

@@ -3,6 +3,7 @@
 
 #include "DrawHUD.h"
 #include "GSMS_MI.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDText.h"
@@ -21,8 +22,6 @@
 #include "Common/Z05WAB/c_hdrs/unk005c3910.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z05WAB\\c_src\\botwab.c"
-
-#define PI 3.1415927f
 
 struct sUnk0041af55 g_unk0x008dd470 = {FUN_005c3a90, FUN_005c4d58, FUN_005c5621, FUN_005c4d72, FUN_005c4dd6, FUN_005c4dae};
 float g_unk0x05d4d488;

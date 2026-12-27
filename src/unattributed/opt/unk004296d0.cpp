@@ -5,6 +5,7 @@
 #include "Collision.h"
 #include "DirectMusic.h"
 #include "Material2.h"
+#include "notset.h"
 #include "SDMem2.h"
 #include "SoundClass.h"
 #include "ms/FX_Particles/c_hdrs/FX_Particle.h"
@@ -16,8 +17,6 @@
 #include "unk00401a20.h"
 #include "unk00404210.h"
 #include "unk004296d0.h"
-
-#define NOT_SET 0xbabababa
 
 // GLOBAL: ISLAND2 0x008a0c38
 struct Vector3 g_unk0x008a0c38 = {0.0f, -8000.0f, 0.0f};

@@ -9,6 +9,7 @@
 #include "Common/Z28HAT/c_hdrs/unk0055a600.h"
 #include "Common/Z28HAT/c_hdrs/unk0055b6b0.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDPad.h"
@@ -25,9 +26,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z28HAT\\c_src\\Dino.c"
-
-// math.h has fabsf like this, but only for C.
-#define FABS(x) ((float) fabs((double) (x)))
 
 struct Vector3 g_unk0x05d4d218;
 struct sUnk0041af55 g_unk0x008ce828 = {FUN_0055d986, FUN_0055e080, FUN_0055e31d, FUN_0055e09a, FUN_0055e0fb, FUN_0055e0d6};

@@ -1,12 +1,14 @@
 #include <math.h>
 #include <string.h>
 
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGBoat.h"
 #include "SGVehic.h"
 #include "seabed.h"
 #include "sgswim.h"
+#include "unk00401a20.h"
 #include "unk00411490.h"
 #include "unk00414d00.h"
 #include "unk0041aa00.h"
@@ -23,9 +25,6 @@
 #include "Common/Z02LGI/c_hdrs/unk00452a50.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\SGBoat.c"
-#define FSIN(x) ((float) sin((double) (x)))
-// The names of actors have four letters.
-#define SAME_NAME(a, b) (*(int*) (a) == *(int*) (b))
 
 // Turns an actor as another one.
 #define COPY_ANGLES(to, from) (*(struct Vector3*) &(to)->unk0x4c = *(struct Vector3*) &(from)->unk0x4c)

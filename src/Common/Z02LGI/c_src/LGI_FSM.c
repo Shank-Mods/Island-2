@@ -4,6 +4,7 @@
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
 #include "DrawHUD.h"
 #include "GSMS_MI.h"
+#include "maths.h"
 #include "Pizza.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
@@ -19,9 +20,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z02LGI\\c_src\\LGI_FSM.c"
-
-// Evidence: the fld and fstp of a plain copy in FUN_0044f09d show a macro with its value in parentheses.
-#define AT_MOST(a, b) ((a) > (b) ? (b) : (a))
 
 int g_unk0x05d49fc8;
 int g_unk0x05d49fcc[32];

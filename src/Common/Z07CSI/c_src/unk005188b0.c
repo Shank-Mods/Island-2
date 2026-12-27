@@ -3,6 +3,7 @@
 #include <stddef.h>
 
 #include "Common/Z07CSI/c_hdrs/unk005188b0.h"
+#include "notset.h"
 #include "unk00401a20.h"
 #include "unk00418c80.h"
 #include "unk0041b4e0.h"
@@ -11,8 +12,6 @@
 #include "unk0042a870.h"
 #include "unk0042b6c0.h"
 #include "unk008764c0.h"
-
-#define NOT_SET 0xbabababa
 
 struct sUnk00418d7f g_unk0x008c57e8[4] = {
 	{87, NULL, (void*) NOT_SET, 28, 174, NOT_SET},

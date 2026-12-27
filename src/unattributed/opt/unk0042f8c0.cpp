@@ -6,6 +6,7 @@
 #include "Bricks.h"
 #include "Common/SGGen/c_hdrs/unk00881810.h"
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "TBrick.h"
@@ -19,9 +20,6 @@
 #include "unk00431ea0.h"
 #include "unk004327b0.h"
 #include "unk004330e0.h"
-
-#define MAX(a, b) ((a) > (b) ? (a) : (b))
-#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 // The time of one frame at 30 frames per second.
 #define FRAME_TIME (1.0f / 30.0f)
@@ -309,6 +307,7 @@ void FUN_0042fcc0(struct sUnk0042f970** a, float b, struct sUnk00431e40* c, stru
 	}
 }
 
+// Evidence: the negated value stays in the floating point unit, which shows its parentheses (docs/matching.md).
 // FUNCTION: ISLAND2 0x0042fd10
 int FUN_0042fd10(struct sUnk0042f970* a)
 {

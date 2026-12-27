@@ -11,6 +11,7 @@
 #include "DrawHUD.h"
 #include "GSMS_MI.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDText.h"
@@ -26,10 +27,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z09JST\\c_src\\JSTGame.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SQUARE(value) ((value) * (value))
-#define SCALED(value, factor) ((value) * (factor))
 
 float g_unk0x008dea98 = 0.0075f;
 int g_unk0x05d4d634;

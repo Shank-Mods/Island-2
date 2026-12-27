@@ -8,6 +8,7 @@
 #include "Common/Z02LGI/c_hdrs/unk0044a990.h"
 #include "Manager.h"
 #include "Material2.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDPad.h"
@@ -28,10 +29,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z01BPK\\c_src\\skate.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SQUARE(value) ((value) * (value))
-#define SCALED(value, factor) ((value) * (factor))
 
 unsigned char g_unk0x05d50ec4;
 float g_unk0x00942a30 = 1.4f;

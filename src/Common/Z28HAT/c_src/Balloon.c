@@ -7,6 +7,7 @@
 #include "Common/Z28HAT/c_hdrs/unk0055b6b0.h"
 #include "GSMS_MI.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDPad.h"
@@ -25,9 +26,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z28HAT\\c_src\\Balloon.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SCALED(value, factor) ((value) * (factor))
 
 float g_unk0x008ce47c = 15.0f;
 float g_unk0x008ce4a8 = 40.0f;

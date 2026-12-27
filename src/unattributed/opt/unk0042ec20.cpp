@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "BrickFX_Manager.h"
+#include "notset.h"
 #include "SDAnim.h"
 #include "TBrickModel.h"
 #include "unk00401a20.h"
@@ -12,8 +13,6 @@
 #include "unk0042ec20.h"
 #include "unk0042f8c0.h"
 #include "unk004327b0.h"
-
-#define NOT_SET 0xbabababa
 
 float g_unk0x008a4b4c = 6.4f;
 float g_unk0x008a4b50 = 6.0f;

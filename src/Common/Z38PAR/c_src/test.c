@@ -3,6 +3,7 @@
 
 #include "Collision.h"
 #include "Material2.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDText.h"
@@ -26,21 +27,8 @@
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z38PAR\\c_src\\test.c"
 
-#define FABS(x) ((float) fabs((double) (x)))
-
 // The parentheses show in the order of the instructions.
-#define SCALED(value, factor) ((value) * (factor))
 #define TURN_PER_FRAME(value) ((float) (g_unk0x008a0850 * (value)))
-
-// What a landing in a ring is worth, more near its middle.
-#define RING_SCORE(radius, distance, score) (((radius) - (distance)) * ((score) / (radius)))
-
-// The distance from the jumper to a ring.
-#define TO_RING(distance) \
-	toRing.x = jumpVec.x - markPos.x; \
-	toRing.y = jumpVec.y - markPos.y; \
-	toRing.z = jumpVec.z - markPos.z; \
-	distance = (float) sqrt(toRing.x * toRing.x + toRing.y * toRing.y + toRing.z * toRing.z)
 
 struct sUnk0041af55 g_unk0x00901bf0 = {FUN_006d8843, FUN_006daa3f, FUN_006daf16, FUN_006daa52, FUN_006daa9b, FUN_006daa7d};
 struct Matrix4 g_unk0x05d4e3f0;

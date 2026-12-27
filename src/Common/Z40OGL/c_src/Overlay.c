@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "DrawHUD.h"
+#include "notset.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "unk00401a20.h"
@@ -15,7 +16,6 @@
 #include "Common/Z40OGL/c_hdrs/unk0077a510.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\Z40OGL\\c_src\\Overlay.c"
-#define NOT_SET 0xbabababa
 
 struct sUnk0041af55 g_unk0x0091ba20 = {FUN_00779e5a, FUN_0077a308, FUN_0077a4c4, FUN_0077a322, FUN_0077a383, FUN_0077a35e};
 float g_unk0x0091ba38 = 12.96f;

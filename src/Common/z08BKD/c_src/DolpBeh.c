@@ -6,6 +6,7 @@
 #include "Common/z08BKD/c_hdrs/DolpBeh.h"
 #include "Common/z08BKD/c_hdrs/unk0051ea90.h"
 #include "Manager.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "unk00421f40.h"
@@ -13,9 +14,6 @@
 
 // The path the original was compiled at, as its allocations have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z08BKD\\c_src\\DolpBeh.c"
-
-// Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
-#define SCALED(value, factor) ((value) * (factor))
 
 int g_unk0x05d4c6e8;
 struct sUnk0041af55 g_unk0x008c5e40 = {FUN_00524a20, FUN_005256d9, 0, 0, FUN_00525732, FUN_0052570d};

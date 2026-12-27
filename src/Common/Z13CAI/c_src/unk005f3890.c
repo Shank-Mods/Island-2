@@ -5,6 +5,7 @@
 #include "DrawHUD.h"
 #include "GSMS_MI.h"
 #include "Load.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SGGen.h"
 #include "SGHeli.h"
@@ -34,8 +35,6 @@
 #include "Common/Z13CAI/c_hdrs/unk005f3890.h"
 
 // No assert names this file.
-
-#define PI 3.1415927f
 
 int g_unk0x05d4da2c;
 int g_unk0x05d4da38;

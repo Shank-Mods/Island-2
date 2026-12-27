@@ -2,12 +2,11 @@
 #include "BrickFX_Manager.h"
 #include "Bricks.h"
 #include "Effects.h"
+#include "maths.h"
 #include "TBrick.h"
 #include "unk00421f40.h"
 #include "unk00431ea0.h"
 #include "unk0041b4e0.h"
-
-#define PI 3.1415927f
 
 // Brings an angle back between minus half a turn and half a turn.
 #define WRAP_ANGLE(angle) \

@@ -19,9 +19,6 @@
 // Two more commands of the cut-scenes, and a window with a frame made of tiles.
 
 // A tile has 24 pixels each way on a screen of 640 by 480; the middle of the screen is at x = 0.
-#define TILE 24
-#define SCREEN_X(x) ((x) * g_unk0x0089974c / 640)
-#define SCREEN_Y(y) ((y) * g_unk0x00899750 / 480)
 
 // GLOBAL: ISLAND2 0x008a81c8
 int g_unk0x008a81c8 = -1;

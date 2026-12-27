@@ -3,6 +3,7 @@
 
 #include "Collision.h"
 #include "GSMS_MI.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SDText.h"
@@ -17,6 +18,7 @@
 #include "unk00880ad0.h"
 #include "unk00881810.h"
 
+#include "Common/Z38PAR/c_hdrs/test.h"
 #include "Common/z40APO/c_hdrs/Init.h"
 #include "Common/z40APO/c_hdrs/Para.h"
 #include "Common/z40APO/c_hdrs/Parogel.h"
@@ -25,21 +27,6 @@
 #include "Common/z40APO/c_hdrs/unk006fba60.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\z40APO\\c_src\\Parogel.c"
-
-#define FABS(x) ((float) fabs((double) (x)))
-
-// The parentheses show in the order of the instructions.
-#define SCALED(value, factor) ((value) * (factor))
-
-// What a landing in a ring is worth, more near its middle.
-#define RING_SCORE(radius, distance, score) (((radius) - (distance)) * ((score) / (radius)))
-
-// The distance from the jumper to a ring.
-#define TO_RING(distance) \
-	toRing.x = jumpVec.x - markPos.x; \
-	toRing.y = jumpVec.y - markPos.y; \
-	toRing.z = jumpVec.z - markPos.z; \
-	distance = (float) sqrt(toRing.x * toRing.x + toRing.y * toRing.y + toRing.z * toRing.z)
 
 // Evidence: the angles are passed with fld and fstp, which shows their parentheses (docs/matching.md).
 #define TURN_PART(part, x, y, z) FUN_004220a1(part, (x), (y), (z))

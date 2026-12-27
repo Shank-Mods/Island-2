@@ -1,12 +1,8 @@
 #ifndef UNK00421F40_H
 #define UNK00421F40_H
 
+#include "maths.h"
 #include "vector.h"
-
-#define PI 3.1415927f
-
-// Evidence: the angles in the code are multiples of 0.0174532 rounded to a float, among them 3, 4, 8, 30, 90 and 360 degrees.
-#define DEGREES(angle) ((angle) * 0.0174532f)
 
 struct Matrix4* FUN_00421f40(struct Matrix4* a, float b, float c, float d);
 struct Matrix4* FUN_004220a1(struct Matrix4* a, float b, float c, float d);

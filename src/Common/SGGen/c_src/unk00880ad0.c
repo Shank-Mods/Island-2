@@ -2,10 +2,9 @@
 #include <math.h>
 
 #include "debugbreak.h"
+#include "maths.h"
 #include "unk00421f40.h"
 #include "unk00880ad0.h"
-
-#define FABS(x) ((float) fabs((double) (x)))
 
 // FUNCTION: ISLAND2 0x00880ad0
 int FUN_00880ad0()

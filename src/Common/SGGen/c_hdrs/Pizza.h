@@ -1,8 +1,16 @@
 #ifndef PIZZA_H
 #define PIZZA_H
 
+#include "maths.h"
 #include "unk00401a20.h"
 #include "vector.h"
+
+// Used in Pizza.c and SGMFIG.c.
+#define WRAP_ANGLE(a) \
+	if (a < -PI) \
+		a += PI * 2.0f; \
+	else if (a > PI) \
+		a -= PI * 2.0f
 
 // A pizza that flies.
 struct sUnk008744c2 {

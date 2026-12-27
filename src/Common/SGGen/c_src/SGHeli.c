@@ -2,6 +2,7 @@
 #include <string.h>
 
 #include "GSMS_MI.h"
+#include "maths.h"
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "SGHeli.h"
@@ -9,6 +10,7 @@
 #include "SGVehic.h"
 #include "seabed.h"
 #include "sgswim.h"
+#include "unk00401a20.h"
 #include "unk00411490.h"
 #include "unk00414d00.h"
 #include "unk0041aa00.h"
@@ -26,9 +28,6 @@
 #include "Common/Z02LGI/c_hdrs/unk00452a50.h"
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\Common\\SGGen\\c_src\\SGHeli.c"
-#define FSIN(x) ((float) sin((double) (x)))
-// The names of actors have four letters.
-#define SAME_NAME(a, b) (*(int*) (a) == *(int*) (b))
 
 struct sUnk0041af55 g_unk0x00974c50 = {FUN_00876f45, FUN_00877f41, FUN_008782e3, FUN_00877ff2, FUN_008780aa, FUN_0087801d};
 // The lowest height, the height where it stops to rise by itself, and the highest.
