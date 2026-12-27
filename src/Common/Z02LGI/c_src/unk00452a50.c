@@ -1,6 +1,13 @@
-// No assert names this file.
+#include "Common/Z02LGI/c_hdrs/unk00452a50.h"
 
-// STUB: ISLAND2 0x00452a50
-void FUN_00452a50()
+// FUNCTION: ISLAND2 0x00452a50
+float FUN_00452a50(float a)
 {
+	float angle;
+
+	if (a > 0.0f)
+		angle = a;
+	else
+		angle = -a;
+	return angle;
 }

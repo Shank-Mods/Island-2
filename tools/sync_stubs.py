@@ -22,6 +22,8 @@ def main():
             if m[3] in declared:
                 problems.append(f"0x{m[3]} is declared in {declared[m[3]][0].name} and {h.name}")
             declared[m[3]] = (h, m[1].strip(), text)
+    if set(x for x in sys.argv[1:] if x.startswith("-")) - {"--dry-run"}:
+        raise SystemExit(__doc__)
     only = {x.lower() for x in sys.argv[1:] if not x.startswith("--")}
     changed = 0
     for path in sorted(p for p in s.SRC.rglob("*") if p.suffix.lower() in (".c", ".cpp")):

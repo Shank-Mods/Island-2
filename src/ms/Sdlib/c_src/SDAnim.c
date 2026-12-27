@@ -64,6 +64,8 @@ struct Matrix4* g_unk0x009ce7d8;
 // GLOBAL: ISLAND2 0x009ce7dc
 int g_unk0x009ce7dc;
 
+float g_unk0x008a0854 = 1.0f;
+
 // FUNCTION: ISLAND2 0x00422d50
 void FUN_00422d50(int a)
 {

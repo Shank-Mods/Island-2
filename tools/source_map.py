@@ -219,7 +219,7 @@ class Map:
                 for here, there in ((i, j), (j, i)):
                     if lo <= here < hi and known.get(there) in sides:
                         votes[known[there]] += 1
-            zones = len(sides) == 2 and all(map(ZONE.search, sides)) and len(votes) == 1
+            zones = len(sides) == 2 and len(votes) == 1 and all(map(ZONE.search, [*votes] if any(map(ZONE.search, sides)) else sides))
             builds = {self.rows[i]["build"] for i in range(lo, hi)} - {"frame"}
             left = [x for x in sides if {s.build_of(x)} == builds]
             if builds and not left:

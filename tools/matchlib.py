@@ -150,6 +150,7 @@ class Symbols:
                 self.add(r["symbol"], a)
         for a, n in orig.imports.items():
             self.loose["__imp__" + n].add(a)
+            self.loose["__imp_" + re.sub(r"@\d+$", "", n)].add(a)  # exported with its decoration, as in mss32.dll
         for p in (WORK / "sym").glob("*.json"):
             for s, a in json.loads(p.read_text()).items():
                 self.add(s, a)
@@ -341,7 +342,10 @@ class Comparer:
             addend = struct.unpack_from("<I", code, off)[0]
             self_ref = sec == f[2] and not name.startswith(("_", "?")) or name.startswith("$L")
             w = struct.unpack_from("<I", fixed, off)[0]
-            if self_ref:
+            if name.startswith("$L") and sec != f[2]:
+                ok, shown = self.handler(obj, sec, value, w, local), "exception handler"
+                shown = self.describe(w) if ok else shown
+            elif self_ref:
                 v = a + value - f[1] + addend & 0xFFFFFFFF
                 ok = w == v
                 shown = "TABLE"
@@ -367,6 +371,9 @@ class Comparer:
                     shown = name
                 # An empty string literal has only zeros, and the compiler puts it in .bss.
                 ok = self.orig.read(w, len(data)) == data and (self.orig.is_initialised(w) or not any(data) and w >= settings.VARIABLES_START)
+                if ok and name.startswith("__real@") and w >= settings.VARIABLES_START:
+                    ok = False  # constants are in .rdata: this is a variable with the same value
+                    notes.append(f"the original reads a variable at 0x{w:x}, not a constant")
                 if ok and shown is None and self.orig.is_initialised(w) and self.orig.dword((w | 3) + 1) and (w | 3) + 1 not in self.pointed_at():
                     ok = False  # one zero byte proves little: here it begins a larger value
                     notes.append(f"0x{w:x} is not an empty string, more of the same value follows")
@@ -396,6 +403,57 @@ class Comparer:
         if A == B:
             notes.append("instructions agree; encoding, jump table or an operand differs")
         return False, min(ratio, 0.9999), notes, A, B
+
+    def handler(self, obj, sec, value, w, local):
+        """Whether a C++ exception handler is the original's: mov eax, state table; jmp to the runtime. The table lists clean-up code."""
+        relocs = {va: (s, ty) for va, s, ty in obj.relocs(sec)}
+        raw = obj.raw(sec)
+        if len(self.orig.read(w, 10)) < 10 or self.orig.read(w, 1) != b"\xb8":  # another place: the code before differs
+            return False
+        if raw[value] != 0xB8 or raw[value + 5] != 0xE9 or not self.same_code(obj, sec, value + 5, w + 5, 5, local):
+            return False
+        (_, at, table, _), _ = relocs[value + 1]
+        info, theirs = obj.raw(table)[at:], self.orig.dword(w + 1)
+        marks = {va - at: s for va, s, _ in obj.relocs(table)}
+        magic, states, _, tries, tries_at = struct.unpack_from("<5I", info)
+        if (magic, states, tries, tries_at) != tuple(self.orig.dword(theirs + k) for k in (0, 4, 12, 16)) or tries:
+            return False  # a try block of the source is not handled here
+        _, unwind, unwind_sec, _ = marks[8]
+        steps = {va: s for va, s, _ in obj.relocs(unwind_sec)}
+        for k in range(states):
+            here, there = unwind + 8 * k, self.orig.dword(theirs + 8) + 8 * k
+            if struct.unpack_from("<I", obj.raw(unwind_sec), here)[0] != self.orig.dword(there):
+                return False
+            if here + 4 not in steps:
+                if self.orig.dword(there + 4):
+                    return False
+                continue
+            _, start, clean, _ = steps[here + 4]
+            code = obj.raw(clean)[start:]
+            size = next(i.address + i.size for i in MD.disasm(code, 0) if i.mnemonic in ("ret", "jmp"))
+            if not self.same_code(obj, clean, start, self.orig.dword(there + 4), size, local):
+                return False
+        return True
+
+    def same_code(self, obj, sec, value, w, size, local):
+        """Whether `size` bytes of a section are the original's at w, relocations resolved."""
+        mine, theirs = bytearray(obj.raw(sec)[value:value + size]), bytearray(self.orig.read(w, size))
+        for va, (name, v, s, _), ty in obj.relocs(sec):
+            k = va - value
+            if not 0 <= k <= size - 4:
+                continue
+            target = struct.unpack_from("<I", theirs, k)[0]
+            addend = struct.unpack_from("<I", mine, k)[0]
+            if name.startswith("$SG"):
+                text = obj.raw(s)[v + addend:].split(b"\0", 1)[0] + b"\0"
+                ok = self.orig.read(target, len(text)) == text
+            else:
+                here = (target + w + k + 4 if ty == 0x14 else target - addend) & 0xFFFFFFFF
+                ok = here in self.symbols.lookup(name, local)
+            if not ok:
+                return False
+            mine[k:k + 4] = theirs[k:k + 4] = b"\0\0\0\0"
+        return mine == theirs
 
     def scope_table(self, obj, sec, value, w, f, a):
         """Whether an exception scope table is the original's: the same levels, and filters and handlers at the same places."""
@@ -433,6 +491,9 @@ def pair_up(obj, path):
         best = [m for m in marks if m[2] < f[3]]
         if f[3] and best:
             m = best[-1]
+            name = re.match(r"\?(\w+)@", f[0])
+            if name and "FUN_" in m[3] and name[1] not in m[3]:
+                continue  # from a header: its line numbers belong to that file
             out.append((f, m[0], m[1], m[2]))
     # One annotation describes one function: keep the closest following one.
     chosen = {}

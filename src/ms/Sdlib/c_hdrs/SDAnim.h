@@ -8,6 +8,8 @@
 // 1.0 at first; FUN_0042aa40 sets it. Times 0.03333 it is the time of one frame.
 // GLOBAL: ISLAND2 0x008a0850
 extern float g_unk0x008a0850;
+// GLOBAL: ISLAND2 0x008a0854
+extern float g_unk0x008a0854;
 
 // Scales an amount per frame. The value is loaded before the factor in 150 places, which shows its parentheses (docs/matching.md).
 #define PER_FRAME(value) ((value) * g_unk0x008a0850)

@@ -1,0 +1,6 @@
+#ifndef Z02LGI_UNK004BD890_H
+#define Z02LGI_UNK004BD890_H
+
+void FUN_004bd890();
+
+#endif

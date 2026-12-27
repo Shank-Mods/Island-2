@@ -252,9 +252,8 @@ start,end,functions,file,basis
 00604410,00604d8d,1,Common\Z14OSD\c_src\unk00604410,folder
 00604d90,00605586,1,Common\Z14OSD\c_src\unk00604d90,folder
 00605590,0062e650,2,Common\Z14OSD\c_src\AGobs.c,assert
-0062e650,0062ec00,10,Common\Z14OSD\c_src\AGobs.c; Common\Z16PYA\c_src\GameLoop.c,undecided
-0062ec00,0062f1d2,1,Common\Z16PYA\c_src\GameLoop.c,assert
-0062f1d2,0062f344,1,Common\Z16PYA\c_src\GameLoop.c,data
+0062e650,0062eb70,5,Common\Z14OSD\c_src\unk0062e650,calls
+0062eb70,0062f344,7,Common\Z16PYA\c_src\GameLoop.c,assert
 0062f350,0062f56d,3,Common\Z16PYA\c_src\unk0062f350,folder
 0062f570,0062ff92,10,Common\Z16PYA\c_src\unk0062f570,folder
 0062ffa0,00630898,10,Common\Z16PYA\c_src\PeppSw.c,assert
@@ -425,8 +424,8 @@ start,end,functions,file,basis
 0080ebc0,0080efcc,7,common\Z21FSH\c_src\Fisherman.c,assert
 0080efd0,0080f8f1,7,common\Z21FSH\c_src\rod.c,assert
 0080f900,0081b68f,2,common\Z21FSH\c_src\AGobs.c,assert
-0081b690,0081b92c,2,common\Z21FSH\c_src\unk0081b690; ms\DX8Movie\c_src\unk0081b690,border
-0081b930,0081c66b,2,common\Z21FSH\c_src\unk0081b930; ms\DX8Movie\c_src\unk0081b930,border
+0081b690,0081b92c,2,common\Z21FSH\c_src\unk0081b690,calls
+0081b930,0081c66b,2,common\Z21FSH\c_src\unk0081b930,calls
 0081c670,0081d171,13,ms\DX8Movie\c_src\MSFMV.cpp,assert
 0081d180,0081d245,2,ms\DX8Movie\c_src\MSFMV.cpp,inline
 0081d250,0081e0fe,13,Common\Z50LTC\c_src\GameLoop.c,assert

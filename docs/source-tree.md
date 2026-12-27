@@ -43,3 +43,9 @@ The build is for comparing, not for playing.
 
 Headers stand in `c_hdrs/` next to `c_src/`, one per source file that others use, with its name. The folder is
 original: an assert names `MS\SDLIB\C_HDRS\SimpleLList.h`. Which declarations stood in which header is not known.
+
+## Generated files
+
+The two functions of every zone's `AGobs.c` were written by an export tool of the developers: straight lists of calls, 69% of all code. `tools/draft_agobs.py`
+writes them from the original's instructions. It knows no zone and no address, and it stops at anything it does not understand. The names of their arrays are
+unproven: one prefix with a two-digit number explains the loader's in all zones; the setup function's have numbers chosen for their order on the stack.

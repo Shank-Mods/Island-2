@@ -15,6 +15,9 @@ extern struct sUnk00401b8e* g_unk0x009ccb00;
 extern int g_unk0x009ccb04;
 // GLOBAL: ISLAND2 0x009ccb08
 extern struct Matrix4* g_unk0x009ccb08;
+// The surface below the camera, from FUN_00881b65.
+// GLOBAL: ISLAND2 0x009ccb0c
+extern int g_unk0x009ccb0c;
 
 void FUN_0041aa00(int a);
 void FUN_0041aa0d(struct sUnk00401b8e* a);

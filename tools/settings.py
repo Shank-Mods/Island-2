@@ -33,10 +33,9 @@ TOOLCHAINS = {name: ROOT / ".tools" / f"msvc6-{name}" for name in ("sp3", "rtm",
 DIRECTX = ROOT / ".tools" / "dx8"  # include and lib of the DirectX 8.0 SDK, searched before those of Visual C++
 # What the original imports. The second group is not in Visual C++ 6.0; build.py makes those from the import table.
 # The numbers are the parameter bytes of the functions whose exported name does not carry them.
-LIBRARIES = ["kernel32.lib", "user32.lib", "gdi32.lib", "ole32.lib", "comctl32.lib", "dxguid.lib"]
+LIBRARIES = ["kernel32.lib", "user32.lib", "gdi32.lib", "ole32.lib", "comctl32.lib", "dxguid.lib", "strmiids.lib", "dinput8.lib"]
 MADE_LIBRARIES = {
     "ddraw.dll": {"DirectDrawCreateEx": 16, "DirectDrawEnumerateExA": 12},
-    "dinput8.dll": {"DirectInput8Create": 20},
     "mss32.dll": {},
 }
 DEFAULT_TOOLCHAIN = "sp3"  # C2.DLL 12.00.8447, see docs/compiler.md
@@ -46,7 +45,7 @@ GZ, OD, O2 = ["/Od", "/GZ"], ["/Od"], ["/O2", "/GX"]
 FOLDER_FLAGS = {
     "": GZ,
     "src/ms/Sdlib/": OD,
-    "src/ms/Sound/": OD,
+    "src/ms/Sound/": [*OD, "/GX"],
     "src/ms/AIT2BIN/": OD,
     "src/Common/SGGen/": OD,
     "src/Common/WayPt/": OD,
@@ -72,6 +71,8 @@ ORDINALS = {("COMCTL32.DLL", 17): "InitCommonControls"}
 # Files that begin where no padding shows it, with the evidence.
 FILE_STARTS = {
     0x4CB050: "MeetPepp.c: its table of functions begins with this one; the function before frees a node, the last thing in a behaviour file",
+    0x62E650: "a file without a name: called only by Z14OSD's PEPPSW.c",
+    0x62EB70: "Z16PYA's GameLoop.c: called only by it, the same functions in the same order as at the start of z36CNT's GameLoop.c",
     0x41BB00: "SDMem2.cpp: the functions before it move a camera and use none of the memory manager's variables",
 }
 

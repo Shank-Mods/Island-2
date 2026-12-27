@@ -92,7 +92,7 @@ def main():
     # The original keeps identical functions apart (no ICF) and keeps its relocations.
     code, log = run("LINK.EXE", ["/nologo", "/machine:I386", "/subsystem:windows", "/incremental:no", "/opt:noref", "/opt:noicf", "/fixed:no",
                                  "/debug", "/pdbtype:sept", f"/base:{s.IMAGE_BASE:#x}", f"/out:{EXE}", f"/pdb:{PDB}", f"/map:{OUT / 'ISLAND2.map'}",
-                                 *(["/force:unresolved"] if a.partial else []), *s.LIBRARIES, *import_libraries(env), f"@{response}"], env)
+                                 *(["/force"] if a.partial else []), *s.LIBRARIES, *import_libraries(env), f"@{response}"], env)
     print(log, end="")
     if not EXE.exists() or code and not a.partial:
         raise SystemExit("link failed")

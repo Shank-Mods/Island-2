@@ -7,6 +7,8 @@ float g_unk0x008929a4 = 1.0f;
 float g_unk0x008929a8 = 1.0f;
 int g_unk0x00979ca0;
 
+float g_unk0x008929b0 = 4e+02f;
+
 // STUB: ISLAND2 0x00405fd0
 void FUN_00405fd0(HWND* a, HWND b, int c)
 {
@@ -151,18 +153,19 @@ void FUN_00407e00()
 }
 
 // STUB: ISLAND2 0x00407f00
-void FUN_00407f00()
+void FUN_00407f00(int a)
 {
 }
 
 // STUB: ISLAND2 0x00407f30
-void FUN_00407f30()
+void FUN_00407f30(float a, float b, float c, float d, int e, int f)
 {
 }
 
 // STUB: ISLAND2 0x00407fd0
-void FUN_00407fd0()
+float FUN_00407fd0(float* a)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x00407ff0

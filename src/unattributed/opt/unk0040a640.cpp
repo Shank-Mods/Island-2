@@ -28,12 +28,12 @@ void FUN_0040a710()
 }
 
 // STUB: ISLAND2 0x0040a720
-void FUN_0040a720()
+void FUN_0040a720(struct Vector3* a, float* b, int c, int* d)
 {
 }
 
 // STUB: ISLAND2 0x0040a810
-void FUN_0040a810()
+void FUN_0040a810(int a, float b)
 {
 }
 

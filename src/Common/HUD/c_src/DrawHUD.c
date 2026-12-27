@@ -943,7 +943,7 @@ float FUN_00447119(int a)
 }
 
 // FUNCTION: ISLAND2 0x00447139
-void FUN_00447139(int a)
+void FUN_00447139(int a, struct sUnk00401b8e* b)
 {
 	int index = a - 1;
 }
@@ -993,7 +993,7 @@ void FUN_0044731d(int a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x00447346
-void FUN_00447346(int a)
+void FUN_00447346(int a, struct sUnk00401b8e* b)
 {
 	int index = a - 1;
 

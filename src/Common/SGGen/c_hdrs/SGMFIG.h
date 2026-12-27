@@ -42,7 +42,7 @@ struct sUnk0087d84e {
 
 // What FUN_0087d84e makes it from.
 struct sUnk0087d84eB {
-	short unk0x00;
+	int unk0x00;
 	float unk0x04;
 	float unk0x08;
 	unsigned short unk0x0c;
@@ -53,7 +53,7 @@ struct sUnk0087d84eB {
 	char unk0x1d;
 	char unk0x1e;
 	char unk0x1f;
-	short unk0x20;
+	int unk0x20;
 	float unk0x24;
 	short unk0x28;
 	short unk0x2a;

@@ -1,7 +1,49 @@
 #ifndef UNK0042B6C0_H
 #define UNK0042B6C0_H
 
+#include "vector.h"
+
+struct sUnk00401b8e;
+
+// How the bricks of a brick morph move. FUN_0042ecb0 copies all 0x60 bytes; the callers fill in a part of it.
+struct sUnk0042ca50 {
+	float unk0x00;
+	float unk0x04;
+	struct Vector3 unk0x08;
+	struct Vector3 unk0x14;
+	struct Vector3 unk0x20;
+	struct Vector3 unk0x2c;
+	int unk0x38;
+	float unk0x3c;
+	int unk0x40;
+	struct Vector3 unk0x44;
+	struct Vector3 unk0x50;
+	int unk0x5c;
+};
+
+// GLOBAL: ISLAND2 0x05ca77dc
+extern int g_unk0x05ca77dc;
+// The dictionaries of the bricks, the parts, the colours and the kinds of part.
+// GLOBAL: ISLAND2 0x05ca7984
+extern void* g_unk0x05ca7984;
+// GLOBAL: ISLAND2 0x05d0458c
+extern void* g_unk0x05d0458c;
+// GLOBAL: ISLAND2 0x05d04590
+extern void* g_unk0x05d04590;
+// GLOBAL: ISLAND2 0x05d04594
+extern void* g_unk0x05d04594;
+
+void FUN_0042b6d0(int a, float b, int c);
+void FUN_0042b6f0(int a, int b, char* c, ...);
+void FUN_0042b740(char* a);
+int FUN_0042b750();
+void FUN_0042b760();
+void FUN_0042b920(int a);
+int FUN_0042ca20(struct sUnk00401b8e* a, int b, int c);
+void FUN_0042cb90(int a, int b);
+void FUN_0042cbd0(int a);
 int FUN_0042b6c0();
+void FUN_0042b8d0(struct Vector3* a, struct Matrix4* b, int c, char* d, ...);
 void FUN_0042b770(void* a, int b, int c, int d, int e);
 void FUN_0042bab0();
 void FUN_0042c090();
@@ -12,5 +54,19 @@ void FUN_0042c960(void* a);
 int FUN_0042c970(void* a);
 void FUN_0042c980(void* a, int b);
 int FUN_0042cb40(int a);
+void FUN_0042cac0();
+void FUN_0042cb00();
+void FUN_0042b930(struct Vector3* a, struct Vector3* b, unsigned int c, unsigned int d);
+void FUN_0042ba00(struct Vector3* a, int b, float c, unsigned int d);
+void FUN_0042c180(struct sUnk00401b8e* a);
+void FUN_0042c710(int a);
+int FUN_0042c9a0(char* name);
+int FUN_0042ca00(struct sUnk00401b8e* a, int b);
+void FUN_0042ca50(int a, int b, int c, struct sUnk0042ca50* d, int e);
+void FUN_0042ca80(int a, char* name, struct Matrix4* c);
+void FUN_0042cb50(int a, struct Matrix4* b);
+void FUN_0042cb70(struct sUnk00401b8e* a, int b);
+void FUN_0042cbb0(int a, float b);
+void FUN_0042cbe0(int a, float b);
 
 #endif

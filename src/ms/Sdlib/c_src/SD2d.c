@@ -5,6 +5,10 @@
 #include "Material2.h"
 #include "SD2d.h"
 #include "SDMem2.h"
+#include "SDMode.h"
+#include "TextureManager.h"
+#include "unk0040a640.h"
+#include "unk0040e1c0.h"
 #include "unk0040ebc0.h"
 #include "unk0042a870.h"
 #include "unk0042b6c0.h"
@@ -12,6 +16,19 @@
 
 // The path the original was compiled at, as its asserts have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\Sdlib\\c_src\\SD2d.c"
+
+// A corner on the screen, as Direct3D reads it.
+#define VERTEX_FORMAT (D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1)
+
+struct sUnk00423e67 {
+	float unk0x00;
+	float unk0x04;
+	float unk0x08;
+	float unk0x0c;
+	int unk0x10;
+	float unk0x14;
+	float unk0x18;
+};
 
 // The rectangles and texts to draw at the end of the frame.
 struct sUnk009ce7f0 {
@@ -48,10 +65,94 @@ int FUN_00423e60()
 	return 0;
 }
 
-// Not matched yet: calls IDirect3DDevice7, which the headers of Visual C++ 6.0 do not declare
-// STUB: ISLAND2 0x00423e67
+// FUNCTION: ISLAND2 0x00423e67
 void FUN_00423e67(struct sUnk00424245* a, int b, struct sUnk0040e260* c)
 {
+	float sx0, sx1, sy0, sy1;
+	struct sUnk00423e67* pQuad;
+	int on;
+	struct sUnk00423e67 quad[4];
+	float u0, u1, v0, v1;
+
+	on = FUN_00407df0();
+	if (!c || c->unk0x04 == -1) {
+		g_unk0x00976078->SetTexture(0, NULL);
+		g_unk0x00976078->SetTexture(1, NULL);
+	} else {
+		FUN_0040e260(c->unk0x00);
+		FUN_0040e270(c->unk0x04);
+	}
+	FUN_00407db0(0);
+	if (!c || c->unk0x04 == -1)
+		FUN_00407ba0(29);
+	else
+		FUN_00407ba0(3);
+	u0 = 0.0f;
+	v0 = 0.0f;
+	u1 = 1.0f;
+	v1 = 1.0f;
+	sx0 = a->unk0x00;
+	sx1 = a->unk0x08;
+	sy0 = a->unk0x04;
+	sy1 = a->unk0x0c;
+	if (sx1 < 0.0f)
+		return;
+	if (sy1 < 0.0f)
+		return;
+	if (sx0 >= g_unk0x00976738)
+		return;
+	if (sy0 >= g_unk0x0097673c)
+		return;
+	if (sx0 < 0.0f) {
+		u0 -= (u1 - u0) * sx0 / (sx1 - sx0);
+		sx0 = 0.0f;
+	}
+	if (sy0 < 0.0f) {
+		v1 -= (v0 - v1) * sy0 / (sy1 - sy0);
+		sy0 = 0.0f;
+	}
+	if (sx1 >= g_unk0x00976738) {
+		u1 += (u1 - u0) * (g_unk0x00976738 - sx1) / (sx1 - sx0);
+		sx1 = g_unk0x00976738;
+	}
+	if (sy1 >= g_unk0x0097673c) {
+		v0 += (v0 - v1) * (g_unk0x0097673c - sy1) / (sy1 - sy0);
+		sy1 = g_unk0x0097673c;
+	}
+	pQuad = &quad[0];
+	pQuad->unk0x00 = sx0;
+	pQuad->unk0x04 = sy0;
+	pQuad->unk0x08 = 0.000001f;
+	pQuad->unk0x0c = 1.0f;
+	pQuad->unk0x10 = b;
+	pQuad->unk0x14 = u0;
+	pQuad->unk0x18 = v1;
+	pQuad = &quad[1];
+	pQuad->unk0x00 = sx1;
+	pQuad->unk0x04 = sy0;
+	pQuad->unk0x08 = 0.000001f;
+	pQuad->unk0x0c = 1.0f;
+	pQuad->unk0x10 = b;
+	pQuad->unk0x14 = u1;
+	pQuad->unk0x18 = v1;
+	pQuad = &quad[2];
+	pQuad->unk0x00 = sx1;
+	pQuad->unk0x04 = sy1;
+	pQuad->unk0x08 = 0.000001f;
+	pQuad->unk0x0c = 1.0f;
+	pQuad->unk0x10 = b;
+	pQuad->unk0x14 = u1;
+	pQuad->unk0x18 = v0;
+	pQuad = &quad[3];
+	pQuad->unk0x00 = sx0;
+	pQuad->unk0x04 = sy1;
+	pQuad->unk0x08 = 0.000001f;
+	pQuad->unk0x0c = 1.0f;
+	pQuad->unk0x10 = b;
+	pQuad->unk0x14 = u0;
+	pQuad->unk0x18 = v0;
+	FUN_0040a8f0(g_unk0x00976078->DrawPrimitive(D3DPT_TRIANGLEFAN, VERTEX_FORMAT, quad, 4, 0));
+	FUN_00407db0(on);
 }
 
 // FUNCTION: ISLAND2 0x00424245
@@ -112,10 +213,61 @@ void FUN_00424486()
 {
 }
 
-// Not matched yet: calls IDirect3DDevice7, which the headers of Visual C++ 6.0 do not declare
-// STUB: ISLAND2 0x0042448b
+// FUNCTION: ISLAND2 0x0042448b
 void FUN_0042448b(int a)
 {
+	int old;
+	int tiles[3][2] = {{0, 3}, {1, 4}, {2, 5}};
+	struct sUnk00423e67 quad[4];
+	struct sUnk00423e67* lpVert;
+	int i, j;
+	float vWidth, z, vHeight;
+	float width, h;
+
+	FUN_0040e260(a);
+	old = FUN_0040a6a0();
+	FUN_0040a640(0);
+	FUN_00407ba0(3);
+	FUN_0040a6b0(&vWidth, &vHeight, &z);
+	vWidth -= 1.0f;
+	vHeight -= 1.0f;
+	width = vWidth / 3.0f;
+	h = vHeight / 2.0f;
+	for (i = 0; i < 3; i++) {
+		for (j = 0; j < 2; j++) {
+			FUN_0040e270(tiles[i][j]);
+			lpVert = &quad[0];
+			lpVert->unk0x00 = i * width;
+			lpVert->unk0x04 = j * h;
+			lpVert->unk0x08 = lpVert->unk0x0c = 0.0001f;
+			lpVert->unk0x10 = -1;
+			lpVert->unk0x14 = 0.0f;
+			lpVert->unk0x18 = 1.0f;
+			lpVert = &quad[1];
+			lpVert->unk0x00 = i * width + width;
+			lpVert->unk0x04 = j * h;
+			lpVert->unk0x08 = lpVert->unk0x0c = 0.0001f;
+			lpVert->unk0x10 = -1;
+			lpVert->unk0x14 = 1.0f;
+			lpVert->unk0x18 = 1.0f;
+			lpVert = &quad[2];
+			lpVert->unk0x00 = i * width + width;
+			lpVert->unk0x04 = j * h + h;
+			lpVert->unk0x08 = lpVert->unk0x0c = 0.0001f;
+			lpVert->unk0x10 = -1;
+			lpVert->unk0x14 = 1.0f;
+			lpVert->unk0x18 = 0.0f;
+			lpVert = &quad[3];
+			lpVert->unk0x00 = i * width;
+			lpVert->unk0x04 = j * h + h;
+			lpVert->unk0x08 = lpVert->unk0x0c = 0.0001f;
+			lpVert->unk0x10 = -1;
+			lpVert->unk0x14 = 0.0f;
+			lpVert->unk0x18 = 0.0f;
+			FUN_0040a8f0(g_unk0x00976078->DrawPrimitive(D3DPT_TRIANGLEFAN, VERTEX_FORMAT, quad, 4, 0));
+		}
+	}
+	FUN_0040a640(old);
 }
 
 // FUNCTION: ISLAND2 0x00424763
@@ -162,10 +314,15 @@ int FUN_0042478c()
 	return -1;
 }
 
-// Not matched yet: calls IDirect3DDevice7, which the headers of Visual C++ 6.0 do not declare
-// STUB: ISLAND2 0x00424794
+// FUNCTION: ISLAND2 0x00424794
 void FUN_00424794(void* a, struct sUnk0040e260* b)
 {
+	D3DTLVERTEX* p = (D3DTLVERTEX*) a;
+
+	FUN_00407ba0(3);
+	FUN_0040e260(b->unk0x00);
+	FUN_0040e270(b->unk0x04);
+	FUN_0040a8f0(g_unk0x00976078->DrawPrimitive(D3DPT_TRIANGLEFAN, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX2, p, 4, 0));
 }
 
 // FUNCTION: ISLAND2 0x004247f2

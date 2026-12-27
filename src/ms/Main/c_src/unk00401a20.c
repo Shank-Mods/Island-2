@@ -47,6 +47,8 @@ unsigned int g_unk0x00975e74 = 0;
 struct sUnk00975e78* g_unk0x00975e78 = 0;
 int g_unk0x00975e7c = 0;
 
+int g_unk0x00975e70 = 0;
+
 // FUNCTION: ISLAND2 0x00401a20
 void FUN_00401a20()
 {

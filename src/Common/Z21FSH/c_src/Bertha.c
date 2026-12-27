@@ -1,3 +1,7 @@
+#include "Common/Z21FSH/c_hdrs/Bertha.h"
+
+int g_unk0x05d5159c;
+
 // STUB: ISLAND2 0x0080add0
 void FUN_0080add0()
 {

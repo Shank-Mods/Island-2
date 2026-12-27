@@ -1,4 +1,5 @@
 // Lies next to ms\Graphics\c_src\Faces.c or ms\Graphics\c_src\Carve.c. Can hold parts of that, or files without a name.
+#include "unk00862050.h"
 
 // STUB: ISLAND2 0x00862050
 void FUN_00862050()
@@ -86,7 +87,7 @@ void FUN_00862c10()
 }
 
 // STUB: ISLAND2 0x00862c60
-void FUN_00862c60()
+void FUN_00862c60(float a)
 {
 }
 
@@ -96,12 +97,12 @@ void FUN_00863150()
 }
 
 // STUB: ISLAND2 0x008631b0
-void FUN_008631b0()
+void FUN_008631b0(int a, int b)
 {
 }
 
 // STUB: ISLAND2 0x00863440
-void FUN_00863440()
+void FUN_00863440(struct Vector3* a, struct Vector3* b, int c, int d)
 {
 }
 

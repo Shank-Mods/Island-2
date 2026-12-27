@@ -1,0 +1,6 @@
+#ifndef UNK005BB730_Z03PPH_H
+#define UNK005BB730_Z03PPH_H
+
+void FUN_005bb730();
+
+#endif

@@ -1,4 +1,19 @@
 // No assert names this file.
+#include "Common/Z14OSD/c_hdrs/unk006011e0.h"
+
+int g_unk0x05d4da64;
+int g_unk0x05d4da68;
+int g_unk0x05d4da6c;
+int g_unk0x05d4da70;
+int g_unk0x05d4da74;
+int g_unk0x05d4da78;
+int g_unk0x05d4da7c;
+int g_unk0x05d4da80;
+int g_unk0x05d4da84;
+int g_unk0x05d4da88;
+int g_unk0x05d4da90;
+int g_unk0x05d4daa0;
+int g_unk0x05d4daa4;
 
 // STUB: ISLAND2 0x006011e0
 void FUN_006011e0()

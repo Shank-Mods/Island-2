@@ -3,9 +3,7 @@
 #include "unk0041dcc0.h"
 #include "unk004296d0.h"
 
-// GLOBAL: ISLAND2 0x009ccc30
 class cUnk85b523* g_unk0x009ccc30;
-// GLOBAL: ISLAND2 0x009ccc34
 class cUnk85b523* g_unk0x009ccc34;
 // GLOBAL: ISLAND2 0x009ccc38
 int g_unk0x009ccc38;

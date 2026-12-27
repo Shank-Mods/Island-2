@@ -1,6 +1,13 @@
 #ifndef UNK0041DCC0_H
 #define UNK0041DCC0_H
 
+class cUnk85b523;
+
+// GLOBAL: ISLAND2 0x009ccc30
+extern class cUnk85b523* g_unk0x009ccc30;
+// GLOBAL: ISLAND2 0x009ccc34
+extern class cUnk85b523* g_unk0x009ccc34;
+
 void FUN_0041dcc0();
 void FUN_0041dcc5();
 void FUN_0041dccf(int a);

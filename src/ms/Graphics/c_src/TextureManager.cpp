@@ -1,3 +1,5 @@
+#include "TextureManager.h"
+
 // STUB: ISLAND2 0x0040a870
 void FUN_0040a870()
 {
@@ -9,7 +11,7 @@ void FUN_0040a8e0()
 }
 
 // STUB: ISLAND2 0x0040a8f0
-void FUN_0040a8f0()
+void FUN_0040a8f0(HRESULT result)
 {
 }
 
@@ -226,7 +228,7 @@ void FUN_0040dd80()
 }
 
 // STUB: ISLAND2 0x0040dda0
-void FUN_0040dda0()
+void FUN_0040dda0(int a)
 {
 }
 

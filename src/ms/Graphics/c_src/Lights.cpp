@@ -1,3 +1,5 @@
+#include "Lights.h"
+
 // STUB: ISLAND2 0x00866150
 void FUN_00866150()
 {
@@ -59,8 +61,9 @@ void FUN_00867680()
 }
 
 // STUB: ISLAND2 0x008676a0
-void FUN_008676a0()
+int FUN_008676a0(int a)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x008676c0

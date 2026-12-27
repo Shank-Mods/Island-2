@@ -65,6 +65,7 @@ struct sUnk00401b8e {
 	int unk0x58;
 	struct sUnk0044406e* unk0x5c;
 	short unk0x60;
+	short unk0x62;
 	int unk0x64;
 };
 
@@ -128,6 +129,8 @@ extern int* g_unk0x00975e64;
 extern unsigned int g_unk0x00975e68;
 // GLOBAL: ISLAND2 0x00975e6c
 extern int* g_unk0x00975e6c;
+// GLOBAL: ISLAND2 0x00975e70
+extern int g_unk0x00975e70;
 // GLOBAL: ISLAND2 0x00975e74
 extern unsigned int g_unk0x00975e74;
 // GLOBAL: ISLAND2 0x00975e78

@@ -81,3 +81,21 @@ Most zone files define one or more behaviours, and only the update and create fu
 - the locals `pData` and `pThis`, `pThis` last, and one of them unused in most small functions.
 
 Shared macros: `COPY_POSITION`, `COPY_VECTOR`, `PER_FRAME`, `DEGREES`. Angles are wrapped at PI by hand every time.
+- `x / 64.0f` stays a division (`fdiv`): `fmul` by 0.015625 means the source multiplies. `n + g + 1` and `g + n + 1` load in different order.
+
+## Optimised code (/O2)
+
+Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSMS`; the address is an example.
+
+- `v.x = 0;` can share an integer register with other zeros, `= 0.0f` stores an immediate (0x428ab0).
+- `memcmp(p, "MATA", 4)` tested directly is a dword comparison; kept in a variable first it is `repe cmpsb` (0x425c70). `strnicmp` is a real call.
+- The order of assignments shows, also for globals and members (0x428210). `b = a = v` differs from two statements (0x42bcf0).
+- Stack places: three ints and a structure of three differ (0x428210), and `corner[2]` and two vectors (0x42be30).
+- An expression written twice and one kept in a local differ (0x42c180). `n = a >= b ? b - 1 : a;` differs from an assignment and an `if` (0x42acf0).
+- The arms of `if`/`else` keep their order; `else if` or an early `return` decides which tail is shared (0x426310). Equal calls in both arms are merged (0x429850).
+- `while (read())` is turned round, `while (1) { if (!read()) break; }` is not (0x42b4d0). Indexing a table and walking a pointer give other offsets (0x42a790).
+- `(float) fabs(x) <= y` gives `fcomp [mem]`, without the cast `fcompp`. `1.0f < c` and `c > 1.0f` differ.
+- `x = (y)` copies a float with `fld`/`fstp`, `x = y` with `mov` (0x427ca0). Products in parentheses from a macro set the operand order (0x4277b0).
+- `x * 2.0f / ((float) n)` gives `fild`/`fdivp`, without the outer parentheses `fidiv` (0x426310).
+- Empty nested loops leave the skeleton of all levels but the innermost (0x4276d0). `new (FILE_NAME, line) T(...)` gives an exception frame (0x426170).
+- A register tie can hang on the order of includes or declarations. Try that last (0x42c090).

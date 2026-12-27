@@ -15,6 +15,7 @@ Read first: `AGENTS.md`, `docs/source-rules.md`, `docs/matching.md`, `docs/sourc
   actor is `sUnk00401b8e` in `src/ms/Main/c_hdrs/unk00401a20.h`, with the macro `COPY_POSITION`. Extend a type where you learn more; compile its
   other users afterwards (`grep -rl` for the header, then `match.py` on those files).
 - `include/`: only the lead. Report what you need there, and names of C runtime functions for `include/library.h`.
+- `tools/sync_stubs.py` and `tools/define_globals.py` change the whole tree: only the lead runs them.
 - Nothing else: not `tools/`, `docs/`, `reccmp/`, `research/`, `sources.txt`, and not another file's stub. If a caller shows the real signature of a
   function you do not own, declare it in its header and list it in your report; the lead corrects the stub.
 - Scratch files go to `build/scratch/<your name>/`. Do not commit, push, download or install anything, and start no further agents.
@@ -36,6 +37,16 @@ annotation `STUB`, add one line `// Not matched yet: <what differs>`, and go on.
   `reccmp/asm-approved.csv`.
 - A form chosen only because it matches, without `// Unproven: <what>` directly above the annotation.
 - Guessed names of functions, globals, members or types. A local variable may have an ordinary name.
+
+## Zones
+
+- A zone is a folder in `src/Common/`. `AGobs.c` is finished in all of them (written by `tools/draft_agobs.py`): never change it. It shows which
+  actors, meshes and animations the zone has.
+- Finished examples: `Z50LTC`, `Z13CAI`, `z60FRE`, and all of `z36CNT` (`GameLoop.c`, `Init.c`, `Walk.c`, `TBob.c`) and `Z02LGI/c_src/Spin.c`, `Human1.c`, `Bunny.c`. Read the examples for
+  the kind of file you are about to write, and `docs/matching.md`, section "Behaviours of actors".
+- Zones were made by copying other zones. Before you write a function, look for a finished one of about the same size and calls in the file of the same
+  name in another zone (`grep`), and begin with that. Copy the form, never the names of its globals.
+- A type or function that belongs to `Z02LGI`, `Common/SGGen` or `ms/` is used through its header; do not declare a second version in your zone.
 
 ## Economy
 

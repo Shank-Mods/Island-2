@@ -233,7 +233,7 @@ src/Common/Z14OSD/c_src/PEPPSW.c
 src/Common/Z14OSD/c_src/unk00604410.c
 src/Common/Z14OSD/c_src/unk00604d90.c
 src/Common/Z14OSD/c_src/AGobs.c
-src/unattributed/gz/unk0062e650.cpp
+src/Common/Z14OSD/c_src/unk0062e650.c
 src/Common/Z16PYA/c_src/GameLoop.c
 src/Common/Z16PYA/c_src/unk0062f350.c
 src/Common/Z16PYA/c_src/unk0062f570.c
@@ -402,8 +402,8 @@ src/Common/Z21FSH/c_src/Fishing.c
 src/Common/Z21FSH/c_src/Fisherman.c
 src/Common/Z21FSH/c_src/rod.c
 src/Common/Z21FSH/c_src/AGobs.c
-src/unattributed/gz/unk0081b690.cpp
-src/unattributed/gz/unk0081b930.cpp
+src/Common/Z21FSH/c_src/unk0081b690.c
+src/Common/Z21FSH/c_src/unk0081b930.c
 src/ms/DX8Movie/c_src/MSFMV.cpp
 src/Common/Z50LTC/c_src/GameLoop.c
 src/Common/Z50LTC/c_src/unk0081e100.c
@@ -413,6 +413,7 @@ src/Common/Z50LTC/c_src/AGobs.c
 src/ms/Sound/c_src/SoundClass.cpp
 src/ms/Sound/c_src/DirectMusic.cpp
 src/unattributed/od/unk0085b500.cpp
+src/ms/Sound/c_src/unk00959030.c
 src/ms/AIT2BIN/c_src/AIT2BFile.c
 src/unattributed/opt/unk008619c0.cpp
 src/ms/Graphics/c_src/SDGLIB_Interface.cpp

@@ -1,4 +1,5 @@
 // No assert names this file.
+#include "unk004bdf70.h"
 
 // STUB: ISLAND2 0x004bdf70
 void FUN_004bdf70()
@@ -21,6 +22,6 @@ void FUN_004c08b8()
 }
 
 // STUB: ISLAND2 0x004c1118
-void FUN_004c1118()
+void FUN_004c1118(void* a)
 {
 }

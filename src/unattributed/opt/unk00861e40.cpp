@@ -12,12 +12,12 @@ void FUN_00861e60()
 }
 
 // STUB: ISLAND2 0x00861e80
-void FUN_00861e80()
+void FUN_00861e80(float a)
 {
 }
 
 // STUB: ISLAND2 0x00861e90
-void FUN_00861e90()
+void FUN_00861e90(float a)
 {
 }
 
@@ -37,6 +37,6 @@ void FUN_00861ee0()
 }
 
 // STUB: ISLAND2 0x00861ef0
-void FUN_00861ef0()
+void FUN_00861ef0(void* a, int (*b)())
 {
 }

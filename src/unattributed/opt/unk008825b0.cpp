@@ -1,4 +1,5 @@
 // Lies next to ms\GSMS\c_src\Track.c or ms\GSMS\c_src\SplineBase.cpp. Can hold parts of that, or files without a name.
+#include "unk008825b0.h"
 
 // STUB: ISLAND2 0x008825b0
 void FUN_008825b0()
@@ -16,7 +17,7 @@ void FUN_00882600()
 }
 
 // STUB: ISLAND2 0x00882610
-void FUN_00882610()
+void FUN_00882610(struct sUnk00401b8e* a, int b, struct sUnk00424c9c* c, int d)
 {
 }
 
@@ -31,8 +32,9 @@ void FUN_00882630()
 }
 
 // STUB: ISLAND2 0x00882640
-void FUN_00882640()
+unsigned char FUN_00882640(struct sUnk00401b8e* a, int b)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x00882660
@@ -66,7 +68,7 @@ void FUN_00882a10()
 }
 
 // STUB: ISLAND2 0x00882a30
-void FUN_00882a30()
+void FUN_00882a30(struct sUnk00401b8e* a, int b)
 {
 }
 

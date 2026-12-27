@@ -1,3 +1,5 @@
+#include "Effects.h"
+
 // STUB: ISLAND2 0x00867990
 void FUN_00867990()
 {
@@ -14,7 +16,7 @@ void FUN_00867b00()
 }
 
 // STUB: ISLAND2 0x00867b30
-void FUN_00867b30()
+void FUN_00867b30(int a)
 {
 }
 

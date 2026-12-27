@@ -17,6 +17,8 @@ NUMBER = {"float": "<f", "int": "<i", "unsigned int": "<I", "short": "<h", "unsi
 
 
 def main():
+    if set(sys.argv[1:]) - {"--dry-run"}:
+        raise SystemExit(__doc__)
     o = Original()
     sources = {p: p.read_bytes().decode("latin1") for p in sorted(s.SRC.rglob("*")) if p.suffix.lower() in (".c", ".cpp")}
     everything = "\n".join(sources.values())

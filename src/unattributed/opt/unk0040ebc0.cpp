@@ -103,8 +103,9 @@ void FUN_0040ff40()
 }
 
 // STUB: ISLAND2 0x004100b0
-void FUN_004100b0()
+int FUN_004100b0()
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x004100c0
@@ -138,8 +139,9 @@ void FUN_00410960()
 }
 
 // STUB: ISLAND2 0x004109c0
-void FUN_004109c0()
+int FUN_004109c0(struct Vector3* a, float b)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x004109e0
@@ -184,7 +186,7 @@ void FUN_00410ff0(struct Matrix4* a)
 }
 
 // STUB: ISLAND2 0x00411090
-void FUN_00411090()
+void FUN_00411090(struct Matrix4* a)
 {
 }
 
@@ -194,8 +196,9 @@ void FUN_00411130()
 }
 
 // STUB: ISLAND2 0x004111d0
-void FUN_004111d0()
+int FUN_004111d0(struct Vector3* a, struct Vector3* b, float* c)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x004112e0

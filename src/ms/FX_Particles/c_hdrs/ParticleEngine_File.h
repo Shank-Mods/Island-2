@@ -1,0 +1,6 @@
+#ifndef PARTICLEENGINE_FILE_H
+#define PARTICLEENGINE_FILE_H
+
+void FUN_00434c40();
+
+#endif

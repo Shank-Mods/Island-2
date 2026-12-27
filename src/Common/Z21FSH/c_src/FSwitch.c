@@ -1,10 +1,14 @@
+#include "FSwitch.h"
+
+struct sUnk0080e98a* g_unk0x05d51570;
+
 // STUB: ISLAND2 0x0080a3c0
 void FUN_0080a3c0()
 {
 }
 
 // STUB: ISLAND2 0x0080a3f9
-void FUN_0080a3f9()
+void FUN_0080a3f9(char* a, int b, int c, int d, int e, int f)
 {
 }
 

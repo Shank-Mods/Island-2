@@ -4,6 +4,12 @@ char g_unk0x009764d4[128];
 
 int g_unk0x009765d4;
 
+LPDIRECT3DDEVICE7 g_unk0x00976078;
+int g_unk0x00976714;
+int g_unk0x00976738;
+int g_unk0x0097673c;
+HWND g_unk0x0097675c;
+
 // STUB: ISLAND2 0x004081d0
 void FUN_004081d0()
 {
@@ -117,8 +123,9 @@ void FUN_0040a200(struct Vector3* a, struct Vector3* b, struct Vector3* c)
 }
 
 // STUB: ISLAND2 0x0040a260
-void FUN_0040a260()
+float FUN_0040a260(struct Vector3* a)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0040a2a0
@@ -137,7 +144,7 @@ void FUN_0040a300()
 }
 
 // STUB: ISLAND2 0x0040a3a0
-void FUN_0040a3a0()
+void FUN_0040a3a0(int a)
 {
 }
 

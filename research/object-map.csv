@@ -187,7 +187,9 @@ start,end,functions,build,files
 00603c40,00604410,7,gz,Common\Z14OSD\c_src\PEPPSW.c
 00604410,00604d90,1,gz,
 00604d90,00605590,1,gz,
-00605590,0062f350,14,gz,Common\Z14OSD\c_src\AGobs.c; Common\Z16PYA\c_src\GameLoop.c
+00605590,0062e650,2,gz,Common\Z14OSD\c_src\AGobs.c
+0062e650,0062eb70,5,gz,
+0062eb70,0062f350,7,gz,Common\Z16PYA\c_src\GameLoop.c
 0062f350,0062f570,3,gz,
 0062f570,0062ffa0,10,gz,
 0062ffa0,006308a0,10,gz,Common\Z16PYA\c_src\PeppSw.c

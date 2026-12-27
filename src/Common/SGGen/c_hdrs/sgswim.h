@@ -26,8 +26,13 @@ struct sUnk008797d5 {
 
 // GLOBAL: ISLAND2 0x00974d38
 extern struct sUnk0041af55 g_unk0x00974d38;
+// GLOBAL: ISLAND2 0x00974d50
+extern float g_unk0x00974d50;
 // GLOBAL: ISLAND2 0x00974d58
 extern struct sUnk0041af55 g_unk0x00974d58;
+
+// GLOBAL: ISLAND2 0x00974de0
+extern short g_unk0x00974de0;
 
 int FUN_00878f70(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d);
 int FUN_008796bf(struct sUnk00401b8e* a, struct sUnk0041abfe* b);
