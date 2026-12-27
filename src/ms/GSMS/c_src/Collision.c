@@ -283,13 +283,16 @@ int FUN_00426ac0(float* a, float* b, float* c, float* d, int i, int j, int k)
 	return 0;
 }
 
-// Not matched yet: the operands of the x product in the second dot product are the other way round.
-// STUB: ISLAND2 0x00426c20
+// How far a point is from a plane.
+#define PLANE_DISTANCE(plane, point) \
+	((((plane).unk0x00.x * (point).x) + (((plane).unk0x00.y * (point).y) + ((plane).unk0x00.z * (point).z))) - (plane).unk0x0c)
+
+// Unproven: the parentheses of PLANE_DISTANCE, which are not those of DOT_PRODUCT.
+// FUNCTION: ISLAND2 0x00426c20
 void FUN_00426c20(struct sUnk004277b0* a, struct sUnk00401b8e* b, int c, int d, int e)
 {
 	struct Vector3 hit, v;
 	float distance[4][3];
-	float t;
 	int n = a->unk0x00 & 4 ? 4 : 3;
 	int i, j;
 
@@ -332,12 +335,9 @@ void FUN_00426c20(struct sUnk004277b0* a, struct sUnk00401b8e* b, int c, int d, 
 			FUN_00426ac0((float*) &hit, (float*) &a->unk0x08, (float*) &a->unk0x18[i], (float*) &a->unk0x18[j], 2, 0, 1) &&
 			FUN_00426ac0((float*) &hit, (float*) &a->unk0x08, (float*) &a->unk0x18[i], (float*) &a->unk0x18[j], 2, 1, 0))
 			return;
-		t = DOT_PRODUCT(a->unk0x18[i].unk0x00, g_unk0x009d0c60[i]) - a->unk0x18[i].unk0x0c;
-		distance[i][0] = t;
-		t = (DOT_PRODUCT(a->unk0x18[j].unk0x00, g_unk0x009d0c60[i])) - a->unk0x18[j].unk0x0c;
-		distance[i][1] = t;
-		t = (DOT_PRODUCT(a->unk0x08.unk0x00, g_unk0x009d0c60[i])) - a->unk0x08.unk0x0c;
-		distance[i][2] = t;
+		distance[i][0] = PLANE_DISTANCE(a->unk0x18[i], g_unk0x009d0c60[i]);
+		distance[i][1] = PLANE_DISTANCE(a->unk0x18[j], g_unk0x009d0c60[i]);
+		distance[i][2] = PLANE_DISTANCE(a->unk0x08, g_unk0x009d0c60[i]);
 		v = hit;
 		FUN_00422772(&g_unk0x009d0c60[i], &b->unk0x0c, &v);
 		j = i;
@@ -900,6 +900,7 @@ struct sUnk00401b8e* FUN_00428a60(struct sUnk00401b8e* a, struct Vector3* b, str
 }
 
 // Not matched yet: case 2 of the last switch keeps its zero in esi across the call, so its end is not joined with that of case 1.
+// The joining is not the cause: with another end in case 1 the zeros are still stored directly.
 // STUB: ISLAND2 0x00428ab0
 int FUN_00428ab0(struct sUnk00401b8e* a, struct sUnk00428ab0* b, int c)
 {

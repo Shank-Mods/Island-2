@@ -10,17 +10,20 @@
 // The path the original was compiled at, as its asserts have it.
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\GSMS\\c_src\\GSMS_TXT.c"
 
-// Not matched yet: the original reloads fp at the end of the first loop, not at its start
-// STUB: ISLAND2 0x0042b4d0
+// Reads the names of the textures of the texts and loads them.
+// Unproven: that the number of texts and their types are one structure. As two locals they give other reloads of fp.
+// FUNCTION: ISLAND2 0x0042b4d0
 void FUN_0042b4d0(char* a, char* b)
 {
 	char string[128];
+	struct {
+		unsigned int size;
+		char* types;
+	} s;
 	FILE* fp;
 	unsigned int id;
-	unsigned int size;
 	unsigned int i;
 	char** names;
-	char* types;
 
 	sprintf(string, "%s%s", a, b);
 	fp = FUN_0041db33(string, "rb", FILE_NAME, 54);
@@ -30,11 +33,11 @@ void FUN_0042b4d0(char* a, char* b)
 		if (!FUN_0041d640(&id, 1, 4, fp))
 			break;
 		if (id == 'TXET') {
-			FUN_0041d640(&size, 1, 4, fp);
-			names = (char**) FUN_0041c028(size * sizeof(char*), 1, FILE_NAME, 66);
-			types = (char*) FUN_0041c028(size, 1, FILE_NAME, 67);
-			for (i = 0; i < size; i++) {
-				FUN_0041d640(&types[i], 1, 1, fp);
+			FUN_0041d640(&s.size, 1, 4, fp);
+			names = (char**) FUN_0041c028(s.size * sizeof(char*), 1, FILE_NAME, 66);
+			s.types = (char*) FUN_0041c028(s.size, 1, FILE_NAME, 67);
+			for (i = 0; i < s.size; i++) {
+				FUN_0041d640(&s.types[i], 1, 1, fp);
 				if (i < 10)
 					sprintf(string, "%sText00%d.tga", a, i);
 				else if (i < 100)
@@ -44,11 +47,11 @@ void FUN_0042b4d0(char* a, char* b)
 				names[i] = (char*) malloc(strlen(string) + 1);
 				strcpy(names[i], string);
 			}
-			FUN_0040e200(size, names, types);
-			for (i = 0; i < size; i++)
+			FUN_0040e200(s.size, names, s.types);
+			for (i = 0; i < s.size; i++)
 				FUN_0041c050(names[i]);
 			FUN_0041c050(names);
-			FUN_0041c050(types);
+			FUN_0041c050(s.types);
 		}
 	}
 	FUN_0041dbd9(fp, FILE_NAME, 94);

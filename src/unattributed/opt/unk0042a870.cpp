@@ -310,7 +310,8 @@ void FUN_0042acf0(struct sUnk00401b8e* a, struct Matrix4* b)
 	FUN_0042c180(a);
 }
 
-// Not matched yet: the pointer to the positions is set up after the one to the actor, not before it.
+// Not matched yet: the pointer to the positions is set up after the one to the actor, not before it. Pointers instead of indices,
+// other types of the counters and one structure for the arrays do not change it.
 // STUB: ISLAND2 0x0042ae80
 void FUN_0042ae80(struct sUnk00401b8e* a, int b)
 {

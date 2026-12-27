@@ -486,7 +486,8 @@ void FUN_0042c090()
 	g_unk0x05ca796c = 1;
 }
 
-// Not matched yet: the stack place of angle2, four bytes before start and not after it.
+// Not matched yet: the stack place of angle2, four bytes before start and not after it. Order of declaration and of assignment,
+// reuse of variables, parentheses and casts do not move it.
 // STUB: ISLAND2 0x0042c180
 void FUN_0042c180(struct sUnk00401b8e* a)
 {
@@ -635,12 +636,12 @@ void FUN_0042c710(int a)
 
 #define ROW(n) (*(struct Vector3*) facing.m[n])
 #define CROSS_PRODUCT(out, a, b) \
-	(out).x = ((a).y * (b).z) - ((a).z * (b).y); \
-	(out).y = ((a).z * (b).x) - ((a).x * (b).z); \
-	(out).z = ((a).x * (b).y) - ((a).y * (b).x)
+	(out).x = (((a).y * (b).z) - ((a).z * (b).y)); \
+	(out).y = (((a).z * (b).x) - ((a).x * (b).z)); \
+	(out).z = (((a).x * (b).y) - ((a).y * (b).x))
 
-// Not matched yet: the arguments of the first FUN_00422772 are pushed earlier, between the products. Ten or more float values
-// that leave no code, before the products, put them right, but what they were is not known.
+// Not matched yet: the original loads direction->x between the first two products and pushes the arguments of the first
+// FUN_00422772 one instruction later. The parentheses round whole differences move the pushes; nothing tried moves the load.
 // STUB: ISLAND2 0x0042c730
 void FUN_0042c730(struct sUnk00401b8e* a)
 {
@@ -652,9 +653,9 @@ void FUN_0042c730(struct sUnk00401b8e* a)
 	g_unk0x05ca7970 += g_unk0x008a0850;
 	if ((int) g_unk0x05ca7970 & 8) {
 		FUN_004225e5(&head, &a->unk0x0c, FUN_00423858(a->unk0x08, 10));
-		view.x = head.x - g_unk0x009ccb18.unk0x00.x;
-		view.y = head.y - g_unk0x009ccb18.unk0x00.y;
-		view.z = head.z - g_unk0x009ccb18.unk0x00.z;
+		view.x = (head.x - g_unk0x009ccb18.unk0x00.x);
+		view.y = (head.y - g_unk0x009ccb18.unk0x00.y);
+		view.z = (head.z - g_unk0x009ccb18.unk0x00.z);
 		direction = FUN_00881810(&view);
 		facing.m[2][0] = direction->x;
 		facing.m[2][1] = direction->y;

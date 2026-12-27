@@ -172,3 +172,8 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - Parentheses round the products of a cross product can leave its instructions as they are and still move the push of a later argument.
 - Before calling a load "the parameter is read again", count the pushes: `[esp+0x40]` with 0x34 bytes on the stack is the third parameter.
 - `v = *from` in a local and `(*from)[i]` written out give different registers. `f(&a[n++])` increments before the call, `f(&a[n]); n++;` after it.
+- A `char` local with one use is folded into its store, unless its expression reads memory that an earlier store could have changed, or a block ends in
+  between. "All computed, then stored" can therefore mean that the input is read again for each. Such a `char` spills to the top byte of its dword
+  (`[esp+0x13]`), a struct of three starts at the bottom (0x40e2d0).
+- In a dot product the grouping `x + (y + z)`, parentheses round the whole, and a temporary change the code; `a*b` or `b*a` does not.
+- Two scalars grouped in a local struct change the place of register reloads, even those of other variables.
