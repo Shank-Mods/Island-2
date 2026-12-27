@@ -33,7 +33,8 @@ void cUnk8620c0::FUN_008651f0(char* a)
 	fwrite(&g_unk0x00892a1c, 1, 4, fp);
 	fwrite(&unk0x24, 1, 4, fp);
 	for (i = 0; i < unk0x24; i++) {
-		unk0x28[i].unk0x10 = (unsigned short*) (unk0x28[i].unk0x10 - unk0x14);
+		int offset = unk0x28[i].unk0x10 - unk0x14;
+		unk0x28[i].unk0x10 = (unsigned short*) offset;
 		if (unk0x28[i].unk0x03 == (char) 0xff || unk0x28[i].unk0x03 == 0xff)
 			DEBUG_BREAK();
 	}

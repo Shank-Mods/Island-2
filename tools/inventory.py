@@ -51,7 +51,10 @@ class Sweep:
             if m == "call" and target:
                 calls.add(target)
             elif target and m[0] == "j":
-                if start <= target < limit:
+                between = self.o.read(pc, max(target - pc, 0))
+                if at == start and i.bytes[0] == 0xE9 and between and not between.strip(b"\x90"):
+                    calls.add(target)  # only calls the next function; within a function this distance is a short jump
+                elif start <= target < limit:
                     far = max(far, target)
                 elif m == "jmp":
                     calls.add(target)

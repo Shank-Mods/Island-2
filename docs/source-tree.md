@@ -1,6 +1,6 @@
 # Source tree
 
-`src/` mirrors `C:\projects\LegoIsland2\`. Each of the 4,623 game functions has one annotated definition, in the original's order, so the
+`src/` mirrors `C:\projects\LegoIsland2\`. Each of the 4,627 game functions has one annotated definition, in the original's order, so the
 tree compiles, links and can be compared at any time. `sources.txt` lists the 464 files in link order.
 
 | Part | Files |

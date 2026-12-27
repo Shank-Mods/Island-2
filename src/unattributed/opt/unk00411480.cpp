@@ -1,6 +1,9 @@
-// Lies next to ms\Graphics\c_src\TextureBlock.cpp. Can hold parts of that, or files without a name.
+// The destructor of a class of ms\Graphics\c_src\TextureBlock.cpp, so probably the end of that file.
+#include "SDMem2.h"
+#include "TextureBlock.h"
 
-// STUB: ISLAND2 0x00411480
-void FUN_00411480()
+// FUNCTION: ISLAND2 0x00411480
+cUnk411420::~cUnk411420()
 {
+	FUN_0041c050(unk0x04);
 }

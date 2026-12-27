@@ -61,15 +61,15 @@ float FUN_0043b7b0(struct Matrix4* a)
 // FUNCTION: ISLAND2 0x0043b800
 int cUnk43b800::FUN_0043b800(class cUnk43b750* a, class cUnk436970* b, struct sUnk00436bc0* c)
 {
-	struct sUnk0043b760* p;
+	struct sUnk0043b760* p = a->unk0x00;
 	struct Vector3 hit;
 	struct Vector3 normal;
 	float size = b->unk0xa4;
 	int result = 0;
 	int found;
 
-	hit.x = hit.y = hit.z = 0;
-	for (p = a->unk0x00; p; p = p->unk0x08) {
+	hit.x = hit.y = hit.z = 0.0f;
+	for (; p; p = p->unk0x08) {
 		g_unk0x008a75b8.unk0x00 = (struct Vector3*) &unk0xac.x;
 		g_unk0x008a75b8.unk0x04 = &unk0xf8;
 		g_unk0x008a75b8.unk0x0c = &hit;
@@ -92,24 +92,23 @@ int cUnk43b800::FUN_0043b800(class cUnk43b750* a, class cUnk436970* b, struct sU
 			if (unk0x54 > 0.0f) {
 				SCALE_VECTOR(unk0xf8, unk0x54);
 				if (unk0xf8.x * unk0xf8.x + unk0xf8.y * unk0xf8.y + unk0xf8.z * unk0xf8.z < 0.0015f) {
-					unk0x54 = unk0xf8.x = unk0xf8.y = unk0xf8.z = 0;
-					b->unk0xc0 = 0;
-					if (unk0x137) {
+					unk0x54 = unk0xf8.x = unk0xf8.y = unk0xf8.z = 0.0f;
+					b->unk0xc0 = 0.0f;
+					if (unk0x137)
 						unk0x137 = 0;
-						return 1;
-					}
 				}
-				b->unk0xc0 = 0;
+				return 1;
 			}
+			b->unk0xc0 = 0.0f;
 			SCALE_VECTOR(unk0xf8, unk0x5c);
 			if (unk0x137) {
 				unk0x137 = 0;
-				return 1;
+				result = 1;
 			}
 			return result;
 		}
 	}
-	return 0;
+	return result;
 }
 
 // Puts a particle at the place where it comes out.
@@ -416,7 +415,8 @@ void cUnk8871b4::FUN_0043c110()
 void cUnk8871b4::FUN_0043c150()
 {
 	if (unk0x0c > 0.0f) {
-		unk0x30 = (unk0x2c - unk0x28) / (unk0x0c * FRAMES_PER_SECOND);
+		unk0x30 = unk0x2c - unk0x28;
+		unk0x30 /= unk0x0c * FRAMES_PER_SECOND;
 		unk0x34 = unk0x28;
 	}
 	else {

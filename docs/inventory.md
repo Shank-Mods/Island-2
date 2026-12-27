@@ -6,8 +6,8 @@ and switch tables end, and the next one starts after the padding. The exe keeps 
 | Kind | Functions | Bytes |
 | --- | --- | --- |
 | Game, unoptimised | 3,754 | 4,413,308 |
-| Game, optimised | 869 | 191,024 |
-| **Game, total** | **4,623** | **4,604,332** |
+| Game, optimised | 873 | 190,980 |
+| **Game, total** | **4,627** | **4,604,288** |
 | Exception clean-up pieces of game functions | 159 | 2,909 |
 | Import stubs (Miles, DirectDraw, DirectInput and others) | 202 | 1,212 |
 | C runtime | 726 | 100,204 |

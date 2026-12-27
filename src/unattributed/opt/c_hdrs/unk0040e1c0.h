@@ -6,6 +6,7 @@ int FUN_0040e1e0(int a, int b);
 void FUN_0040e220();
 void FUN_0040e2b0();
 void FUN_0040e2c0();
+void FUN_0040e2d0();
 void FUN_0040e230(int a, int b, int c, int d);
 int FUN_0040e250();
 void FUN_0040e200(int a, char** b, char* c);

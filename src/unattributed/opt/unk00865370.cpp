@@ -1,13 +1,9 @@
 // Lies next to ms\Graphics\c_src\ModelMess.cpp or ms\Graphics\c_src\Lights.cpp. Can hold parts of that, or files without a name.
-#include <math.h>
-#include <stdio.h>
 #include <windows.h>
 #include <d3d.h>
 
-#include "Lights.h"
 #include "Material2.h"
 #include "ModelIni.h"
-#include "SDMem2.h"
 #include "SDMode.h"
 #include "TextureManager.h"
 #include "unk0040ebc0.h"
@@ -95,117 +91,4 @@ void FUN_00865cf0()
 // FUNCTION: ISLAND2 0x00865dd0
 void FUN_00865dd0()
 {
-}
-
-// FUNCTION: ISLAND2 0x00865de0
-cUnk865de0::cUnk865de0()
-{
-	unk0x00 = 0;
-	unk0x1c = 0;
-	unk0x08 = 0;
-}
-
-// FUNCTION: ISLAND2 0x00865df0
-cUnk865de0::~cUnk865de0()
-{
-	FUN_0041c050(unk0x08);
-}
-
-// FUNCTION: ISLAND2 0x00865e00
-void FUN_00865e00()
-{
-	FILE* fp = fopen("c:\\falloff.c", "wt");
-	int i;
-	double y;
-	double x;
-	float f;
-
-	fprintf(fp, "float SpecHighlight[256]={\n");
-	for (i = 0; i < 256; i++) {
-		y = 256 - i;
-		x = 1.0 - log(y) / log(256.0);
-		f = (float) (i * (1.0 / 255.0));
-
-		fprintf(fp, "\t%6.9f,\t\t%6d\t%6.6f\n", x * x, *(int*) &f >> 15 & 0xff, f);
-	}
-	fprintf(fp, "};\n");
-	fclose(fp);
-}
-
-// FUNCTION: ISLAND2 0x00865ed0
-void cUnk865de0::FUN_00865ed0(int a, D3DCOLORVALUE* b)
-{
-	D3DCOLORVALUE color;
-	D3DLIGHT7 light;
-
-	FUN_0040a8f0(g_unk0x00976078->GetLight(a, &light));
-	color.a = b->a;
-	color.r = b->r;
-	color.g = b->g;
-	color.b = b->b;
-	light.dcvAmbient = color;
-	FUN_0040a8f0(g_unk0x00976078->SetLight(a, &light));
-}
-
-// FUNCTION: ISLAND2 0x00865f50
-void cUnk865de0::FUN_00865f50(int a, D3DCOLORVALUE* b)
-{
-	D3DCOLORVALUE color;
-	D3DLIGHT7 light;
-
-	FUN_0040a8f0(g_unk0x00976078->GetLight(a, &light));
-	color.a = b->a;
-	color.r = b->r;
-	color.g = b->g;
-	color.b = b->b;
-	light.dcvDiffuse = color;
-	FUN_0040a8f0(g_unk0x00976078->SetLight(a, &light));
-}
-
-// FUNCTION: ISLAND2 0x00865fd0
-void cUnk865de0::FUN_00865fd0(int a, D3DCOLORVALUE* b)
-{
-	D3DCOLORVALUE color;
-	D3DLIGHT7 light;
-
-	FUN_0040a8f0(g_unk0x00976078->GetLight(a, &light));
-	color.a = b->a;
-	color.r = b->r;
-	color.g = b->g;
-	color.b = b->b;
-	light.dcvSpecular = color;
-	FUN_0040a8f0(g_unk0x00976078->SetLight(a, &light));
-}
-
-// FUNCTION: ISLAND2 0x00866050
-void cUnk865de0::FUN_00866050(int a, float b)
-{
-	D3DLIGHT7 light;
-
-	FUN_0040a8f0(g_unk0x00976078->GetLight(a, &light));
-	light.dvAttenuation0 = b;
-	FUN_0040a8f0(g_unk0x00976078->SetLight(a, &light));
-}
-
-// FUNCTION: ISLAND2 0x008660a0
-void cUnk865de0::FUN_008660a0(int a, struct Vector3* b)
-{
-	D3DLIGHT7 light;
-
-	if (!unk0x00)
-		return;
-	FUN_0040a8f0(g_unk0x00976078->GetLight(a, &light));
-	light.dvPosition.x = b->x;
-	light.dvPosition.y = b->y;
-	light.dvPosition.z = b->z;
-	light.dcvDiffuse.r = 1.0f;
-	light.dcvDiffuse.g = 1.0f;
-	light.dcvDiffuse.b = 1.0f;
-	light.dcvDiffuse.a = 1.0f;
-	light.dcvSpecular.r = 1.0f;
-	light.dcvSpecular.g = 1.0f;
-	light.dcvSpecular.b = 1.0f;
-	light.dcvSpecular.a = 1.0f;
-	light.dvAttenuation0 = 0.9f;
-	FUN_0040a8f0(g_unk0x00976078->SetLight(a, &light));
 }

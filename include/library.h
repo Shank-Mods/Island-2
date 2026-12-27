@@ -39,6 +39,10 @@
 // _srand
 // LIBRARY: ISLAND2 0x00842b40
 // _atan2
+// GLOBAL: ISLAND2 0x0088abfc
+// _IID_IDirect3D7
+// GLOBAL: ISLAND2 0x0088af2c
+// _IID_IDirectDraw7
 // GLOBAL: ISLAND2 0x00888d0c
 // _IID_IKsControl
 // GLOBAL: ISLAND2 0x00888dec

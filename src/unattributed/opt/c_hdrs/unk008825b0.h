@@ -59,7 +59,7 @@ int FUN_00882660(struct sUnk00401b8e* a);
 void FUN_008826a0(int a, struct Vector3* b, struct Matrix4* c);
 float FUN_00882710(struct sUnk00401b8e* a);
 float FUN_00882730(struct Vector3* a);
-int FUN_00882750(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, struct Vector3* d, int e);
+int FUN_00882750(struct sUnk00401b8e* a, struct Vector3* b, int c, int d, int e, int f, struct Vector3* g, struct Vector3* h);
 void FUN_00882a10(struct Vector3* a, float b);
 void FUN_00882a30(struct sUnk00401b8e* a, int b);
 void FUN_00882ad0(struct Matrix4* a, struct sUnk00424c9c* b);

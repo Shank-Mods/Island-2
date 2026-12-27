@@ -29,21 +29,23 @@ void FUN_00435f80(char* path, char* name, int c)
 void FUN_00435ff0(struct sUnk008613f8* a, class cUnk436260* b)
 {
 	int i;
-	int line = 2;
+	struct sUnk004362d0* ring;
+	int line = 0;
 
 	memset(b, 0, sizeof(*b));
-	strcpy(b->unk0x0c, a->unk0x110[0]);
-	sscanf(a->unk0x110[1], "%d", &b->unk0x5c);
+	strcpy(b->unk0x0c, a->unk0x110[line++]);
+	sscanf(a->unk0x110[line++], "%i", &b->unk0x5c);
 	b->unk0x5c = b->unk0x5c > NUM_RINGS ? NUM_RINGS : b->unk0x5c;
 	for (i = 0; i < b->unk0x5c; i++) {
-		b->unk0x60[i].unk0x00 = FUN_004347d0(a->unk0x110[line]);
+		ring = &b->unk0x60[i];
+		ring->unk0x00 = FUN_004347d0(a->unk0x110[line]);
 		line++;
-		sscanf(a->unk0x110[line++], "%d", &b->unk0x60[i].unk0x04);
-		sscanf(a->unk0x110[line++], "%d", &b->unk0x60[i].unk0x08);
-		sscanf(a->unk0x110[line++], "%f", &b->unk0x60[i].unk0x0c);
-		sscanf(a->unk0x110[line++], "%f", &b->unk0x60[i].unk0x10);
-		sscanf(a->unk0x110[line++], "%f", &b->unk0x60[i].unk0x14);
-		sscanf(a->unk0x110[line++], "%f %f", &b->unk0x60[i].unk0x18, &b->unk0x60[i].unk0x1c);
+		sscanf(a->unk0x110[line++], "%i", &ring->unk0x04);
+		sscanf(a->unk0x110[line++], "%i", &ring->unk0x08);
+		sscanf(a->unk0x110[line++], "%f", &ring->unk0x0c);
+		sscanf(a->unk0x110[line++], "%f", &ring->unk0x10);
+		sscanf(a->unk0x110[line++], "%f", &ring->unk0x14);
+		sscanf(a->unk0x110[line++], "%f %f", &ring->unk0x18, &ring->unk0x1c);
 	}
 }
 

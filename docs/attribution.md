@@ -1,6 +1,6 @@
 # Which function belongs to which source file
 
-`tools/source_map.py` writes `research/source-map.csv`: every one of the 4,623 game functions, in link order, with a file and the kind of
+`tools/source_map.py` writes `research/source-map.csv`: every one of the 4,627 game functions, in link order, with a file and the kind of
 evidence. `--check` compares it with a fresh run.
 
 An assert names its file with the full path. The linker keeps each object's code together, so everything between two functions of a file

@@ -12,6 +12,13 @@
 #include <stdlib.h>
 #include <string.h>
 
+// The place of the three colours in a pixel, and how to make 8 bits of each.
+struct sUnk0040e2d0 {
+	int unk0x00[3];			// the bits below the colour
+	int unk0x0c[3];			// 8 minus the bits of the colour
+	DWORD unk0x18[3];		// the bits of the colour
+};
+
 // FUNCTION: ISLAND2 0x0040e1c0
 int FUN_0040e1c0(int a, int* b)
 {
@@ -72,15 +79,16 @@ void FUN_0040e2b0()
 	g_unk0x0097a0f8.FUN_0040da40();
 }
 
-// The place of the three colours in a pixel, and how to make 8 bits of each.
-struct sUnk0040e2d0 {
-	int unk0x00[3];			// the bits below the colour
-	int unk0x0c[3];			// 8 minus the bits of the colour
-	DWORD unk0x18[3];		// the bits of the colour
-};
-
-// Writes what is on the screen to the first free file Lego0000.bmp, Lego0001.bmp and so on.
 // FUNCTION: ISLAND2 0x0040e2c0
+void FUN_0040e2c0()
+{
+	FUN_0040e2d0();
+}
+
+// Not matched yet: the green of a pixel lies in another place of the stack, which moves four other variables.
+// The second value and the size of the memset are exchanged in the original.
+// Writes what is on the screen to the first free file Lego0000.bmp, Lego0001.bmp and so on.
+// STUB: ISLAND2 0x0040e2d0
 void FUN_0040e2d0()
 {
 	char name[MAX_PATH];
@@ -93,11 +101,14 @@ void FUN_0040e2d0()
 	char* pixels;
 	char* source;
 	char* target;
-	char red, green, blue;
+	RGBTRIPLE color;
+	int total;
 	int last;
 	int size;
+	int stride;
+	char* row;
 	unsigned int pixel;
-	unsigned int x, y;
+	unsigned int x, i;
 	DWORD mask;
 
 	sprintf(name, "%s\\Lego0000.bmp", FUN_00421888(g_unk0x00976054, "PHOTOS"));
@@ -163,11 +174,13 @@ void FUN_0040e2d0()
 	}
 	format.unk0x0c[2] = 8 - format.unk0x0c[2];
 	line = (char*) malloc(surface.dwWidth * 4);
+	memset(line, surface.dwWidth * 4, 0);
 	size = surface.dwWidth * surface.ddpfPixelFormat.dwRGBBitCount / 8;
-	pixels = (char*) malloc(surface.dwHeight * surface.lPitch * surface.ddpfPixelFormat.dwRGBBitCount / 8);
+	total = surface.lPitch * surface.dwHeight * surface.ddpfPixelFormat.dwRGBBitCount / 8;
+	pixels = (char*) malloc(total);
 	source = (char*) surface.lpSurface;
 	target = pixels;
-	for (y = 0; y < surface.dwHeight; y++) {
+	for (i = 0; i < surface.dwHeight; i++) {
 		memcpy(target, source, size);
 		target += surface.lPitch;
 		source += surface.lPitch;
@@ -180,10 +193,10 @@ void FUN_0040e2d0()
 	header.bfReserved1 = 0;
 	header.bfReserved2 = 0;
 	header.bfOffBits = 0x36;
-	size = surface.dwWidth * 3;
-	if (size & 3)
-		size += 4 - (size & 3);
-	header.bfSize = size * surface.dwHeight + 0x36;
+	stride = surface.dwWidth * 3;
+	if (stride & 3)
+		stride += (~stride & 3) + 1;
+	header.bfSize = stride * surface.dwHeight + 0x36;
 	fwrite(&header.bfType, sizeof(header.bfType), 1, fp);
 	fwrite(&header.bfSize, sizeof(header.bfSize), 1, fp);
 	fwrite(&header.bfReserved1, sizeof(header.bfReserved1), 1, fp);
@@ -201,41 +214,43 @@ void FUN_0040e2d0()
 	info.biClrUsed = 0;
 	info.biClrImportant = 0;
 	fwrite(&info, sizeof(info), 1, fp);
-	source = pixels + (surface.dwHeight - 1) * surface.lPitch;
+	row = pixels + (surface.dwHeight - 1) * surface.lPitch;
 	if (surface.ddpfPixelFormat.dwRGBBitCount == 16) {
-		for (y = 0; y < surface.dwHeight; y++) {
-			unsigned short* in = (unsigned short*) source;
+		for (unsigned int y = 0; y < surface.dwHeight; y++) {
+			unsigned short* in = (unsigned short*) row;
+			char* out;
 
-			target = line;
+			out = line;
 			for (x = 0; x < surface.dwWidth; x++) {
 				pixel = *in++;
-				red = (char) ((pixel & format.unk0x18[0]) >> format.unk0x00[0]) << format.unk0x0c[0];
-				green = (char) ((pixel & format.unk0x18[1]) >> format.unk0x00[1]) << format.unk0x0c[1];
-				blue = (char) ((pixel & format.unk0x18[2]) >> format.unk0x00[2]) << format.unk0x0c[2];
-				*target++ = blue;
-				*target++ = green;
-				*target++ = red;
+				color.rgbtRed = (char) ((pixel & format.unk0x18[0]) >> format.unk0x00[0]) << format.unk0x0c[0];
+				color.rgbtGreen = (char) ((pixel & format.unk0x18[1]) >> format.unk0x00[1]) << format.unk0x0c[1];
+				color.rgbtBlue = (char) ((pixel & format.unk0x18[2]) >> format.unk0x00[2]) << format.unk0x0c[2];
+				*out++ = color.rgbtBlue;
+				*out++ = color.rgbtGreen;
+				*out++ = color.rgbtRed;
 			}
-			fwrite(line, 1, size, fp);
-			source -= surface.lPitch;
+			fwrite(line, 1, stride, fp);
+			row -= surface.lPitch;
 		}
 	}
 	else {
-		for (y = 0; y < surface.dwHeight; y++) {
-			unsigned int* in = (unsigned int*) source;
+		for (unsigned int y = 0; y < surface.dwHeight; y++) {
+			unsigned int* in = (unsigned int*) row;
+			char* out;
 
-			target = line;
+			out = line;
 			for (x = 0; x < surface.dwWidth; x++) {
 				pixel = *in++;
-				red = (char) ((pixel & format.unk0x18[0]) >> format.unk0x00[0]);
-				green = (char) ((pixel & format.unk0x18[1]) >> format.unk0x00[1]);
-				blue = (char) ((pixel & format.unk0x18[2]) >> format.unk0x00[2]);
-				*target++ = blue;
-				*target++ = green;
-				*target++ = red;
+				color.rgbtRed = (char) ((pixel & format.unk0x18[0]) >> format.unk0x00[0]);
+				color.rgbtGreen = (char) ((pixel & format.unk0x18[1]) >> format.unk0x00[1]);
+				color.rgbtBlue = (char) ((pixel & format.unk0x18[2]) >> format.unk0x00[2]);
+				*out++ = color.rgbtBlue;
+				*out++ = color.rgbtGreen;
+				*out++ = color.rgbtRed;
 			}
-			fwrite(line, 1, size, fp);
-			source -= surface.lPitch;
+			fwrite(line, 1, stride, fp);
+			row -= surface.lPitch;
 		}
 	}
 	fclose(fp);

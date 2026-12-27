@@ -9,7 +9,7 @@ start,end,functions,build,files
 00404210,00404a40,9,gz,
 00404a40,00404d20,7,od,
 00404d20,00404fb0,5,od,
-00404fb0,00411490,200,opt,ms\Graphics\c_src\Material2.cpp; ms\Graphics\c_src\SDMode.c; ms\Graphics\c_src\TextureManager.cpp; ms\Graphics\c_src\NewFont.c; ms\Graphics\c_src\TextureBlock.cpp
+00404fb0,00411490,204,opt,ms\Graphics\c_src\Material2.cpp; ms\Graphics\c_src\SDMode.c; ms\Graphics\c_src\TextureManager.cpp; ms\Graphics\c_src\NewFont.c; ms\Graphics\c_src\TextureBlock.cpp
 00411490,004118b0,16,od,
 004118b0,00412d60,1,od,
 00412d60,00414d00,21,od,

@@ -1,21 +1,23 @@
 // Lies next to ms\GSMS\c_src\F_CurveMgr.cpp. Can hold parts of that, or files without a name.
+#include "unk00881be0.h"
 
-// STUB: ISLAND2 0x00881be0
-void FUN_00881be0()
+// FUNCTION: ISLAND2 0x00881be0
+void cUnk881be0::FUN_00881be0()
+{
+	unk0x00 = 1;
+}
+
+// FUNCTION: ISLAND2 0x00881bf0
+void cUnk881be0::FUN_00881bf0(int a, int b)
 {
 }
 
-// STUB: ISLAND2 0x00881bf0
-void FUN_00881bf0()
+// FUNCTION: ISLAND2 0x00881c00
+void cUnk881be0::FUN_00881c00(int a)
 {
 }
 
-// STUB: ISLAND2 0x00881c00
-void FUN_00881c00()
-{
-}
-
-// STUB: ISLAND2 0x00881c10
-void FUN_00881c10()
+// FUNCTION: ISLAND2 0x00881c10
+void cUnk881be0::FUN_00881c10(int a, int b)
 {
 }

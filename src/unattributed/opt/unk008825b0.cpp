@@ -109,9 +109,76 @@ float FUN_00882730(struct Vector3* a)
 	return FUN_008823b0(a, g_unk0x05de2138);
 }
 
-// STUB: ISLAND2 0x00882750
-void FUN_00882750()
+// FUNCTION: ISLAND2 0x00882750
+int FUN_00882750(struct sUnk00401b8e* a, struct Vector3* b, int c, int d, int e, int f, struct Vector3* g, struct Vector3* h)
 {
+	struct Vector3 target;
+	struct Vector3 center;
+	struct Vector3 speed;
+	struct Vector3 delta;
+	struct Vector3 zero;
+	struct Vector3 front;
+	struct Vector3 right;
+	struct Vector3 left;
+	struct Vector3 below;
+	struct Vector3 worldFront;
+	struct Vector3 worldRight;
+	struct Vector3 worldLeft;
+	struct Vector3 worldBelow;
+	struct Matrix4 matrix;
+	float time;
+	char* hit;
+
+	zero.x = 0.0f;
+	zero.y = 0.0f;
+	zero.z = 0.0f;
+	front.x = 0.0f;
+	front.y = 0.0f;
+	front.z = 8.0f;
+	right.x = 6.0f;
+	right.y = 0.0f;
+	right.z = 0.0f;
+	left.x = -6.0f;
+	left.y = 0.0f;
+	left.z = 0.0f;
+	below.x = 0.0f;
+	below.y = -4.0f;
+	below.z = 0.0f;
+	speed = *b;
+	time = FUN_008823b0((struct Vector3*) &a->unk0x0c.x, g_unk0x05de2138) ;
+	time += 0.01;
+	if (f == 19)
+		return 0;
+	FUN_00422772(&center, &a->unk0x0c, &zero);
+	FUN_004227e6(&worldFront, &a->unk0x0c, &front);
+	FUN_004227e6(&worldRight, &a->unk0x0c, &right);
+	FUN_004227e6(&worldLeft, &a->unk0x0c, &left);
+	FUN_004227e6(&worldBelow, &a->unk0x0c, &below);
+	FUN_00882140(g_unk0x05de2138, time, &matrix);
+	target.x = matrix.x;
+	target.y = matrix.y;
+	target.z = matrix.z;
+	delta.x = target.x - center.x;
+	delta.y = target.y - center.y;
+	delta.z = target.z - center.z;
+	FUN_00881810(&delta);
+	hit = (char*) FUN_00428210(a, &center, &worldRight, g, &speed, 3, 0.1f, 1.6f);
+	time = time + 0.01f > 1.0f ? 1.0f : time + 0.01f;
+	FUN_00882140(g_unk0x05de2138, time, &matrix);
+	h->x = matrix.x;
+	h->y = matrix.y;
+	h->z = matrix.z;
+	*g = target;
+	h->x -= g->x;
+	h->y -= g->y;
+	h->z -= g->z;
+	FUN_00881810(h);
+	h->x = matrix.m[2][0];
+	h->y = matrix.m[2][1];
+	h->z = matrix.m[2][2];
+	if (hit && !strnicmp(hit, "LAND", 4))
+		return 2;
+	return 0;
 }
 
 // FUNCTION: ISLAND2 0x00882a10
@@ -291,24 +358,421 @@ void cUnk88da58::FUN_00883cc0(struct Vector3* a, float b)
 {
 }
 
+// The sum of four points, each with its weight.
+inline float Sum(float w0, float w1, float w2, float w3, float a, float b, float c, float d)
+{
+	return w0 * a + w1 * b + w2 * c + w3 * d;
+}
+
+// Not matched yet: the order of the sums
 // STUB: ISLAND2 0x00883010
 void cUnk88da58::FUN_008833e0(struct Matrix4* a, float b)
 {
+	float basis[4][4] = {
+		{ -1.0f, 3.0f, -3.0f, 1.0f },
+		{ 2.0f, -5.0f, 4.0f, -1.0f },
+		{ -1.0f, 0.0f, 1.0f, 0.0f },
+		{ 0.0f, 2.0f, 0.0f, 0.0f }
+	};
+	struct Vector3 side;
+	struct Vector3 front;
+	struct Vector3 up;
+	struct Vector3 position;
+	struct Vector3 down;
+	float t, u, t2, t3, d2, d3;
+	struct Vector3* p0;
+	struct Vector3* p1;
+	struct Vector3* p2;
+	struct Vector3* p3;
+	int i, j, n;
+	int index[4];
+
+	for (i = 0; i < 4; i++) {
+		for (j = 0; j < 4; j++)
+			basis[i][j] *= 0.5f;
+	}
+	n = unk0x14;
+	t = n * b;
+	index[1] = (int) t;
+	index[0] = index[1] - 1;
+	index[2] = index[1] + 1;
+	index[3] = index[1] + 2;
+	if (index[0] < 0)
+		index[0] = 0;
+	if (index[2] >= n)
+		index[2] = n - 1;
+	if (index[3] >= n)
+		index[3] = n - 1;
+	u = t - index[1];
+	t2 = u * u;
+	t3 = u * u * u;
+	p0 = &unk0x18[index[0]];
+	p1 = &unk0x18[index[1]];
+	p2 = &unk0x18[index[2]];
+	p3 = &unk0x18[index[3]];
+	position.x = Sum(
+		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
+		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
+		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
+		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
+		p0->x, p1->x, p2->x, p3->x);
+	position.y = Sum(
+		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
+		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
+		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
+		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
+		p0->y, p1->y, p2->y, p3->y);
+	position.z = Sum(
+		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
+		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
+		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
+		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
+		p0->z, p1->z, p2->z, p3->z);
+	d2 = 2.0f * u;
+	d3 = 3.0f * u * u;
+	front.x = Sum(
+		d3 * basis[0][0] + d2 * basis[1][0] + basis[2][0] + basis[3][0],
+		d3 * basis[0][1] + d2 * basis[1][1] + basis[2][1] + basis[3][1],
+		d3 * basis[0][2] + d2 * basis[1][2] + basis[2][2] + basis[3][2],
+		d3 * basis[0][3] + d2 * basis[1][3] + basis[2][3] + basis[3][3],
+		p0->x, p1->x, p2->x, p3->x);
+	front.y = Sum(
+		d3 * basis[0][0] + d2 * basis[1][0] + basis[2][0] + basis[3][0],
+		d3 * basis[0][1] + d2 * basis[1][1] + basis[2][1] + basis[3][1],
+		d3 * basis[0][2] + d2 * basis[1][2] + basis[2][2] + basis[3][2],
+		d3 * basis[0][3] + d2 * basis[1][3] + basis[2][3] + basis[3][3],
+		p0->y, p1->y, p2->y, p3->y);
+	front.z = Sum(
+		d3 * basis[0][0] + d2 * basis[1][0] + basis[2][0] + basis[3][0],
+		d3 * basis[0][1] + d2 * basis[1][1] + basis[2][1] + basis[3][1],
+		d3 * basis[0][2] + d2 * basis[1][2] + basis[2][2] + basis[3][2],
+		d3 * basis[0][3] + d2 * basis[1][3] + basis[2][3] + basis[3][3],
+		p0->z, p1->z, p2->z, p3->z);
+	down.x = 0.0f;
+	down.y = -1.0f;
+	down.z = 0.0f;
+	CROSS_PRODUCT(side, down, front);
+	FUN_00881810(&side);
+	CROSS_PRODUCT(up, down, front);
+	FUN_00881810(&up);
+	a->m[2][0] = front.x;
+	a->m[2][1] = front.y;
+	a->m[2][2] = front.z;
+	a->m[1][0] = up.x;
+	a->m[1][1] = up.y;
+	a->m[1][2] = up.z;
+	a->m[0][0] = side.x;
+	a->m[0][1] = side.y;
+	a->m[0][2] = side.z;
+	COPY_VECTOR(*a, position);
+	a->m[2][3] = 0.0f;
+	a->m[1][3] = 0.0f;
+	a->m[0][3] = 0.0f;
 }
 
+// The position on a curve and its axes.
+// Not matched yet: the order of the sums
 // STUB: ISLAND2 0x008833e0
 void cUnk88da4c::FUN_008833e0(struct Matrix4* a, float b)
 {
+	float basis[4][4] = {
+		{ -1.0f, 3.0f, -3.0f, 1.0f },
+		{ 3.0f, -6.0f, 3.0f, 0.0f },
+		{ -3.0f, 0.0f, 3.0f, 0.0f },
+		{ 1.0f, 4.0f, 1.0f, 0.0f }
+	};
+	struct Vector3 side;
+	struct Vector3 front;
+	struct Vector3 up;
+	struct Vector3 position;
+	struct Vector3 down;
+	float t, u, t2, t3, d2, d3;
+	struct Vector3* p0;
+	struct Vector3* p1;
+	struct Vector3* p2;
+	struct Vector3* p3;
+	int i, j, n;
+	int index[4];
+
+	for (i = 0; i < 4; i++) {
+		for (j = 0; j < 4; j++)
+			basis[i][j] *= 1.0f / 6.0f;
+	}
+	n = unk0x14;
+	t = n * b;
+	index[1] = (int) t;
+	index[0] = index[1] - 1;
+	index[2] = index[1] + 1;
+	index[3] = index[1] + 2;
+	if (index[0] < 0)
+		index[0] = 0;
+	if (index[1] >= n)
+		index[1] = n - 1;
+	if (index[2] >= n)
+		index[2] = n - 1;
+	if (index[3] >= n)
+		index[3] = n - 1;
+	u = t - index[1];
+	t2 = u * u;
+	t3 = u * u * u;
+	p0 = &unk0x18[index[0]];
+	p1 = &unk0x18[index[1]];
+	p2 = &unk0x18[index[2]];
+	p3 = &unk0x18[index[3]];
+	position.x = Sum(
+		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
+		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
+		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
+		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
+		p0->x, p1->x, p2->x, p3->x);
+	position.y = Sum(
+		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
+		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
+		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
+		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
+		p0->y, p1->y, p2->y, p3->y);
+	position.z = Sum(
+		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
+		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
+		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
+		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
+		p0->z, p1->z, p2->z, p3->z);
+	d2 = 2.0f * u;
+	d3 = 3.0f * u * u;
+	front.x = Sum(
+		d3 * basis[0][0] + d2 * basis[1][0] + basis[2][0],
+		d3 * basis[0][1] + d2 * basis[1][1] + basis[2][1],
+		d3 * basis[0][2] + d2 * basis[1][2] + basis[2][2],
+		d3 * basis[0][3] + d2 * basis[1][3] + basis[2][3],
+		p0->x, p1->x, p2->x, p3->x);
+	front.y = Sum(
+		d3 * basis[0][0] + d2 * basis[1][0] + basis[2][0],
+		d3 * basis[0][1] + d2 * basis[1][1] + basis[2][1],
+		d3 * basis[0][2] + d2 * basis[1][2] + basis[2][2],
+		d3 * basis[0][3] + d2 * basis[1][3] + basis[2][3],
+		p0->y, p1->y, p2->y, p3->y);
+	front.z = Sum(
+		d3 * basis[0][0] + d2 * basis[1][0] + basis[2][0],
+		d3 * basis[0][1] + d2 * basis[1][1] + basis[2][1],
+		d3 * basis[0][2] + d2 * basis[1][2] + basis[2][2],
+		d3 * basis[0][3] + d2 * basis[1][3] + basis[2][3],
+		p0->z, p1->z, p2->z, p3->z);
+	FUN_00881810(&front);
+	down.x = 0.0f;
+	down.y = -1.0f;
+	down.z = 0.0f;
+	CROSS_PRODUCT(side, front, down);
+	FUN_00881810(&side);
+	CROSS_PRODUCT(up, front, side);
+	FUN_00881810(&up);
+	a->m[2][0] = front.x;
+	a->m[2][1] = front.y;
+	a->m[2][2] = front.z;
+	a->m[1][0] = up.x;
+	a->m[1][1] = up.y;
+	a->m[1][2] = up.z;
+	a->m[0][0] = side.x;
+	a->m[0][1] = side.y;
+	a->m[0][2] = side.z;
+	COPY_VECTOR(*a, position);
+	a->m[2][3] = 0.0f;
+	a->m[1][3] = 0.0f;
+	a->m[0][3] = 0.0f;
 }
 
+// The same with the direction in which the curve bends.
+// Not matched yet: the order of the sums
 // STUB: ISLAND2 0x008837e0
 void cUnk88da4c::FUN_008837e0(struct Matrix4* a, struct Vector3* b, float c)
 {
+	float basis[4][4] = {
+		{ -1.0f, 3.0f, -3.0f, 1.0f },
+		{ 3.0f, -6.0f, 3.0f, 0.0f },
+		{ -3.0f, 0.0f, 3.0f, 0.0f },
+		{ 1.0f, 4.0f, 1.0f, 0.0f }
+	};
+	struct Vector3 side;
+	struct Vector3 front;
+	struct Vector3 up;
+	struct Vector3 position;
+	struct Vector3 down;
+	float t, u, t2, t3, d2, d3;
+	struct Vector3* p0;
+	struct Vector3* p1;
+	struct Vector3* p2;
+	struct Vector3* p3;
+	int i, j, n;
+	int index[4];
+
+	for (i = 0; i < 4; i++) {
+		for (j = 0; j < 4; j++)
+			basis[i][j] *= 1.0f / 6.0f;
+	}
+	n = unk0x14;
+	t = n * c;
+	index[1] = (int) t;
+	index[0] = index[1] - 1;
+	index[2] = index[1] + 1;
+	index[3] = index[1] + 2;
+	if (index[0] < 0)
+		index[0] = 0;
+	if (index[1] >= n)
+		index[1] = n - 1;
+	if (index[2] >= n)
+		index[2] = n - 1;
+	if (index[3] >= n)
+		index[3] = n - 1;
+	u = t - index[1];
+	t2 = u * u;
+	t3 = u * u * u;
+	p0 = &unk0x18[index[0]];
+	p1 = &unk0x18[index[1]];
+	p2 = &unk0x18[index[2]];
+	p3 = &unk0x18[index[3]];
+	position.x = Sum(
+		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
+		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
+		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
+		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
+		p0->x, p1->x, p2->x, p3->x);
+	position.y = Sum(
+		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
+		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
+		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
+		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
+		p0->y, p1->y, p2->y, p3->y);
+	position.z = Sum(
+		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
+		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
+		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
+		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
+		p0->z, p1->z, p2->z, p3->z);
+	d2 = 2.0f * u;
+	d3 = 3.0f * u * u;
+	front.x = Sum(
+		d3 * basis[0][0] + d2 * basis[1][0] + basis[2][0],
+		d3 * basis[0][1] + d2 * basis[1][1] + basis[2][1],
+		d3 * basis[0][2] + d2 * basis[1][2] + basis[2][2],
+		d3 * basis[0][3] + d2 * basis[1][3] + basis[2][3],
+		p0->x, p1->x, p2->x, p3->x);
+	front.y = Sum(
+		d3 * basis[0][0] + d2 * basis[1][0] + basis[2][0],
+		d3 * basis[0][1] + d2 * basis[1][1] + basis[2][1],
+		d3 * basis[0][2] + d2 * basis[1][2] + basis[2][2],
+		d3 * basis[0][3] + d2 * basis[1][3] + basis[2][3],
+		p0->y, p1->y, p2->y, p3->y);
+	front.z = Sum(
+		d3 * basis[0][0] + d2 * basis[1][0] + basis[2][0],
+		d3 * basis[0][1] + d2 * basis[1][1] + basis[2][1],
+		d3 * basis[0][2] + d2 * basis[1][2] + basis[2][2],
+		d3 * basis[0][3] + d2 * basis[1][3] + basis[2][3],
+		p0->z, p1->z, p2->z, p3->z);
+	FUN_00881810(&front);
+	down.x = 0.0f;
+	down.y = -1.0f;
+	down.z = 0.0f;
+	CROSS_PRODUCT(side, front, down);
+	FUN_00881810(&side);
+	CROSS_PRODUCT(up, front, side);
+	FUN_00881810(&up);
+	a->m[2][0] = front.x;
+	a->m[2][1] = front.y;
+	a->m[2][2] = front.z;
+	a->m[1][0] = up.x;
+	a->m[1][1] = up.y;
+	a->m[1][2] = up.z;
+	a->m[0][0] = side.x;
+	a->m[0][1] = side.y;
+	a->m[0][2] = side.z;
+	COPY_VECTOR(*a, position);
+	a->m[2][3] = 0.0f;
+	a->m[1][3] = 0.0f;
+	a->m[0][3] = 0.0f;
+	a->w = 1.0f;
+	d3 = 6.0f * u;
+	b->x = Sum(
+		d3 * basis[0][0] + 2.0f * basis[1][0],
+		d3 * basis[0][1] + 2.0f * basis[1][1],
+		d3 * basis[0][2] + 2.0f * basis[1][2],
+		d3 * basis[0][3] + 2.0f * basis[1][3],
+		p0->x, p1->x, p2->x, p3->x);
+	b->y = Sum(
+		d3 * basis[0][0] + 2.0f * basis[1][0],
+		d3 * basis[0][1] + 2.0f * basis[1][1],
+		d3 * basis[0][2] + 2.0f * basis[1][2],
+		d3 * basis[0][3] + 2.0f * basis[1][3],
+		p0->y, p1->y, p2->y, p3->y);
+	b->z = Sum(
+		d3 * basis[0][0] + 2.0f * basis[1][0],
+		d3 * basis[0][1] + 2.0f * basis[1][1],
+		d3 * basis[0][2] + 2.0f * basis[1][2],
+		d3 * basis[0][3] + 2.0f * basis[1][3],
+		p0->z, p1->z, p2->z, p3->z);
+	FUN_00881810(b);
 }
 
-// STUB: ISLAND2 0x00883cc0
+// The position on a curve.
+// Unproven: the inline function Sum, and the products written out as its arguments
+// FUNCTION: ISLAND2 0x00883cc0
 void cUnk88da4c::FUN_00883cc0(struct Vector3* a, float b)
 {
+	float basis[4][4] = {
+		{ -1.0f, 3.0f, -3.0f, 1.0f },
+		{ 3.0f, -6.0f, 3.0f, 0.0f },
+		{ -3.0f, 0.0f, 3.0f, 0.0f },
+		{ 1.0f, 4.0f, 1.0f, 0.0f }
+	};
+	float t, u, t2, t3;
+	struct Vector3* p0;
+	struct Vector3* p1;
+	struct Vector3* p2;
+	struct Vector3* p3;
+	int i, j, n;
+	int index[4];
+
+	for (i = 0; i < 4; i++) {
+		for (j = 0; j < 4; j++)
+			basis[i][j] *= 1.0f / 6.0f;
+	}
+	n = unk0x14;
+	t = n * b;
+	index[1] = (int) t;
+	index[0] = index[1] - 1;
+	index[2] = index[1] + 1;
+	index[3] = index[1] + 2;
+	if (index[0] < 0)
+		index[0] = 0;
+	if (index[1] >= n)
+		index[1] = n - 1;
+	if (index[2] >= n)
+		index[2] = n - 1;
+	if (index[3] >= n)
+		index[3] = n - 1;
+	u = t - index[1];
+	t2 = u * u;
+	t3 = u * u * u;
+	p0 = &unk0x18[index[0]];
+	p1 = &unk0x18[index[1]];
+	p2 = &unk0x18[index[2]];
+	p3 = &unk0x18[index[3]];
+	a->x = Sum(
+		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
+		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
+		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
+		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
+		p0->x, p1->x, p2->x, p3->x);
+	a->y = Sum(
+		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
+		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
+		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
+		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
+		p0->y, p1->y, p2->y, p3->y);
+	a->z = Sum(
+		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
+		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
+		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
+		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
+		p0->z, p1->z, p2->z, p3->z);
 }
 
 // Sorts the points by their first coordinate.

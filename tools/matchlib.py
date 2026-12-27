@@ -447,7 +447,7 @@ class Comparer:
                 continue
             target = struct.unpack_from("<I", theirs, k)[0]
             addend = struct.unpack_from("<I", mine, k)[0]
-            if name.startswith("$SG"):
+            if name.startswith(("$SG", "??_C@")):
                 text = obj.raw(s)[v + addend:].split(b"\0", 1)[0] + b"\0"
                 ok = self.orig.read(target, len(text)) == text
             else:

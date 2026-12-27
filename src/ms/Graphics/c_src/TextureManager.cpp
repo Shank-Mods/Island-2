@@ -1,7 +1,7 @@
 #include "TextureManager.h"
 
 // STUB: ISLAND2 0x0040a870
-void FUN_0040a870()
+void FUN_0040a870(int a)
 {
 }
 
@@ -103,43 +103,48 @@ void FUN_0040b450()
 }
 
 // STUB: ISLAND2 0x0040b460
-void FUN_0040b460()
+int FUN_0040b460(int a)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0040b560
-void FUN_0040b560()
+void FUN_0040b560(char* a, char* b, int c, int d, int e, int f, int g, struct sUnk0040b460* h, char* i)
 {
 }
 
 // STUB: ISLAND2 0x0040c010
-void FUN_0040c010()
+HRESULT CALLBACK FUN_0040c010(LPDIRECTDRAWSURFACE7 surface, LPDDSURFACEDESC2 desc, LPVOID context)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0040c0c0
-void FUN_0040c0c0()
+void FUN_0040c0c0(struct sUnk0040c0c0* a, char** b, char* c)
 {
 }
 
 // STUB: ISLAND2 0x0040c210
-void FUN_0040c210()
+unsigned char FUN_0040c210(unsigned char* a, int b, int c)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0040c2d0
-void FUN_0040c2d0()
+char* FUN_0040c2d0(struct sUnk0040c0c0* a, char* b, int* c)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0040c650
-void FUN_0040c650()
+void FUN_0040c650(struct sUnk0040c0c0* a, char* b, char* c, int d)
 {
 }
 
 // STUB: ISLAND2 0x0040c760
-void FUN_0040c760()
+char FUN_0040c760(char* a, class cUnk887040* b)
 {
+	return 0;
 }
 
 // STUB: ISLAND2 0x0040ca40

@@ -7,7 +7,7 @@
 
 // Starts as a copy of an .swl file.
 // Not matched yet: the original counts through the rings with a pointer to unk0x30, this with one to unk0x24.z.
-// STUB: ISLAND2 0x004362d0
+// FUNCTION: ISLAND2 0x004362d0
 void cUnk436260::FUN_004362d0(char* name, struct Vector3* b, struct Vector3* c)
 {
 	struct Matrix4 m;

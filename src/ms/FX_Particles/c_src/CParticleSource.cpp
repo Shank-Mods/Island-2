@@ -164,7 +164,8 @@ void cUnk436d20::FUN_00436f80()
 	(v).y *= (scale); \
 	(v).z *= (scale)
 
-// FUNCTION: ISLAND2 0x00436fd0
+// Not matched yet: the original calls FUN_00437ef0, FUN_00438030 and FUN_00436970, this gets them inline. With calls 94% is the same.
+// STUB: ISLAND2 0x00436fd0
 void cUnk436d20::FUN_00436fd0()
 {
 	struct sUnk00436bc0* p;
@@ -614,6 +615,7 @@ bool cUnk436d20::FUN_00438cf0(class cUnk43b4e0* a, struct Matrix4* b, struct Vec
 }
 
 // Makes a matrix that looks along a direction.
+// Not matched yet: the order of two products and the registers that hold the results.
 // FUNCTION: ISLAND2 0x00438fd0
 void cUnk436d20::FUN_00438fd0(struct Vector3* a, struct Matrix4* b)
 {
@@ -624,16 +626,16 @@ void cUnk436d20::FUN_00438fd0(struct Vector3* a, struct Matrix4* b)
 	struct Vector3* p = &up;
 	float dot;
 
+	b->m[2][0] = direction.x;
 	b->m[2][1] = direction.y;
 	b->m[2][2] = direction.z;
-	b->m[2][0] = direction.x;
 	b->m[2][3] = 0.0f;
 	if (direction.y == 1.0 || direction.y == -1.0)
 		p = &side;
 	dot = p->x * direction.x + p->y * direction.y + p->z * direction.z;
-	v.x = p->x - direction.x * dot;
-	v.y = p->y - direction.y * dot;
-	v.z = p->z - direction.z * dot;
+	v.x = p->x - dot * direction.x;
+	v.y = p->y - dot * direction.y;
+	v.z = p->z - dot * direction.z;
 	FUN_00881810(&v);
 	up.x = v.y * direction.z - v.z * direction.y;
 	up.y = v.z * direction.x - v.x * direction.z;

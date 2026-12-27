@@ -131,3 +131,9 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - `while (f())` is rotated; `while (1) { if (!f()) break; ...` jumps back to the top.
 - `g[i].a = g[i].b` on a global loads it again each time; through a pointer variable the loads are combined.
 - `x = f(); x %= n;` has a `mov` more than `x = f() % n`.
+- `memcpy(&a[n++], ...)` increments before the copy, `a[n++] = ...` after it.
+- `b = a` for a global struct that was just filled member by member puts the values in second registers.
+- Colours kept in a small struct are all computed before they are stored; separate `char` variables are not.
+- The same call in both arms of an `if` gives push, jmp, push; one call with `?:` as the argument does not.
+- `jmp` in its long form (`e9`) over padding only is a function of its own that calls the next one. In the table of start-up functions it is `$E2` of a
+  global object, and a bare `ret` behind it is `$E1`: the constructor is empty.
