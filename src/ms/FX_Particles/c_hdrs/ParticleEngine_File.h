@@ -45,13 +45,13 @@ public:
 	int FUN_0043b800(class cUnk43b750* a, class cUnk436970* b, struct sUnk00436bc0* c);
 
 	char unk0x00[80];	// name of the file
-	int unk0x50;
-	float unk0x54;		// fAir
-	float unk0x58;		// fDAir
-	float unk0x5c;		// fBounce
-	float unk0x60;		// fDBounce
-	float unk0x64;		// fGround
-	float unk0x68;		// fDGround
+	float unk0x50;		// fSpeedScale
+	float unk0x54;		// fBounce
+	float unk0x58;		// fDBounce
+	float unk0x5c;		// fGround
+	float unk0x60;		// fDGround
+	float unk0x64;		// fAir
+	float unk0x68;		// fDAir
 	int unk0x6c[16];
 	struct Matrix4 unk0xac;
 	int unk0xec[3];

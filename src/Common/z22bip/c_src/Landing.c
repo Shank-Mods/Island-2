@@ -49,6 +49,7 @@ void FUN_00722c55(struct sUnk00401b8e* a, struct sUnk00722dbc* b)
 	b->unk0x84 = (float) atan2(b->unk0x70.x, b->unk0x70.z);
 }
 
+// Unproven: the unused locals.
 // FUNCTION: ISLAND2 0x00722dbc
 int FUN_00722dbc(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -57,8 +58,8 @@ int FUN_00722dbc(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	struct sUnk00424c9c* pCamera;
 	struct sUnk0071e94c* pActor;
 	struct Matrix4 transform;
-	struct Vector3 state;
 	struct Vector3 newPos;
+	struct Vector3 vNorm;
 	struct Vector3 vEnd;
 	struct Vector3 to;
 	int loop;
@@ -167,8 +168,8 @@ struct sUnk0041abfe* FUN_00723240(struct sUnk00401b8e* a, void* b, struct sUnk00
 {
 	struct sUnk00723240* pData = (struct sUnk00723240*) b;
 	struct sUnk00722dbc* pThis;
-	FILE* actor;
-	int loop;
+	FILE* fp;
+	int number;
 
 	if (!c) {
 		pThis = (struct sUnk00722dbc*) FUN_0041c028(sizeof(struct sUnk00722dbc), 1, FILE_NAME, 339);
@@ -181,14 +182,14 @@ struct sUnk0041abfe* FUN_00723240(struct sUnk00401b8e* a, void* b, struct sUnk00
 	pThis->unk0x00.unk0x0e = f;
 	pThis->unk0x18 = 0;
 	pThis->unk0x7c = 0;
-	actor = FUN_0041db33(pData->unk0x00, "rb", FILE_NAME, 356);
-	FUN_0041d640(&loop, sizeof(int), 1, actor);
-	FUN_0041d640(&loop, sizeof(int), 1, actor);
-	FUN_0041d640(&pThis->unk0x28, sizeof(struct Vector3), 1, actor);
-	FUN_0041d640(&pThis->unk0x40, sizeof(struct Vector3), 1, actor);
-	FUN_0041d640(&pThis->unk0x34, sizeof(struct Vector3), 1, actor);
-	FUN_0041d640(&pThis->unk0x4c, sizeof(struct Vector3), 1, actor);
-	FUN_0041dbd9(actor, FILE_NAME, 365);
+	fp = FUN_0041db33(pData->unk0x00, "rb", FILE_NAME, 356);
+	FUN_0041d640(&number, sizeof(int), 1, fp);
+	FUN_0041d640(&number, sizeof(int), 1, fp);
+	FUN_0041d640(&pThis->unk0x28, sizeof(struct Vector3), 1, fp);
+	FUN_0041d640(&pThis->unk0x40, sizeof(struct Vector3), 1, fp);
+	FUN_0041d640(&pThis->unk0x34, sizeof(struct Vector3), 1, fp);
+	FUN_0041d640(&pThis->unk0x4c, sizeof(struct Vector3), 1, fp);
+	FUN_0041dbd9(fp, FILE_NAME, 365);
 	pThis->unk0x28.y += 2.0;
 	pThis->unk0x34.y += 2.0;
 	return &pThis->unk0x00;

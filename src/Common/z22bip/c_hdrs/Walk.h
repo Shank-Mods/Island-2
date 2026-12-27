@@ -16,7 +16,7 @@ struct sUnk0071d874 {
 struct sUnk0071dbf8 {
 	struct Matrix4 unk0x00;
 	struct Vector3 unk0x40;
-	int unk0x4c;
+	unsigned int unk0x4c;
 	unsigned char unk0x50;
 	char unk0x51;
 	short unk0x52;
@@ -51,7 +51,7 @@ struct sUnk0071e94c {
 	float unk0x44;
 	float unk0x48;
 	float unk0x4c;
-	int unk0x50;
+	float unk0x50;
 	float unk0x54;
 	float unk0x58;
 	float unk0x5c;
@@ -80,7 +80,9 @@ struct sUnk0071e94c {
 	struct sUnk0071e94c_0xa8 unk0xa8[4];
 	struct sUnk0071dbf8 unk0x118[30];
 	struct sUnk0071d874 unk0xdc0[10];
-	int unk0xed8;
+	unsigned char unk0xed8;
+	char unk0xed9;
+	short unk0xeda;
 	struct Vector3 unk0xedc[4];
 	unsigned char unk0xf0c;
 	char unk0xf0d;
@@ -123,7 +125,7 @@ extern unsigned char g_unk0x05d507ac;
 // GLOBAL: ISLAND2 0x05d507b0
 extern int g_unk0x05d507b0;
 // GLOBAL: ISLAND2 0x05d507b4
-extern int g_unk0x05d507b4;
+extern unsigned int g_unk0x05d507b4;
 // GLOBAL: ISLAND2 0x05d507b8
 extern int g_unk0x05d507b8;
 // GLOBAL: ISLAND2 0x05d507bc

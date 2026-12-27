@@ -1,71 +1,130 @@
 // Lies next to ms\FX_Particles\c_src\CParticleSource.cpp or ms\FX_Particles\c_src\CParticleActionManager.cpp. Can hold parts of that, or files without a name.
+#include <string.h>
 
+#include "CParticleSource.h"
+#include "unk004391a0.h"
+
+// How many names FUN_004392c0 and FUN_00439320 look at, whatever the table.
+#define NUM_NAMES 48
+
+struct sUnk004392c0 g_unk0x008a5fc8[45] = {
+	{"", 0},
+	{"fSSize", 5},
+	{"fESize", 6},
+	{"fVSSize", 13},
+	{"fVESize", 14},
+	{"fSCTIndex", 1},
+	{"fSCTIndexInc", 2},
+	{"iSSprite", 3},
+	{"iESprite", 4},
+	{"rgbaSColour", 7},
+	{"rgbaEColour", 8},
+	{"fVSColour", 9},
+	{"fVEColour", 10},
+	{"fVSAlpha", 11},
+	{"fVEAlpha", 12},
+	{"iUseModel", 15},
+	{"iMaterial", 16},
+	{"fAir", 18},
+	{"fDAir", 19},
+	{"fBounce", 20},
+	{"fDBounce", 21},
+	{"fGround", 22},
+	{"fDForce", 33},
+	{"vGravity", 24},
+	{"vDGravity", 25},
+	{"bRandInitRot", 26},
+	{"bRandBounceRot", 27},
+	{"bRandBounceAngle", 28},
+	{"fDensity", 30},
+	{"fDDensity", 31},
+	{"fForce", 32},
+	{"fDGround", 23},
+	{"fIncAngle", 34},
+	{"fExcAngle", 35},
+	{"fSpeedScale", 36},
+	{"fLifespan", 37},
+	{"fDLifespan", 38},
+	{"iMaxParticles", 39},
+	{"SetEmiPrimitive", 41},
+	{"SetEmissionParticle", 42},
+	{"ForNew", 43},
+	{"ForAll", 44},
+	{"ResetScript", 45},
+	{"EndSource", 46},
+	{"ExecuteScript", 47},
+};
+struct sUnk004392c0 g_unk0x008a6e90[5] = {
+	{"Box", 0},
+	{"Line", 1},
+	{"Sphere", 2},
+	{"Ring", 3},
+	{"Circle", 4},
+};
+struct sUnk004392c0 g_unk0x008a7038[12] = {
+	{"Set", -1},
+	{"EmitMode", 0},
+	{"AngleMode", 1},
+	{"Radius", 2},
+	{"Size", 3},
+	{"Points", 4},
+	{"Angle0", 5},
+	{"Angle1", 6},
+	{"DAngle0", 7},
+	{"DAngle1", 8},
+	{"LineStart", 9},
+	{"LineEnd", 10},
+};
+
+// Written in assembly.
 // STUB: ISLAND2 0x004391a0
-void FUN_004391a0()
+void FUN_004391a0(struct Vector3* a)
 {
 }
 
-// STUB: ISLAND2 0x00439230
+// FUNCTION: ISLAND2 0x00439230
 void FUN_00439230()
 {
 }
 
-// STUB: ISLAND2 0x00439240
-void FUN_00439240()
+// Gets one of the random rotations.
+// FUNCTION: ISLAND2 0x00439240
+struct Matrix4* FUN_00439240(struct Matrix4* a, int b)
 {
+	g_unk0x05d399b4 = (g_unk0x05d399b4 + 1) & 0xff;
+	*a = g_unk0x05d319b0[b][g_unk0x05d399b4];
+	return a;
 }
 
-// STUB: ISLAND2 0x00439280
-void FUN_00439280()
+// FUNCTION: ISLAND2 0x00439280
+void FUN_00439280(struct Matrix4* a, int b)
 {
+	g_unk0x05d399b4 = (g_unk0x05d399b4 + 1) & 0xff;
+	*a = g_unk0x05d319b0[b][g_unk0x05d399b4];
 }
 
-// STUB: ISLAND2 0x004392c0
-void FUN_004392c0()
+// The number of a name.
+// FUNCTION: ISLAND2 0x004392c0
+int FUN_004392c0(struct sUnk004392c0* a, char* name)
 {
+	int i;
+
+	for (i = 0; i < NUM_NAMES; i++) {
+		if (!strnicmp(name, a[i].unk0x00, strlen(name)))
+			return a[i].unk0x50;
+	}
+	return 0;
 }
 
-// STUB: ISLAND2 0x00439320
-void FUN_00439320()
+// The name of a number.
+// FUNCTION: ISLAND2 0x00439320
+struct sUnk004392c0* FUN_00439320(struct sUnk004392c0* a, int b)
 {
-}
+	int i;
 
-// STUB: ISLAND2 0x00439350
-void FUN_00439350()
-{
-}
-
-// STUB: ISLAND2 0x00439370
-void FUN_00439370()
-{
-}
-
-// STUB: ISLAND2 0x004393b0
-void FUN_004393b0()
-{
-}
-
-// STUB: ISLAND2 0x004393e0
-void FUN_004393e0()
-{
-}
-
-// STUB: ISLAND2 0x00439430
-void FUN_00439430()
-{
-}
-
-// STUB: ISLAND2 0x00439450
-void FUN_00439450()
-{
-}
-
-// STUB: ISLAND2 0x0043a390
-void FUN_0043a390()
-{
-}
-
-// STUB: ISLAND2 0x0043a3d0
-void FUN_0043a3d0()
-{
+	for (i = 0; i < NUM_NAMES; i++) {
+		if (b == a[i].unk0x50)
+			return &a[i];
+	}
+	return NULL;
 }

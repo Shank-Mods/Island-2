@@ -65,7 +65,7 @@ struct sUnk0090ca80 g_unk0x0090ca80[] = {
 	{216, "Spray01"},
 	{-1, "Spray01"},
 };
-struct sUnk0090cad8 g_unk0x0090cad8[] = {{4, 0}, {5, 0}, {6, 0}, {7, 0}, {8, 0}, {-1, -1.0f}};
+struct sUnk0090cad8 g_unk0x0090cad8[] = {{4, 0.0f}, {5, 0.0f}, {6, 0.0f}, {7, 0.0f}, {8, 0.0f}, {-1, -1.0f}};
 struct Vector3 g_unk0x0090cb08[3] = {{0.085f, -0.026f, 6.795f}, {-7.375f, 2.179f, 3.06f}, {7.392f, 2.179f, 3.06f}};
 int g_unk0x0090cb2c[] = {19, 20, 21, 23, 24, 25, -1};
 int g_unk0x0090cb48[] = {9, 10, 12, 13, 14, 15, 16, 17, 18, -1};
@@ -193,34 +193,34 @@ void FUN_0071c1a0(int a)
 // FUNCTION: ISLAND2 0x0071c746
 void FUN_0071c746()
 {
-	FILE* actor;
-	int k;
+	FILE* fp;
+	int buffer;
 	struct Vector3* from;
 	int i;
-	struct sUnk00425c70* pActor;
+	struct sUnk00425c70* matAnim;
 	struct Vector3 vec;
-	int loop;
+	int number;
 
-	pActor = FUN_00425c70("_Data\\Z22Bip\\matanim\\BipPath.man");
-	loop = pActor->unk0x04;
-	from = (struct Vector3*) FUN_0041c028((loop + 4) * 12, 1, FILE_NAME, 308);
-	actor = FUN_0041db33("_Data\\Z22Bip\\Source\\Runwaystart.SRC", "rb", FILE_NAME, 310);
-	FUN_0041d640(&k, sizeof(int), 1, actor);
-	FUN_0041d640(&k, sizeof(int), 1, actor);
-	FUN_0041d640(from, sizeof(struct Vector3), 1, actor);
-	FUN_0041d640(&vec, sizeof(struct Vector3), 1, actor);
-	FUN_0041dbd9(actor, FILE_NAME, 317);
-	actor = FUN_0041db33("_Data\\Z22Bip\\Source\\Runwayend.SRC", "rb", FILE_NAME, 320);
-	FUN_0041d640(&k, sizeof(int), 1, actor);
-	FUN_0041d640(&k, sizeof(int), 1, actor);
-	FUN_0041d640(&vec, sizeof(struct Vector3), 1, actor);
-	FUN_0041d640(&vec, sizeof(struct Vector3), 1, actor);
-	FUN_0041d640(&from[loop + 3], sizeof(struct Vector3), 1, actor);
-	FUN_0041dbd9(actor, FILE_NAME, 328);
-	for (i = 0; i < loop; i++) {
-		from[i + 2].x = pActor->unk0x00[i].x;
-		from[i + 2].y = pActor->unk0x00[i].y;
-		from[i + 2].z = pActor->unk0x00[i].z;
+	matAnim = FUN_00425c70("_Data\\Z22Bip\\matanim\\BipPath.man");
+	number = matAnim->unk0x04;
+	from = (struct Vector3*) FUN_0041c028((number + 4) * sizeof(struct Vector3), 1, FILE_NAME, 308);
+	fp = FUN_0041db33("_Data\\Z22Bip\\Source\\Runwaystart.SRC", "rb", FILE_NAME, 310);
+	FUN_0041d640(&buffer, sizeof(int), 1, fp);
+	FUN_0041d640(&buffer, sizeof(int), 1, fp);
+	FUN_0041d640(from, sizeof(struct Vector3), 1, fp);
+	FUN_0041d640(&vec, sizeof(struct Vector3), 1, fp);
+	FUN_0041dbd9(fp, FILE_NAME, 317);
+	fp = FUN_0041db33("_Data\\Z22Bip\\Source\\Runwayend.SRC", "rb", FILE_NAME, 320);
+	FUN_0041d640(&buffer, sizeof(int), 1, fp);
+	FUN_0041d640(&buffer, sizeof(int), 1, fp);
+	FUN_0041d640(&vec, sizeof(struct Vector3), 1, fp);
+	FUN_0041d640(&vec, sizeof(struct Vector3), 1, fp);
+	FUN_0041d640(&from[number + 3], sizeof(struct Vector3), 1, fp);
+	FUN_0041dbd9(fp, FILE_NAME, 328);
+	for (i = 0; i < number; i++) {
+		from[i + 2].x = matAnim->unk0x00[i].x;
+		from[i + 2].y = matAnim->unk0x00[i].y;
+		from[i + 2].z = matAnim->unk0x00[i].z;
 	}
 	from[1].x = from->x + from[2].x;
 	from[1].y = from->y + from[2].y;
@@ -228,17 +228,18 @@ void FUN_0071c746()
 	from[1].x *= 0.5f;
 	from[1].y *= 0.5f;
 	from[1].z *= 0.5f;
-	from[loop + 2].x = from[loop + 1].x + from[loop + 3].x;
-	from[loop + 2].y = from[loop + 1].y + from[loop + 3].y;
-	from[loop + 2].z = from[loop + 1].z + from[loop + 3].z;
-	from[loop + 2].x *= 0.5f;
-	from[loop + 2].y *= 0.5f;
-	from[loop + 2].z *= 0.5f;
-	g_unk0x05d5037c = FUN_008824c0(loop + 4, from);
-	FUN_00425c50(pActor);
+	from[number + 2].x = from[number + 1].x + from[number + 3].x;
+	from[number + 2].y = from[number + 1].y + from[number + 3].y;
+	from[number + 2].z = from[number + 1].z + from[number + 3].z;
+	from[number + 2].x *= 0.5f;
+	from[number + 2].y *= 0.5f;
+	from[number + 2].z *= 0.5f;
+	g_unk0x05d5037c = FUN_008824c0(number + 4, from);
+	FUN_00425c50(matAnim);
 	FUN_0041c050(from);
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x0071caef
 void FUN_0071caef(int a)
 {
@@ -309,6 +310,7 @@ void FUN_0071ccfa()
 	g_unk0x05d3fde0.unk0x3a8.unk0x00 = 1;
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x0071cdf7
 void FUN_0071cdf7()
 {

@@ -26,7 +26,7 @@ struct sUnk0090ca80 {
 
 struct sUnk0090cad8 {
 	int unk0x00;
-	int unk0x04;
+	float unk0x04;
 };
 
 struct sUnk0090cb70 {

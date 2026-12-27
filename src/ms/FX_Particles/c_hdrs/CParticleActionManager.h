@@ -7,12 +7,6 @@ class cUnk43b540;
 struct sUnk00436bc0;
 struct sUnk008613f8;
 
-// Something with a name in the scripts and its number.
-struct sUnk004392c0 {
-	char unk0x00[80];
-	int unk0x50;
-};
-
 // The actions of one time.
 class cUnk439350 {
 public:
@@ -40,7 +34,7 @@ public:
 	int FUN_0043b480();
 
 	class cUnk439350* unk0x00;
-	int unk0x04;
+	class cUnk439350* unk0x04;
 	class cUnk439350* unk0x08;	// the current time
 	class cUnk43b540* unk0x0c;
 	char unk0x10;

@@ -98,8 +98,8 @@ struct sUnk0041abfe* FUN_007236f8(struct sUnk00401b8e* a, void* b, struct sUnk00
 {
 	struct sUnk007236f8* pData = (struct sUnk007236f8*) b;
 	struct sUnk007233f0* pThis;
-	FILE* actor;
-	int loop;
+	FILE* fp;
+	int number;
 
 	if (!c) {
 		pThis = (struct sUnk007233f0*) FUN_0041c028(sizeof(struct sUnk007233f0), 1, FILE_NAME, 218);
@@ -107,14 +107,14 @@ struct sUnk0041abfe* FUN_007236f8(struct sUnk00401b8e* a, void* b, struct sUnk00
 	}
 	else
 		pThis = (struct sUnk007233f0*) c;
-	actor = FUN_0041db33(pData->unk0x00, "rb", FILE_NAME, 228);
-	FUN_0041d640(&loop, sizeof(int), 1, actor);
-	FUN_0041d640(&loop, sizeof(int), 1, actor);
-	FUN_0041d640(&pThis->unk0x18, sizeof(struct Vector3), 1, actor);
-	FUN_0041d640(&pThis->unk0x70, sizeof(struct Vector3), 1, actor);
-	FUN_0041d640(&pThis->unk0x24, sizeof(struct Vector3), 1, actor);
-	FUN_0041d640(&pThis->unk0x7c, sizeof(struct Vector3), 1, actor);
-	FUN_0041dbd9(actor, FILE_NAME, 237);
+	fp = FUN_0041db33(pData->unk0x00, "rb", FILE_NAME, 228);
+	FUN_0041d640(&number, sizeof(int), 1, fp);
+	FUN_0041d640(&number, sizeof(int), 1, fp);
+	FUN_0041d640(&pThis->unk0x18, sizeof(struct Vector3), 1, fp);
+	FUN_0041d640(&pThis->unk0x70, sizeof(struct Vector3), 1, fp);
+	FUN_0041d640(&pThis->unk0x24, sizeof(struct Vector3), 1, fp);
+	FUN_0041d640(&pThis->unk0x7c, sizeof(struct Vector3), 1, fp);
+	FUN_0041dbd9(fp, FILE_NAME, 237);
 	pThis->unk0x00.unk0x00 = d;
 	pThis->unk0x00.unk0x0c = e;
 	pThis->unk0x00.unk0x0e = f;

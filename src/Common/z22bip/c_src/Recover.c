@@ -20,13 +20,10 @@ float g_unk0x05d50834;
 float g_unk0x05d50838;
 struct sUnk0041af55 g_unk0x0090d6d8 = {FUN_00724750, FUN_00724a43, FUN_00724b7b, FUN_00724a5d, FUN_00724abe, FUN_00724a99};
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x00724750
 int FUN_00724750(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
-	struct Vector3 pos;  // inner
-	struct Vector3 dir;  // inner
-	struct Matrix4* matrix;  // inner
-	float angle;  // inner
 	struct sUnk00724750* pThis = (struct sUnk00724750*) b;
 	struct sUnk00424c9c* pCam;
 	struct Vector3 from;
@@ -68,18 +65,25 @@ int FUN_00724750(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		break;
 	}
 	FUN_004220a1(&a->unk0x0c, 0.0f, a->unk0x50, 0.0f);
-	dir.x = 0.0f;
-	dir.y = 6.0f;
-	dir.z = -20.0f;
-	matrix = &a->unk0x0c;
-	angle = 0.06f;
-	pCam->unk0x0c.x = matrix->x;
-	pCam->unk0x0c.y = matrix->y + 4.0f;
-	pCam->unk0x0c.z = matrix->z;
-	FUN_00422772(&pos, matrix, &dir);
-	pCam->unk0x00.x += (pos.x - pCam->unk0x00.x) * angle;
-	pCam->unk0x00.z += (pos.z - pCam->unk0x00.z) * angle;
-	pCam->unk0x00.y += (pos.y - pCam->unk0x00.y) * 8.0f * angle;
+	{
+		struct Vector3 pos;
+		struct Vector3 dir;
+		struct Matrix4* matrix;
+		float angle;
+
+		dir.x = 0.0f;
+		dir.y = 6.0f;
+		dir.z = -20.0f;
+		matrix = &a->unk0x0c;
+		angle = 0.06f;
+		pCam->unk0x0c.x = matrix->x;
+		pCam->unk0x0c.y = matrix->y + 4.0f;
+		pCam->unk0x0c.z = matrix->z;
+		FUN_00422772(&pos, matrix, &dir);
+		pCam->unk0x00.x += (pos.x - pCam->unk0x00.x) * angle;
+		pCam->unk0x00.z += (pos.z - pCam->unk0x00.z) * angle;
+		pCam->unk0x00.y += (pos.y - pCam->unk0x00.y) * 8.0f * angle;
+	}
 	return 1;
 }
 

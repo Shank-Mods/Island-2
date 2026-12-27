@@ -1,0 +1,6 @@
+#ifndef UNK00654F00_Z18MMP_H
+#define UNK00654F00_Z18MMP_H
+
+void FUN_00654f00();
+
+#endif

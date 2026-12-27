@@ -12,6 +12,7 @@ public:
 	virtual ~cUnk88d968();
 };
 
+void FUN_00862c10();
 void FUN_00862c60(float a);
 void FUN_008631b0(int a, int b);
 void FUN_00863440(struct Vector3* a, struct Vector3* b, int c, int d);

@@ -182,7 +182,7 @@ int FUN_00429940(char* name, struct Matrix4* b, float c, float d, float e, float
 }
 
 // FUNCTION: ISLAND2 0x00429980
-int FUN_00429980()
+int FUN_00429980(char* name, float b, float c, float d, float e, float f, float g, int h, int i, int j)
 {
 	return NOT_SET;
 }

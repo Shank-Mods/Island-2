@@ -30,8 +30,8 @@ void FUN_00723950(struct sUnk00723dc3* a)
 {
 	struct sUnk00723dc3* step;
 	int n;
-	struct sUnk00723950* next;
-	struct sUnk00401b8e* actor;
+	struct sUnk00723950* pFruit;
+	struct sUnk00401b8e* pBip;
 	int k;
 	struct Vector3 from;
 	struct sUnk0041abfe* pActor;
@@ -39,22 +39,22 @@ void FUN_00723950(struct sUnk00723dc3* a)
 	float dist;
 
 	step = a;
-	next = step->unk0x28;
-	actor = &g_unk0x00975e44[74];
+	pFruit = step->unk0x28;
+	pBip = &g_unk0x00975e44[74];
 	n = 0;
 	for (k = 0; k < 10; k++) {
-		if (next->unk0x54 == 1) {
-			if (step->unk0x398 > next->unk0x50 + 50)
-				next->unk0x54 = 0;
+		if (pFruit->unk0x54 == 1) {
+			if (step->unk0x398 > pFruit->unk0x50 + 50)
+				pFruit->unk0x54 = 0;
 			else {
-				next->unk0x00.x += next->unk0x40.x * 4.0f;
-				next->unk0x00.y += next->unk0x40.y * 4.0f;
-				next->unk0x00.z += next->unk0x40.z * 4.0f;
-				next->unk0x4c += DEGREES(30);
-				FUN_004220a1(&next->unk0x00, 0.0f, 0.0f, next->unk0x4c);
-				from.x = actor->unk0x0c.x - next->unk0x00.x;
-				from.y = actor->unk0x0c.y - next->unk0x00.y;
-				from.z = actor->unk0x0c.z - next->unk0x00.z;
+				pFruit->unk0x00.x += pFruit->unk0x40.x * 4.0f;
+				pFruit->unk0x00.y += pFruit->unk0x40.y * 4.0f;
+				pFruit->unk0x00.z += pFruit->unk0x40.z * 4.0f;
+				pFruit->unk0x4c += DEGREES(30);
+				FUN_004220a1(&pFruit->unk0x00, 0.0f, 0.0f, pFruit->unk0x4c);
+				from.x = pBip->unk0x0c.x - pFruit->unk0x00.x;
+				from.y = pBip->unk0x0c.y - pFruit->unk0x00.y;
+				from.z = pBip->unk0x0c.z - pFruit->unk0x00.z;
 				dist = sqrt(from.x * from.x + from.y * from.y + from.z * from.z);
 				if (dist < 6.4f) {
 					from.y = FABS(g_unk0x05d5057c[g_unk0x05d50794]);
@@ -73,11 +73,11 @@ void FUN_00723950(struct sUnk00723dc3* a)
 					else
 						g_unk0x05d50794++;
 					FUN_00881810(&from);
-					next->unk0x40.x = from.x;
-					next->unk0x40.y = from.y;
-					next->unk0x40.z = from.z;
-					actor = &g_unk0x00975e44[74];
-					pActor = FUN_0086d629(actor->unk0x5c);
+					pFruit->unk0x40.x = from.x;
+					pFruit->unk0x40.y = from.y;
+					pFruit->unk0x40.z = from.z;
+					pBip = &g_unk0x00975e44[74];
+					pActor = FUN_0086d629(pBip->unk0x5c);
 					other = (struct sUnk0071e94c*) pActor->unk0x10;
 					if (!other->unk0x80) {
 						FUN_0042a1a0(g_unk0x05d5052c);
@@ -91,7 +91,7 @@ void FUN_00723950(struct sUnk00723dc3* a)
 			}
 			n++;
 		}
-		next++;
+		pFruit++;
 	}
 	step->unk0x398++;
 }
@@ -100,7 +100,7 @@ void FUN_00723950(struct sUnk00723dc3* a)
 void FUN_00723c4e(struct sUnk00723dc3* a, struct sUnk00401b8e* b)
 {
 	struct sUnk00723dc3* next;
-	struct sUnk00723950* actor;
+	struct sUnk00723950* pFruit;
 	struct Matrix4* matrix;
 	struct sUnk00401b8e* pActor;
 	int loop;
@@ -109,7 +109,7 @@ void FUN_00723c4e(struct sUnk00723dc3* a, struct sUnk00401b8e* b)
 	struct sUnk0071e94c* node;
 
 	next = a;
-	actor = next->unk0x28;
+	pFruit = next->unk0x28;
 	matrix = &b->unk0x0c;
 	pActor = &g_unk0x00975e44[74];
 	pOther = FUN_0086d629(pActor->unk0x5c);
@@ -117,22 +117,22 @@ void FUN_00723c4e(struct sUnk00723dc3* a, struct sUnk00401b8e* b)
 	if (node->unk0x60 < 320.0f)
 		return;
 	for (loop = 0; loop < 10; loop++) {
-		if (!actor->unk0x54) {
-			actor->unk0x54 = 1;
-			actor->unk0x50 = next->unk0x398;
+		if (!pFruit->unk0x54) {
+			pFruit->unk0x54 = 1;
+			pFruit->unk0x50 = next->unk0x398;
 			diff.x = b->unk0x0c.x;
 			diff.y = b->unk0x0c.y;
 			diff.z = b->unk0x0c.z;
-			actor->unk0x4c = 0.0f;
-			FUN_004221e4(&actor->unk0x00, 0.0f, DEGREES(315), 0.0f, diff.x, diff.y, diff.z);
-			actor->unk0x40.x = pActor->unk0x0c.x - b->unk0x0c.x;
-			actor->unk0x40.y = pActor->unk0x0c.y - b->unk0x0c.y;
-			actor->unk0x40.z = pActor->unk0x0c.z - b->unk0x0c.z;
-			FUN_00881810(&actor->unk0x40);
+			pFruit->unk0x4c = 0.0f;
+			FUN_004221e4(&pFruit->unk0x00, 0.0f, DEGREES(315), 0.0f, diff.x, diff.y, diff.z);
+			pFruit->unk0x40.x = pActor->unk0x0c.x - b->unk0x0c.x;
+			pFruit->unk0x40.y = pActor->unk0x0c.y - b->unk0x0c.y;
+			pFruit->unk0x40.z = pActor->unk0x0c.z - b->unk0x0c.z;
+			FUN_00881810(&pFruit->unk0x40);
 			loop = 11;
 			FUN_00429ff0(g_unk0x05d50538, &b->unk0x0c.x);
 		}
-		actor++;
+		pFruit++;
 	}
 }
 
@@ -140,21 +140,21 @@ void FUN_00723c4e(struct sUnk00723dc3* a, struct sUnk00401b8e* b)
 int FUN_00723dc3(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
 	struct sUnk00723dc3* pThis = (struct sUnk00723dc3*) b;
-	int n;
-	struct sUnk00401b8e* actor;
+	int nFrame;
+	struct sUnk00401b8e* pBip;
 	float distSq;
-	float delta;
-	int loop;
+	float xDist;
+	int number;
 
-	actor = &g_unk0x00975e44[74];
-	delta = FABS(actor->unk0x0c.x - a->unk0x0c.x);
-	distSq = FABS(actor->unk0x0c.z - a->unk0x0c.z);
+	pBip = &g_unk0x00975e44[74];
+	xDist = FABS(pBip->unk0x0c.x - a->unk0x0c.x);
+	distSq = FABS(pBip->unk0x0c.z - a->unk0x0c.z);
 	if (distSq < 160.0f) {
-		if (delta < 160.0f) {
-			delta *= delta;
+		if (xDist < 160.0f) {
+			xDist *= xDist;
 			distSq *= distSq;
-			delta += distSq;
-			if (delta < 25600.0f) {
+			xDist += distSq;
+			if (xDist < 25600.0f) {
 				if (!pThis->unk0x39c) {
 					FUN_004232a3(a->unk0x08, pThis->unk0x20, 0.0f);
 					pThis->unk0x39c = 1;
@@ -169,10 +169,10 @@ int FUN_00723dc3(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	else
 		pThis->unk0x39c = 0;
 	FUN_0042336a(a->unk0x08, 1.0f);
-	n = (int) FUN_0042333f(a->unk0x08);
+	nFrame = (int) FUN_0042333f(a->unk0x08);
 	if (pThis->unk0x39c == 1) {
-		loop = (int) FUN_004209ae(FUN_0041df61()) % 90;
-		switch (loop) {
+		number = (int) FUN_004209ae(FUN_0041df61()) % 90;
+		switch (number) {
 		case 15:
 			FUN_00429ff0(g_unk0x05d50518, &a->unk0x0c.x);
 			break;
@@ -183,7 +183,7 @@ int FUN_00723dc3(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			FUN_00429ff0(g_unk0x05d50510, &a->unk0x0c.x);
 			break;
 		}
-		if (n >= 15.0f && n < 16.0f || n >= 35.0f && n < 36.0f || n >= 54.0f && n < 55.0f)
+		if (nFrame >= 15.0f && nFrame < 16.0f || nFrame >= 35.0f && nFrame < 36.0f || nFrame >= 54.0f && nFrame < 55.0f)
 			FUN_00723c4e((struct sUnk00723dc3*) b, a);
 	}
 	else if (pThis->unk0x39c == 2) {
@@ -202,6 +202,7 @@ int FUN_00724062(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x0072407c
 int FUN_0072407c(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {
@@ -209,18 +210,16 @@ int FUN_0072407c(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	struct Matrix4 rot;
 	int n;
 	struct Vector3 dir;
-	float radius;
-	float ratio;
-	float distSq;
+	struct Vector3 vecUp;
 	struct Matrix4 matrix;
-	struct Vector3 from;
-	struct sUnk00723950* pActor;
+	struct Vector3 cross;
+	struct sUnk00723950* pShot;
 	struct Matrix4 rotMat;
 	struct Matrix4 transform;
 	struct Vector3 to;
 	struct Vector3 diff;
 
-	pActor = pThis->unk0x28;
+	pShot = pThis->unk0x28;
 	rot.m[0][0] = 4.0f;
 	rot.m[0][1] = 0.0f;
 	rot.m[0][2] = 0.0f;
@@ -253,37 +252,37 @@ int FUN_0072407c(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 	matrix.y = 0.0f;
 	matrix.z = 0.0f;
 	matrix.w = 1.0f;
-	radius = 0.0f;
-	ratio = 1.0f;
-	distSq = 0.0f;
+	vecUp.x = 0.0f;
+	vecUp.y = 1.0f;
+	vecUp.z = 0.0f;
 	COPY_VECTOR(diff, g_unk0x00975e44[74].unk0x0c);
 	COPY_POSITION(to, a);
 	dir.x = diff.x - to.x;
 	dir.y = diff.y - to.y;
 	dir.z = diff.z - to.z;
 	FUN_00881810(&dir);
-	from.x = ratio * dir.z - distSq * dir.y;
-	from.y = distSq * dir.x - radius * dir.z;
-	from.z = radius * dir.y - ratio * dir.x;
-	FUN_00881810(&from);
+	cross.x = vecUp.y * dir.z - vecUp.z * dir.y;
+	cross.y = vecUp.z * dir.x - vecUp.x * dir.z;
+	cross.z = vecUp.x * dir.y - vecUp.y * dir.x;
+	FUN_00881810(&cross);
 	a->unk0x0c.m[2][0] = dir.x;
 	a->unk0x0c.m[2][1] = dir.y;
 	a->unk0x0c.m[2][2] = dir.z;
-	a->unk0x0c.m[1][0] = radius;
-	a->unk0x0c.m[1][1] = ratio;
-	a->unk0x0c.m[1][2] = distSq;
-	a->unk0x0c.m[0][0] = from.x;
-	a->unk0x0c.m[0][1] = from.y;
-	a->unk0x0c.m[0][2] = from.z;
+	a->unk0x0c.m[1][0] = vecUp.x;
+	a->unk0x0c.m[1][1] = vecUp.y;
+	a->unk0x0c.m[1][2] = vecUp.z;
+	a->unk0x0c.m[0][0] = cross.x;
+	a->unk0x0c.m[0][1] = cross.y;
+	a->unk0x0c.m[0][2] = cross.z;
 	FUN_0042acd0(&matrix);
 	FUN_0042b080(a, 0, c, d);
 	FUN_0042acd0(0);
 	for (n = 0; n < 10; n++) {
-		if (pActor->unk0x54 == 1) {
-			FUN_004225e5(&transform, &pActor->unk0x00, &rot);
+		if (pShot->unk0x54 == 1) {
+			FUN_004225e5(&transform, &pShot->unk0x00, &rot);
 			FUN_00426140(pThis->unk0x18, &transform, pThis->unk0x14, 0);
 		}
-		pActor++;
+		pShot++;
 	}
 	return 1;
 }
@@ -306,6 +305,7 @@ int FUN_0072444f(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
+// Unproven: the unused local.
 // FUNCTION: ISLAND2 0x0072448b
 struct sUnk0041abfe* FUN_0072448b(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
 {

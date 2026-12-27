@@ -24,12 +24,12 @@ struct sUnk007213a7 {
 	int unk0x2c;
 	struct sUnk00720f80* unk0x30;
 	int unk0x34;
-	int unk0x38;
+	float unk0x38;
 };
 
 struct sUnk00721968 {
 	int unk0x00;
-	int unk0x04;
+	float unk0x04;
 };
 
 // GLOBAL: ISLAND2 0x0090d1f8

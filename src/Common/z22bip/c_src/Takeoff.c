@@ -107,6 +107,7 @@ void FUN_0072086e()
 	pCamera->unk0x00.y += (dir.y - pCamera->unk0x00.y) * angle;
 }
 
+// Unproven: the unused locals.
 // FUNCTION: ISLAND2 0x007209a4
 int FUN_007209a4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -212,8 +213,8 @@ struct sUnk0041abfe* FUN_00720cfb(struct sUnk00401b8e* a, void* b, struct sUnk00
 {
 	struct sUnk00720cfb* pData = (struct sUnk00720cfb*) b;
 	struct sUnk007209a4* pThis;
-	FILE* actor;
-	int loop;
+	FILE* fp;
+	int number;
 
 	if (!c) {
 		pThis = (struct sUnk007209a4*) FUN_0041c028(sizeof(struct sUnk007209a4), 1, FILE_NAME, 357);
@@ -224,14 +225,14 @@ struct sUnk0041abfe* FUN_00720cfb(struct sUnk00401b8e* a, void* b, struct sUnk00
 	pThis->unk0x00.unk0x00 = d;
 	pThis->unk0x00.unk0x0c = e;
 	pThis->unk0x00.unk0x0e = f;
-	actor = FUN_0041db33(pData->unk0x00, "rb", FILE_NAME, 371);
-	FUN_0041d640(&loop, sizeof(int), 1, actor);
-	FUN_0041d640(&loop, sizeof(int), 1, actor);
-	FUN_0041d640(&pThis->unk0x34, sizeof(struct Vector3), 1, actor);
-	FUN_0041d640(&pThis->unk0x4c, sizeof(struct Vector3), 1, actor);
-	FUN_0041d640(&pThis->unk0x40, sizeof(struct Vector3), 1, actor);
-	FUN_0041d640(&pThis->unk0x58, sizeof(struct Vector3), 1, actor);
-	FUN_0041dbd9(actor, FILE_NAME, 380);
+	fp = FUN_0041db33(pData->unk0x00, "rb", FILE_NAME, 371);
+	FUN_0041d640(&number, sizeof(int), 1, fp);
+	FUN_0041d640(&number, sizeof(int), 1, fp);
+	FUN_0041d640(&pThis->unk0x34, sizeof(struct Vector3), 1, fp);
+	FUN_0041d640(&pThis->unk0x4c, sizeof(struct Vector3), 1, fp);
+	FUN_0041d640(&pThis->unk0x40, sizeof(struct Vector3), 1, fp);
+	FUN_0041d640(&pThis->unk0x58, sizeof(struct Vector3), 1, fp);
+	FUN_0041dbd9(fp, FILE_NAME, 380);
 	pThis->unk0x64 = 0;
 	g_unk0x05d507c0 = pThis;
 	pThis->unk0x68 = 0;

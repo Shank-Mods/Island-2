@@ -138,6 +138,7 @@ public:
 	struct sUnk0043c940 unk0x38;
 	struct sUnk0043c940 unk0x48;
 	struct sUnk0043c940 unk0x58;
+	int unk0x68;
 };
 
 // SetEmiPrimitive

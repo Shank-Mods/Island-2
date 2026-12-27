@@ -80,6 +80,7 @@ void FUN_005cd3d4(struct Vector3 a, struct Vector3 b)
 		FUN_00429ff0(g_unk0x05d4d918, &b.x);
 }
 
+// Unproven: the unused locals.
 // FUNCTION: ISLAND2 0x005cd486
 int FUN_005cd486(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

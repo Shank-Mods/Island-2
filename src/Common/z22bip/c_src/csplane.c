@@ -111,6 +111,7 @@ struct sUnk0041abfe* FUN_00722890(struct sUnk00401b8e* a, void* b, struct sUnk00
 {
 	void* pData = b;
 	struct sUnk007224f0* pThis;
+	int count;
 
 	if (!c) {
 		pThis = (struct sUnk007224f0*) FUN_0041c028(sizeof(struct sUnk007224f0), 1, FILE_NAME, 230);
@@ -122,7 +123,8 @@ struct sUnk0041abfe* FUN_00722890(struct sUnk00401b8e* a, void* b, struct sUnk00
 	pThis->unk0x00.unk0x0c = e;
 	pThis->unk0x00.unk0x0e = f;
 	pThis->unk0x2c = 0.00027f;
-	pThis->unk0x28 = 1.0f / (FUN_008821c0(g_unk0x05d5037c));
+	count = FUN_008821c0(g_unk0x05d5037c);
+	pThis->unk0x28 = 1.0f / count;
 	pThis->unk0x24 = 0.0f;
 	pThis->unk0x1c = 1.0f;
 	pThis->unk0x18 = 50.0f;

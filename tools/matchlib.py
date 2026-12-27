@@ -80,7 +80,8 @@ def compile_source(path, flags=(), toolchain=settings.DEFAULT_TOOLCHAIN):
     obj.parent.mkdir(parents=True, exist_ok=True)
     own = obj.with_suffix(f".{os.getpid()}.obj")  # parallel runs must not write the same file
     use = settings.flags_for(relative.as_posix())
-    r = subprocess.run([str(vc / "Bin/CL.EXE"), *use, *flags, "/I" + str(settings.INCLUDE), "/I" + str(SRC), *("/I" + str(p) for p in sorted(SRC.glob("*/*/c_hdrs"))), "/Fo" + str(own), str(path)],
+    r = subprocess.run([str(vc / "Bin/CL.EXE"), *use, *flags, "/I" + str(settings.DIRECTX / "include"), "/I" + str(vc / "Include"),  # first: Z07CSI has a Control.h too
+                        "/I" + str(settings.INCLUDE), "/I" + str(SRC), *("/I" + str(p) for p in sorted(SRC.glob("*/*/c_hdrs"))), "/Fo" + str(own), str(path)],
                        cwd=WORK, env=env, capture_output=True, text=True)
     if r.returncode == 0:
         for _ in range(50):  # another process may be reading the previous object

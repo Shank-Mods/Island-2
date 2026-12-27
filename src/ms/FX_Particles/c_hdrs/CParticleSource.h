@@ -84,7 +84,7 @@ extern int g_unk0x05d399b4;
 
 // A random part of something, and a random number between two others.
 #define RANDOM_OF(range) ((range) * (NEXT_RANDOM()))
-#define RANDOM_BETWEEN(first, last) (RANDOM_OF((last) - (first)) + (first))
+#define RANDOM_BETWEEN(first, last) (((last) - (first)) * NEXT_RANDOM() + (first))
 
 void FUN_00438fd0(struct Vector3* a, struct Matrix4* b);
 void FUN_00439130();
