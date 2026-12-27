@@ -112,6 +112,7 @@ address,type,symbol
 008426c0,library,??_L@YGXPAXIHP6EX0@Z1@Z
 00842760,library,??_M@YGXPAXIHP6EX0@Z@Z
 00842810,library,?__ArrayUnwind@@YGXPAXIHP6EX0@Z@Z
+008428c0,library,__CIasin
 008428d4,library,_asin
 008429a0,library,_isleadbyte
 00842a60,library,_iswspace
@@ -399,6 +400,8 @@ address,type,symbol
 00889edc,global,_GUID_SysKeyboard
 00889eec,global,_GUID_SysMouse
 0088a04c,global,_IID_IDirectInput8A
+0088abfc,global,_IID_IDirect3D7
+0088af2c,global,_IID_IDirectDraw7
 0088b18c,global,_c_dfDIMouse2
 0088b394,global,_c_dfDIKeyboard
 0088b59c,global,_c_dfDIJoystick2

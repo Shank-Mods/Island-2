@@ -616,7 +616,7 @@ bool cUnk436d20::FUN_00438cf0(class cUnk43b4e0* a, struct Matrix4* b, struct Vec
 
 // Makes a matrix that looks along a direction.
 // Not matched yet: the order of two products and the registers that hold the results.
-// FUNCTION: ISLAND2 0x00438fd0
+// STUB: ISLAND2 0x00438fd0
 void cUnk436d20::FUN_00438fd0(struct Vector3* a, struct Matrix4* b)
 {
 	struct Vector3 direction = *a;

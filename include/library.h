@@ -37,6 +37,8 @@
 // _strnicmp
 // LIBRARY: ISLAND2 0x008417b0
 // _srand
+// LIBRARY: ISLAND2 0x008428c0
+// __CIasin
 // LIBRARY: ISLAND2 0x00842b40
 // _atan2
 // GLOBAL: ISLAND2 0x0088abfc

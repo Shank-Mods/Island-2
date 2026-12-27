@@ -137,3 +137,8 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - The same call in both arms of an `if` gives push, jmp, push; one call with `?:` as the argument does not.
 - `jmp` in its long form (`e9`) over padding only is a function of its own that calls the next one. In the table of start-up functions it is `$E2` of a
   global object, and a bare `ret` behind it is `$E1`: the constructor is empty.
+- `new` of a class needs an exception frame, unless the body of its constructor was seen earlier in the same file: evidence for the borders of files.
+- `v.x * (scale)`, as in a macro, gives `fld scale; fmul v.x`. `x = a - b; x /= c * d;` stores in another order than one expression.
+- A local that is set after the last use of a parameter can take the parameter's stack slot, so the order of initialisation shows.
+- `ring = &array[i]` decides the base of a loop's pointer. Two loops that share a variable get another slot than two variables.
+- The budget for inlining is used up in order of position; an `inline` function that is then refused is emitted after its first user.

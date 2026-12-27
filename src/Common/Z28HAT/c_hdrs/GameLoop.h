@@ -27,8 +27,6 @@ extern struct sUnk00421226* g_unk0x05d4d250;
 extern int g_unk0x05d4d254;
 // GLOBAL: ISLAND2 0x05d4d258
 extern int g_unk0x05d4d258;
-// GLOBAL: ISLAND2 0x00976358
-extern int g_unk0x00976358;
 
 void FUN_00559940();
 void FUN_00559945(int* a);

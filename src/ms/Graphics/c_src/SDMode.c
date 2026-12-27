@@ -59,7 +59,6 @@ RECT g_unk0x00976720;
 HWND g_unk0x00976730;
 
 LPDIRECT3DDEVICE7 g_unk0x00976078;
-int g_unk0x00976714;
 int g_unk0x00976738;
 int g_unk0x0097673c;
 int g_unk0x00976740;

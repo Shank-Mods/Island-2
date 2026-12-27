@@ -57,7 +57,8 @@
 	SET_CORNER((box)[6], x2, y2, z2); \
 	SET_CORNER((box)[7], x1, y2, z2)
 
-// FUNCTION: ISLAND2 0x008638c0
+// Not matched yet: the order of the two registers of three addresses in the first loop over the meshes, and how it adds to the count.
+// STUB: ISLAND2 0x008638c0
 void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 {
 	struct sUnk008620c0* parts = unk0x28;
@@ -70,7 +71,7 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 	struct sUnk00970178 planes[6];
 	D3DVERTEX corners[9];
 	struct Vector3 normals[3];
-	char name[256];
+	char name[260];
 	float width;
 	float height;
 	float depth;
@@ -86,6 +87,9 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 	int l;
 	int m;
 	int n;
+	int o;
+	int p;
+	int q;
 
 	if (!g_unk0x00979c8c)
 		count = unk0x0c->unk0x00;
@@ -95,19 +99,19 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 	unk0x44[0] = b;
 	unk0x44[1] = c;
 	unk0x44[2] = d;
-	for (i = 0; i < count; i++) {
-		if (a[i].x < minX)
-			minX = a[i].x;
-		if (a[i].y < minY)
-			minY = a[i].y;
-		if (a[i].z < minZ)
-			minZ = a[i].z;
-		if (a[i].x > maxX)
-			maxX = a[i].x;
-		if (a[i].y > maxY)
-			maxY = a[i].y;
-		if (a[i].z > maxZ)
-			maxZ = a[i].z;
+	for (l = 0; l < count; l++) {
+		if (a[l].x < minX)
+			minX = a[l].x;
+		if (a[l].y < minY)
+			minY = a[l].y;
+		if (a[l].z < minZ)
+			minZ = a[l].z;
+		if (a[l].x > maxX)
+			maxX = a[l].x;
+		if (a[l].y > maxY)
+			maxY = a[l].y;
+		if (a[l].z > maxZ)
+			maxZ = a[l].z;
 	}
 	minX -= 1.0f;
 	minY -= 1.0f;
@@ -119,13 +123,13 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 	height = (maxY - minY) / c;
 	depth = (maxZ - minZ) / d;
 	unk0x74 = (class cUnk8620c0**) FUN_0041c028(unk0x70 * sizeof(class cUnk8620c0*), 1, FILE_NAME, 169);
-	for (i = 0; i < unk0x70; i++) {
-		unk0x74[i] = new (FILE_NAME, 171) cUnk8620c0();
-		unk0x74[i]->unk0x24 = unk0x24;
-		unk0x74[i]->unk0x6c = (struct Vector3*) FUN_0041c028(8 * sizeof(struct Vector3), 1, FILE_NAME, 173);
-		unk0x74[i]->unk0x28 = (struct sUnk008620c0*) FUN_0041c028(unk0x24 * sizeof(struct sUnk008620c0), 1, FILE_NAME, 174);
-		for (j = 0; j < unk0x24; j++)
-			memset(&unk0x74[i]->unk0x28[j], 0, sizeof(struct sUnk008620c0));
+	for (l = 0; l < unk0x70; l++) {
+		unk0x74[l] = new (FILE_NAME, 171) cUnk8620c0();
+		unk0x74[l]->unk0x24 = unk0x24;
+		unk0x74[l]->unk0x6c = (struct Vector3*) FUN_0041c028(8 * sizeof(struct Vector3), 1, FILE_NAME, 173);
+		unk0x74[l]->unk0x28 = (struct sUnk008620c0*) FUN_0041c028(unk0x24 * sizeof(struct sUnk008620c0), 1, FILE_NAME, 174);
+		for (m = 0; m < unk0x24; m++)
+			memset(&unk0x74[l]->unk0x28[m], 0, sizeof(struct sUnk008620c0));
 	}
 
 	x = minX;
@@ -136,6 +140,7 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 			z = minZ;
 			for (k = 0; k < d; k++) {
 				class cUnk8620c0* mesh = unk0x74[(i * c + j) * d + k];
+				struct sUnk008620c0* part;
 
 				sprintf(name, "Part_%d_%d_%d.msh", i, j, k);
 				mesh->unk0x40 = (char*) FUN_0041c028(strlen(name) + 1, 1, FILE_NAME, 191);
@@ -146,15 +151,16 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 				SET_BOX(mesh->unk0x6c, x, y, z, x + width, y + height, z + depth);
 				z += depth;
 				SET_PLANES(planes, mesh->unk0x6c);
-				for (l = 0; l < unk0x24; l++) {
-					for (m = 0; m < parts[l].unk0x04 / 3; m++) {
-						corners[0] = a[parts[l].unk0x10[m * 3] + parts[l].unk0x08];
-						corners[1] = a[parts[l].unk0x10[m * 3 + 1] + parts[l].unk0x08];
-						corners[2] = a[parts[l].unk0x10[m * 3 + 2] + parts[l].unk0x08];
+				for (o = 0; o < unk0x24; o++) {
+					for (m = 0; m < parts[o].unk0x04 / 3; m++) {
+						corners[0] = a[parts[o].unk0x10[m * 3] + parts[o].unk0x08];
+						corners[1] = a[parts[o].unk0x10[m * 3 + 1] + parts[o].unk0x08];
+						corners[2] = a[parts[o].unk0x10[m * 3 + 2] + parts[o].unk0x08];
 						switch (FUN_008637d0(planes, corners, &outside)) {
 						case 0:
 						case 1:
-							unk0x74[(i * c + j) * d + k]->unk0x28[l].unk0x04 += 3;
+							part = &unk0x74[(i * c + j) * d + k]->unk0x28[o];
+							part->unk0x04 += 3;
 							break;
 						case 2:
 							printf("");
@@ -168,19 +174,19 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 		x += width;
 	}
 
-	for (i = 0; i < unk0x70; i++) {
+	for (l = 0; l < unk0x70; l++) {
 		total = 0;
-		for (j = 0; j < unk0x74[i]->unk0x24; j++)
-			total += unk0x74[i]->unk0x28[j].unk0x04;
-		unk0x74[i]->unk0x14 = (unsigned short*) FUN_0041c028(total * sizeof(unsigned short), 1, FILE_NAME, 249);
-		unk0x74[i]->unk0x08 = (D3DVERTEX*) FUN_0041c028(total * sizeof(D3DVERTEX), 1, FILE_NAME, 250);
-		unk0x74[i]->unk0x1c = (struct Vector3*) FUN_0041c028(total * sizeof(struct Vector3), 1, FILE_NAME, 251);
-		unk0x74[i]->unk0x18 = FUN_0041c028(total * sizeof(struct Vector3), 1, FILE_NAME, 252);
-		unk0x74[i]->unk0x68 = (int*) FUN_0041c028(unk0x74[i]->unk0x24 * sizeof(int), 1, FILE_NAME, 253);
-		for (j = 0; j < unk0x74[i]->unk0x24; j++) {
-			unk0x74[i]->unk0x28[j].unk0x10 = &unk0x74[i]->unk0x14[total];
-			total += unk0x74[i]->unk0x28[j].unk0x04;
-			unk0x74[i]->unk0x28[j].unk0x04 = 0;
+		for (j = 0; j < unk0x74[l]->unk0x24; j++)
+			total += unk0x74[l]->unk0x28[j].unk0x04;
+		unk0x74[l]->unk0x14 = (unsigned short*) FUN_0041c028(total * sizeof(unsigned short), 1, FILE_NAME, 249);
+		unk0x74[l]->unk0x08 = (D3DVERTEX*) FUN_0041c028(total * sizeof(D3DVERTEX), 1, FILE_NAME, 250);
+		unk0x74[l]->unk0x1c = (struct Vector3*) FUN_0041c028(total * sizeof(struct Vector3), 1, FILE_NAME, 251);
+		unk0x74[l]->unk0x18 = FUN_0041c028(total * sizeof(struct Vector3), 1, FILE_NAME, 252);
+		unk0x74[l]->unk0x68 = (int*) FUN_0041c028(unk0x74[l]->unk0x24 * sizeof(int), 1, FILE_NAME, 253);
+		for (j = 0; j < unk0x74[l]->unk0x24; j++) {
+			unk0x74[l]->unk0x28[j].unk0x10 = &unk0x74[l]->unk0x14[total];
+			total += unk0x74[l]->unk0x28[j].unk0x04;
+			unk0x74[l]->unk0x28[j].unk0x04 = 0;
 		}
 	}
 
@@ -201,13 +207,13 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 				for (l = 0; l < unk0x24; l++) {
 					part->unk0x10 = &mesh->unk0x14[count];
 					part->unk0x08 = mesh->unk0x04;
-					for (m = 0; m < parts[l].unk0x04 / 3; m++) {
-						corners[0] = a[parts[l].unk0x10[m * 3] + parts[l].unk0x08];
-						corners[1] = a[parts[l].unk0x10[m * 3 + 1] + parts[l].unk0x08];
-						corners[2] = a[parts[l].unk0x10[m * 3 + 2] + parts[l].unk0x08];
-						normals[0] = unk0x1c[parts[l].unk0x10[m * 3] + parts[l].unk0x08];
-						normals[1] = unk0x1c[parts[l].unk0x10[m * 3 + 1] + parts[l].unk0x08];
-						normals[2] = unk0x1c[parts[l].unk0x10[m * 3 + 2] + parts[l].unk0x08];
+					for (p = 0; p < parts[l].unk0x04 / 3; p++) {
+						corners[0] = a[parts[l].unk0x10[p * 3] + parts[l].unk0x08];
+						corners[1] = a[parts[l].unk0x10[p * 3 + 1] + parts[l].unk0x08];
+						corners[2] = a[parts[l].unk0x10[p * 3 + 2] + parts[l].unk0x08];
+						normals[0] = unk0x1c[parts[l].unk0x10[p * 3] + parts[l].unk0x08];
+						normals[1] = unk0x1c[parts[l].unk0x10[p * 3 + 1] + parts[l].unk0x08];
+						normals[2] = unk0x1c[parts[l].unk0x10[p * 3 + 2] + parts[l].unk0x08];
 						switch (FUN_008637d0(planes, corners, &outside)) {
 						case 0:
 						case 1:
@@ -231,39 +237,38 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 		x += width;
 	}
 
-	total = 0;
-	for (i = 0; i < unk0x70; i++) {
+	for (l = 0; l < unk0x70; l++) {
 		count = 0;
-		for (j = 0; j < unk0x74[i]->unk0x24; j++)
-			count += unk0x74[i]->unk0x28[j].unk0x04;
+		for (m = 0; m < unk0x74[l]->unk0x24; m++)
+			count += unk0x74[l]->unk0x28[m].unk0x04;
 	}
 
-	for (i = 0; i < unk0x70; i++) {
-		class cUnk8620c0* mesh = unk0x74[i];
+	for (q = 0; q < unk0x70; q++) {
+		class cUnk8620c0* mesh = unk0x74[q];
 
-		for (j = 0; j < mesh->unk0x24; j++) {
-			memcpy(&mesh->unk0x28[j], &unk0x28[j], 4);
-			if (mesh->unk0x28[j].unk0x04 % 3)
+		for (i = 0; i < mesh->unk0x24; i++) {
+			memcpy(&mesh->unk0x28[i], &unk0x28[i], 4);
+			if (mesh->unk0x28[i].unk0x04 % 3)
 				DEBUG_BREAK();
-			for (k = 0; k < mesh->unk0x28[j].unk0x04; k++) {
-				mesh->unk0x28[j].unk0x10[k] -= mesh->unk0x28[j].unk0x08;
-				if (mesh->unk0x28[j].unk0x10[k] > 0xffdc)
+			for (n = 0; n < mesh->unk0x28[i].unk0x04; n++) {
+				mesh->unk0x28[i].unk0x10[n] -= mesh->unk0x28[i].unk0x08;
+				if (mesh->unk0x28[i].unk0x10[n] > 0xffdc)
 					DEBUG_BREAK();
 			}
 		}
 	}
 
 	if (!g_unk0x00979c8c) {
-		for (i = 0; i < unk0x70; i++) {
-			class cUnk8620c0* mesh = unk0x74[i];
+		for (q = 0; q < unk0x70; q++) {
+			class cUnk8620c0* mesh = unk0x74[q];
 
 			if (mesh->unk0x04)
 				mesh->unk0x0c = new (FILE_NAME, 348) cUnk40f790(mesh->unk0x04, mesh->unk0x08, D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX2);
 		}
 	}
 
-	for (i = 0; i < unk0x70; i++) {
-		class cUnk8620c0* mesh = unk0x74[i];
+	for (q = 0; q < unk0x70; q++) {
+		class cUnk8620c0* mesh = unk0x74[q];
 
 		minX = 99999.0f;
 		minY = 99999.0f;
@@ -271,9 +276,9 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 		maxX = -99999.0f;
 		maxY = -99999.0f;
 		maxZ = -99999.0f;
-		for (j = 0; j < mesh->unk0x24; j++) {
-			for (k = 0; k < mesh->unk0x28[j].unk0x0c; k++) {
-				D3DVERTEX* vertex = &mesh->unk0x08[mesh->unk0x28[j].unk0x08 + k];
+		for (m = 0; m < mesh->unk0x24; m++) {
+			for (n = 0; n < mesh->unk0x28[m].unk0x0c; n++) {
+				D3DVERTEX* vertex = &mesh->unk0x08[mesh->unk0x28[m].unk0x08 + n];
 
 				if (vertex->x < minX)
 					minX = vertex->x;

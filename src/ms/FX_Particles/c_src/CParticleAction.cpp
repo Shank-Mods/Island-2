@@ -12,7 +12,7 @@
 
 // Makes the action for a line with SetEmiPrimitive: h of the shape g.
 // Not matched yet: the original jumps to one common end where this copies the end into every case.
-// FUNCTION: ISLAND2 0x0043cc50
+// STUB: ISLAND2 0x0043cc50
 class cUnk887180* FUN_0043cc50(class cUnk436d20* a, class cUnk43ba20* b, char* c, char* d, float* e, float* f, char* g, char* h, float* i)
 {
 	class cUnk887180* action = NULL;

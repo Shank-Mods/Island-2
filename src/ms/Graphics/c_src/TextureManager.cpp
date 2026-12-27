@@ -1,54 +1,238 @@
 #include "TextureManager.h"
 
-// STUB: ISLAND2 0x0040a870
+#include "Material2.h"
+#include "NewFont.h"
+#include "PCDBG_File.h"
+#include "SDAnim.h"
+#include "SDError.h"
+#include "SDMem2.h"
+#include "SDMode.h"
+#include "SDText.h"
+#include "TextureBlock.h"
+#include "unk00404fb0.h"
+#include "unk0040a640.h"
+#include "unk0040ebc0.h"
+#include "unk00421f40.h"
+#include "unk00426290.h"
+
+#include <stdlib.h>
+#include <string.h>
+
+#define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\Graphics\\c_src\\TextureManager.cpp"
+
+#define NOT_SET 0xbabababa
+#define VERTEX_FORMAT (D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1)
+
+int g_unk0x008929b8 = 1;
+int g_unk0x008929bc = 1;
+
+struct sUnk0040a8f0 g_unk0x00892a28[] = {
+	{ DDERR_ALREADYINITIALIZED, "The object has already been initialized. " },
+	{ DDERR_BLTFASTCANTCLIP, "A DirectDrawClipper object is attached to a source surface that has passed into a call to the IDirectDrawSurface4::BltFast method. " },
+	{ DDERR_CANNOTATTACHSURFACE, "A surface cannot be attached to another requested surface. " },
+	{ DDERR_CANNOTDETACHSURFACE, "A surface cannot be detached from another requested surface. " },
+	{ DDERR_CANTCREATEDC, "Windows can not create any more device contexts (DCs), or a DC was requested for a palette-indexed surface when the surface had no palette and the display mode was not palette-indexed (in this case DirectDraw cannot select a proper palette into the DC). " },
+	{ DDERR_CANTDUPLICATE, "Primary and 3-D surfaces, or surfaces that are implicitly created, cannot be duplicated. " },
+	{ DDERR_CANTLOCKSURFACE, "Access to this surface is refused because an attempt was made to lock the primary surface without DCI support. " },
+	{ DDERR_CANTPAGELOCK, "An attempt to page lock a surface failed. Page lock will not work on a display-memory surface or an emulated primary surface. " },
+	{ DDERR_CANTPAGEUNLOCK, "An attempt to page unlock a surface failed. Page unlock will not work on a display-memory surface or an emulated primary surface. " },
+	{ DDERR_CLIPPERISUSINGHWND, "An attempt was made to set a clip list for a DirectDrawClipper object that is already monitoring a window handle. " },
+	{ DDERR_COLORKEYNOTSET, "No source color key is specified for this operation. " },
+	{ DDERR_CURRENTLYNOTAVAIL, "No support is currently available. " },
+	{ DDERR_DCALREADYCREATED, "A device context (DC) has already been returned for this surface. Only one DC can be retrieved for each surface. " },
+	{ DDERR_DEVICEDOESNTOWNSURFACE, "Surfaces created by one DirectDraw device cannot be used directly by another DirectDraw device. " },
+	{ DDERR_DIRECTDRAWALREADYCREATED, "A DirectDraw object representing this driver has already been created for this process. " },
+	{ DDERR_EXCEPTION, "An exception was encountered while performing the requested operation. " },
+	{ DDERR_EXCLUSIVEMODEALREADYSET, "An attempt was made to set the cooperative level when it was already set to exclusive. " },
+	{ DDERR_EXPIRED, "The data has expired and is therefore no longer valid. " },
+	{ DDERR_GENERIC, "There is an undefined error condition. " },
+	{ DDERR_HEIGHTALIGN, "The height of the provided rectangle is not a multiple of the required alignment. " },
+	{ DDERR_HWNDALREADYSET, "The DirectDraw cooperative level window handle has already been set. It cannot be reset while the process has surfaces or palettes created. " },
+	{ DDERR_HWNDSUBCLASSED, "DirectDraw is prevented from restoring state because the DirectDraw cooperative level window handle has been subclassed. " },
+	{ DDERR_IMPLICITLYCREATED, "The surface cannot be restored because it is an implicitly created surface. " },
+	{ DDERR_INCOMPATIBLEPRIMARY, "The primary surface creation request does not match with the existing primary surface. " },
+	{ DDERR_INVALIDCAPS, "One or more of the capability bits passed to the callback function are incorrect. " },
+	{ DDERR_INVALIDCLIPLIST, "DirectDraw does not support the provided clip list. " },
+	{ DDERR_INVALIDDIRECTDRAWGUID, "The globally unique identifier (GUID) passed to the DirectDrawCreate function is not a valid DirectDraw driver identifier. " },
+	{ DDERR_INVALIDMODE, "DirectDraw does not support the requested mode. " },
+	{ DDERR_INVALIDOBJECT, "DirectDraw received a pointer that was an invalid DirectDraw object. " },
+	{ DDERR_INVALIDPARAMS, "One or more of the parameters passed to the method are incorrect. " },
+	{ DDERR_INVALIDPIXELFORMAT, "The pixel format was invalid as specified. " },
+	{ DDERR_INVALIDPOSITION, "The position of the overlay on the destination is no longer legal. " },
+	{ DDERR_INVALIDRECT, "The provided rectangle was invalid. " },
+	{ DDERR_INVALIDSTREAM, "The specified stream contains invalid data. " },
+	{ DDERR_INVALIDSURFACETYPE, "The requested operation could not be performed because the surface was of the wrong type. " },
+	{ DDERR_LOCKEDSURFACES, "One or more surfaces are locked, causing the failure of the requested operation. " },
+	{ DDERR_MOREDATA, "There is more data available than the specified buffer size can hold. " },
+	{ DDERR_NO3D, "No 3-D hardware or emulation is present. " },
+	{ DDERR_NOALPHAHW, "No alpha acceleration hardware is present or available, causing the failure of the requested operation. " },
+	{ DDERR_NOBLTHW, "No blitter hardware is present. " },
+	{ DDERR_NOCLIPLIST, "No clip list is available. " },
+	{ DDERR_NOCLIPPERATTACHED, "No DirectDrawClipper object is attached to the surface object. " },
+	{ DDERR_NOCOLORCONVHW, "The operation cannot be carried out because no color-conversion hardware is present or available. " },
+	{ DDERR_NOCOLORKEY, "The surface does not currently have a color key. " },
+	{ DDERR_NOCOLORKEYHW, "The operation cannot be carried out because there is no hardware support for the destination color key. " },
+	{ DDERR_NOCOOPERATIVELEVELSET, "A create function is called without the IDirectDraw4::SetCooperativeLevel method being called. " },
+	{ DDERR_NODC, "No DC has ever been created for this surface. " },
+	{ DDERR_NODDROPSHW, "No DirectDraw raster operation (ROP) hardware is available. " },
+	{ DDERR_NODIRECTDRAWHW, "Hardware-only DirectDraw object creation is not possible; the driver does not support any hardware. " },
+	{ DDERR_NODIRECTDRAWSUPPORT, "DirectDraw support is not possible with the current display driver. " },
+	{ DDERR_NOEMULATION, "Software emulation is not available. " },
+	{ DDERR_NOEXCLUSIVEMODE, "The operation requires the application to have exclusive mode, but the application does not have exclusive mode. " },
+	{ DDERR_NOFLIPHW, "Flipping visible surfaces is not supported. " },
+	{ DDERR_NOFOCUSWINDOW, "An attempt was made to create or set a device window without first setting the focus window. " },
+	{ DDERR_NOGDI, "No GDI is present. " },
+	{ DDERR_NOHWND, "Clipper notification requires a window handle, or no window handle has been previously set as the cooperative level window handle. " },
+	{ DDERR_NOMIPMAPHW, "The operation cannot be carried out because no mipmap capable texture mapping hardware is present or available. " },
+	{ DDERR_NOMIRRORHW, "The operation cannot be carried out because no mirroring hardware is present or available. " },
+	{ DDERR_NONONLOCALVIDMEM, "An attempt was made to allocate non-local video memory from a device that does not support non-local video memory. " },
+	{ DDERR_NOOPTIMIZEHW, "The device does not support optimized surfaces. " },
+	{ DDERR_NOOVERLAYDEST, "The IDirectDrawSurface4::GetOverlayPosition method is called on an overlay that the IDirectDrawSurface4::UpdateOverlay method has not been called on to establish a destination. " },
+	{ DDERR_NOOVERLAYHW, "The operation cannot be carried out because no overlay hardware is present or available. " },
+	{ DDERR_NOPALETTEATTACHED, "No palette object is attached to this surface. " },
+	{ DDERR_NOPALETTEHW, "There is no hardware support for 16- or 256-color palettes. " },
+	{ DDERR_NORASTEROPHW, "The operation cannot be carried out because no appropriate raster operation hardware is present or available. " },
+	{ DDERR_NOROTATIONHW, "The operation cannot be carried out because no rotation hardware is present or available. " },
+	{ DDERR_NOSTRETCHHW, "The operation cannot be carried out because there is no hardware support for stretching. " },
+	{ DDERR_NOT4BITCOLOR, "The DirectDrawSurface object is not using a 4-bit color palette and the requested operation requires a 4-bit color palette. " },
+	{ DDERR_NOT4BITCOLORINDEX, "The DirectDrawSurface object is not using a 4-bit color index palette and the requested operation requires a 4-bit color index palette. " },
+	{ DDERR_NOT8BITCOLOR, "The DirectDrawSurface object is not using an 8-bit color palette and the requested operation requires an 8-bit color palette. " },
+	{ DDERR_NOTAOVERLAYSURFACE, "An overlay component is called for a non-overlay surface. " },
+	{ DDERR_NOTEXTUREHW, "The operation cannot be carried out because no texture-mapping hardware is present or available. " },
+	{ DDERR_NOTFLIPPABLE, "An attempt has been made to flip a surface that cannot be flipped. " },
+	{ DDERR_NOTFOUND, "The requested item was not found. " },
+	{ DDERR_NOTINITIALIZED, "An attempt was made to call an interface method of a DirectDraw object created by CoCreateInstance before the object was initialized. " },
+	{ DDERR_NOTLOADED, "The surface is an optimized surface, but it has not yet been allocated any memory. " },
+	{ DDERR_NOTLOCKED, "An attempt is made to unlock a surface that was not locked. " },
+	{ DDERR_NOTPAGELOCKED, "An attempt is made to page unlock a surface with no outstanding page locks. " },
+	{ DDERR_NOTPALETTIZED, "The surface being used is not a palette-based surface. " },
+	{ DDERR_NOVSYNCHW, "The operation cannot be carried out because there is no hardware support for vertical blank synchronized operations. " },
+	{ DDERR_NOZBUFFERHW, "The operation to create a z-buffer in display memory or to perform a blit using a z-buffer cannot be carried out because there is no hardware support for z-buffers. " },
+	{ DDERR_NOZOVERLAYHW, "The overlay surfaces cannot be z-layered based on the z-order because the hardware does not support z-ordering of overlays. " },
+	{ DDERR_OUTOFCAPS, "The hardware needed for the requested operation has already been allocated. " },
+	{ DDERR_OUTOFMEMORY, "DirectDraw does not have enough memory to perform the operation. " },
+	{ DDERR_OUTOFVIDEOMEMORY, "DirectDraw does not have enough display memory to perform the operation. " },
+	{ DDERR_OVERLAPPINGRECTS, "Operation could not be carried out because the source and destination rectangles are on the same surface and overlap each other. " },
+	{ DDERR_OVERLAYCANTCLIP, "The hardware does not support clipped overlays. " },
+	{ DDERR_OVERLAYCOLORKEYONLYONEACTIVE, "An attempt was made to have more than one color key active on an overlay. " },
+	{ DDERR_OVERLAYNOTVISIBLE, "The IDirectDrawSurface4::GetOverlayPosition method is called on a hidden overlay. " },
+	{ DDERR_PALETTEBUSY, "Access to this palette is refused because the palette is locked by another thread. " },
+	{ DDERR_PRIMARYSURFACEALREADYEXISTS, "This process has already created a primary surface. " },
+	{ DDERR_REGIONTOOSMALL, "The region passed to the IDirectDrawClipper::GetClipList method is too small. " },
+	{ DDERR_SURFACEALREADYATTACHED, "An attempt was made to attach a surface to another surface to which it is already attached. " },
+	{ DDERR_SURFACEALREADYDEPENDENT, "An attempt was made to make a surface a dependency of another surface to which it is already dependent. " },
+	{ DDERR_SURFACEBUSY, "Access to the surface is refused because the surface is locked by another thread. " },
+	{ DDERR_SURFACEISOBSCURED, "Access to the surface is refused because the surface is obscured. " },
+	{ DDERR_SURFACELOST, "Access to the surface is refused because the surface memory is gone. Call the IDirectDrawSurface4::Restore method on this surface to restore the memory associated with it. " },
+	{ DDERR_SURFACENOTATTACHED, "The requested surface is not attached. " },
+	{ DDERR_TOOBIGHEIGHT, "The height requested by DirectDraw is too large. " },
+	{ DDERR_TOOBIGSIZE, "The size requested by DirectDraw is too large. However, the individual height and width are valid sizes. " },
+	{ DDERR_TOOBIGWIDTH, "The width requested by DirectDraw is too large. " },
+	{ DDERR_UNSUPPORTED, "The operation is not supported. " },
+	{ DDERR_UNSUPPORTEDFORMAT, "The pixel format requested is not supported by DirectDraw. " },
+	{ DDERR_UNSUPPORTEDMASK, "The bitmask in the pixel format requested is not supported by DirectDraw. " },
+	{ DDERR_UNSUPPORTEDMODE, "The display is currently in an unsupported mode. " },
+	{ DDERR_VERTICALBLANKINPROGRESS, "A vertical blank is in progress. " },
+	{ DDERR_VIDEONOTACTIVE, "The video port is not active. " },
+	{ DDERR_WASSTILLDRAWING, "The previous blit operation that is transferring information to or from this surface is incomplete. " },
+	{ DDERR_WRONGMODE, "This surface cannot be restored because it was created in a different mode. " },
+	{ DDERR_XALIGN, "The provided rectangle was not horizontally aligned on a required boundary." },
+	{ DD_OK, NULL },
+};
+
+int g_unk0x0089528c = -1;
+int g_unk0x00895290 = -1;
+
+int g_unk0x00979c9c;
+int g_unk0x00979cac;
+char g_unk0x00979cb0[128];
+int g_unk0x00979d30;
+char g_unk0x00979d34[128];
+int g_unk0x00979db4;
+int g_unk0x00979db8;
+struct sUnk00421226* g_unk0x00979dbc;
+int g_unk0x0097a0e8;
+char g_unk0x0097a0ec[4];
+int g_unk0x0097a0f0;
+int g_unk0x0097a1fc;
+
+// FUNCTION: ISLAND2 0x0040a870
 void FUN_0040a870(int a)
 {
+	if (!a) {
+		if (!g_unk0x00979c9c) {
+			g_unk0x0097a0f8.FUN_0040dff0();
+			g_unk0x008929bc = 0;
+			g_unk0x0097a0f8.FUN_0040e0b0();
+			g_unk0x00979c9c = 1;
+		}
+	} else {
+		if (g_unk0x00979c9c) {
+			g_unk0x0097a0f8.FUN_0040dff0();
+			g_unk0x008929bc = 1;
+			g_unk0x0097a0f8.FUN_0040e0b0();
+			g_unk0x00979c9c = 0;
+		}
+	}
 }
 
-// STUB: ISLAND2 0x0040a8e0
+// FUNCTION: ISLAND2 0x0040a8e0
 void FUN_0040a8e0()
 {
 }
 
-// STUB: ISLAND2 0x0040a8f0
+// FUNCTION: ISLAND2 0x0040a8f0
 void FUN_0040a8f0(HRESULT result)
 {
+	struct sUnk0040a8f0* p = g_unk0x00892a28;
+
+	if (result) {
+		while (result != p->unk0x00 && p->unk0x04)
+			p++;
+	}
 }
 
-// Generated by the compiler for a global object with a constructor: write that global instead.
-// STUB: ISLAND2 0x0040a920
-void FUN_0040a920()
+class cUnk40a960 g_unk0x00979dc0;
+
+// SYNTHETIC: ISLAND2 0x0040a920
+// $E4
+// SYNTHETIC: ISLAND2 0x0040a930
+// $E1
+// SYNTHETIC: ISLAND2 0x0040a940
+// $E3
+// SYNTHETIC: ISLAND2 0x0040a950
+// $E2
+
+// FUNCTION: ISLAND2 0x0040a960
+cUnk40a960::cUnk40a960()
 {
+	unk0x250.unk0xb8 = NULL;
+	unk0x94.unk0xb8 = NULL;
+	unk0x16c.unk0xb8 = NULL;
+	unk0x84 = 1;
+	unk0x244 = 1;
+	unk0x248 = 0;
+	unk0x24c = 0;
+	unk0x00 = 2;
 }
 
-// STUB: ISLAND2 0x0040a930
-void FUN_0040a930()
+// FUNCTION: ISLAND2 0x0040a9a0
+void cUnk40a960::FUN_0040a9a0()
 {
+	SAFE_RELEASE(unk0x250.unk0xb8);
+	SAFE_RELEASE(unk0x94.unk0xb8);
+	SAFE_RELEASE(unk0x16c.unk0xb8);
 }
 
-// STUB: ISLAND2 0x0040a940
-void FUN_0040a940()
+// FUNCTION: ISLAND2 0x0040aa00
+void cUnk40a960::FUN_0040aa00()
 {
-}
-
-// STUB: ISLAND2 0x0040a950
-void FUN_0040a950()
-{
-}
-
-// STUB: ISLAND2 0x0040a960
-void FUN_0040a960()
-{
-}
-
-// STUB: ISLAND2 0x0040a9a0
-void FUN_0040a9a0()
-{
-}
-
-// STUB: ISLAND2 0x0040aa00
-void FUN_0040aa00()
-{
+	if (!unk0x250.unk0xb8)
+		g_unk0x0097a0f8.FUN_0040ca40("_Data\\GenericBits\\BackDrop\\LoadingScreen.tga", &unk0x250, (char) 0x80);
+	if (!unk0x94.unk0xb8)
+		g_unk0x0097a0f8.FUN_0040ca40("_Data\\GenericBits\\BackDrop\\pizza.tga", &unk0x94, (char) 0x80);
+	if (!unk0x16c.unk0xb8)
+		g_unk0x0097a0f8.FUN_0040ca40("_Data\\GenericBits\\BackDrop\\CD.tga", &unk0x16c, (char) 0x80);
 }
 
 // STUB: ISLAND2 0x0040aa70
@@ -56,95 +240,282 @@ void FUN_0040aa70()
 {
 }
 
-// STUB: ISLAND2 0x0040b090
-void FUN_0040b090()
+// FUNCTION: ISLAND2 0x0040b090
+int cUnk40a960::FUN_0040b090()
+{
+	return unk0x00;
+}
+
+// FUNCTION: ISLAND2 0x0040b0a0
+void cUnk40a960::FUN_0040b0a0(int a)
+{
+	switch (a) {
+	case 2:
+		unk0x00 = 2;
+		strcpy(unk0x04, g_unk0x00979d34);
+		break;
+	case 1:
+		unk0x00 = 1;
+		strcpy(unk0x04, g_unk0x00979cb0);
+		break;
+	}
+}
+
+// FUNCTION: ISLAND2 0x0040b0f0
+cUnk40a960::~cUnk40a960()
 {
 }
 
-// STUB: ISLAND2 0x0040b0a0
-void FUN_0040b0a0()
-{
-}
-
-// STUB: ISLAND2 0x0040b0f0
-void FUN_0040b0f0()
-{
-}
-
-// STUB: ISLAND2 0x0040b100
+// FUNCTION: ISLAND2 0x0040b100
 void FUN_0040b100()
 {
+	DWORD cull;
+	struct sUnk0040aa70 quad[4] = {
+		{ 20.0f, 20.0f, 1.0f, 0.0001f, -1, 0.0f, 1.0f },
+		{ 20.0f, 120.0f, 1.0f, 0.0001f, -1, 1.0f, 1.0f },
+		{ 120.0f, 120.0f, 1.0f, 0.0001f, -1, 1.0f, 0.0f },
+		{ 120.0f, 20.0f, 1.0f, 0.0001f, -1, 0.0f, 0.0f },
+	};
+
+	FUN_0040a8f0(g_unk0x00976078->SetTexture(0, g_unk0x00979dc0.unk0x250.unk0xb8));
+	g_unk0x0089528c = -1;
+	g_unk0x00976748->FUN_004079d0(16);
+	FUN_0040a8f0(g_unk0x00976078->GetRenderState(D3DRENDERSTATE_CULLMODE, &cull));
+	FUN_0040a8f0(g_unk0x00976078->SetRenderState(D3DRENDERSTATE_CULLMODE, D3DCULL_NONE));
+	FUN_0040a8f0(g_unk0x00976078->DrawPrimitive(D3DPT_TRIANGLEFAN, VERTEX_FORMAT, quad, 4, 0));
+	FUN_0040a8f0(g_unk0x00976078->SetRenderState(D3DRENDERSTATE_CULLMODE, cull));
 }
 
-// STUB: ISLAND2 0x0040b290
+// FUNCTION: ISLAND2 0x0040b290
 void FUN_0040b290()
 {
+	DWORD cull;
+	struct sUnk0040aa70 quad[4] = {
+		{ 120.0f, 20.0f, 1.0f, 0.0001f, -1, 0.0f, 1.0f },
+		{ 120.0f, 120.0f, 1.0f, 0.0001f, -1, 1.0f, 1.0f },
+		{ 220.0f, 120.0f, 1.0f, 0.0001f, -1, 1.0f, 0.0f },
+		{ 220.0f, 20.0f, 1.0f, 0.0001f, -1, 0.0f, 0.0f },
+	};
+
+	FUN_0040a8f0(g_unk0x00976078->SetTexture(0, g_unk0x00979dc0.unk0x250.unk0xb8));
+	g_unk0x0089528c = -1;
+	g_unk0x00976748->FUN_004079d0(16);
+	FUN_0040a8f0(g_unk0x00976078->GetRenderState(D3DRENDERSTATE_CULLMODE, &cull));
+	FUN_0040a8f0(g_unk0x00976078->SetRenderState(D3DRENDERSTATE_CULLMODE, D3DCULL_NONE));
+	FUN_0040a8f0(g_unk0x00976078->DrawPrimitive(D3DPT_TRIANGLEFAN, VERTEX_FORMAT, quad, 4, 0));
+	FUN_0040a8f0(g_unk0x00976078->SetRenderState(D3DRENDERSTATE_CULLMODE, cull));
 }
 
-// Generated by the compiler for a global object with a constructor: write that global instead.
-// STUB: ISLAND2 0x0040b420
-void FUN_0040b420()
-{
-}
+class cUnk40dae0 g_unk0x0097a0f8;
 
-// STUB: ISLAND2 0x0040b430
-void FUN_0040b430()
-{
-}
+// SYNTHETIC: ISLAND2 0x0040b420
+// $E9
+// SYNTHETIC: ISLAND2 0x0040b430
+// $E6
+// SYNTHETIC: ISLAND2 0x0040b440
+// $E8
+// SYNTHETIC: ISLAND2 0x0040b450
+// $E7
 
-// STUB: ISLAND2 0x0040b440
-void FUN_0040b440()
-{
-}
-
-// STUB: ISLAND2 0x0040b450
-void FUN_0040b450()
-{
-}
-
-// STUB: ISLAND2 0x0040b460
+// FUNCTION: ISLAND2 0x0040b460
 int FUN_0040b460(int a)
 {
-	return 0;
+	int found = -1;
+	int i;
+
+	for (i = 0; i < g_unk0x00976318.unk0x00; i++) {
+		if (found != -1)
+			break;
+		switch (a) {
+		case 4:
+			if (g_unk0x00976318.unk0x04[i].unk0x00 == 32 && g_unk0x00976318.unk0x04[i].unk0x08 == 8
+				&& g_unk0x00976318.unk0x04[i].unk0x10 == 8 && g_unk0x00976318.unk0x04[i].unk0x18 == 8
+				&& g_unk0x00976318.unk0x04[i].unk0x20 == 8)
+				found = i;
+			break;
+		case 3:
+			if (g_unk0x00976318.unk0x04[i].unk0x00 == 24 && g_unk0x00976318.unk0x04[i].unk0x08 == 8
+				&& g_unk0x00976318.unk0x04[i].unk0x10 == 8 && g_unk0x00976318.unk0x04[i].unk0x18 == 8)
+				found = i;
+			break;
+		case 0:
+			if (g_unk0x00976318.unk0x04[i].unk0x00 == 16 && g_unk0x00976318.unk0x04[i].unk0x08 == 5
+				&& g_unk0x00976318.unk0x04[i].unk0x10 == 6 && g_unk0x00976318.unk0x04[i].unk0x18 == 5)
+				found = i;
+			break;
+		case 1:
+			if (g_unk0x00976318.unk0x04[i].unk0x00 == 16 && g_unk0x00976318.unk0x04[i].unk0x08 == 5
+				&& g_unk0x00976318.unk0x04[i].unk0x10 == 5 && g_unk0x00976318.unk0x04[i].unk0x18 == 5
+				&& g_unk0x00976318.unk0x04[i].unk0x20 == 1)
+				found = i;
+			break;
+		case 2:
+			if (g_unk0x00976318.unk0x04[i].unk0x00 == 16 && g_unk0x00976318.unk0x04[i].unk0x08 == 4
+				&& g_unk0x00976318.unk0x04[i].unk0x10 == 4 && g_unk0x00976318.unk0x04[i].unk0x18 == 4
+				&& g_unk0x00976318.unk0x04[i].unk0x20 == 4)
+				found = i;
+			break;
+		}
+	}
+	return found;
 }
 
 // STUB: ISLAND2 0x0040b560
-void FUN_0040b560(char* a, char* b, int c, int d, int e, int f, int g, struct sUnk0040b460* h, char* i)
+void FUN_0040b560()
 {
 }
 
-// STUB: ISLAND2 0x0040c010
+// FUNCTION: ISLAND2 0x0040c010
 HRESULT CALLBACK FUN_0040c010(LPDIRECTDRAWSURFACE7 surface, LPDDSURFACEDESC2 desc, LPVOID context)
 {
-	return 0;
+	struct sUnk0040c010* p = (struct sUnk0040c010*) context;
+	DDSURFACEDESC2 lock;
+
+	memset(&lock, 0, sizeof(lock));
+	lock.dwSize = sizeof(lock);
+	FUN_0040a8f0(surface->Lock(NULL, &lock, DDLOCK_WAIT, NULL));
+	FUN_0040b560(p->unk0x10, (char*) lock.lpSurface, p->unk0x04, p->unk0x08, 32, desc->dwWidth, desc->dwHeight, p->unk0x00, p->unk0x0c);
+	FUN_0040a8f0(surface->Unlock(NULL));
+	FUN_0040a8f0(surface->EnumAttachedSurfaces(p, FUN_0040c010));
+	return DDENUMRET_OK;
 }
 
-// STUB: ISLAND2 0x0040c0c0
+// FUNCTION: ISLAND2 0x0040c0c0
 void FUN_0040c0c0(struct sUnk0040c0c0* a, char** b, char* c)
 {
+	char* pixels;
+	struct sUnk0040b460 format;
+	int width = a->unk0x0e;
+	int height = a->unk0x10;
+	char* old = *b;
+
+	if (a->unk0x0e > g_unk0x009760a0.dwMaxTextureWidth)
+		width = g_unk0x009760a0.dwMaxTextureWidth;
+	if (a->unk0x10 > g_unk0x009760a0.dwMaxTextureHeight)
+		height = g_unk0x009760a0.dwMaxTextureHeight;
+	if (a->unk0x0e < g_unk0x009760a0.dwMinTextureWidth)
+		width = g_unk0x009760a0.dwMinTextureWidth;
+	if (a->unk0x10 < g_unk0x009760a0.dwMinTextureHeight)
+		height = g_unk0x009760a0.dwMinTextureHeight;
+	if (width != a->unk0x0e || height != a->unk0x10) {
+		pixels = (char*) FUN_0041c028((a->unk0x12 >> 3) * height * width, 1, FILE_NAME, 520);
+		switch (a->unk0x12) {
+		case 32:
+			format.unk0x1c = 24;
+			format.unk0x20 = 8;
+			format.unk0x08 = 8;
+			format.unk0x10 = 8;
+			format.unk0x18 = 8;
+			format.unk0x04 = 16;
+			format.unk0x0c = 8;
+			format.unk0x14 = 0;
+			format.unk0x00 = 32;
+			break;
+		case 24:
+			format.unk0x20 = 0;
+			format.unk0x08 = 8;
+			format.unk0x10 = 8;
+			format.unk0x18 = 8;
+			format.unk0x1c = 0;
+			format.unk0x04 = 16;
+			format.unk0x0c = 8;
+			format.unk0x14 = 0;
+			format.unk0x00 = 24;
+			break;
+		}
+		FUN_0040b560(old, pixels, a->unk0x0e, a->unk0x10, a->unk0x12, width, height, &format, c);
+		FUN_0041c050(old);
+		*b = pixels;
+		a->unk0x0e = width;
+		a->unk0x10 = height;
+	}
 }
 
-// STUB: ISLAND2 0x0040c210
+// FUNCTION: ISLAND2 0x0040c210
 unsigned char FUN_0040c210(unsigned char* a, int b, int c)
 {
-	return 0;
+	int count = 0;
+	int same = 1;
+	int i;
+
+	if (b == 3) {
+		char red = a[0];
+		char green = a[1];
+		char blue = a[2];
+
+		for (i = 1; i < c && same && count < 127; i++) {
+			if (red == a[i * 3] && green == a[i * 3 + 1] && blue == a[i * 3 + 2])
+				count++;
+			else
+				same = 0;
+		}
+	} else {
+		int first = *(int*) a;
+
+		for (i = 1; i < c && same && count < 127; i++) {
+			if (first == ((int*) a)[i])
+				count++;
+			else
+				same = 0;
+		}
+	}
+	return count;
 }
 
 // STUB: ISLAND2 0x0040c2d0
-char* FUN_0040c2d0(struct sUnk0040c0c0* a, char* b, int* c)
+void FUN_0040c2d0()
 {
-	return 0;
 }
 
-// STUB: ISLAND2 0x0040c650
+// FUNCTION: ISLAND2 0x0040c650
 void FUN_0040c650(struct sUnk0040c0c0* a, char* b, char* c, int d)
 {
+	int bytes = a->unk0x12 >> 3;
+	int size = a->unk0x10 * a->unk0x0e * bytes;
+	int done = 0;
+	int n;
+	int i;
+
+	while (done < size) {
+		if (*c & 0x80) {
+			n = (*c & 0x7f) + 1;
+			c++;
+			if (bytes == 4) {
+				int colour = *(int*) c;
+
+				for (i = 0; i < n; i++) {
+					*(int*) b = colour;
+					b += 4;
+					done += 4;
+				}
+				c += 4;
+			} else {
+				int colour = *(int*) c;
+				char red = colour >> 16;
+				char green = colour >> 8;
+
+				for (i = 0; i < n; i++) {
+					*b++ = colour;
+					*b++ = green;
+					*b++ = red;
+					done += 3;
+				}
+				c += bytes;
+			}
+		} else {
+			n = ((unsigned char) *c + 1) * bytes;
+			c++;
+			memcpy(b, c, n);
+			b += n;
+			c += n;
+			done += n;
+		}
+	}
 }
 
 // STUB: ISLAND2 0x0040c760
-char FUN_0040c760(char* a, class cUnk887040* b)
+void FUN_0040c760()
 {
-	return 0;
 }
 
 // STUB: ISLAND2 0x0040ca40
@@ -162,19 +533,53 @@ void FUN_0040d2d0()
 {
 }
 
-// STUB: ISLAND2 0x0040d310
-void FUN_0040d310()
+// FUNCTION: ISLAND2 0x0040d310
+void cUnk40dae0::FUN_0040d310(struct sUnk0040ca40* a)
 {
+	int step = (int) a->unk0xd4->unk0x20;
+
+	if (a->unk0xd4->unk0x28 == 2 && step == a->unk0xd4->unk0x24)
+		return;
+	a->unk0xd4->unk0x2c.dwSize = sizeof(DDSURFACEDESC2);
+	FUN_0040a8f0(a->unk0xb8->Lock(NULL, &a->unk0xd4->unk0x2c, DDLOCK_WAIT, NULL));
+	memcpy(a->unk0xd4->unk0x2c.lpSurface, a->unk0xd4->unk0x14[a->unk0xd4->unk0x1c[step]], a->unk0xd4->unk0x10);
+	FUN_0040a8f0(a->unk0xb8->Unlock(NULL));
+	a->unk0xd4->unk0x24 = step;
+	if (a->unk0xd4->unk0x28 != 2) {
+		a->unk0xd4->unk0x20 += g_unk0x008a0850;
+		if (a->unk0xd4->unk0x20 >= a->unk0xd4->unk0x18) {
+			if (!a->unk0xd4->unk0x28) {
+				a->unk0xd4->unk0x20 = 0.0f;
+			} else {
+				a->unk0xd4->unk0x20 = a->unk0xd4->unk0x18 - 1.0f;
+				a->unk0xd4->unk0x28 = 2;
+			}
+		}
+	}
 }
 
-// STUB: ISLAND2 0x0040d420
-void FUN_0040d420()
+// FUNCTION: ISLAND2 0x0040d420
+void cUnk40dae0::FUN_0040d420()
 {
+	int i;
+
+	for (i = 0; i < unk0x10; i++) {
+		if (unk0x14[i].unk0xd4)
+			FUN_0040d310(&unk0x14[i]);
+	}
 }
 
-// STUB: ISLAND2 0x0040d460
-void FUN_0040d460()
+// FUNCTION: ISLAND2 0x0040d460
+void cUnk40dae0::FUN_0040d460(int a, int b, int c, int d)
 {
+	int texture = unk0x1c[a]->unk0x08[b];
+
+	if (unk0x14[texture].unk0xd4) {
+		if (c >= 0 && c <= 2)
+			unk0x14[texture].unk0xd4->unk0x28 = c;
+		if (d >= 0 && d < unk0x14[texture].unk0xd4->unk0x18)
+			unk0x14[texture].unk0xd4->unk0x20 = d;
+	}
 }
 
 // STUB: ISLAND2 0x0040d4c0
@@ -182,87 +587,214 @@ void FUN_0040d4c0()
 {
 }
 
-// STUB: ISLAND2 0x0040da40
-void FUN_0040da40()
+// FUNCTION: ISLAND2 0x0040da40
+void cUnk40dae0::FUN_0040da40()
+{
+	int i;
+
+	for (i = 0; i < unk0x18; i++) {
+		if (unk0x1c[i])
+			delete unk0x1c[i];
+	}
+	for (i = 0; i < unk0x08; i++) {
+		if (unk0x0c[i])
+			delete unk0x0c[i];
+	}
+	FUN_0041c050(unk0x1c);
+	FUN_0040dff0();
+	FUN_0041c050(unk0x14);
+	unk0x1c = NULL;
+	unk0x08 = 0;
+	unk0x0c = NULL;
+	unk0x18 = 0;
+	unk0x10 = 0;
+	unk0x14 = NULL;
+	unk0x00 = 0;
+	g_unk0x0089528c = -1;
+}
+
+// FUNCTION: ISLAND2 0x0040dae0
+cUnk40dae0::cUnk40dae0()
+{
+	unk0x0c = NULL;
+	unk0x08 = 0;
+	unk0x1c = NULL;
+	unk0x18 = 0;
+	unk0x10 = 0;
+	unk0x14 = NULL;
+}
+
+// FUNCTION: ISLAND2 0x0040db00
+cUnk40dae0::~cUnk40dae0()
 {
 }
 
-// STUB: ISLAND2 0x0040dae0
-void FUN_0040dae0()
+// FUNCTION: ISLAND2 0x0040db10
+void cUnk40dae0::FUN_0040db10(int a, char** b, char* c)
+{
+	int i;
+
+	unk0x14 = (struct sUnk0040ca40*) realloc(unk0x14, (a + unk0x10) * sizeof(struct sUnk0040ca40));
+	for (i = 0; i < a; i++) {
+		memset(&unk0x14[i + unk0x10], 0, sizeof(struct sUnk0040ca40));
+		FUN_0040ca40(b[i], &unk0x14[i + unk0x10], c[i]);
+	}
+	unk0x10 += a;
+}
+
+// FUNCTION: ISLAND2 0x0040dbb0
+int cUnk40dae0::FUN_0040dbb0(int a)
+{
+	int first = unk0x10;
+
+	unk0x14 = (struct sUnk0040ca40*) realloc(unk0x14, (a + unk0x10) * sizeof(struct sUnk0040ca40));
+	memset(&unk0x14[unk0x10], 0, a * sizeof(struct sUnk0040ca40));
+	unk0x10 += a;
+	return first;
+}
+
+// FUNCTION: ISLAND2 0x0040dc20
+void cUnk40dae0::FUN_0040dc20(FILE* a, int b)
 {
 }
 
-// STUB: ISLAND2 0x0040db00
-void FUN_0040db00()
+// FUNCTION: ISLAND2 0x0040dc30
+int cUnk40dae0::FUN_0040dc30(int a, int* b)
 {
+	if (!a)
+		return NOT_SET;
+	unk0x1c = (class cUnk411390**) realloc(unk0x1c, (unk0x18 + 1) * sizeof(class cUnk411390*));
+	unk0x1c[unk0x18] = new (FILE_NAME, 1453) cUnk411390(unk0x10, a, b);
+	return unk0x18++;
 }
 
-// STUB: ISLAND2 0x0040db10
-void FUN_0040db10()
+// FUNCTION: ISLAND2 0x0040dce0
+int cUnk40dae0::FUN_0040dce0(int a, int b)
 {
+	unk0x0c = (class cUnk411420**) realloc(unk0x0c, (unk0x08 + 1) * sizeof(class cUnk411420*));
+	unk0x0c[unk0x08] = new (FILE_NAME, 1459) cUnk411420(a, (struct sUnk00411420*) b);
+	return unk0x08++;
 }
 
-// STUB: ISLAND2 0x0040dbb0
-void FUN_0040dbb0()
+// FUNCTION: ISLAND2 0x0040dd70
+void cUnk40dae0::FUN_0040dd70(int a)
 {
+	unk0x00 = a;
 }
 
-// STUB: ISLAND2 0x0040dc20
-void FUN_0040dc20()
+// FUNCTION: ISLAND2 0x0040dd80
+void cUnk40dae0::FUN_0040dd80(int a, int b, int c)
 {
+	unk0x1c[a]->FUN_00411400(b, c);
 }
 
-// STUB: ISLAND2 0x0040dc30
-void FUN_0040dc30()
-{
-}
-
-// STUB: ISLAND2 0x0040dce0
-void FUN_0040dce0()
-{
-}
-
-// STUB: ISLAND2 0x0040dd70
-void FUN_0040dd70()
-{
-}
-
-// STUB: ISLAND2 0x0040dd80
-void FUN_0040dd80()
-{
-}
-
-// STUB: ISLAND2 0x0040dda0
+// FUNCTION: ISLAND2 0x0040dda0
 void FUN_0040dda0(int a)
 {
+	g_unk0x0097a0f8.FUN_0040ddb0(a);
 }
 
-// STUB: ISLAND2 0x0040ddb0
-void FUN_0040ddb0()
+// FUNCTION: ISLAND2 0x0040ddb0
+void cUnk40dae0::FUN_0040ddb0(int a)
 {
+	FUN_0040a8f0(g_unk0x00976078->SetTexture(a, NULL));
+	g_unk0x0089528c = -1;
 }
 
-// STUB: ISLAND2 0x0040dde0
-void FUN_0040dde0()
+// FUNCTION: ISLAND2 0x0040dde0
+void cUnk40dae0::FUN_0040dde0(int a)
 {
+	int texture;
+
+	if (a < unk0x1c[unk0x00]->unk0x04 && a >= 0)
+		texture = unk0x1c[unk0x00]->unk0x08[a];
+	else
+		texture = 0;
+	if (texture == g_unk0x0089528c)
+		return;
+	if (g_unk0x008929b8 && g_unk0x0097a244 > 1 && a != *(int*) g_unk0x0097a248[1])
+		texture = 0;
+	if (texture < 0 || texture > unk0x10) {
+		FUN_00407ba0(14);
+		texture = 0;
+	}
+	FUN_0040a8f0(g_unk0x00976078->SetTextureStageState(0, D3DTSS_ADDRESSU, unk0x14[texture].unk0x88));
+	FUN_0040a8f0(g_unk0x00976078->SetTextureStageState(0, D3DTSS_ADDRESSV, unk0x14[texture].unk0x8c));
+	if (unk0x14[texture].unk0xb8->IsLost())
+		unk0x14[texture].unk0xb8->Restore();
+	g_unk0x0089528c = texture;
+	FUN_0040a8f0(g_unk0x00976078->SetTexture(0, unk0x14[texture].unk0xb8));
 }
 
-// STUB: ISLAND2 0x0040def0
-void FUN_0040def0()
+// FUNCTION: ISLAND2 0x0040def0
+void cUnk40dae0::FUN_0040def0(int a, int b)
 {
+	int texture = unk0x1c[unk0x00]->unk0x08[b];
+
+	if (texture == g_unk0x0089528c && a == g_unk0x00895290)
+		return;
+	if (texture < 0)
+		texture = 0;
+	g_unk0x00895290 = a;
+	if (texture < 0) {
+		FUN_00407ba0(14);
+		texture = 0;
+	}
+	if (texture >= unk0x10)
+		texture = unk0x10 - 1;
+	FUN_0040a8f0(g_unk0x00976078->SetTextureStageState(0, D3DTSS_ADDRESSU, unk0x14[texture].unk0x88));
+	FUN_0040a8f0(g_unk0x00976078->SetTextureStageState(0, D3DTSS_ADDRESSV, unk0x14[texture].unk0x8c));
+	if (unk0x14[texture].unk0xb8->IsLost())
+		unk0x14[texture].unk0xb8->Restore();
+	g_unk0x0089528c = texture;
+	FUN_0040a8f0(g_unk0x00976078->SetTexture(a, unk0x14[texture].unk0xb8));
 }
 
-// STUB: ISLAND2 0x0040dff0
-void FUN_0040dff0()
+// FUNCTION: ISLAND2 0x0040dff0
+void cUnk40dae0::FUN_0040dff0()
 {
+	int i;
+	int j;
+
+	for (i = 0; i < unk0x10; i++) {
+		if (unk0x14[i].unk0xb8) {
+			unk0x14[i].unk0xb8->Release();
+			unk0x14[i].unk0xb8 = NULL;
+			if (unk0x14[i].unk0xd4) {
+				for (j = 0; j < unk0x14[i].unk0xd4->unk0x0c; j++)
+					FUN_0041c050(unk0x14[i].unk0xd4->unk0x14[j]);
+				FUN_0041c050(unk0x14[i].unk0xd4->unk0x14);
+				FUN_0041c050(unk0x14[i].unk0xd4->unk0x1c);
+				FUN_0041c050(unk0x14[i].unk0xd4);
+			}
+		}
+	}
 }
 
-// STUB: ISLAND2 0x0040e0b0
-void FUN_0040e0b0()
+// FUNCTION: ISLAND2 0x0040e0b0
+void cUnk40dae0::FUN_0040e0b0()
 {
+	int i;
+
+	for (i = 0; i < unk0x10; i++) {
+		strcpy(unk0x14[i].unk0x04 + strlen(unk0x14[i].unk0x04) - 3, "tga");
+		FUN_0040ca40(unk0x14[i].unk0x04, &unk0x14[i], unk0x14[i].unk0x84);
+	}
+	FUN_004262d0();
 }
 
-// STUB: ISLAND2 0x0040e140
-void FUN_0040e140()
+// FUNCTION: ISLAND2 0x0040e140
+void FUN_0040e140(char* a)
 {
+	char line[16];
+	FILE* fp;
+
+	fp = FUN_0041db33(a, "rt", FILE_NAME, 1579);
+	if (!fp) {
+		MessageBox(NULL, a, "File does not exist!", MB_OK);
+		exit(0);
+	}
+	fgets(line, sizeof(line), FUN_0041d5bd(fp));
+	g_unk0x0097a0f8.FUN_0040dc20(fp, atoi(line));
+	FUN_0041dbd9(fp, FILE_NAME, 1587);
 }

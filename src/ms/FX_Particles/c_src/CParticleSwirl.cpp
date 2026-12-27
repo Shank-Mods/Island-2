@@ -6,7 +6,7 @@
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\FX_Particles\\c_src\\CParticleSwirl.cpp"
 
 // Starts as a copy of an .swl file.
-// Not matched yet: the original counts through the rings with a pointer to unk0x30, this with one to unk0x24.z.
+// Unproven: unk0x60[i] once where the other lines use ring. It decides the member that the loop's pointer stands on.
 // FUNCTION: ISLAND2 0x004362d0
 void cUnk436260::FUN_004362d0(char* name, struct Vector3* b, struct Vector3* c)
 {
@@ -21,8 +21,8 @@ void cUnk436260::FUN_004362d0(char* name, struct Vector3* b, struct Vector3* c)
 		unk0x01 = 0;
 		unk0x02 = 0;
 		for (i = 0; i < unk0x5c; i++) {
-			unk0x60[i].unk0x12c = new (FILE_NAME, 57) cUnk43b650(unk0x60[i].unk0x04);
 			ring = &unk0x60[i];
+			unk0x60[i].unk0x12c = new (FILE_NAME, 57) cUnk43b650(ring->unk0x04);
 			ring->unk0x30 = *c;
 			ring->unk0x24 = *c;
 			FUN_004221e4(&ring->unk0x6c, ring->unk0x24.x, ring->unk0x24.y, ring->unk0x24.z, b->x, b->y, b->z);

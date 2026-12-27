@@ -44,6 +44,7 @@ cUnk43b750::~cUnk43b750()
 }
 
 // The first angle of a rotation.
+// Matches except for the name of the runtime function 0x008428c0 (__CIasin), which include/library.h lacks.
 // FUNCTION: ISLAND2 0x0043b7b0
 float FUN_0043b7b0(struct Matrix4* a)
 {

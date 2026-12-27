@@ -50,6 +50,9 @@ public:
 	void FUN_00865370(int a, void* b, void* c);
 	void FUN_00865bb0(int a);
 	void FUN_00865bf0();
+	void FUN_00867de0(struct Matrix4* a, int b);
+	void FUN_00869a80();
+	void FUN_0086a810(struct sUnk008620c0* a, struct sUnk0086a6b0* b, int c);
 	void FUN_0086a900(void* a, int b);
 	void FUN_0086ae40(int a, int b);
 	void FUN_0086b0a0(struct Matrix4* a);

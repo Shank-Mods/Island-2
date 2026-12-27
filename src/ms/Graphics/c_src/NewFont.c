@@ -71,7 +71,7 @@ struct sUnk0040e990* FUN_0040e990(char* a)
 	}
 	FUN_0041d640(font->unk0x14, 1, sizeof(font->unk0x14), fp);
 	FUN_0041d640(font->unk0x114, sizeof(struct sUnk0040e990Letter), count, fp);
-	font->unk0x10 = (char*) FUN_0041c028(count * count, 1, FILE_NAME, 122);
+	font->unk0x10 = (unsigned char*) FUN_0041c028(count * count, 1, FILE_NAME, 122);
 	FUN_0041d640(font->unk0x10, 1, count * count, fp);
 	FUN_0041dbd9(fp, FILE_NAME, 125);
 	sprintf(name, "%s.tga", a);

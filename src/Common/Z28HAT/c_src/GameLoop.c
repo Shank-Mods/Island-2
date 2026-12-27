@@ -8,6 +8,7 @@
 #include "Common/Z28HAT/c_hdrs/unk0055b6b0.h"
 #include "DrawHUD.h"
 #include "GSMS_MI.h"
+#include "Material2.h"
 #include "PCDBG_File.h"
 #include "SD2d.h"
 #include "SDAnim.h"
@@ -49,7 +50,6 @@ char g_unk0x05d4d24d;
 struct sUnk00421226* g_unk0x05d4d250;
 int g_unk0x05d4d254;
 int g_unk0x05d4d258;
-int g_unk0x00976358;
 
 // FUNCTION: ISLAND2 0x00559940
 void FUN_00559940()
@@ -162,8 +162,8 @@ int FUN_00559d20(int* a)
 	FUN_0042c710(4);
 	FUN_0055a600();
 	FUN_0055b6b0();
-	savedMode = g_unk0x00976358;
-	g_unk0x00976358 = 1;
+	savedMode = g_unk0x0097633c[7];
+	g_unk0x0097633c[7] = 1;
 	FUN_0041de22("adv");
 	FUN_0041dcf7("mrhates", "hat", 0);
 	FUN_00445342();
@@ -395,6 +395,6 @@ restart:
 	else
 		FUN_00404cb4(&nextZone, exitCode == 2, g_unk0x05d4d230 >= 2500);
 	FUN_0041c84a(handle);
-	g_unk0x00976358 = savedMode;
+	g_unk0x0097633c[7] = savedMode;
 	return nextZone;
 }

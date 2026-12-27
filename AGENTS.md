@@ -24,4 +24,4 @@ source, `docs/matching.md` before matching, `docs/attribution.md` for which file
 - Agents: at most five at once, one per source file, each with a fixed list of files it may change (`docs/agents.md`). They do not commit, and the lead
   checks their result with `match.py` and against the rules.
 - legoisland2-web has no licence: read it to understand, never copy from it.
-- Every progress report gives matched functions of 4,623, that percentage, and the percentage of code. Unproven matches are listed separately.
+- Every progress report gives matched functions of 4,627, that percentage, and the percentage of code. Unproven matches are listed separately.

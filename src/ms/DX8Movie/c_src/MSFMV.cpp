@@ -87,7 +87,7 @@ int FUN_0081c6d3(char* name, HWND window, int a)
 	g_unk0x05d516e8 = 1;
 	g_unk0x05d516f0 = a;
 	hr = 0;
-	if (!g_unk0x00976714)
+	if (!g_unk0x00976710.unk0x04)
 		g_unk0x05d516ec = window;
 	else
 		g_unk0x05d516ec = g_unk0x0097675c;

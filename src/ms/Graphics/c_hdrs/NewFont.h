@@ -14,8 +14,8 @@ struct sUnk0040e990 {
 	int unk0x04;
 	int unk0x08;
 	int unk0x0c;			// the number of letters
-	char* unk0x10;			// a value for every pair of letters
-	char unk0x14[256];		// the letter of every character
+	unsigned char* unk0x10;			// a value for every pair of letters
+	unsigned char unk0x14[256];	// the letter of every character
 	struct sUnk0040e990Letter unk0x114[1];
 };
 
