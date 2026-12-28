@@ -87,6 +87,9 @@ the x of each sum. Ruled out: `p0` to `p3` in an array, without pointers or as c
 The first two were measured with that logic replaced in memory (27 and 30 more functions exact, none lost); 2 of the 32, comparisons, take another path in
 reccmp and were read by hand.
 
+reccmp 0.1.12, on the same build (2026-12-27): 4,561 exact (98.57%; 97.84% of code), none lost. It settles the 27 texts, because it sorts the addresses, and
+nothing else: the plain numbers (its issue 494, still open), the neighbours of arrays and the static variables stay as they are.
+
 The order of the variables without a value cannot be reached: VC6 orders them within an object by a hash of their names. The order of the declarations and
 of the uses, `static` and the flags change nothing (measured). We do not have the original names, and choosing placeholders until the order fits is not allowed.
 
