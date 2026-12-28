@@ -2,6 +2,7 @@
 """Copy the working tree to build/snap/, link it there and compare it officially, while others go on editing.
 
 A file that does not compile, because someone is in the middle of it, is taken from the last commit instead.
+The totals that compare.py wrote into the README of the copy go into the real one.
 build/snap/passed exists only after a check without errors: commit only then.
 
 reccmp reads the sources, so they must be the ones that were linked.
@@ -14,6 +15,7 @@ import shutil
 import subprocess
 import sys
 
+import compare
 import settings as s
 
 SNAP = s.BUILD / "snap"
@@ -59,6 +61,7 @@ def main():
             raise SystemExit(1)
         if tool == "compare.py" and "reccmp failed" not in r.stdout + r.stderr and "written" in r.stdout:
             passed.touch()
+            compare.write_status(compare.STATUS.search((SNAP / "README.md").read_text(encoding="utf-8"))[0])
 
 
 if __name__ == "__main__":

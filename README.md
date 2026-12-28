@@ -3,9 +3,17 @@
 A matching decompilation of the PC version of *LEGO Island 2: The Brickster's Revenge* (Silicon Dreams, 2001): C++ source
 that Visual C++ 6.0 SP3 compiles to the original instructions, checked per function.
 
-Status: more than 97% of the 4,627 functions match, and all of the zones in `src/Common/` but one function. What is left is marked `STUB` with the
-reason: mostly optimised functions that almost match. `python tools/match.py --all` and `python tools/compare.py` give the
-counts.
+## Status
+
+<!-- status -->
+| | Matched | Of | Percent |
+| --- | --- | --- | --- |
+| Functions | 4,561 | 4,627 | **98.57%** |
+| Code (bytes) | 4,504,662 | 4,604,288 | **97.83%** |
+<!-- /status -->
+
+A function counts when [reccmp](https://github.com/isledecomp/reccmp) finds it identical to the original. `tools/compare.py` writes this table.
+What is left, and why, is in [docs/open.md](docs/open.md).
 
 No game files are included. You need your own `LEGO Island 2.exe`,
 SHA-256 `117c111d8de6ce6179c70b2ff88f74766a3417b9997e83b186e1c56fca873198`.
