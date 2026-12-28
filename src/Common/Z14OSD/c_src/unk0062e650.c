@@ -25,7 +25,7 @@ void FUN_0062e650()
 }
 
 // Prepares the actors that are built from bricks and fall apart again.
-// Unproven: the unused local.
+// Evidence: the local that is not used. The copies of this function in the other zones reserve the same four bytes: 0x5188d3, 0x600049, 0x651c33, 0x5b6fc3, 0x7a8553.
 // FUNCTION: ISLAND2 0x0062e673
 void FUN_0062e673(struct sUnk00401b8e* a)
 {
@@ -89,7 +89,7 @@ void FUN_0062e673(struct sUnk00401b8e* a)
 	}
 }
 
-// Unproven: the unused local.
+// Evidence: the local that is not used. The copies of this function in the other zones reserve the same four bytes: 0x518d4f, 0x652074, 0x5b70a1, 0x7a866d, 0x6003cf.
 // FUNCTION: ISLAND2 0x0062ea79
 void FUN_0062ea79(struct sUnk00401b8e* a)
 {

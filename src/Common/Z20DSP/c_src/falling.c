@@ -106,7 +106,7 @@ int FUN_0066fe75(struct sUnk0041abfe* a, void* b)
 
 // Evidence: the frame has room for three words that are not used, one before pData and two behind it.
 // FUNCTION: ISLAND2 0x0066feae
-struct sUnk0041abfe* FUN_0066feae(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_0066feae(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	void* pData = b;
 	float dist;

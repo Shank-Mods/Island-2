@@ -19,6 +19,6 @@ int FUN_00670090(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 int FUN_006700e2(struct sUnk00401b8e* a, struct sUnk0041abfe* b);
 int FUN_006700fc(struct sUnk0041abfe* a, void** b);
 int FUN_00670121(struct sUnk0041abfe* a, void* b);
-struct sUnk0041abfe* FUN_0067015a(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f);
+struct sUnk0041abfe* FUN_0067015a(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f);
 
 #endif

@@ -378,7 +378,7 @@ int FUN_00454eb0(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x00454ee9
-struct sUnk0041abfe* FUN_00454ee9(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_00454ee9(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk00454ee9* pData = (struct sUnk00454ee9*) b;
 	struct sUnk0045469b* pThis;
@@ -667,7 +667,7 @@ int FUN_00455a3b(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x00455ae4
-struct sUnk0041abfe* FUN_00455ae4(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_00455ae4(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	float* pData = (float*) b;
 	int matCol;
@@ -801,7 +801,7 @@ int FUN_00455f42(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x00455f7b
-struct sUnk0041abfe* FUN_00455f7b(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_00455f7b(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk00455f7b* pData = (struct sUnk00455f7b*) b;
 	struct sUnk00455d04* pThis;
@@ -1016,7 +1016,7 @@ int FUN_004567f9(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x00456832
-struct sUnk0041abfe* FUN_00456832(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_00456832(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk00401b8e** pData = (struct sUnk00401b8e**) b;
 	int matCol;
@@ -1163,7 +1163,7 @@ int FUN_00456d67(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x00456da0
-struct sUnk0041abfe* FUN_00456da0(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_00456da0(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk00456da0* pData = (struct sUnk00456da0*) b;
 	struct sUnk00456957* pThis;

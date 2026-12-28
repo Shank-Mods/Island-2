@@ -68,7 +68,7 @@ int FUN_006d8730(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, s
 }
 
 // Moves the jumper, counts the score and follows with the camera.
-// Unproven: (hitText == 0) == 0. The result of the comparison is made a number and tested again.
+// Evidence: the double comparison of hitText. The code tests twice, here and in two other functions; the game loops write out TRUE as well.
 // Evidence: the 0.0 that is added to x is in the code.
 // FUNCTION: ISLAND2 0x006d8843
 int FUN_006d8843(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
@@ -428,7 +428,7 @@ int FUN_006d8843(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		moveDir.y = savedPos.y - jumpVec.y;
 		moveDir.z = savedPos.z - jumpVec.z;
 		hitText = (char*) FUN_00428210(a, &jumpVec, &moveDir, &norm, &contact, 3, 1.2f, 1.2f);
-		if ((hitText == 0) == 0) {
+		if ((hitText == NULL) == FALSE) {
 			if (!strnicmp(hitText, "LAND", 4))
 				pThis->unk0x30 = 4;
 			if (!strnicmp(hitText, "TAR", 3)) {
@@ -493,7 +493,7 @@ int FUN_006d8843(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		moveDir.y = savedPos.y - jumpVec.y;
 		moveDir.z = savedPos.z - jumpVec.z;
 		hitText = (char*) FUN_00428210(a, &jumpVec, &moveDir, &norm, &contact, 3, 1.2f, 1.2f);
-		if ((hitText == 0) == 0 || FUN_006d8730(&g_unk0x00975e44[9], &savedPos, &jumpVec, &contact, &norm) || FUN_006d8730(&g_unk0x00975e44[10], &savedPos, &jumpVec, &contact, &norm) || FUN_006d8730(&g_unk0x00975e44[11], &savedPos, &jumpVec, &contact, &norm)) {
+		if ((hitText == NULL) == FALSE || FUN_006d8730(&g_unk0x00975e44[9], &savedPos, &jumpVec, &contact, &norm) || FUN_006d8730(&g_unk0x00975e44[10], &savedPos, &jumpVec, &contact, &norm) || FUN_006d8730(&g_unk0x00975e44[11], &savedPos, &jumpVec, &contact, &norm)) {
 			if (norm.x == 0.0f && norm.z == 0.0f) {
 				norm.x = FUN_004209ae(2.0f) - 1.0f;
 				norm.z = FUN_004209ae(2.0f) - 1.0f;
@@ -575,7 +575,7 @@ int FUN_006daa9b(struct sUnk0041abfe* a, void* b)
 
 // Evidence: the loop to 20 is in the code, and nothing is in it.
 // FUNCTION: ISLAND2 0x006daac6
-struct sUnk0041abfe* FUN_006daac6(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_006daac6(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	void* pData = b;
 	struct sUnk006d8843* pThis;

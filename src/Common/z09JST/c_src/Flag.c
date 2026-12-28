@@ -57,7 +57,7 @@ int FUN_005d2dc3(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x005d2dfc
-struct sUnk0041abfe* FUN_005d2dfc(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_005d2dfc(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	void* pData = b;
 	struct sUnk005d2d10* pThis;

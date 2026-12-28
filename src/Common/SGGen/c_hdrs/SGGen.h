@@ -12,7 +12,7 @@ extern int g_unk0x05de1c8c;
 extern int g_unk0x05de1c90;
 
 // Makes a behaviour from its parameters, or changes the one it gets.
-typedef struct sUnk0041abfe* (*Unk0086d182Func)(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f);
+typedef struct sUnk0041abfe* (*Unk0086d182Func)(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f);
 
 void FUN_0086cef0();
 struct sUnk0041abfe* FUN_0086d182(struct sUnk00401b8e* a, Unk0086d182Func b, void* c, int d, int e, unsigned short f, unsigned short g);

@@ -83,7 +83,7 @@ int FUN_00874be0(struct sUnk00401b8e* a, struct sUnk0041abfe* b);
 int FUN_00874c70(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d);
 int FUN_00874d54(struct sUnk0041abfe* a, void** b);
 int FUN_00874e60(struct sUnk0041abfe* a, void* b);
-struct sUnk0041abfe* FUN_00874f3c(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f);
+struct sUnk0041abfe* FUN_00874f3c(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f);
 int FUN_00875089(struct sUnk00401b8e* a, struct sUnk0041abfe* b);
 void FUN_008750ca(short a, short b);
 int FUN_0087511f(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d);
@@ -91,7 +91,7 @@ int FUN_008753d6(struct sUnk00401b8e* a, struct sUnk0041abfe* b);
 int FUN_008753e9(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d);
 int FUN_008754d5(struct sUnk0041abfe* a, void** b);
 int FUN_008755e8(struct sUnk0041abfe* a, void* b);
-struct sUnk0041abfe* FUN_008756cb(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f);
+struct sUnk0041abfe* FUN_008756cb(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f);
 int FUN_008757ef(struct sUnk00401b8e* a, struct sUnk0041abfe* b);
 int FUN_00875843(struct sUnk00401b8e* a, float* b);
 int FUN_00875c16(struct sUnk00401b8e* a);
@@ -103,7 +103,7 @@ int FUN_00875fd7(struct sUnk00401b8e* a, struct sUnk0041abfe* b);
 int FUN_00875fea(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d);
 int FUN_0087626a(struct sUnk0041abfe* a, void** b);
 int FUN_00876333(struct sUnk0041abfe* a, void* b);
-struct sUnk0041abfe* FUN_008763db(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f);
+struct sUnk0041abfe* FUN_008763db(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f);
 int FUN_00876496(struct sUnk00401b8e* a, struct sUnk0041abfe* b);
 
 #endif

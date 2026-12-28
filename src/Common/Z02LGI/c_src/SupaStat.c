@@ -817,7 +817,7 @@ int FUN_004d6943(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x004d697c
-struct sUnk0041abfe* FUN_004d697c(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_004d697c(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct Vector3 waypoint;
 	float diff;
@@ -1242,7 +1242,7 @@ int FUN_004d7be8(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x004d7cb1
-struct sUnk0041abfe* FUN_004d7cb1(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_004d7cb1(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	float heading;
 	struct sUnk004d7cb1* input;

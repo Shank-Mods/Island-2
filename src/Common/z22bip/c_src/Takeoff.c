@@ -209,7 +209,7 @@ int FUN_00720cbf(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x00720cfb
-struct sUnk0041abfe* FUN_00720cfb(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_00720cfb(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk00720cfb* pData = (struct sUnk00720cfb*) b;
 	struct sUnk007209a4* pThis;

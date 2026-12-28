@@ -809,7 +809,7 @@ int FUN_0080e94e(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x0080e98a
-struct sUnk0041abfe* FUN_0080e98a(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_0080e98a(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk0080e98aB* pData = (struct sUnk0080e98aB*) b;
 	struct sUnk0080e98a* pThis;

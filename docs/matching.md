@@ -54,6 +54,15 @@ after calls come from the compiler. Functions without locals and calls look the 
 a comparison of two loaded values by two) stood there around a report that was compiled out. Expressions without effect, such as `a->x;`,
 do not do this. What was tested cannot be seen, so mark it `// Unproven:`. Seen in `FUN_0041dc54` and `FUN_0041c0fd`.
 
+Line numbers can prove such a test. In all 30 generated loaders the memory calls stand 6 lines apart, but the second stands 11 after the first. Two of the five
+extra lines are the two extra assignments, the other three an `if`, a report and a brace. What it compared stays unknown.
+
+A local that nothing uses is certain when it is certain at all: without it the frame has another size. All 142 functions with one were compiled without it,
+none matches. Its type and purpose show only where a copy of the function elsewhere has it too.
+
+A cast that only a few functions need can mean that a shared declaration is wrong. The last two parameters of the 226 functions passed to `FUN_0086d182` were
+`unsigned short`, and three functions needed a cast to `short`. With `short` for all of them the casts go and everything still matches.
+
 ## More from unoptimised code
 
 - `b += (t[i].y)` loads the value in the parentheses first; without them `b` is loaded first.

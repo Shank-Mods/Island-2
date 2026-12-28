@@ -116,7 +116,7 @@ int FUN_0065a418(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x0065a451
-struct sUnk0041abfe* FUN_0065a451(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_0065a451(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct Vector3 target;
 	void* pData = b;

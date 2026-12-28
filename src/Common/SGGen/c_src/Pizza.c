@@ -482,7 +482,7 @@ int FUN_00874e60(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x00874f3c
-struct sUnk0041abfe* FUN_00874f3c(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_00874f3c(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk008744c2* pThis;
 	int i;
@@ -685,7 +685,7 @@ int FUN_008755e8(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x008756cb
-struct sUnk0041abfe* FUN_008756cb(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_008756cb(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	void* pData = b;
 	struct sUnk0087511f* pThis;
@@ -1054,7 +1054,7 @@ int FUN_00876333(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x008763db
-struct sUnk0041abfe* FUN_008763db(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_008763db(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk008763db* pData = (struct sUnk008763db*) b;
 	struct sUnk00875e54* pThis;

@@ -125,7 +125,7 @@ int FUN_0065a9ed(struct sUnk0041abfe* a, void* b)
 
 // Unproven: the unused locals.
 // FUNCTION: ISLAND2 0x0065aa26
-struct sUnk0041abfe* FUN_0065aa26(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_0065aa26(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct Vector3* pData = (struct Vector3*) b;
 	struct sUnk0065a5a0* pThis;

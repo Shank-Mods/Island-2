@@ -88,14 +88,14 @@ int FUN_004b8778(struct sUnk00401b8e* a, struct sUnk0041abfe* b);
 int FUN_004b8792(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d);
 int FUN_004b87ce(struct sUnk0041abfe* a, void** b);
 int FUN_004b87f3(struct sUnk0041abfe* a, void* b);
-struct sUnk0041abfe* FUN_004b882c(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f);
+struct sUnk0041abfe* FUN_004b882c(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f);
 int FUN_004b8abd(struct sUnk00401b8e* a, struct sUnk0041abfe* b);
 void FUN_004b8b05(int a, struct sUnk00401b8e* b, struct sUnk00401b8e* c, struct sUnk00401b8e* d);
 struct sUnk00401b8e* FUN_004b8b40(int a, int b);
 int FUN_004b8c3b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d);
 int FUN_004b906e(struct sUnk0041abfe* a, void** b);
 int FUN_004b9093(struct sUnk0041abfe* a, void* b);
-struct sUnk0041abfe* FUN_004b90cc(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f);
+struct sUnk0041abfe* FUN_004b90cc(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f);
 int FUN_004b9235(struct sUnk00401b8e* a, struct sUnk0041abfe* b);
 
 #endif

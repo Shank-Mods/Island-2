@@ -23,7 +23,7 @@ int FUN_004d2d7a(struct sUnk00401b8e* a, struct sUnk0041abfe* b);
 int FUN_004d2d94(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d);
 int FUN_004d2dab(struct sUnk0041abfe* a, void** b);
 int FUN_004d2dd0(struct sUnk0041abfe* a, void* b);
-struct sUnk0041abfe* FUN_004d2e09(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f);
+struct sUnk0041abfe* FUN_004d2e09(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f);
 int FUN_004d2eda(struct sUnk00401b8e* a, struct sUnk0041abfe* b);
 
 #endif

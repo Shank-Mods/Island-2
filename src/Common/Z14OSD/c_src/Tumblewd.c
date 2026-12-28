@@ -146,7 +146,7 @@ int FUN_00602945(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x0060297e
-struct sUnk0041abfe* FUN_0060297e(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_0060297e(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	void* pData = b;
 	unsigned int matCol;
@@ -219,7 +219,7 @@ int FUN_00602bc7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 }
 
 // FUNCTION: ISLAND2 0x00602c74
-struct sUnk0041abfe* FUN_00602c74(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_00602c74(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	void* pData = b;
 	struct sUnk00602bc7* pThis;

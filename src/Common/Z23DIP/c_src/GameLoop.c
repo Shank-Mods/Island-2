@@ -242,15 +242,15 @@ int FUN_00577ce1()
 	return exitCode;
 }
 
-// Unproven: the unused local.
+// Evidence: the local that is not used. The copies of this function in the other zones reserve the same four bytes: 0x62f1d2, 0x600ae2.
 // FUNCTION: ISLAND2 0x0057827c
 int FUN_0057827c(int* a)
 {
-	int j;
-	int i;
-	int loop;
+	int handle;
+	int res;
+	int count;
 
-	j = FUN_0041c50d("_data\\z23DIP.bob");
+	handle = FUN_0041c50d("_data\\z23DIP.bob");
 	FUN_0042a3d0("_data\\swaptext\\");
 	FUN_0041de22("adv");
 	FUN_0041dcf7("advent2", "adv", 0);
@@ -267,10 +267,10 @@ int FUN_0057827c(int* a)
 	FUN_0041a64e(4);
 	FUN_0086d840();
 	FUN_0041dccf(1);
-	i = FUN_00577ce1();
+	res = FUN_00577ce1();
 	FUN_0041dccf(0);
 	FUN_0041de76();
-	if (!i)
+	if (!res)
 		g_unk0x05d4d300 = -1;
 	FUN_0041a83b();
 	FUN_005785f5();
@@ -281,9 +281,9 @@ int FUN_0057827c(int* a)
 	FUN_0041de27();
 	FUN_00429f20();
 	FUN_0041aa0d(0);
-	if (i == 2 && FUN_00411495(89) == FUN_00404b87())
+	if (res == 2 && FUN_00411495(89) == FUN_00404b87())
 		FUN_00577c70(&g_unk0x05d4d300);
 	FUN_0042a790();
-	FUN_0041c84a(j);
+	FUN_0041c84a(handle);
 	return g_unk0x05d4d300;
 }

@@ -79,9 +79,8 @@ int FUN_00600df7(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
-// Unproven: the casts of e and f to short. The code compares both with their sign.
 // FUNCTION: ISLAND2 0x00600e30
-struct sUnk0041abfe* FUN_00600e30(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_00600e30(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	void* pData = b;
 	struct sUnk00600c50* pThis;
@@ -96,7 +95,7 @@ struct sUnk0041abfe* FUN_00600e30(struct sUnk00401b8e* a, void* b, struct sUnk00
 	pThis->unk0x00.unk0x0c = e;
 	pThis->unk0x00.unk0x0e = f;
 	FUN_0042b150(a, 255, 2);
-	if ((FUN_00411495(pThis->unk0x00.unk0x00) & (short) e) == (short) f) {
+	if ((FUN_00411495(pThis->unk0x00.unk0x00) & e) == f) {
 		pThis->unk0x1c = 0;
 		a->unk0x60 |= 0x10;
 		pThis->unk0x18 = FUN_004335f0("GEM01.par", &a->unk0x0c, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 2, 1, 1);

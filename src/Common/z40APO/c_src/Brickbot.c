@@ -21,7 +21,7 @@ struct sUnk0041af55 g_unk0x009078f8 = {FUN_006fc540, FUN_006fd12c, FUN_006fd419,
 struct sUnk05d4fe58 g_unk0x05d4fe58[8];
 
 // Moves the brickbots.
-// Unproven: (hitText == 0) == 0. The result of the comparison is made a number and tested again.
+// Evidence: the double comparison of hitText. The code tests twice, here and in two other functions; the game loops write out TRUE as well.
 // FUNCTION: ISLAND2 0x006fc540
 int FUN_006fc540(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -112,7 +112,7 @@ int FUN_006fc540(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 			moveDir.y = positions[i].y - pos.y;
 			moveDir.z = positions[i].z - pos.z;
 			hitText = (char*) FUN_00428210(g_unk0x05d4fe58[i].unk0x00, &pos, &moveDir, &norm, &contact, 3, 1.2f, 1.2f);
-			if ((hitText == 0) == 0 && strnicmp(hitText, "BB", 2) && strnicmp(hitText, "RC", 2) && strnicmp(hitText, "OGEL", 4)) {
+			if ((hitText == NULL) == FALSE && strnicmp(hitText, "BB", 2) && strnicmp(hitText, "RC", 2) && strnicmp(hitText, "OGEL", 4)) {
 				FUN_004299c0(g_unk0x05d4fe58[i].unk0x10, 2, 1, 1);
 				g_unk0x05d4fe58[i].unk0x00->unk0x60 &= ~2;
 				g_unk0x05d4fe58[i].unk0x24 = 1;
@@ -193,7 +193,7 @@ int FUN_006fd188(struct sUnk0041abfe* a, void* b)
 
 // Evidence: ten actors are stored in the array of eight. The last two land in the asteroids, which are filled later.
 // FUNCTION: ISLAND2 0x006fd1b0
-struct sUnk0041abfe* FUN_006fd1b0(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_006fd1b0(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	void* pData = b;
 	struct sUnk006fc540* pThis;

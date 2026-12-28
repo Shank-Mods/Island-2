@@ -359,7 +359,7 @@ int FUN_004cf170(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x004cf219
-struct sUnk0041abfe* FUN_004cf219(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_004cf219(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk004cf219* pData = (struct sUnk004cf219*) b;
 	struct sUnk004ce884* pThis;
@@ -556,7 +556,7 @@ int FUN_004cf8a4(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x004cf911
-struct sUnk0041abfe* FUN_004cf911(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_004cf911(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk004cf911* pData = (struct sUnk004cf911*) b;
 	struct sUnk004cf428* pThis;
@@ -696,7 +696,7 @@ int FUN_004cfe22(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x004cfe5b
-struct sUnk0041abfe* FUN_004cfe5b(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_004cfe5b(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk004cfe5b* pData = (struct sUnk004cfe5b*) b;
 	struct sUnk004cfb15* pThis;
@@ -874,7 +874,7 @@ int FUN_004d04d7(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x004d0510
-struct sUnk0041abfe* FUN_004d0510(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_004d0510(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk004d0510* pData = (struct sUnk004d0510*) b;
 	struct Matrix4* object;
@@ -1043,7 +1043,7 @@ int FUN_004d0afc(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x004d0b35
-struct sUnk0041abfe* FUN_004d0b35(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_004d0b35(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk004d0b35* pData = (struct sUnk004d0b35*) b;
 	struct Matrix4* object;

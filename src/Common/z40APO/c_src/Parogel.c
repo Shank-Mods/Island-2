@@ -73,7 +73,7 @@ int FUN_006fdbb0(struct sUnk00401b8e* a, struct Vector3* b, struct Vector3* c, s
 
 
 // Moves the jumper, counts the score and follows with the camera.
-// Unproven: (hitText == 0) == 0. The result of the comparison is made a number and tested again.
+// Evidence: the double comparison of hitText. The code tests twice, here and in two other functions; the game loops write out TRUE as well.
 // Evidence: the 0.0 that is added to x is in the code.
 // FUNCTION: ISLAND2 0x006fdce7
 int FUN_006fdce7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
@@ -410,7 +410,7 @@ int FUN_006fdce7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 		moveDir.y = savedPos.y - jumpVec.y;
 		moveDir.z = savedPos.z - jumpVec.z;
 		hitText = (char*) FUN_00428210(a, &jumpVec, &moveDir, &norm, &contact, 3, 1.2f, 1.2f);
-		if ((hitText == 0) == 0) {
+		if ((hitText == NULL) == FALSE) {
 			if (!strnicmp(hitText, "OGEL", 4))
 				pThis->unk0x38 = 5;
 		}
@@ -487,7 +487,7 @@ int FUN_006fdce7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 				i = 3;
 			}
 		}
-		if ((hitText == 0) == 0 || touched) {
+		if ((hitText == NULL) == FALSE || touched) {
 			wasTarget = 0;
 			if (!touched) {
 				for (i = 0; i < 15; i++) {
@@ -585,7 +585,7 @@ int FUN_006ffee4(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x006fff0f
-struct sUnk0041abfe* FUN_006fff0f(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_006fff0f(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	void* pData = b;
 	struct sUnk006fdce7* pThis;

@@ -198,7 +198,7 @@ int FUN_00534068(struct sUnk0041abfe* a, void* b)
 
 // Unproven: the unused local.
 // FUNCTION: ISLAND2 0x005340a4
-struct sUnk0041abfe* FUN_005340a4(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_005340a4(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	void* pData = b;
 	struct sUnk00533b55* pThis;

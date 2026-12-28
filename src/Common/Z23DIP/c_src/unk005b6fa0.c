@@ -15,41 +15,41 @@ void FUN_005b6fa0()
 	FUN_00418d7f(g_unk0x008daa20);
 }
 
-// Unproven: the unused local.
+// Evidence: the local that is not used. The copies of this function in the other zones reserve the same four bytes: 0x5188d3, 0x62e673, 0x600049, 0x651c33, 0x7a8553.
 // FUNCTION: ISLAND2 0x005b6fc3
 void FUN_005b6fc3(struct sUnk00401b8e* a)
 {
-	int i;
-	unsigned int loop;
+	int j;
+	unsigned int i;
 
-	for (loop = 0; loop < g_unk0x00975e40; loop++)
-		g_unk0x00975e44[loop].unk0x64 = 0;
-	for (loop = 0; g_unk0x008daa38[loop] != -1; loop++)
-		g_unk0x00975e44[g_unk0x008daa38[loop]].unk0x60 = 0;
+	for (i = 0; i < g_unk0x00975e40; i++)
+		g_unk0x00975e44[i].unk0x64 = 0;
+	for (i = 0; g_unk0x008daa38[i] != -1; i++)
+		g_unk0x00975e44[g_unk0x008daa38[i]].unk0x60 = 0;
 	FUN_004192c7(4);
 	FUN_005b6fa0();
-	for (loop = 0; g_unk0x008daa20[loop].unk0x00 != -1; loop++)
-		g_unk0x00975e44[g_unk0x008daa20[loop].unk0x00].unk0x64 = 2;
+	for (i = 0; g_unk0x008daa20[i].unk0x00 != -1; i++)
+		g_unk0x00975e44[g_unk0x008daa20[i].unk0x00].unk0x64 = 2;
 }
 
-// Unproven: the unused local.
+// Evidence: the local that is not used. The copies of this function in the other zones reserve the same four bytes: 0x518d4f, 0x62ea79, 0x652074, 0x7a866d, 0x6003cf.
 // FUNCTION: ISLAND2 0x005b70a1
 void FUN_005b70a1(struct sUnk00401b8e* a)
 {
-	int n;
+	int next;
 	int found;
-	int i;
-	int loop;
+	int index;
+	int count;
 
-	loop = 91;
+	count = 91;
 	found = 0;
-	i = FUN_00418c80(a);
-	if (i == -1)
+	index = FUN_00418c80(a);
+	if (index == -1)
 		return;
-	if ((g_unk0x00975e44[i].unk0x64 & 0xff) == 1)
-		FUN_00419647(i, 4);
-	if (g_unk0x00975e44[i].unk0x64 == 2)
-		FUN_00419000(g_unk0x008daa20, i);
+	if ((g_unk0x00975e44[index].unk0x64 & 0xff) == 1)
+		FUN_00419647(index, 4);
+	if (g_unk0x00975e44[index].unk0x64 == 2)
+		FUN_00419000(g_unk0x008daa20, index);
 }
 
 // FUNCTION: ISLAND2 0x005b7136

@@ -82,7 +82,7 @@ int FUN_006717bd(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x006717f6
-struct sUnk0041abfe* FUN_006717f6(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_006717f6(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk006717f6* pData = (struct sUnk006717f6*) b;
 	float angle;

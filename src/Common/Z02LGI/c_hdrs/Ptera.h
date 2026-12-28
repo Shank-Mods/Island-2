@@ -66,7 +66,7 @@ int FUN_00452879(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4*
 int FUN_004528b5(struct sUnk0041abfe* a, void** b);
 int FUN_0045292f(struct sUnk0041abfe* a, void* b);
 int FUN_00452a1c(struct sUnk00401b8e* a, struct sUnk0041abfe* b);
-struct sUnk0041abfe* FUN_004525c6(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f);
-struct sUnk0041abfe* FUN_004529a2(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f);
+struct sUnk0041abfe* FUN_004525c6(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f);
+struct sUnk0041abfe* FUN_004529a2(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f);
 
 #endif

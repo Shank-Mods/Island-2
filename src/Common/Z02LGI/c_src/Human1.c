@@ -403,7 +403,7 @@ int FUN_00459231(struct sUnk0041abfe* a, void* b)
 
 // Unproven: the empty if. The registers show a test in its place, but not of what.
 // FUNCTION: ISLAND2 0x00459290
-struct sUnk0041abfe* FUN_00459290(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_00459290(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk00459290* pData = (struct sUnk00459290*) b;
 	struct sUnk0045889f* pThis;
@@ -617,7 +617,7 @@ int FUN_00459980(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x004599b9
-struct sUnk0041abfe* FUN_004599b9(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_004599b9(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk004599b9* pData = (struct sUnk004599b9*) b;
 	struct sUnk00459555* pThis;

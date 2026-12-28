@@ -46,7 +46,7 @@ int FUN_005ba23a(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 }
 
 // Draws the gold, silver or bronze one.
-// Unproven: the unused local.
+// Evidence: the matrix that is not used. The other copy of this function reserves the same 64 bytes: 0x5ba4ac.
 // FUNCTION: ISLAND2 0x005ba254
 int FUN_005ba254(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {
@@ -96,7 +96,7 @@ int FUN_005ba353(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x005ba38c
-struct sUnk0041abfe* FUN_005ba38c(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_005ba38c(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk005ba38c* pData = (struct sUnk005ba38c*) b;
 	struct sUnk005ba220* pThis;
@@ -143,7 +143,7 @@ int FUN_005ba492(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
-// Unproven: the unused local.
+// Evidence: the matrix that is not used. The other copy of this function reserves the same 64 bytes: 0x5ba254.
 // FUNCTION: ISLAND2 0x005ba4ac
 int FUN_005ba4ac(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {
@@ -193,7 +193,7 @@ int FUN_005ba5ab(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x005ba5e4
-struct sUnk0041abfe* FUN_005ba5e4(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_005ba5e4(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk005ba38c* pData = (struct sUnk005ba38c*) b;
 	struct sUnk005ba220* pThis;
@@ -394,7 +394,7 @@ int FUN_005bad4e(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x005bad87
-struct sUnk0041abfe* FUN_005bad87(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_005bad87(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	void* pData = b;
 	struct sUnk005ba6d0* pThis;
@@ -529,7 +529,7 @@ int FUN_005bb169(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x005bb1a2
-struct sUnk0041abfe* FUN_005bb1a2(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_005bb1a2(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	void* pData = b;
 	struct sUnk005baea6* pThis;

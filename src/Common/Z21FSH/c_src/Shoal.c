@@ -131,7 +131,7 @@ int FUN_0080bb2b(struct sUnk0041abfe* a, void* b)
 }
 
 // FUNCTION: ISLAND2 0x0080bb64
-struct sUnk0041abfe* FUN_0080bb64(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, unsigned short e, unsigned short f)
+struct sUnk0041abfe* FUN_0080bb64(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
 	struct sUnk0080bb64B* pData = (struct sUnk0080bb64B*) b;
 	int i;
