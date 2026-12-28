@@ -9,7 +9,7 @@
 #include "SDMode.h"
 #include "TextureManager.h"
 #include "assembly.h"
-#include "unk0040ebc0.h"
+#include "unk0040f790.h"
 #include "unk00865370.h"
 
 // Changes the vertices of the mesh in the way that a says.

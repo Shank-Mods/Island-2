@@ -1,19 +1,48 @@
 #include "NewFont.h"
 
+#include "Material2.h"
 #include "PCDBG_File.h"
 #include "SDMem2.h"
+#include "SDMode.h"
 #include "TextureManager.h"
 #include "debugbreak.h"
+#include "unk00404fb0.h"
+#include "unk0040e1c0.h"
 
+#include <math.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
 
 #define FILE_NAME "C:\\projects\\LegoIsland2\\ms\\Graphics\\c_src\\NewFont.c"
 
+struct sUnk0097a208 g_unk0x00895418[NUM_COLOURS] = {
+	{ 0xffffff00, 0xffffff00, 0xffffff00, 0xffffff00 },
+	{ 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff },
+	{ 0xff0000ff, 0xff0000ff, 0xff0000ff, 0xff0000ff },
+	{ 0xff00ff00, 0xff00ff00, 0xff00ff00, 0xff00ff00 },
+	{ 0xffff0000, 0xffff0000, 0xffff0000, 0xffff0000 },
+	{ 0xffff0000, 0xff00ff00, 0xff0000ff, 0xffffffff },
+	{ 0xffff0000, 0xffff0000, 0xffff0000, 0xffffffff },
+	{ 0xffff0000, 0xffff0000, 0xff220000, 0xff220000 },
+	{ 0xff000000, 0xff000000, 0xff000000, 0xff000000 },
+	{ 0xff3f3f3f, 0xff3f3f3f, 0xff3f3f3f, 0xff3f3f3f },
+	{ 0x3f000000, 0x3f000000, 0x3f000000, 0x3f000000 },
+};
 char* g_unk0x008954c8[NUM_FONTS] = {"_data\\fonts\\Balloon12", "_data\\fonts\\Balloon24"};
+// Nothing uses it. The value is 1.5 * 2^19.
+float g_unk0x008954d0 = 786432.0f;
+// The size of the letters.
+float g_unk0x008954d4 = 1.0f;
+float g_unk0x008954d8 = 1.0f;
 
+struct sUnk0097a208 g_unk0x0097a208;
+int g_unk0x0097a218;
 int g_unk0x0097a21c;
 int g_unk0x0097a220[NUM_FONTS];
+float g_unk0x0097a22c;
+struct sUnk0040e990* g_unk0x0097a234;
+int g_unk0x0097a238;
 int g_unk0x0097a23c;
 int g_unk0x0097a244;
 struct sUnk0040e990** g_unk0x0097a248;
@@ -101,4 +130,204 @@ int FUN_0040eb40(char* a)
 		return 0;
 	g_unk0x0097a244++;
 	return g_unk0x0097a244 - 1;
+}
+
+// FUNCTION: ISLAND2 0x0040ebc0
+int FUN_0040ebc0(char* a)
+{
+	int i;
+
+	FUN_0040e8c0();
+	if (strcmp(&a[strlen(a) - 4], "test") == 0)
+		return 0;
+	if (strcmp(&a[strlen(a) - 4], "main") == 0)
+		return 1;
+	if (strcmp(&a[strlen(a) - 4], "bknw") == 0)
+		return 1;
+	if (strcmp(&a[strlen(a) - 3], "csm") == 0)
+		return 0;
+	if (strcmp(&a[strlen(a) - 4], "menu") == 0)
+		return 0;
+	for (i = 0; i < NUM_FONTS; i++) {
+		if (stricmp(g_unk0x008954c8[i] + 12, a + 12) == 0)
+			return i;
+	}
+	return 0;
+}
+
+// FUNCTION: ISLAND2 0x0040ed70
+void FUN_0040ed70(unsigned int a, float b, int c)
+{
+	FUN_0040e8c0();
+	if (a < NUM_COLOURS)
+		g_unk0x0097a208 = g_unk0x00895418[a];
+	else {
+		g_unk0x0097a208.unk0x00 = a;
+		g_unk0x0097a208.unk0x04 = a;
+		g_unk0x0097a208.unk0x08 = a;
+		g_unk0x0097a208.unk0x0c = a;
+	}
+	g_unk0x0097a218 = b != -1.0f;
+	g_unk0x0097a22c = b;
+	g_unk0x0097a234 = g_unk0x0097a248[c];
+	g_unk0x0097a238 = 1;
+}
+
+// FUNCTION: ISLAND2 0x0040f2d0
+inline void FUN_0040f2d0(struct sUnk0040e990* a, int b, float c, float d, float e, float f)
+{
+	struct sUnk0040aa70 corners[4];
+	struct sUnk0040e990Letter* letter = &a->unk0x114[a->unk0x14[b]];
+	float width = (letter->unk0x10 + f * 2) * g_unk0x008954d4;
+	float height = (letter->unk0x14 + f * 2) * g_unk0x008954d8;
+	float x = (letter->unk0x18 - f) * g_unk0x008954d4 + c;
+	float y = (letter->unk0x1c - (float) (unsigned int) a->unk0x08 - f) * g_unk0x008954d8 + d;
+	float u0 = letter->unk0x00;
+	float v0 = letter->unk0x04;
+	float u1 = letter->unk0x08;
+	float v1 = letter->unk0x0c;
+	int left = (int) x;
+	int right = (int) (x + width);
+	int top = (int) y;
+	int bottom = (int) (y + height);
+
+	if (right < 0 || bottom < 0 || left >= g_unk0x00976738 || top >= g_unk0x0097673c)
+		return;
+	if (left < 0) {
+		u0 = u0 - (u1 - u0) * left / width;
+		left = 0;
+	}
+	if (top < 0) {
+		v0 = v0 - (v1 - v0) * top / height;
+		top = 0;
+	}
+	if (right >= g_unk0x00976738) {
+		u1 = u1 + (u1 - u0) * (g_unk0x00976738 - right) / width;
+		right = g_unk0x00976738;
+	}
+	if (bottom >= g_unk0x0097673c) {
+		v1 = v1 + (v1 - v0) * (g_unk0x0097673c - bottom) / height;
+		bottom = g_unk0x0097673c;
+	}
+	corners[0].unk0x00 = (float) left;
+	corners[0].unk0x04 = (float) top;
+	corners[0].unk0x08 = e;
+	corners[0].unk0x0c = 1.0f;
+	corners[0].unk0x10 = g_unk0x0097a208.unk0x00;
+	corners[0].unk0x14 = u0;
+	corners[0].unk0x18 = 1.0f - v0;
+	corners[1].unk0x00 = (float) right;
+	corners[1].unk0x04 = (float) top;
+	corners[1].unk0x08 = e;
+	corners[1].unk0x0c = 1.0f;
+	corners[1].unk0x10 = g_unk0x0097a208.unk0x04;
+	corners[1].unk0x14 = u1;
+	corners[1].unk0x18 = 1.0f - v0;
+	corners[2].unk0x00 = (float) right;
+	corners[2].unk0x04 = (float) bottom;
+	corners[2].unk0x08 = e;
+	corners[2].unk0x0c = 1.0f;
+	corners[2].unk0x10 = g_unk0x0097a208.unk0x08;
+	corners[2].unk0x14 = u1;
+	corners[2].unk0x18 = 1.0f - v1;
+	corners[3].unk0x00 = (float) left;
+	corners[3].unk0x04 = (float) bottom;
+	corners[3].unk0x08 = e;
+	corners[3].unk0x0c = 1.0f;
+	corners[3].unk0x10 = g_unk0x0097a208.unk0x0c;
+	corners[3].unk0x14 = u0;
+	corners[3].unk0x18 = 1.0f - v1;
+	FUN_0040a8f0(g_unk0x00976078->DrawPrimitive(D3DPT_TRIANGLEFAN, D3DFVF_XYZRHW | D3DFVF_DIFFUSE | D3DFVF_TEX1, corners, 4, 0));
+}
+
+// FUNCTION: ISLAND2 0x0040ee10
+int FUN_0040ee10(int a, int b, char* c, ...)
+{
+	unsigned char text[256];
+	unsigned char* p;
+	unsigned char letter;
+	unsigned char next;
+	struct sUnk0040e990* font;
+	int old;
+	va_list args;
+
+	if (!g_unk0x0097a238)
+		FUN_0040ed70(0, -1.0f, 0);
+	font = g_unk0x0097a234;
+	old = FUN_00407df0();
+	g_unk0x008954d4 = g_unk0x00976738 * (1.0f / 640.0f);
+	g_unk0x008954d8 = g_unk0x0097673c * (1.0f / 480.0f);
+	if (FUN_00407df0())
+		FUN_00407db0(0);
+	va_start(args, c);
+	vsprintf((char*) text, c, args);
+	FUN_0040e260(font->unk0x04);
+	FUN_0040e270(font->unk0x00);
+	FUN_00407ba0(18);
+	letter = text[0];
+	if (letter >= 0xe0)
+		letter -= 0x20;
+	for (p = text; *p; p++) {
+		if (letter == 0xa9) {
+			FUN_0040f2d0(font, 'O', (float) a, (float) b, 0.0001f, 3.0f);
+			FUN_0040f2d0(font, 'c', (float) a, (float) b, 0.0001f, -3.0f);
+		} else {
+			FUN_0040f2d0(font, letter, (float) a, (float) b, 0.0001f, 0.0f);
+		}
+		next = p[1];
+		if (next >= 0xe0)
+			next -= 0x20;
+		a = (int) (a + font->unk0x10[font->unk0x14[letter] * font->unk0x0c + font->unk0x14[next]] * g_unk0x008954d4);
+		letter = next;
+	}
+	FUN_00407db0(old);
+	return a;
+}
+
+// FUNCTION: ISLAND2 0x0040f5e0
+void FUN_0040f5e0(int* a, int* b, int c, char* d, ...)
+{
+	unsigned char text[256];
+	struct sUnk0040e990* font;
+	int i;
+	va_list list;
+
+	if (FUN_0040e8c0())
+		font = g_unk0x0097a248[0];
+	else
+		font = g_unk0x0097a248[c];
+	va_start(list, d);
+	vsprintf((char*) text, d, list);
+	*b = (unsigned int) font->unk0x08 * g_unk0x008954d8;
+	*a = 0;
+	for (i = 0; i < (int) strlen((char*) text); i++)
+		*a += font->unk0x10[font->unk0x14[text[i]] * font->unk0x0c + font->unk0x14[text[i + 1]]] * g_unk0x008954d4;
+}
+
+// FUNCTION: ISLAND2 0x0040f6d0
+int FUN_0040f6d0(int a)
+{
+	struct sUnk0040e990* font;
+
+	if (FUN_0040e8c0())
+		font = g_unk0x0097a248[0];
+	else
+		font = g_unk0x0097a248[a];
+	return (unsigned int) font->unk0x08 * g_unk0x008954d8;
+}
+
+// FUNCTION: ISLAND2 0x0040f720
+void FUN_0040f720()
+{
+	int i;
+
+	for (i = 0; i < g_unk0x0097a244; i++) {
+		FUN_0041c050(g_unk0x0097a248[i]->unk0x10);
+		FUN_0041c050(g_unk0x0097a248[i]);
+	}
+	FUN_0041c050(g_unk0x0097a248);
+	g_unk0x0097a244 = 0;
+	g_unk0x0097a248 = NULL;
+	g_unk0x0097a23c = 0;
+	g_unk0x0097a238 = 0;
 }

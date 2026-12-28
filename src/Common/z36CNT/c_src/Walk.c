@@ -10,7 +10,7 @@
 #include "SDText.h"
 #include "unk00401a20.h"
 #include "unk00404d20.h"
-#include "unk0040ebc0.h"
+#include "unk0040f790.h"
 #include "unk00411490.h"
 #include "unk00414d00.h"
 #include "unk0041dcc0.h"

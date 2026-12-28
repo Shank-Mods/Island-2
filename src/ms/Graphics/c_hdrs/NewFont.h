@@ -2,6 +2,7 @@
 #define NEWFONT_H
 
 #define NUM_FONTS 2
+#define NUM_COLOURS 11
 
 // A letter of a font.
 struct sUnk0040e990Letter {
@@ -26,9 +27,36 @@ struct sUnk0040e990 {
 	struct sUnk0040e990Letter unk0x114[1];
 };
 
+// The colours of the corners of a letter.
+struct sUnk0097a208 {
+	int unk0x00;
+	int unk0x04;
+	int unk0x08;
+	int unk0x0c;
+};
+
+// GLOBAL: ISLAND2 0x00895418
+extern struct sUnk0097a208 g_unk0x00895418[NUM_COLOURS];
 // The names of the fonts.
 // GLOBAL: ISLAND2 0x008954c8
 extern char* g_unk0x008954c8[NUM_FONTS];
+// GLOBAL: ISLAND2 0x008954d0
+extern float g_unk0x008954d0;
+// GLOBAL: ISLAND2 0x008954d4
+extern float g_unk0x008954d4;
+// GLOBAL: ISLAND2 0x008954d8
+extern float g_unk0x008954d8;
+// The colours and the font of the text, set by FUN_0040ed70.
+// GLOBAL: ISLAND2 0x0097a208
+extern struct sUnk0097a208 g_unk0x0097a208;
+// GLOBAL: ISLAND2 0x0097a218
+extern int g_unk0x0097a218;
+// GLOBAL: ISLAND2 0x0097a22c
+extern float g_unk0x0097a22c;
+// GLOBAL: ISLAND2 0x0097a234
+extern struct sUnk0040e990* g_unk0x0097a234;
+// GLOBAL: ISLAND2 0x0097a238
+extern int g_unk0x0097a238;
 // GLOBAL: ISLAND2 0x0097a21c
 extern int g_unk0x0097a21c;
 // GLOBAL: ISLAND2 0x0097a220
@@ -45,5 +73,11 @@ extern struct sUnk0040e990** g_unk0x0097a248;
 char FUN_0040e8c0();
 struct sUnk0040e990* FUN_0040e990(char* a);
 int FUN_0040eb40(char* a);
+int FUN_0040ebc0(char* a);
+void FUN_0040ed70(unsigned int a, float b, int c);
+int FUN_0040ee10(int a, int b, char* c, ...);
+void FUN_0040f5e0(int* a, int* b, int c, char* d, ...);
+int FUN_0040f6d0(int a);
+void FUN_0040f720();
 
 #endif

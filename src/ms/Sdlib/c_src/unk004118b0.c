@@ -1,6 +1,6 @@
 // No assert names this file.
 #include "TDict.h"
-#include "unk0040ebc0.h"
+#include "unk0040f790.h"
 #include "unk004118b0.h"
 
 // The names of the switches, for the scripts of the cut-scenes. The numbers are the places in the table g_unk0x0089718c.

@@ -7,7 +7,7 @@
 #include "SDMem2.h"
 #include "SDMode.h"
 #include "unattributed/opt/c_hdrs/unk0040a640.h"
-#include "unattributed/opt/c_hdrs/unk0040ebc0.h"
+#include "unattributed/opt/c_hdrs/unk0040f790.h"
 #include "unattributed/opt/c_hdrs/unk0042a870.h"
 #include "unattributed/opt/c_hdrs/unk008619c0.h"
 #include "unattributed/opt/c_hdrs/unk00861e40.h"

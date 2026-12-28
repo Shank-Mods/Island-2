@@ -8,7 +8,7 @@
 #include "SDAnim.h"
 #include "SDMem2.h"
 #include "unk00401a20.h"
-#include "unk0040ebc0.h"
+#include "unk0040f790.h"
 #include "unk00421f40.h"
 #include "unk0042a870.h"
 #include "unk00440fe0.h"

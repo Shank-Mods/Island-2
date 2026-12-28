@@ -22,7 +22,8 @@ start,end,functions,file,basis
 0040e1c0,0040e8b3,13,ms\Graphics\c_src\TextureManager.cpp; ms\Graphics\c_src\NewFont.c,undecided
 0040e8c0,0040e981,1,ms\Graphics\c_src\NewFont.c,data
 0040e990,0040ebc0,2,ms\Graphics\c_src\NewFont.c,assert
-0040ebc0,0041138b,41,ms\Graphics\c_src\NewFont.c; ms\Graphics\c_src\TextureBlock.cpp,undecided
+0040ebc0,0040f785,7,ms\Graphics\c_src\NewFont.c,place
+0040f790,0041138b,34,ms\Graphics\c_src\NewFont.c; ms\Graphics\c_src\TextureBlock.cpp,undecided
 00411390,00411479,4,ms\Graphics\c_src\TextureBlock.cpp,assert
 00411480,0041148b,1,ms\Graphics\c_src\TextureBlock.cpp,undecided
 00411490,004118aa,16,ms\Sdlib\c_src\unk00411490,settings

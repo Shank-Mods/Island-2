@@ -40,7 +40,9 @@ private:
 
 // A list whose elements know the one before and the one after.
 // Its table of virtual functions:
-// GLOBAL: ISLAND2 0x0088d954
+// VTABLE: ISLAND2 0x0088d954
+// class cUnk88d954<sUnk008588a1>
+// ALSO: ISLAND2 0x0088d954
 // ??_7?$cUnk88d954@UsUnk008588a1@@@@6B@
 template <class T>
 class cUnk88d954 {

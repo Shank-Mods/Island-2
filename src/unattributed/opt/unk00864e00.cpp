@@ -9,7 +9,7 @@
 #include "ModelIni.h"
 #include "SDMode.h"
 #include "unk0040a640.h"
-#include "unk0040ebc0.h"
+#include "unk0040f790.h"
 #include "unk00864e00.h"
 
 // FUNCTION: ISLAND2 0x00864e00

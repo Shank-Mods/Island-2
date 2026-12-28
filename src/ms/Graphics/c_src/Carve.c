@@ -5,7 +5,7 @@
 #include "SDMem2.h"
 #include "SDMode.h"
 #include "debugbreak.h"
-#include "unk0040ebc0.h"
+#include "unk0040f790.h"
 #include "unk0042a870.h"
 #include "unk00862050.h"
 
@@ -161,6 +161,7 @@ void cUnk8620c0::FUN_008638c0(D3DVERTEX* a, int b, int c, int d)
 							unk0x74[(i * c + j) * d + k]->unk0x28[o].unk0x04 += 3;
 							break;
 						case 2:
+							// STRING: ISLAND2 0x008880a0
 							printf("");
 							break;
 						}

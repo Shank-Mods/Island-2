@@ -5,7 +5,7 @@
 #include "SDMode.h"
 #include "unk00401a20.h"
 #include "unk00404a40.h"
-#include "unk0040ebc0.h"
+#include "unk0040f790.h"
 #include "unk00411490.h"
 #include "unk00412d60.h"
 #include "unk0041aa00.h"

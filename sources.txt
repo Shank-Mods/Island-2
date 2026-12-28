@@ -16,7 +16,7 @@ src/unattributed/opt/unk0040a640.cpp
 src/ms/Graphics/c_src/TextureManager.cpp
 src/unattributed/opt/unk0040e1c0.cpp
 src/ms/Graphics/c_src/NewFont.c
-src/unattributed/opt/unk0040ebc0.cpp
+src/unattributed/opt/unk0040f790.cpp
 src/ms/Graphics/c_src/TextureBlock.cpp
 src/ms/Sdlib/c_src/unk00411490.c
 src/ms/Sdlib/c_src/unk004118b0.c

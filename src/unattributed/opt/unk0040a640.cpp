@@ -6,7 +6,7 @@
 #include "SDMode.h"
 #include "TextureManager.h"
 #include "unk00404fb0.h"
-#include "unk0040ebc0.h"
+#include "unk0040f790.h"
 
 int g_unk0x009793b0;
 

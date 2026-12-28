@@ -11,7 +11,8 @@
 #include "unk004080a0.h"
 #include "unk0040a640.h"
 #include "unk0040e1c0.h"
-#include "unk0040ebc0.h"
+#include "unk0040f790.h"
+#include "NewFont.h"
 
 #include <io.h>
 #include <stdio.h>

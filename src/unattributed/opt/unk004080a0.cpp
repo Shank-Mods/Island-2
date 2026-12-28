@@ -6,7 +6,8 @@
 #include "SDMode.h"
 #include "TextureManager.h"
 #include "unk00404fb0.h"
-#include "unk0040ebc0.h"
+#include "unk0040f790.h"
+#include "NewFont.h"
 
 // FUNCTION: ISLAND2 0x004080a0
 DWORD FUN_004080a0(DWORD a)

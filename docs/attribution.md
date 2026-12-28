@@ -35,6 +35,9 @@ Each rule was applied to files whose answer is known, with the answer hidden:
 - An object whose size is a multiple of 16 leaves no padding, so about one border in sixteen between unoptimised files is invisible.
   Some `assert` and `folder` stretches can therefore contain a second file without a name.
 - `/O2` pads every function, so nothing marks a file border there. String literals lie in the same order as the functions and add nothing.
+- `place`: an object keeps its variables with a value in the order of the source, then its texts. The colours of `0x40ed70` and the size of the letters stand
+  around the names of the fonts and before the texts of `NewFont.c`, and the variables without a value of the same functions make one block
+  (`0x97a208` to `0x97a248`); so `0x40ebc0` to `0x40f720` belong to `NewFont.c`. Used once, by hand; `PLACED` in `tools/settings.py`.
 
 ## What it is for
 

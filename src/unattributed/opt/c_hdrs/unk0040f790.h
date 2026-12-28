@@ -1,5 +1,5 @@
-#ifndef UNK0040EBC0_H
-#define UNK0040EBC0_H
+#ifndef UNK0040F790_H
+#define UNK0040F790_H
 
 #include <windows.h>
 
@@ -30,18 +30,7 @@ struct sUnk0040f8e0 {
 	LPDIRECT3DVERTEXBUFFER7 unk0x04;
 };
 
-#define NUM_COLOURS 11
 #define NUM_PLANES 6
-
-struct sUnk0040e990;
-
-// The colours of the corners of a letter.
-struct sUnk0097a208 {
-	int unk0x00;
-	int unk0x04;
-	int unk0x08;
-	int unk0x0c;
-};
 
 // A plane of the space that the camera sees.
 struct sUnk0097a300 {
@@ -55,25 +44,8 @@ struct sUnk00976708 {
 	float unk0x0c;			// 1 / w
 };
 
-// GLOBAL: ISLAND2 0x00895418
-extern struct sUnk0097a208 g_unk0x00895418[NUM_COLOURS];
-// GLOBAL: ISLAND2 0x008954d4
-extern float g_unk0x008954d4;
-// GLOBAL: ISLAND2 0x008954d8
-extern float g_unk0x008954d8;
 // GLOBAL: ISLAND2 0x00895574
 extern int g_unk0x00895574;
-// The colours and the font of the text, set by FUN_0040ed70.
-// GLOBAL: ISLAND2 0x0097a208
-extern struct sUnk0097a208 g_unk0x0097a208;
-// GLOBAL: ISLAND2 0x0097a218
-extern int g_unk0x0097a218;
-// GLOBAL: ISLAND2 0x0097a22c
-extern float g_unk0x0097a22c;
-// GLOBAL: ISLAND2 0x0097a234
-extern struct sUnk0040e990* g_unk0x0097a234;
-// GLOBAL: ISLAND2 0x0097a238
-extern int g_unk0x0097a238;
 // The first vertex buffer.
 // GLOBAL: ISLAND2 0x0097a24c
 extern class cUnk40f790* g_unk0x0097a24c;
@@ -111,11 +83,5 @@ D3DVECTOR* FUN_004100b0();
 int FUN_004109c0(struct Vector3* a, float b);
 void FUN_00411090(struct Matrix4* a);
 int FUN_004111d0(struct Vector3* a, struct Vector3* b, float* c);
-int FUN_0040ebc0(char* a);
-void FUN_0040ed70(unsigned int a, float b, int c);
-int FUN_0040ee10(int a, int b, char* c, ...);
-void FUN_0040f5e0(int* a, int* b, int c, char* d, ...);
-int FUN_0040f6d0(int a);
-void FUN_0040f720();
 
 #endif

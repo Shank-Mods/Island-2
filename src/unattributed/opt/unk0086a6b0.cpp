@@ -12,7 +12,7 @@
 #include "TextureManager.h"
 #include "assembly.h"
 #include "debugbreak.h"
-#include "unk0040ebc0.h"
+#include "unk0040f790.h"
 #include "unk00421f40.h"
 #include "unk00862050.h"
 #include "unk00865370.h"
@@ -461,6 +461,7 @@ void cUnk8620c0::FUN_0086b0e0(struct Matrix4* a)
 					ADD_VECTOR(*vertex, position)
 					ADD_VECTOR(*toNormal, normal)
 				} else
+					// STRING: ISLAND2 0x008880a0
 					printf("");
 				further++;
 			}
@@ -559,6 +560,7 @@ void cUnk8620c0::FUN_0086b400(struct Matrix4* a)
 					ADD_VECTOR(*normals, normal)
 				}
 				else
+					// STRING: ISLAND2 0x008880a0
 					printf("");
 				further++;
 			}
@@ -621,6 +623,7 @@ void cUnk8620c0::FUN_0086b870(struct Matrix4* a)
 					}
 					ADD_VECTOR(*vertex, position)
 				} else
+					// STRING: ISLAND2 0x008880a0
 					printf("");
 				further++;
 			}

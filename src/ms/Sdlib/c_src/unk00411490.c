@@ -3,7 +3,7 @@
 
 #include "SDFile.h"
 #include "TDict.h"
-#include "unk0040ebc0.h"
+#include "unk0040f790.h"
 #include "unk00411490.h"
 
 // The game's variables, by number. The table of names below groups them: 0 to 14 are its own ("SWITCH_NS_"), 15 to 234 the game's

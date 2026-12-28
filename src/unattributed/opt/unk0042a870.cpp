@@ -10,7 +10,7 @@
 #include "SDMode.h"
 #include "unattributed/opt/c_hdrs/unk0040a640.h"
 #include "unattributed/opt/c_hdrs/unk0040e1c0.h"
-#include "unattributed/opt/c_hdrs/unk0040ebc0.h"
+#include "unattributed/opt/c_hdrs/unk0040f790.h"
 #include "unattributed/opt/c_hdrs/unk00861e40.h"
 #include "unattributed/opt/c_hdrs/unk00862050.h"
 #include "unattributed/opt/c_hdrs/unk00864e00.h"

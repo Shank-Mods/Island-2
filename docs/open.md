@@ -65,12 +65,30 @@ What decides the order of the sums and of the moves (measured on `0x8833e0`):
 `0x883010`: 9 lines at best, the rows 2 and 3 of the direction are added in the other order. With the new inline functions and every combination of the
 forms of the three sums it stays at 9, with one form for all sums at 15. The body in `src/` is an older form.
 
+Also tried: one inline function for a whole point or value (768 forms and two climbs of 7,000; worse), the number of parentheses free at every statement
+(12,240 forms, stays 9), and with d1 = 1.0f in a variable: 13 lines, the rows of the direction in the right order, left are the order of the four index
+computations and one product of position.x. The order of the indices, `t` and `u` and the pointers does not change that (10,580 forms).
+
 `0x8837e0`: 63 lines in `src/` with the macro of `0x8833e0`; 41 with the products and sums written out (`((w) * p0->x) + ...`) and the 2 in a variable, 39
 with other forms for the position. More parentheses make it worse everywhere, so the form is probably right. What is left is the order of the points in
 the x of each sum. Ruled out: `p0` to `p3` in an array, without pointers or as copies, other orders of their assignments, other ways to write the powers.
 
 ## Where reccmp counts less than match.py
 
-About 85 functions match in `tools/match.py` and not in reccmp. The instructions are the same; reccmp names an operand differently in the two programs: a
-number that looks like an address, the address behind the end of an array, or the middle of a text (28 start-up functions of `Z04IFC/c_src/Map.c`). What
-such an operand is called depends on what lies next to it, and our link has another layout. The largest is `0x5288e0`, 30 KB.
+84 functions match in `tools/match.py` and not in reccmp 0.1.7. The instructions are the same; reccmp names an operand differently in the two programs.
+
+| Cause | Functions | What would settle it |
+| --- | --- | --- |
+| Part of a text: `iter_string` goes through a set of addresses without sorting it, so whether `"02"` inside `"!IFCPAPA02"` counts as a text of its own is chance (start-up functions of `Map.c`) | 27 | reccmp |
+| A plain number such as 0x1000000 that lies inside a variable counts as an address, although the relocations say it is none | 32 | reccmp; or `g_unk0x009d77c8`, `g_unk0x014c77d8` and `g_unk0x022d77d8` at their original addresses |
+| The address behind the end, or before the start, of an array: named after its neighbour | 23 | the original order of the variables |
+| A static variable inside a function (`0x7e7d56`, `0x7e8138`): reccmp finds no symbol for it in our PDB | 2 | reccmp |
+
+The first two were measured with that logic replaced in memory (27 and 30 more functions exact, none lost); 2 of the 32, comparisons, take another path in
+reccmp and were read by hand.
+
+The order of the variables without a value cannot be reached: VC6 orders them within an object by a hash of their names. The order of the declarations and
+of the uses, `static` and the flags change nothing (measured). We do not have the original names, and choosing placeholders until the order fits is not allowed.
+
+Variables with a value do lie in the order of the source, followed by the texts of the file. That is worth reading: it showed that `0x40ebc0` to `0x40f720`
+belong to `NewFont.c`, and a variable at `0x8954d0` that nothing uses.

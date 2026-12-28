@@ -6,7 +6,8 @@
 #include "unk00403e10.h"
 #include "unk00404210.h"
 #include "unk00404fb0.h"
-#include "unk0040ebc0.h"
+#include "unk0040f790.h"
+#include "NewFont.h"
 #include "unk00414d00.h"
 #include "unk004296d0.h"
 

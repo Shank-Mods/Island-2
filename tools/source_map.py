@@ -6,6 +6,7 @@ together, so what lies between two functions of a file is that file.
 
 basis: assert    a function or object that names the file, or lies between two that do
        data      joined to a neighbour by a variable that only these functions use (strong, not proof)
+       place     its variables lie between those and the texts of the file (settings.py names the last such function)
        table     in one table of code pointers with functions of only this file: a behaviour of an actor is defined in one file
        inline    small functions behind a .cpp file's own code, each padded by itself, used by nothing else
        folder    an object of its own without a name; the objects on both sides are in this folder
@@ -131,6 +132,10 @@ class Map:
             first = spans[a][1] + 1 if a else lo
             last = spans[b][0] if b else hi
             near = range(spans[a][0] if a else lo, spans[b][1] + 1 if b else hi)
+            if a in s.PLACED:
+                placed = self.function(s.PLACED[a])
+                out.update({i: (a, "place") for i in range(first, placed + 1)})
+                first = placed + 1
             to_a = [i for i in range(first, last) if a and self.shares(i, range(spans[a][0], spans[a][1] + 1), near)]
             to_b = [i for i in range(first, last) if b and self.shares(i, range(spans[b][0], spans[b][1] + 1), near)]
             if not (to_a and to_b and max(to_a) >= min(to_b)):  # the evidence must not contradict the link order
@@ -263,7 +268,7 @@ def main():
         raise SystemExit(0 if TARGET.read_text() == text else "research/source-map.csv is out of date")
     TARGET.write_text(text, newline="\n")
     sizes = [int(r["size"]) for r in m.rows]
-    for basis in ("assert", "data", "table", "inline", "folder", "calls", "settings", "border", "undecided"):
+    for basis in ("assert", "data", "place", "table", "inline", "folder", "calls", "settings", "border", "undecided"):
         f = [i for i in range(len(m.start)) if m.of[i][1] == basis]
         print(f"{basis:10} {len(f):5} functions {sum(sizes[i] for i in f):10,} bytes")
 

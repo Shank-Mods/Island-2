@@ -14,7 +14,7 @@
 #include "TDict.h"
 #include "unk00401a20.h"
 #include "unk00404210.h"
-#include "unk0040ebc0.h"
+#include "unk0040f790.h"
 #include "unk00440fe0.h"
 
 // The path the original was compiled at, as its asserts have it.

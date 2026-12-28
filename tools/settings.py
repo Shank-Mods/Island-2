@@ -26,6 +26,8 @@ DATA_END = 0x5DE4000  # .idata starts here
 SRC = ROOT / "src"
 INCLUDE = ROOT / "include"
 BUILD = ROOT / "build"
+# The last function of a file, where the place of its variables among those of the file shows it: docs/attribution.md.
+PLACED = {r"ms\graphics\c_src\newfont.c": 0x40F720}
 SOURCES = ROOT / "sources.txt"  # source files in link order
 INVENTORY = ROOT / "reccmp" / "function-inventory.csv"
 
