@@ -27,7 +27,7 @@ python tools/match.py src/ms/Main/c_src/x.c    # compile one file and compare it
 python tools/match.py --all                    # everything, with totals
 python tools/match.py --draft calibration/gz.c calibration/od.cpp calibration/o2.cpp
 python tools/build.py                          # link the whole tree
-python tools/compare.py                        # the official count, with reccmp (needs a Python with reccmp 0.1.7)
+python tools/compare.py                        # the official count, with reccmp (needs a Python with reccmp 0.1.12)
 python tools/audit_source.py                   # check the source rules
 ```
 
