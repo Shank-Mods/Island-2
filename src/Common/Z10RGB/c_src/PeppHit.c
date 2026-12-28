@@ -26,7 +26,7 @@
 struct sUnk0041af55 g_unk0x008cdfe8 = {FUN_00557882, FUN_00557929, FUN_00557ab5, FUN_00557943, FUN_005579a4, FUN_0055797f};
 int g_unk0x05d4d0d0;
 
-// Unproven: the unused locals.
+// Unused space: 8 bytes, here i and loop.
 // FUNCTION: ISLAND2 0x005574f0
 void FUN_005574f0(struct sUnk00557882* a)
 {

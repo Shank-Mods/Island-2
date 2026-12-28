@@ -307,7 +307,7 @@ void FUN_00654835()
 {
 }
 
-// Unproven: the unused local.
+// Unused space: 4 bytes, here loop.
 // FUNCTION: ISLAND2 0x0065483a
 void FUN_0065483a()
 {
@@ -353,7 +353,7 @@ void FUN_006548f7()
 	FUN_00654e77();
 }
 
-// Unproven: the unused local.
+// Unused space: 4 bytes, here loop.
 // FUNCTION: ISLAND2 0x006549d3
 void FUN_006549d3()
 {

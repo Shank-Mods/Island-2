@@ -20,7 +20,7 @@ float g_unk0x05d50834;
 float g_unk0x05d50838;
 struct sUnk0041af55 g_unk0x0090d6d8 = {FUN_00724750, FUN_00724a43, FUN_00724b7b, FUN_00724a5d, FUN_00724abe, FUN_00724a99};
 
-// Unproven: the unused local.
+// Unused space: 4 bytes, here i.
 // FUNCTION: ISLAND2 0x00724750
 int FUN_00724750(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

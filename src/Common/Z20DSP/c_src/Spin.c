@@ -11,7 +11,7 @@
 
 struct sUnk0041af55 g_unk0x008f9cb8 = {FUN_00670cf0, FUN_00670e8f, 0, 0, FUN_00670ee8, FUN_00670ec3};
 
-// Evidence: the frame has room for four words that are not used, between radius and pThis.
+// Unused space: four words that are not used, between radius and pThis.
 // FUNCTION: ISLAND2 0x00670cf0
 int FUN_00670cf0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -79,7 +79,7 @@ int FUN_00670ee8(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
-// Evidence: the frame has room for one word that is not used, between pData and pThis.
+// Unused space: one word that is not used, between pData and pThis.
 // FUNCTION: ISLAND2 0x00670f21
 struct sUnk0041abfe* FUN_00670f21(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {

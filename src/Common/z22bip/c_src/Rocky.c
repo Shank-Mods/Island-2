@@ -31,7 +31,7 @@ int g_unk0x05d50810;
 int g_unk0x05d50814;
 struct sUnk0041af55 g_unk0x0090d1e0 = {FUN_007213a7, FUN_00721730, FUN_00721a84, FUN_0072174a, FUN_0072192f, FUN_0072190a};
 
-// Unproven: the unused locals.
+// Unused space: 16 bytes, here kind, j, i and loop.
 // FUNCTION: ISLAND2 0x00720f80
 void FUN_00720f80(struct sUnk007213a7* a, struct sUnk00401b8e* b)
 {
@@ -210,7 +210,7 @@ int FUN_00721730(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
-// Unproven: the unused local.
+// Unused space: 64 bytes, here matrix.
 // FUNCTION: ISLAND2 0x0072174a
 int FUN_0072174a(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {

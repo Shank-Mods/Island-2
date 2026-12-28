@@ -30,6 +30,10 @@ Evidence is something other than "it matches". In order of strength:
 Forms usually written only to steer the compiler (`goto`, `volatile`, `#pragma optimize`, a pointless cast, temporary or helper) need
 evidence, stated in one line: `// Evidence: ...`. Without it the match is kept but marked `// Unproven: ...`.
 
+A local that nothing reads is a case of its own (owner, 2026-12-28): `// Unused space: 4 bytes, here loop.` above the annotation. The frame proves the
+space and its place, but not the type, the name, or whether it was one variable or several; in rare cases the compiler may have made it. Use it only when the
+function does not match without the local. If anything else in the function is a guess, mark that `// Unproven: ...`; such a function counts as unproven.
+
 Automated search gives leads only and never edits the source. There is no fixed number of tries.
 
 ## Names
@@ -46,7 +50,7 @@ a file boundary are only proven by callers in other files. Check them before rel
 
 ## Counting
 
-Only exact matches count. Report unproven matches, and any with approved assembly, as separate numbers.
+Only exact matches count. Report unproven matches, functions with unused space, and any with approved assembly, as separate numbers.
 
 ## Inline assembly
 

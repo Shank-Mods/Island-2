@@ -61,7 +61,7 @@ void FUN_0073a822(struct Matrix4* a)
 }
 
 // Runs the zone and returns the next one.
-// Unproven: the unused locals. The loop of Z03PPH has the same ones and uses them for the frame rate.
+// Unused space: 64 bytes, here delta, interval, now, text, prevFrame and fps1. The loop of Z03PPH has the same ones and uses them for the frame rate.
 // FUNCTION: ISLAND2 0x0073a85a
 int FUN_0073a85a(int* a)
 {

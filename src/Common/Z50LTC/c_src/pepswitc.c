@@ -13,7 +13,7 @@
 
 struct sUnk0041af55 g_unk0x0094cab8 = {FUN_0081ee60, FUN_0081eec8, FUN_0081f099, FUN_0081ef0d, FUN_0081efc2, FUN_0081ef9d};
 
-// Unproven: the unused local.
+// Unused space: 12 bytes, here vPos.
 // FUNCTION: ISLAND2 0x0081ee60
 int FUN_0081ee60(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -38,7 +38,7 @@ int FUN_0081eec8(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 }
 
 // Puts the actor back when it has fallen.
-// Unproven: the unused local.
+// Unused space: 4 bytes, here count.
 // FUNCTION: ISLAND2 0x0081ef0d
 int FUN_0081ef0d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {

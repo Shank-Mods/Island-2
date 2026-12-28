@@ -642,7 +642,7 @@ int FUN_0086bf81(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d)
 	return -1;
 }
 
-// Unproven: unused. Four bytes of locals are not used.
+// Unused space: 4 bytes, here unused.
 // FUNCTION: ISLAND2 0x0086bfbd
 int FUN_0086bfbd(struct sUnk0086ce26* a, struct sUnk00971600* b, int c, int d)
 {
@@ -709,7 +709,7 @@ void FUN_0086c163()
 	g_unk0x009cc4e8 = g_unk0x009cc4e8 = g_unk0x00974450.unk0x70 = NULL;
 }
 
-// Unproven: dummy2. Four bytes of locals are not used.
+// Unused space: 4 bytes, here dummy2.
 // FUNCTION: ISLAND2 0x0086c1b4
 int FUN_0086c1b4(int a, int b, int c)
 {
@@ -864,7 +864,7 @@ int FUN_0086c1b4(int a, int b, int c)
 	return retVal;
 }
 
-// Unproven: spare1 and spare3. Eight bytes of locals are not used.
+// Unused space: 8 bytes, here spare1 and spare3.
 // FUNCTION: ISLAND2 0x0086c665
 int FUN_0086c665(int a, int b, int c, int d)
 {

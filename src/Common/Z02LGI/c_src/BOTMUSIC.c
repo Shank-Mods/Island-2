@@ -26,7 +26,7 @@ struct sUnk0041af55 g_unk0x008ba0e0 = {FUN_004d10d4, FUN_004d13f2, FUN_004d1559,
 
 unsigned char g_unk0x05d4a3a4;
 
-// Unproven: the unused variable (4 bytes).
+// Unused space: 4 bytes, here time.
 // FUNCTION: ISLAND2 0x004d0d40
 int FUN_004d0d40(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

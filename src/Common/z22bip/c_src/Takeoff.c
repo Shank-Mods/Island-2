@@ -107,7 +107,7 @@ void FUN_0072086e()
 	pCamera->unk0x00.y += (dir.y - pCamera->unk0x00.y) * angle;
 }
 
-// Unproven: the unused locals.
+// Unused space: 180 bytes, here transform, vEnd, state, loop, to, count, turned, diff and speed.
 // FUNCTION: ISLAND2 0x007209a4
 int FUN_007209a4(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

@@ -214,7 +214,7 @@ float FUN_004d1a36(struct sUnk00401b8e* a, struct sUnk004d1d19* b, struct Vector
 	return yaw;
 }
 
-// Unproven: i, which is not used.
+// Unused space: 4 bytes, here i.
 // FUNCTION: ISLAND2 0x004d1d19
 int FUN_004d1d19(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

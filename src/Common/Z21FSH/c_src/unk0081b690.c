@@ -40,7 +40,7 @@ void FUN_0081b690(char* a)
 }
 
 // Shows the numbers of the fishing. The score rises bit by bit.
-// Evidence: the frame has room for 17 words that are not used, 8 before amount and 9 behind it.
+// Unused space: 17 words that are not used, 8 before amount and 9 behind it.
 // FUNCTION: ISLAND2 0x0081b794
 void FUN_0081b794()
 {

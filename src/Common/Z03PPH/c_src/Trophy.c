@@ -46,7 +46,7 @@ int FUN_005ba23a(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 }
 
 // Draws the gold, silver or bronze one.
-// Evidence: the matrix that is not used. The other copy of this function reserves the same 64 bytes: 0x5ba4ac.
+// Unused space: 64 bytes, here tempMat. The other copy of this function reserves the same 64 bytes: 0x5ba4ac.
 // FUNCTION: ISLAND2 0x005ba254
 int FUN_005ba254(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {
@@ -143,7 +143,7 @@ int FUN_005ba492(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
-// Evidence: the matrix that is not used. The other copy of this function reserves the same 64 bytes: 0x5ba254.
+// Unused space: 64 bytes, here tempMat. The other copy of this function reserves the same 64 bytes: 0x5ba254.
 // FUNCTION: ISLAND2 0x005ba4ac
 int FUN_005ba4ac(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {
@@ -429,7 +429,7 @@ int FUN_005bae76(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
-// Unproven: the unused locals.
+// Unused space: 20 bytes, here buffer and k.
 // FUNCTION: ISLAND2 0x005baea6
 int FUN_005baea6(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

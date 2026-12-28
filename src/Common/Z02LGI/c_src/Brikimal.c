@@ -60,7 +60,7 @@ struct sUnk008a91f8* FUN_00457290(int a, int b)
 	return &g_unk0x008a91f8[a][b];
 }
 
-// Unproven: loop and value, which are not used.
+// Unused space: 8 bytes, here loop and value.
 // FUNCTION: ISLAND2 0x004572ab
 int FUN_004572ab(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

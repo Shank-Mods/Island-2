@@ -908,7 +908,7 @@ int FUN_0077d652(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
-// Unproven: the unused locals n, k, j and i.
+// Unused space: 16 bytes, here n, k, j and i.
 // FUNCTION: ISLAND2 0x0077d682
 int FUN_0077d682(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

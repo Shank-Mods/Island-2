@@ -85,7 +85,7 @@ void FUN_005b827c()
 }
 
 // Gives the actors their behaviours, the first time (1) or again (0).
-// Unproven: the unused local.
+// Unused space: 4 bytes, here tmp.
 // FUNCTION: ISLAND2 0x005b828d
 void FUN_005b828d(int a)
 {

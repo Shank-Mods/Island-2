@@ -387,7 +387,7 @@ struct sUnk00423587* FUN_00423666(void* a)
 }
 
 // Works out the matrices of all bones. Returns how many there are.
-// Unproven: the unused local.
+// Unused space: 4 bytes, here i.
 // FUNCTION: ISLAND2 0x0042367a
 int FUN_0042367a(void* a, struct Matrix4* b)
 {

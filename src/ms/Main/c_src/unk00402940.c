@@ -122,7 +122,7 @@ int FUN_00402bac(char* cmdLine)
 	return 1;
 }
 
-// Unproven: the type of winClass. That 48 bytes are declared there and never used is certain.
+// Unused space: 48 bytes, here winClass.
 // FUNCTION: ISLAND2 0x00402d3b
 int __stdcall WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
 {

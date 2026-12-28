@@ -29,7 +29,7 @@ void FUN_005188b0()
 }
 
 // Prepares the actors that are built from bricks and fall apart again.
-// Evidence: the local that is not used. The copies of this function in the other zones reserve the same four bytes: 0x62e673, 0x600049, 0x651c33, 0x5b6fc3, 0x7a8553.
+// Unused space: 4 bytes, here j. The copies of this function in the other zones reserve the same four bytes: 0x62e673, 0x600049, 0x651c33, 0x5b6fc3, 0x7a8553.
 // FUNCTION: ISLAND2 0x005188d3
 void FUN_005188d3(struct sUnk00401b8e* a)
 {
@@ -97,7 +97,7 @@ void FUN_005188d3(struct sUnk00401b8e* a)
 	}
 }
 
-// Evidence: the local that is not used. The copies of this function in the other zones reserve the same four bytes: 0x62ea79, 0x652074, 0x5b70a1, 0x7a866d, 0x6003cf.
+// Unused space: 4 bytes, here next. The copies of this function in the other zones reserve the same four bytes: 0x62ea79, 0x652074, 0x5b70a1, 0x7a866d, 0x6003cf.
 // FUNCTION: ISLAND2 0x00518d4f
 void FUN_00518d4f(struct sUnk00401b8e* a)
 {
@@ -117,7 +117,7 @@ void FUN_00518d4f(struct sUnk00401b8e* a)
 		FUN_00419000(g_unk0x008c57e8, index);
 }
 
-// Unproven: the unused local. The frame has room for seven words.
+// Unused space: 28 bytes, here unused.
 // FUNCTION: ISLAND2 0x00518de4
 void FUN_00518de4(struct sUnk00401b8e* a)
 {

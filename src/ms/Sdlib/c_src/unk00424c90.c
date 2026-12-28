@@ -15,7 +15,7 @@ int FUN_00424c95()
 	return 0;
 }
 
-// Unproven: the unused variable (4 bytes).
+// Unused space: 4 bytes, here result.
 // FUNCTION: ISLAND2 0x00424c9c
 int FUN_00424c9c(struct Matrix4* a, struct sUnk00424c9c* b)
 {

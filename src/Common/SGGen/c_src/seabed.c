@@ -152,7 +152,7 @@ int FUN_0086de5f(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
-// Unproven: limit and values. Twenty bytes of locals are not used; their names and types are lost.
+// Unused space: 20 bytes, here limit and rgb.
 // FUNCTION: ISLAND2 0x0086de72
 int FUN_0086de72(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {

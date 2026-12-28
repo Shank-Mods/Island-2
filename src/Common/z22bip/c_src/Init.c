@@ -239,7 +239,7 @@ void FUN_0071c746()
 	FUN_0041c050(from);
 }
 
-// Unproven: the unused local.
+// Unused space: 44 bytes, here info.
 // FUNCTION: ISLAND2 0x0071caef
 void FUN_0071caef(int a)
 {
@@ -310,7 +310,7 @@ void FUN_0071ccfa()
 	g_unk0x05d3fde0.unk0x3a8.unk0x00 = 1;
 }
 
-// Unproven: the unused local.
+// Unused space: 256 bytes, here buffer.
 // FUNCTION: ISLAND2 0x0071cdf7
 void FUN_0071cdf7()
 {

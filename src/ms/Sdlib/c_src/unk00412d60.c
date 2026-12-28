@@ -700,7 +700,7 @@ int FUN_00414944(int a, int* b, long* c, int* d)
 }
 
 // The text for the save a in the menu.
-// Unproven: the three unused variables (12 bytes).
+// Unused space: 12 bytes, here n, i and idx.
 // FUNCTION: ISLAND2 0x00414b24
 char* FUN_00414b24(int a, struct sUnk00421226* b)
 {

@@ -10,7 +10,7 @@
 int g_unk0x05de1e0c;
 float g_unk0x05de1f30;
 
-// Unproven: vec. Twelve bytes of locals are not used; their names and types are lost.
+// Unused space: 12 bytes, here vec.
 // FUNCTION: ISLAND2 0x008764c0
 int FUN_008764c0(int* a)
 {

@@ -69,7 +69,7 @@ void FUN_0081c670(char* name)
 }
 
 // Plays a movie to its end. A key stops it if a is set.
-// Unproven: the unused locals i, j and k.
+// Unused space: 12 bytes, here i, j and k.
 // FUNCTION: ISLAND2 0x0081c6d3
 int FUN_0081c6d3(char* name, HWND window, int a)
 {
@@ -146,7 +146,7 @@ int FUN_0081c850(char* name)
 }
 
 // Starts the movie.
-// Unproven: the unused local.
+// Unused space: 4 bytes, here hr.
 // FUNCTION: ISLAND2 0x0081cb45
 int FUN_0081cb45()
 {
@@ -287,7 +287,7 @@ int FUN_0081d007()
 }
 
 // Puts the movie in the middle of the screen.
-// Unproven: the unused locals i and count.
+// Unused space: 8 bytes, here i and count.
 // FUNCTION: ISLAND2 0x0081d019
 int FUN_0081d019()
 {

@@ -313,7 +313,7 @@ void FUN_0041b307()
 	FUN_0041b0ab(g_unk0x00975e44, g_unk0x00975e40, &view, &g_unk0x009ccb18);
 }
 
-// Unproven: the unused variable (12 bytes).
+// Unused space: 12 bytes, here temp.
 // FUNCTION: ISLAND2 0x0041b330
 void FUN_0041b330(struct Matrix4* a, struct sUnk00424c9c* b)
 {

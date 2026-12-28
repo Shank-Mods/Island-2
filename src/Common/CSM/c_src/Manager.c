@@ -491,7 +491,7 @@ void FUN_0043e410()
 	}
 }
 
-// Unproven: the unused variable (12 bytes).
+// Unused space: 12 bytes, here v.
 // FUNCTION: ISLAND2 0x0043e4e6
 void FUN_0043e4e6(int a)
 {

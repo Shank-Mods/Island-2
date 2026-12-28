@@ -116,7 +116,7 @@ int FUN_0080a6e8()
 }
 
 // Sends the player to the nearest place to fish when the button is pressed, or lets him walk again.
-// Evidence: the frame has room for a word and three words that are not used, behind least and which.
+// Unused space: a word and three words that are not used, behind least and which.
 // FUNCTION: ISLAND2 0x0080a72a
 int FUN_0080a72a(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

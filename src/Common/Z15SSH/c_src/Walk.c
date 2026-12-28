@@ -50,7 +50,7 @@ int g_unk0x05d5091c;
 int g_unk0x05d50920;
 
 // Moves the three carts behind.
-// Unproven: the unused local.
+// Unused space: 4 bytes, here temp.
 // FUNCTION: ISLAND2 0x0075b430
 void FUN_0075b430(struct sUnk0075c7e6* a, struct sUnk00401b8e* b)
 {
@@ -277,7 +277,7 @@ void FUN_0075bd4c(struct sUnk0075c7e6* a, struct sUnk00401b8e* b)
 }
 
 // Moves the shots and finds what they hit.
-// Unproven: the unused locals.
+// Unused space: 12 bytes, here timer, temp and tmp.
 // Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x0075beae
 void FUN_0075beae(struct sUnk0075c7e6* a)
@@ -430,7 +430,7 @@ void FUN_0075c404()
 }
 
 // Plays the sounds of the ride.
-// Unproven: the unused locals.
+// Unused space: 12 bytes, here shotPos.
 // FUNCTION: ISLAND2 0x0075c45a
 void FUN_0075c45a(struct sUnk0075c7e6* a, float b, float c)
 {
@@ -503,7 +503,7 @@ void FUN_0075c45a(struct sUnk0075c7e6* a, float b, float c)
 }
 
 // The ride: the cart follows its track, the player aims and fires.
-// Unproven: the unused locals.
+// Unused space: 36 bytes, here newY, curY, temp, percent, posY and tmp.
 // FUNCTION: ISLAND2 0x0075c7e6
 int FUN_0075c7e6(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

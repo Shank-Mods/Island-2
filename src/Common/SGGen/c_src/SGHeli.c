@@ -105,7 +105,7 @@ void FUN_00876f26(float a, float b, float c)
 	g_unk0x00974c70 = c;
 }
 
-// Unproven: spare. Four bytes of locals are not used; their name and type are lost.
+// Unused space: 4 bytes, here unused.
 // FUNCTION: ISLAND2 0x00876f45
 int FUN_00876f45(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

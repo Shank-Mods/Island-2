@@ -18,7 +18,7 @@ void FUN_00600030()
 	FUN_00418d7f(g_unk0x008e7838);
 }
 
-// Evidence: the local that is not used. The copies of this function in the other zones reserve the same four bytes: 0x5188d3, 0x62e673, 0x651c33, 0x5b6fc3, 0x7a8553.
+// Unused space: 4 bytes, here j. The copies of this function in the other zones reserve the same four bytes: 0x5188d3, 0x62e673, 0x651c33, 0x5b6fc3, 0x7a8553.
 // FUNCTION: ISLAND2 0x00600049
 void FUN_00600049(struct sUnk00401b8e* a)
 {
@@ -77,7 +77,7 @@ void FUN_00600049(struct sUnk00401b8e* a)
 	}
 }
 
-// Evidence: the local that is not used. The copies of this function in the other zones reserve the same four bytes: 0x518d4f, 0x62ea79, 0x652074, 0x5b70a1, 0x7a866d.
+// Unused space: 4 bytes, here next. The copies of this function in the other zones reserve the same four bytes: 0x518d4f, 0x62ea79, 0x652074, 0x5b70a1, 0x7a866d.
 // FUNCTION: ISLAND2 0x006003cf
 void FUN_006003cf(struct sUnk00401b8e* a)
 {
@@ -95,7 +95,7 @@ void FUN_006003cf(struct sUnk00401b8e* a)
 		FUN_00419000(g_unk0x008e7838, index);
 }
 
-// Unproven: the unused local. The frame has room for seven words.
+// Unused space: 28 bytes, here unused.
 // FUNCTION: ISLAND2 0x00600435
 void FUN_00600435(struct sUnk00401b8e* a)
 {

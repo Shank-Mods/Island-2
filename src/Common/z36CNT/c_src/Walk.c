@@ -585,7 +585,7 @@ void FUN_006d17b7()
 }
 
 // Draws the machine several times behind itself, fainter each time, and two arrows.
-// Unproven: y, radius and timer. Three times four bytes of locals are not used; their names and types are lost.
+// Unused space: 8 bytes, here timer and radius.
 // FUNCTION: ISLAND2 0x006d17cb
 int FUN_006d17cb(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {

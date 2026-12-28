@@ -33,7 +33,7 @@ int FUN_00878c80(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	return 1;
 }
 
-// Unproven: v. Twelve bytes of locals are not used; their names and types are lost.
+// Unused space: 12 bytes, here v.
 // FUNCTION: ISLAND2 0x00878c93
 int FUN_00878c93(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 {

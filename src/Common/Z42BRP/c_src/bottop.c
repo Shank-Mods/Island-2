@@ -47,7 +47,7 @@ void FUN_007d1e00(struct sUnk007d1f15* a, struct sUnk00401b8e* b)
 	a->unk0x48.z = newPos.z;
 }
 
-// Unproven: the unused locals.
+// Unused space: 8 bytes, here actor and i.
 // FUNCTION: ISLAND2 0x007d1f15
 int FUN_007d1f15(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

@@ -19,8 +19,23 @@ BREAKS = r"\b(_CrtDbgBreak|DebugBreak|DEBUG_BREAK|\w+_ASSERT)\b"  # the last two
 ASM_HEADER = "include/assembly.h"  # the only header with assembly; a function that uses its macros needs approval too
 
 
+def marked_functions(text):
+    """The set of marks (Unproven, Unused space) of each function, in the comments above its annotation or inside it."""
+    found, marks = [], set()
+    for line in text.splitlines():
+        m = re.match(r"\s*// (Unproven|Unused space):", line)
+        if m and not line[0].isspace():
+            marks.add(m[1])  # above an annotation: belongs to the function that follows
+        elif m and found:
+            found[-1].add(m[1])
+        elif re.match(rf"// (?:FUNCTION|STUB): {s.TARGET} ", line):
+            found.append(marks)
+            marks = set()
+    return found
+
+
 def main():
-    problems, unproven, with_break, with_asm = [], 0, 0, 0
+    problems, unproven, unused, with_break, with_asm = [], 0, 0, 0, 0
     approved = {int(r["address"], 16) for r in csv.DictReader((s.INVENTORY.parent / "asm-approved.csv").open())}
     may_have_asm = {int(r["address"], 16) for r in csv.DictReader((s.INVENTORY.parent / "asm-functions.csv").open())}
     macros = re.findall(r"(?m)^#define (\w+)\(", (s.ROOT / ASM_HEADER).read_text())
@@ -31,6 +46,7 @@ def main():
         name = path.relative_to(s.ROOT).as_posix()
         text = path.read_text(encoding="latin1")
         unproven += len(re.findall(r"// Unproven:", text))
+        unused += sum(marks == {"Unused space"} for marks in marked_functions(text))
         lines = text.splitlines()
         if path.suffix.lower() == ".h" and name != ASM_HEADER and re.search(asm, re.sub(r"//.*", "", text)):
             problems.append(f"{name}: inline assembly in a header")
@@ -71,7 +87,7 @@ def main():
     problems += [f"global {g} is defined in {', '.join(sorted(f))}" for g, f in defined.items() if len(f) > 1]
     problems += [f"global {g} is declared at {where} and defined nowhere" for g, where in declared.items() if g not in defined]
     print("\n".join(problems) or "no problems")
-    print(f"{unproven} unproven matches, {with_break} functions with the approved breakpoint, "
+    print(f"{unproven} unproven matches, {unused} functions with only unused space unexplained, {with_break} functions with the approved breakpoint, "
           f"{with_asm} with approved inline assembly")
     raise SystemExit(bool(problems))
 

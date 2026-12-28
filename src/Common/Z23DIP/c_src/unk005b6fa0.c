@@ -15,7 +15,7 @@ void FUN_005b6fa0()
 	FUN_00418d7f(g_unk0x008daa20);
 }
 
-// Evidence: the local that is not used. The copies of this function in the other zones reserve the same four bytes: 0x5188d3, 0x62e673, 0x600049, 0x651c33, 0x7a8553.
+// Unused space: 4 bytes, here j. The copies of this function in the other zones reserve the same four bytes: 0x5188d3, 0x62e673, 0x600049, 0x651c33, 0x7a8553.
 // FUNCTION: ISLAND2 0x005b6fc3
 void FUN_005b6fc3(struct sUnk00401b8e* a)
 {
@@ -32,7 +32,7 @@ void FUN_005b6fc3(struct sUnk00401b8e* a)
 		g_unk0x00975e44[g_unk0x008daa20[i].unk0x00].unk0x64 = 2;
 }
 
-// Evidence: the local that is not used. The copies of this function in the other zones reserve the same four bytes: 0x518d4f, 0x62ea79, 0x652074, 0x7a866d, 0x6003cf.
+// Unused space: 4 bytes, here next. The copies of this function in the other zones reserve the same four bytes: 0x518d4f, 0x62ea79, 0x652074, 0x7a866d, 0x6003cf.
 // FUNCTION: ISLAND2 0x005b70a1
 void FUN_005b70a1(struct sUnk00401b8e* a)
 {

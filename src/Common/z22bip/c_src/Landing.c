@@ -49,7 +49,7 @@ void FUN_00722c55(struct sUnk00401b8e* a, struct sUnk00722dbc* b)
 	b->unk0x84 = (float) atan2(b->unk0x70.x, b->unk0x70.z);
 }
 
-// Unproven: the unused locals.
+// Unused space: 120 bytes, here pos, transform, newPos, vNorm, vEnd, loop and count.
 // FUNCTION: ISLAND2 0x00722dbc
 int FUN_00722dbc(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

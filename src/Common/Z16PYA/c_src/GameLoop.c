@@ -255,7 +255,7 @@ int FUN_0062ec00()
 	return exitCode;
 }
 
-// Evidence: the local that is not used. The copies of this function in the other zones reserve the same four bytes: 0x57827c, 0x600ae2.
+// Unused space: 4 bytes, here count. The copies of this function in the other zones reserve the same four bytes: 0x57827c, 0x600ae2.
 // FUNCTION: ISLAND2 0x0062f1d2
 int FUN_0062f1d2(int* a)
 {

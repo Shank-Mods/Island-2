@@ -19,7 +19,7 @@ float g_unk0x0094be14 = FAR_AWAY;
 struct sUnk0081bd1e* g_unk0x05d516e4;
 
 // Lets the nearest fish swim to the hook and bite.
-// Unproven: the unused local.
+// Unused space: 4 bytes, here unused.
 // FUNCTION: ISLAND2 0x0081b930
 void FUN_0081b930()
 {

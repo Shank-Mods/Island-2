@@ -12,7 +12,7 @@ source, `docs/matching.md` before matching, `docs/attribution.md` for which file
 | 3 | One original object file is one file in `src/`, at its original path. Look the address up in `research/source-map.csv` first | `tools/match.py --all` |
 | 4 | A global is declared once, in the header of the file that owns it; never `extern` in a source file | `tools/audit_source.py` |
 | 5 | No guessed names: a name comes from the exe's own text, or it is a placeholder (`FUN_00401000`, `unk0x14`, `cUnk434360`) | review |
-| 6 | A form chosen only because it matches is marked `// Unproven: <what>` directly above the annotation | review |
+| 6 | A form chosen only because it matches is marked `// Unproven: <what>` directly above the annotation; a local that nothing reads, `// Unused space: <bytes>` | review |
 | 7 | Never add game files, Microsoft tools or extracted assets | `.gitignore` |
 | 8 | Commit only when the owner asks; push each commit to `origin main`. Nothing private and no game files in any commit | review |
 
@@ -24,4 +24,4 @@ source, `docs/matching.md` before matching, `docs/attribution.md` for which file
 - Agents: at most five at once, one per source file, each with a fixed list of files it may change (`docs/agents.md`). They do not commit, and the lead
   checks their result with `match.py` and against the rules.
 - legoisland2-web has no licence: read it to understand, never copy from it.
-- Every progress report gives matched functions of 4,627, that percentage, and the percentage of code. Unproven matches are listed separately.
+- Every progress report gives matched functions of 4,627, that percentage, and the percentage of code. Unproven matches and functions with unused space are listed separately.

@@ -119,7 +119,7 @@ int FUN_00671e10(struct sUnk006725c7* a, float b, float c)
 // FUNCTION: ISLAND2 0x0067203d
 int FUN_0067203d(struct sUnk00401b8e* a, struct sUnk00401b8e* b, struct sUnk006725c7* c, struct Vector3* d)
 {
-	// Evidence: the frame has room for one more word.
+	// Unused space: one more word.
 	float ratio;
 	float dot;
 	struct Vector3 side;
@@ -150,7 +150,7 @@ int FUN_0067203d(struct sUnk00401b8e* a, struct sUnk00401b8e* b, struct sUnk0067
 void FUN_006721f3(struct sUnk00401b8e* a, struct sUnk006725c7* b)
 {
 	struct Matrix4 mat;
-	// Evidence: the frame has room for 80 bytes here, and for one more word below.
+	// Unused space: 80 bytes here, and for one more word below.
 	struct Matrix4 trackMat;
 	struct Vector3 front;
 	float dist;
@@ -236,7 +236,7 @@ void FUN_006724e8(int a)
 }
 
 // The car.
-// Evidence: the frame has room for words that are not used: one before newPosition, one before wallNorm, and three vectors in the part about the edge of the track.
+// Unused space: words that are not used: one before newPosition, one before wallNorm, and three vectors in the part about the edge of the track.
 // Evidence: the first factor is loaded before the second, which shows its parentheses (docs/matching.md).
 // FUNCTION: ISLAND2 0x006725c7
 int FUN_006725c7(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
@@ -1316,7 +1316,7 @@ void FUN_00675d24(struct Matrix4* a, float b, struct sUnk00401b8e* c, struct sUn
 	struct Vector3 side;
 	float dot;
 	struct Vector3 p0;
-	// Evidence: the frame has room for one more vector.
+	// Unused space: one more vector.
 	struct Vector3 right;
 	float s1;
 	float c1;

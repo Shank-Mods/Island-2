@@ -285,7 +285,7 @@ void FUN_0080c8a1(struct Matrix4* a)
 }
 
 // Fishes: it walks to the place, throws the hook, waits for a bite and brings the fish in.
-// Unproven: unused and start, which nothing uses. The frame has room for them.
+// Unused space: 16 bytes, here start and unused.
 // FUNCTION: ISLAND2 0x0080c95b
 int FUN_0080c95b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

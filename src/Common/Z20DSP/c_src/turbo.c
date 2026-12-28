@@ -43,7 +43,7 @@ int FUN_00670121(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
-// Evidence: the frame has room for three words that are not used, one before pData and two behind it.
+// Unused space: three words that are not used, one before pData and two behind it.
 // FUNCTION: ISLAND2 0x0067015a
 struct sUnk0041abfe* FUN_0067015a(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {

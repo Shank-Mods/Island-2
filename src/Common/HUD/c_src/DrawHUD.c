@@ -165,7 +165,7 @@ void FUN_00445311()
 {
 }
 
-// Unproven: the local variable; the function reserves 28 bytes and does nothing.
+// Unused space: 28 bytes, here text.
 // FUNCTION: ISLAND2 0x00445316
 void FUN_00445316()
 {
@@ -1211,7 +1211,7 @@ int FUN_00447a4b(void* a)
 	return bytes;
 }
 
-// Unproven: the two local variables that nothing uses; the function reserves room for them.
+// Unused space: 8 bytes, here unused and x.
 // FUNCTION: ISLAND2 0x00447b35
 int FUN_00447b35(void* a)
 {
@@ -1334,7 +1334,7 @@ int FUN_00447ea7(int a, int b, int c)
 	return found == c;
 }
 
-// Unproven: the local variable, which nothing uses.
+// Unused space: 4 bytes, here index.
 // FUNCTION: ISLAND2 0x0044803b
 float FUN_0044803b(int a)
 {

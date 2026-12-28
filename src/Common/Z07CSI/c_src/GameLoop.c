@@ -70,7 +70,7 @@ void FUN_004d85e1(struct Matrix4* a)
 	FUN_0042af70(g_unk0x00975e44, g_unk0x00975e40, &g_unk0x009ccb18);
 }
 
-// Unproven: the unused local.
+// Unused space: 4 bytes, here count.
 // FUNCTION: ISLAND2 0x004d8630
 int FUN_004d8630(int* a)
 {

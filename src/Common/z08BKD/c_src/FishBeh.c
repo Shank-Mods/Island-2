@@ -24,7 +24,7 @@ void FUN_00522370(struct sUnk00401b8e* a, struct Vector3* b)
 	b->z *= 2.0f;
 }
 
-// Unproven: the unused locals.
+// Unused space: 8 bytes, here i and temp.
 // FUNCTION: ISLAND2 0x005223d5
 int FUN_005223d5(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

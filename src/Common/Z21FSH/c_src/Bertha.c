@@ -134,7 +134,7 @@ int FUN_0080b14f(struct sUnk0041abfe* a, void** b)
 	return size;
 }
 
-// Evidence: the frame has room for three words that are not used, between data and pThis.
+// Unused space: three words that are not used, between data and pThis.
 // FUNCTION: ISLAND2 0x0080b1af
 int FUN_0080b1af(struct sUnk0041abfe* a, void* b)
 {

@@ -171,7 +171,7 @@ void FUN_00879d4e(struct sUnk0041abfe* a)
 	FUN_0042a1a0(g_unk0x05de1e9c);
 }
 
-// Unproven: the locals that are not used; their names and types are lost.
+// Unused space: 40 bytes, here drift, accel1, lean and friction1.
 // FUNCTION: ISLAND2 0x00879e62
 int FUN_00879e62(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -431,7 +431,7 @@ int FUN_00879e62(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	return 1;
 }
 
-// Unproven: the unused local. Twelve bytes of locals are not used; their name and type are lost.
+// Unused space: 12 bytes, here mySpare.
 // FUNCTION: ISLAND2 0x0087ac09
 int FUN_0087ac09(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 {

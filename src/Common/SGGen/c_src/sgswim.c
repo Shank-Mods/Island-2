@@ -46,7 +46,7 @@ struct Vector3 g_unk0x05de1e90;
 
 short g_unk0x00974de0 = 1;
 
-// Unproven: spare. Twelve bytes of locals are not used; their names and types are lost.
+// Unused space: 12 bytes, here spare.
 // FUNCTION: ISLAND2 0x00878f70
 int FUN_00878f70(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

@@ -74,7 +74,7 @@ void FUN_0066d28a(int* a)
 }
 
 // The text before the start.
-// Evidence: the frame has room for one word that is not used.
+// Unused space: one word that is not used.
 // FUNCTION: ISLAND2 0x0066d2a2
 void FUN_0066d2a2()
 {
@@ -119,7 +119,7 @@ void FUN_0066d302()
 }
 
 // The picture that shows what goes on; most of them blink.
-// Evidence: the frame has room for one word that is not used.
+// Unused space: one word that is not used.
 // FUNCTION: ISLAND2 0x0066d4fd
 void FUN_0066d4fd()
 {
@@ -172,7 +172,7 @@ void FUN_0066d4fd()
 	}
 }
 
-// Evidence: the frame has room for one word that is not used.
+// Unused space: one word that is not used.
 // FUNCTION: ISLAND2 0x0066d669
 void FUN_0066d669()
 {
@@ -193,7 +193,7 @@ void FUN_0066d6a6(struct Matrix4* a)
 }
 
 // The camera: around the car at the start, behind it in the race.
-// Evidence: the frame has room for five words that are not used.
+// Unused space: five words that are not used.
 // FUNCTION: ISLAND2 0x0066d716
 void FUN_0066d716()
 {
@@ -343,7 +343,7 @@ int FUN_0066ddd4(int* a)
 	int zoneHandle;
 	int action = 1;
 	int nextExit;
-	// Evidence: the frame has room for one word that is not used.
+	// Unused space: one word that is not used.
 	int unused;
 	int gameState = 0;
 
@@ -558,7 +558,7 @@ restart:
 		FUN_0042430f();
 		FUN_0041dfdd();
 		{
-			// Evidence: the frame has room for two words that are not used.
+			// Unused space: two words that are not used.
 			MSG msg;
 			int j;
 			int i;

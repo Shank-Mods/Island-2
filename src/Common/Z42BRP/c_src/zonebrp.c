@@ -19,7 +19,7 @@
 
 struct sUnk0041af55 g_unk0x0093e090 = {FUN_007d3380, FUN_007d3f8c, FUN_007d463d, FUN_007d3fa6, FUN_007d400a, FUN_007d3fe2};
 
-// Unproven: the unused locals.
+// Unused space: 40 bytes, here vec, to, angle and dir.
 // FUNCTION: ISLAND2 0x007d3380
 int FUN_007d3380(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

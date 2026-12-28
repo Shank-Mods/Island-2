@@ -22,7 +22,7 @@ struct sUnk0041af55 g_unk0x00907978 = {FUN_006fd440, FUN_006fd6ce, FUN_006fd826,
 struct sUnk05d50178 g_unk0x05d50178[3];
 
 // Wakes a monster when the jumper comes near.
-// Unproven: the unused local.
+// Unused space: 12 bytes, here point.
 // FUNCTION: ISLAND2 0x006fd440
 int FUN_006fd440(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

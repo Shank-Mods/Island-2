@@ -136,7 +136,7 @@ void FUN_005f1d59()
 	camera->unk0x00 = g_unk0x05d4d840->unk0xa8;
 }
 
-// Unproven: the unused locals.
+// Unused space: 128 bytes, here rot and loop.
 // FUNCTION: ISLAND2 0x005f1e8b
 void FUN_005f1e8b(int a)
 {

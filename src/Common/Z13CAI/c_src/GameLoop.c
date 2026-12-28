@@ -275,7 +275,7 @@ int FUN_005f30b1()
 }
 
 // Runs the zone and returns the next one.
-// Unproven: the unused local.
+// Unused space: 4 bytes, here count.
 // FUNCTION: ISLAND2 0x005f374b
 int FUN_005f374b(int* a)
 {

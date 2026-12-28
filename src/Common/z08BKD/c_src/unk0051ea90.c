@@ -181,7 +181,7 @@ int FUN_0051f27f()
 	return kind;
 }
 
-// Unproven: the unused local.
+// Unused space: 100 bytes, here string.
 // FUNCTION: ISLAND2 0x0051f2a3
 void FUN_0051f2a3()
 {

@@ -104,7 +104,7 @@ int FUN_0066fe75(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
-// Evidence: the frame has room for three words that are not used, one before pData and two behind it.
+// Unused space: three words that are not used, one before pData and two behind it.
 // FUNCTION: ISLAND2 0x0066feae
 struct sUnk0041abfe* FUN_0066feae(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {
@@ -135,7 +135,7 @@ struct sUnk0041abfe* FUN_0066feae(struct sUnk00401b8e* a, void* b, struct sUnk00
 	return &pThis->unk0x00;
 }
 
-// Evidence: the frame has room for one word that is not used.
+// Unused space: one word that is not used.
 // FUNCTION: ISLAND2 0x0066ffd9
 void FUN_0066ffd9(struct sUnk00401b8e* a)
 {

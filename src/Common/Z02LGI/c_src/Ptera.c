@@ -41,7 +41,7 @@ struct sUnk0041af55 g_unk0x008a8d18 = {FUN_004507d0, FUN_0045233b, FUN_00452815,
 struct Vector3 g_unk0x008a8d30 = {0.0f, -5.5f, -0.5f};
 struct sUnk0041af55 g_unk0x008a8d40 = {FUN_00452845, FUN_0045285f, FUN_00452a1c, FUN_00452879, FUN_0045292f, FUN_004528b5};
 
-// Unproven: the locals that are not used; their names and types are lost.
+// Unused space: 196 bytes, here temp3, unused2, tempVec2, spare2, rightVec, spare5, vec3, orient, mat5, spare6 and unused.
 // Evidence: the factor 1.0 is in the code.
 // FUNCTION: ISLAND2 0x004507d0
 int FUN_004507d0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
@@ -506,7 +506,7 @@ int FUN_004507d0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044
 	return 1;
 }
 
-// Unproven: the locals that are not used; their names and types are lost.
+// Unused space: 64 bytes, here matrix.
 // FUNCTION: ISLAND2 0x0045233b
 int FUN_0045233b(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 {
@@ -549,7 +549,7 @@ int FUN_0045233b(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
-// Unproven: the locals that are not used; their names and types are lost.
+// Unused space: 64 bytes, here matrix.
 // FUNCTION: ISLAND2 0x00452520
 int FUN_00452520(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {
@@ -696,7 +696,7 @@ int FUN_004528b5(struct sUnk0041abfe* a, void** b)
 	return total;
 }
 
-// Unproven: num and n. Eight bytes of locals are not used; their names and types are lost.
+// Unused space: 8 bytes, here n and num.
 // FUNCTION: ISLAND2 0x0045292f
 int FUN_0045292f(struct sUnk0041abfe* a, void* b)
 {

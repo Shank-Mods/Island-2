@@ -217,7 +217,7 @@ void FUN_0071d874(struct sUnk0071e94c* a, struct sUnk00401b8e* b)
 	}
 }
 
-// Unproven: the unused local.
+// Unused space: 20 bytes, here buffer.
 // FUNCTION: ISLAND2 0x0071dae7
 void FUN_0071dae7()
 {
@@ -233,7 +233,7 @@ void FUN_0071dae7()
 		g_unk0x0090cfd4 = 6;
 }
 
-// Unproven: the unused local.
+// Unused space: 4 bytes, here loop.
 // FUNCTION: ISLAND2 0x0071db96
 void FUN_0071db96(struct sUnk0071e94c* a)
 {
@@ -248,7 +248,7 @@ void FUN_0071db96(struct sUnk0071e94c* a)
 	g_unk0x05d507a4 = a->unk0x74;
 }
 
-// Unproven: the unused locals.
+// Unused space: 88 bytes, here old, which, next, found, status, index, k, delta, from, i, vEnd and to.
 // FUNCTION: ISLAND2 0x0071dbf8
 void FUN_0071dbf8(struct sUnk0071e94c* a)
 {
@@ -541,7 +541,7 @@ struct sUnk00401b8e* FUN_0071e5ff(struct sUnk00401b8e* a, struct Vector3* b)
 	return 0;
 }
 
-// Unproven: the unused locals.
+// Unused space: 76 bytes, here matrix and to.
 // FUNCTION: ISLAND2 0x0071e91f
 void FUN_0071e91f(struct sUnk0071e94c* a)
 {
@@ -922,7 +922,7 @@ int FUN_0071ff01(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
-// Unproven: the unused local.
+// Unused space: 64 bytes, here mat.
 // FUNCTION: ISLAND2 0x0071ff1b
 int FUN_0071ff1b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {

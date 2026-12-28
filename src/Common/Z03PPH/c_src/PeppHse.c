@@ -28,7 +28,7 @@ struct sUnk0041af55 g_unk0x008dad78 = {FUN_005ba08f, FUN_005ba0a9, FUN_005ba1e8,
 int g_unk0x05d4d434;
 int g_unk0x05d4d438;
 
-// Unproven: the unused locals.
+// Unused space: 36 bytes, here scale, speed, offset, here and index.
 // FUNCTION: ISLAND2 0x005b9400
 void FUN_005b9400(struct sUnk00401b8e* a, struct Vector3* b, struct sUnk005b964d* c)
 {
@@ -52,7 +52,7 @@ void FUN_005b9400(struct sUnk00401b8e* a, struct Vector3* b, struct sUnk005b964d
 }
 
 // Returns the place where the actor stands, or -1.
-// Unproven: the unused local.
+// Unused space: 4 bytes, here k.
 // FUNCTION: ISLAND2 0x005b94cc
 int FUN_005b94cc(struct sUnk00401b8e* a, struct sUnk005b964d* b)
 {
@@ -85,7 +85,7 @@ int FUN_005b94cc(struct sUnk00401b8e* a, struct sUnk005b964d* b)
 }
 
 // Moves the camera, and shows what the button does at this place.
-// Unproven: the unused locals.
+// Unused space: 8 bytes, here flag and k.
 // FUNCTION: ISLAND2 0x005b964d
 int FUN_005b964d(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -169,7 +169,7 @@ int FUN_005b9953(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
-// Unproven: the unused locals.
+// Unused space: 256 bytes, here mat, view, matrix and trans.
 // FUNCTION: ISLAND2 0x005b9a0b
 int FUN_005b9a0b(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {

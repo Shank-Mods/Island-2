@@ -196,7 +196,7 @@ int FUN_00534068(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
-// Unproven: the unused local.
+// Unused space: 4 bytes, here loop.
 // FUNCTION: ISLAND2 0x005340a4
 struct sUnk0041abfe* FUN_005340a4(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {

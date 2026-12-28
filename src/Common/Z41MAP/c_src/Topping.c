@@ -72,7 +72,7 @@ void FUN_00710c3e(struct sUnk00710c3e* a, struct Vector3* b)
 	a->unk0x68 += 0.03f;
 }
 
-// Unproven: the unused locals.
+// Unused space: 68 bytes, here rot and type.
 // FUNCTION: ISLAND2 0x00710d76
 int FUN_00710d76(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

@@ -75,7 +75,7 @@ void FUN_0044a1fb()
 		FUN_004114b7(288, 2);
 }
 
-// Unproven: timer, which is set and never read.
+// Unused space: timer, which is set and never read.
 // FUNCTION: ISLAND2 0x0044a247
 int FUN_0044a247(int* a)
 {

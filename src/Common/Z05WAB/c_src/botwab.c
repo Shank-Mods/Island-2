@@ -29,7 +29,7 @@ float g_unk0x05d4d48c;
 int g_unk0x05d4d490;
 
 // Moves the robots up and down in their four holes and counts the hits.
-// Unproven: the unused locals.
+// Unused space: 12 bytes, here left, bottom and score.
 // FUNCTION: ISLAND2 0x005c3a90
 int FUN_005c3a90(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

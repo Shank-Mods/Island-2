@@ -52,7 +52,7 @@ void FUN_007c4514()
 {
 }
 
-// Unproven: the unused local.
+// Unused space: 4 bytes, here loop.
 // FUNCTION: ISLAND2 0x007c4519
 void FUN_007c4519(struct Matrix4* a)
 {

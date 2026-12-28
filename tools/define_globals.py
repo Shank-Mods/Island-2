@@ -62,7 +62,7 @@ def main():
     for path, (h, lines) in owners.items():
         t = sources[path]
         if f'"{h.name}"' not in t and f'/{h.name}"' not in t:
-            m = re.match(r"(?:// (?!STUB|FUNCTION|Unproven|Evidence)[^\n]*\n)*", t)
+            m = re.match(r"(?:// (?!STUB|FUNCTION|Unproven|Unused space|Evidence)[^\n]*\n)*", t)
             where = h.relative_to(s.SRC).as_posix() if path.relative_to(s.SRC).parts[0] == "Common" else h.name
             rest = t[m.end():]
             t = t[:m.end()] + f'#include "{where}"\n' + ("" if rest.startswith(("#", "\n")) else "\n") + rest

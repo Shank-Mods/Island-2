@@ -712,7 +712,7 @@ void FUN_004bc21b()
 	FUN_0045cba8(262, 156, 0, 0);
 }
 
-// Unproven: the unused local.
+// Unused space: 4 bytes, here loop.
 // FUNCTION: ISLAND2 0x004bccf4
 void FUN_004bccf4(void* a)
 {

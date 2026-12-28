@@ -137,7 +137,7 @@ int FUN_0067148b(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
-// Evidence: the frame has room for one word that is not used, between pData and pThis.
+// Unused space: one word that is not used, between pData and pThis.
 // FUNCTION: ISLAND2 0x006714c4
 struct sUnk0041abfe* FUN_006714c4(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {

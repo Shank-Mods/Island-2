@@ -365,7 +365,7 @@ unsigned char FUN_0086eef4(struct sUnk0086ed27* a)
 }
 
 // Goes on with the animation of the figure. Returns the number of the next one, or 0.
-// Unproven: the locals without a use. Some of the locals are only set or not used; their names and types are lost.
+// Unused space: unused, which is set and never read.
 // FUNCTION: ISLAND2 0x0086f12f
 unsigned char FUN_0086f12f(struct sUnk0086ed27* a, struct sUnk00401b8e* b)
 {
@@ -1114,7 +1114,7 @@ void FUN_00870396(struct sUnk00401b8e* a, int b)
 }
 
 // Moves the camera behind the figure.
-// Unproven: the locals without a use. The names of the locals that are only set are lost.
+// Unused space: curNone, always and unused, which are set and never read.
 // FUNCTION: ISLAND2 0x00870ac7
 void FUN_00870ac7(struct sUnk00424c9c* a, struct Matrix4* b, int c, unsigned char d, float e, struct sUnk0086ed27* f)
 {
@@ -2127,7 +2127,7 @@ int FUN_00873aad(struct sUnk0041abfe* a, void* b)
 	return 1;
 }
 
-// Unproven: the unused local.
+// Unused space: 4 bytes, here unused.
 // FUNCTION: ISLAND2 0x00873d10
 struct sUnk0041abfe* FUN_00873d10(struct sUnk00401b8e* a, void* b, struct sUnk0041abfe* c, int d, short e, short f)
 {

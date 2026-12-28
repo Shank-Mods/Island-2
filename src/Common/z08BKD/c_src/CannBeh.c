@@ -32,7 +32,7 @@ void FUN_00522e40(struct sUnk00401b8e* a, struct sUnk00401b8e* b)
 	}
 }
 
-// Unproven: the unused locals.
+// Unused space: 16 bytes, here move and temp.
 // FUNCTION: ISLAND2 0x00522eaf
 int FUN_00522eaf(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {

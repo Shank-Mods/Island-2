@@ -61,7 +61,7 @@ void FUN_006fb2dc(char* path)
 }
 
 // Gives the actors their behaviours, the first time (1) or again (0), and places the camera.
-// Unproven: the unused local.
+// Unused space: 4 bytes, here i.
 // FUNCTION: ISLAND2 0x006fb399
 void FUN_006fb399(int a)
 {

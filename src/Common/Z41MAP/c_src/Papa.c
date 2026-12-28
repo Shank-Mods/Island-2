@@ -56,7 +56,7 @@ int FUN_0070daa0(struct sUnk0070db99* a)
 	return count;
 }
 
-// Unproven: the unused locals.
+// Unused space: 132 bytes, here rot, spin and flag.
 // FUNCTION: ISLAND2 0x0070db99
 int FUN_0070db99(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
@@ -267,7 +267,7 @@ int FUN_0070e68b(struct sUnk00401b8e* a, struct sUnk0041abfe* b)
 	return 1;
 }
 
-// Unproven: the unused local.
+// Unused space: 64 bytes, here turned.
 // FUNCTION: ISLAND2 0x0070e6a5
 int FUN_0070e6a5(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct Matrix4* c, struct sUnk00424c9c* d)
 {

@@ -46,7 +46,7 @@ int g_unk0x05d4de4c;
 struct sUnk006a3210* g_unk0x05d4de50;
 
 // Gives the actors their behaviours, the first time (1) or again (0).
-// Evidence: the frame has room for one word that is not used, behind j.
+// Unused space: one word that is not used, behind j.
 // FUNCTION: ISLAND2 0x0066e8d0
 void FUN_0066e8d0(int a)
 {
@@ -223,7 +223,7 @@ void FUN_0066f5d3()
 }
 
 // Loads the path of the track.
-// Evidence: the frame has room for five words that are not used, three behind count and two at the end.
+// Unused space: five words that are not used, three behind count and two at the end.
 // FUNCTION: ISLAND2 0x0066f76c
 void FUN_0066f76c()
 {

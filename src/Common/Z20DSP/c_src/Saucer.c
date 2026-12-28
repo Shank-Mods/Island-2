@@ -14,7 +14,7 @@
 
 struct sUnk0041af55 g_unk0x008f9d58 = {FUN_006715d0, 0, 0, 0, FUN_006717bd, FUN_00671798};
 
-// Evidence: the frame has room for one word that is not used, between rotY and pPlayer.
+// Unused space: one word that is not used, between rotY and pPlayer.
 // FUNCTION: ISLAND2 0x006715d0
 int FUN_006715d0(struct sUnk00401b8e* a, struct sUnk0041abfe* b, struct sUnk0044406e* c, int d)
 {
