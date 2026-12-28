@@ -45,7 +45,8 @@ Pairs elsewhere, the copy of `direction` at another place and one inline functio
 The slots go in the order of uses per 4 bytes. `angle2` and `angle0` have three uses, and `start` has just more than three, so `start` comes first; the
 original has `angle2`, `start`, `angle0`. One more use of `angle2` in memory, or one less of `start`, moves them, but then `angle0` moves too or an
 instruction is added. Variables declared in inner blocks have no effect either. Uses that are dropped or stay in a register do not count. Without effect: names, the number of variables, `angle2` used again for
-another sum, dead assignments. The angles are variables: writing the sums out twice gives other code.
+another sum, dead assignments. Also
+without a match: 2,688 pairs of another form of `start` with one of the angles in an earlier variable (`x`, `y`, `z`, `highest`, `size`). The angles are variables: writing the sums out twice gives other code.
 
 ### The splines
 
