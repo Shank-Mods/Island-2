@@ -33,6 +33,11 @@ but two, `matrix` and `vertex`. A test with one more use of `matrix` in the seco
 original uses that variable once more than we do, in a way that leaves no instruction. Which use that is, is open. Without effect on this form: 700 orders
 of the declarations, other uses of the source pointer in the loop (512 forms), every set of eleven splits of variables (1,350), pointers left out (1,269).
 
+The weights, counted from the original: with the source stored in `matrix`, `vertex` is ahead of it by one use. With a second vertex variable for the second
+loop that is solved, but then `vertex2` and `fromNormal2` change places (15 lines; 9 with the matrix in `normals`). Without effect or worse: names, variables
+in inner blocks (27), copies of the arguments inside the assembly macros (1,500 forms), a copy of `further` that is used for the scale too (384), all 660
+ways to share variables between the loops, 1,100 orders of the statements, assignments that do nothing (509).
+
 ### The order of instructions in `0x42c730`
 
 The number of parentheses round each sum of the two cross products moves instructions. With `(0, 0, 2, 2, 3, 0)` pairs round the six sums only one place
@@ -47,6 +52,11 @@ original has `angle2`, `start`, `angle0`. One more use of `angle2` in memory, or
 instruction is added. Variables declared in inner blocks have no effect either. Uses that are dropped or stay in a register do not count. Without effect: names, the number of variables, `angle2` used again for
 another sum, dead assignments. Also
 without a match: 2,688 pairs of another form of `start` with one of the angles in an earlier variable (`x`, `y`, `z`, `highest`, `size`). The angles are variables: writing the sums out twice gives other code.
+
+`start` has nine uses in memory for its three words, so 3 like the angles: a tie. Which of the tied ones comes first follows from the order of the first uses
+for the angles among themselves (720 forms: they trade places), but `start` stays ahead of them. All names and all orders of declarations give the same
+slots (389 forms). Also without effect: the height in a variable of its own (1,824 forms), separate variables for each loop and part (about 2,600),
+inline functions for sine and cosine (610). Written out twice, any of the angles gives other code (141 forms).
 
 ### The splines
 
