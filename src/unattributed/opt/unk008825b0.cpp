@@ -471,8 +471,14 @@ void cUnk88da58::FUN_008833e0(struct Matrix4* a, float b)
 	a->m[0][3] = 0.0f;
 }
 
+// The weight of point n: the powers of the place on the curve times column n of its matrix. The direction takes the first derivative of the
+// powers, the curvature the second.
+#define POSITION_WEIGHT(n) ((t3 * basis[0][n]) + (t2 * basis[1][n]) + (u * basis[2][n]) + (basis[3][n]))
+#define DIRECTION_WEIGHT(n) ((d3 * basis[0][n]) + (d2 * basis[1][n]) + (d1 * basis[2][n]))
+#define CURVATURE_WEIGHT(n) ((d3 * basis[0][n]) + (d2 * basis[1][n]))
+
 // The position on a curve and its axes.
-// Not matched yet: the order of the sums, as in 0x883010
+// Not matched yet: 9 lines, all in the copy into the matrix (docs/open.md)
 // STUB: ISLAND2 0x008833e0
 void cUnk88da4c::FUN_008833e0(struct Matrix4* a, float b)
 {
@@ -487,7 +493,7 @@ void cUnk88da4c::FUN_008833e0(struct Matrix4* a, float b)
 	struct Vector3 up;
 	struct Vector3 position;
 	struct Vector3 down;
-	float t, u, t2, t3, d2, d3;
+	float t, u, t2, t3, d2, d3, d1;
 	struct Vector3* p0;
 	struct Vector3* p1;
 	struct Vector3* p2;
@@ -520,44 +526,15 @@ void cUnk88da4c::FUN_008833e0(struct Matrix4* a, float b)
 	p1 = &unk0x18[index[1]];
 	p2 = &unk0x18[index[2]];
 	p3 = &unk0x18[index[3]];
-	position.x = Sum(
-		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
-		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
-		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
-		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
-		p0->x, p1->x, p2->x, p3->x);
-	position.y = Sum(
-		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
-		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
-		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
-		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
-		p0->y, p1->y, p2->y, p3->y);
-	position.z = Sum(
-		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
-		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
-		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
-		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
-		p0->z, p1->z, p2->z, p3->z);
+	position.x = (POSITION_WEIGHT(0) * p0->x) + (POSITION_WEIGHT(1) * p1->x) + (POSITION_WEIGHT(2) * p2->x) + (POSITION_WEIGHT(3) * p3->x);
+	position.y = (POSITION_WEIGHT(0) * p0->y) + (POSITION_WEIGHT(1) * p1->y) + (POSITION_WEIGHT(2) * p2->y) + (POSITION_WEIGHT(3) * p3->y);
+	position.z = (POSITION_WEIGHT(0) * p0->z) + (POSITION_WEIGHT(1) * p1->z) + (POSITION_WEIGHT(2) * p2->z) + (POSITION_WEIGHT(3) * p3->z);
 	d2 = 2.0f * u;
 	d3 = 3.0f * u * u;
-	front.x = Sum(
-		d3 * basis[0][0] + d2 * basis[1][0] + basis[2][0],
-		d3 * basis[0][1] + d2 * basis[1][1] + basis[2][1],
-		d3 * basis[0][2] + d2 * basis[1][2] + basis[2][2],
-		d3 * basis[0][3] + d2 * basis[1][3] + basis[2][3],
-		p0->x, p1->x, p2->x, p3->x);
-	front.y = Sum(
-		d3 * basis[0][0] + d2 * basis[1][0] + basis[2][0],
-		d3 * basis[0][1] + d2 * basis[1][1] + basis[2][1],
-		d3 * basis[0][2] + d2 * basis[1][2] + basis[2][2],
-		d3 * basis[0][3] + d2 * basis[1][3] + basis[2][3],
-		p0->y, p1->y, p2->y, p3->y);
-	front.z = Sum(
-		d3 * basis[0][0] + d2 * basis[1][0] + basis[2][0],
-		d3 * basis[0][1] + d2 * basis[1][1] + basis[2][1],
-		d3 * basis[0][2] + d2 * basis[1][2] + basis[2][2],
-		d3 * basis[0][3] + d2 * basis[1][3] + basis[2][3],
-		p0->z, p1->z, p2->z, p3->z);
+	d1 = 1.0f;
+	front.x = DIRECTION_WEIGHT(0) * p0->x + DIRECTION_WEIGHT(1) * p1->x + DIRECTION_WEIGHT(2) * p2->x + DIRECTION_WEIGHT(3) * p3->x;
+	front.y = DIRECTION_WEIGHT(0) * p0->y + DIRECTION_WEIGHT(1) * p1->y + DIRECTION_WEIGHT(2) * p2->y + DIRECTION_WEIGHT(3) * p3->y;
+	front.z = DIRECTION_WEIGHT(0) * p0->z + DIRECTION_WEIGHT(1) * p1->z + DIRECTION_WEIGHT(2) * p2->z + DIRECTION_WEIGHT(3) * p3->z;
 	FUN_00881810(&front);
 	down.x = 0.0f;
 	down.y = -1.0f;
@@ -597,7 +574,7 @@ void cUnk88da4c::FUN_008837e0(struct Matrix4* a, struct Vector3* b, float c)
 	struct Vector3 up;
 	struct Vector3 position;
 	struct Vector3 down;
-	float t, u, t2, t3, d2, d3;
+	float t, u, t2, t3, d2, d3, d1;
 	struct Vector3* p0;
 	struct Vector3* p1;
 	struct Vector3* p2;
@@ -630,44 +607,15 @@ void cUnk88da4c::FUN_008837e0(struct Matrix4* a, struct Vector3* b, float c)
 	p1 = &unk0x18[index[1]];
 	p2 = &unk0x18[index[2]];
 	p3 = &unk0x18[index[3]];
-	position.x = Sum(
-		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
-		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
-		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
-		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
-		p0->x, p1->x, p2->x, p3->x);
-	position.y = Sum(
-		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
-		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
-		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
-		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
-		p0->y, p1->y, p2->y, p3->y);
-	position.z = Sum(
-		t3 * basis[0][0] + t2 * basis[1][0] + u * basis[2][0] + basis[3][0],
-		t3 * basis[0][1] + t2 * basis[1][1] + u * basis[2][1] + basis[3][1],
-		t3 * basis[0][2] + t2 * basis[1][2] + u * basis[2][2] + basis[3][2],
-		t3 * basis[0][3] + t2 * basis[1][3] + u * basis[2][3] + basis[3][3],
-		p0->z, p1->z, p2->z, p3->z);
+	position.x = (POSITION_WEIGHT(0) * p0->x) + (POSITION_WEIGHT(1) * p1->x) + (POSITION_WEIGHT(2) * p2->x) + (POSITION_WEIGHT(3) * p3->x);
+	position.y = (POSITION_WEIGHT(0) * p0->y) + (POSITION_WEIGHT(1) * p1->y) + (POSITION_WEIGHT(2) * p2->y) + (POSITION_WEIGHT(3) * p3->y);
+	position.z = (POSITION_WEIGHT(0) * p0->z) + (POSITION_WEIGHT(1) * p1->z) + (POSITION_WEIGHT(2) * p2->z) + (POSITION_WEIGHT(3) * p3->z);
 	d2 = 2.0f * u;
 	d3 = 3.0f * u * u;
-	front.x = Sum(
-		d3 * basis[0][0] + d2 * basis[1][0] + basis[2][0],
-		d3 * basis[0][1] + d2 * basis[1][1] + basis[2][1],
-		d3 * basis[0][2] + d2 * basis[1][2] + basis[2][2],
-		d3 * basis[0][3] + d2 * basis[1][3] + basis[2][3],
-		p0->x, p1->x, p2->x, p3->x);
-	front.y = Sum(
-		d3 * basis[0][0] + d2 * basis[1][0] + basis[2][0],
-		d3 * basis[0][1] + d2 * basis[1][1] + basis[2][1],
-		d3 * basis[0][2] + d2 * basis[1][2] + basis[2][2],
-		d3 * basis[0][3] + d2 * basis[1][3] + basis[2][3],
-		p0->y, p1->y, p2->y, p3->y);
-	front.z = Sum(
-		d3 * basis[0][0] + d2 * basis[1][0] + basis[2][0],
-		d3 * basis[0][1] + d2 * basis[1][1] + basis[2][1],
-		d3 * basis[0][2] + d2 * basis[1][2] + basis[2][2],
-		d3 * basis[0][3] + d2 * basis[1][3] + basis[2][3],
-		p0->z, p1->z, p2->z, p3->z);
+	d1 = 1.0f;
+	front.x = DIRECTION_WEIGHT(0) * p0->x + DIRECTION_WEIGHT(1) * p1->x + DIRECTION_WEIGHT(2) * p2->x + DIRECTION_WEIGHT(3) * p3->x;
+	front.y = DIRECTION_WEIGHT(0) * p0->y + DIRECTION_WEIGHT(1) * p1->y + DIRECTION_WEIGHT(2) * p2->y + DIRECTION_WEIGHT(3) * p3->y;
+	front.z = DIRECTION_WEIGHT(0) * p0->z + DIRECTION_WEIGHT(1) * p1->z + DIRECTION_WEIGHT(2) * p2->z + DIRECTION_WEIGHT(3) * p3->z;
 	FUN_00881810(&front);
 	down.x = 0.0f;
 	down.y = -1.0f;
@@ -691,24 +639,10 @@ void cUnk88da4c::FUN_008837e0(struct Matrix4* a, struct Vector3* b, float c)
 	a->m[0][3] = 0.0f;
 	a->w = 1.0f;
 	d3 = 6.0f * u;
-	b->x = Sum(
-		d3 * basis[0][0] + 2.0f * basis[1][0],
-		d3 * basis[0][1] + 2.0f * basis[1][1],
-		d3 * basis[0][2] + 2.0f * basis[1][2],
-		d3 * basis[0][3] + 2.0f * basis[1][3],
-		p0->x, p1->x, p2->x, p3->x);
-	b->y = Sum(
-		d3 * basis[0][0] + 2.0f * basis[1][0],
-		d3 * basis[0][1] + 2.0f * basis[1][1],
-		d3 * basis[0][2] + 2.0f * basis[1][2],
-		d3 * basis[0][3] + 2.0f * basis[1][3],
-		p0->y, p1->y, p2->y, p3->y);
-	b->z = Sum(
-		d3 * basis[0][0] + 2.0f * basis[1][0],
-		d3 * basis[0][1] + 2.0f * basis[1][1],
-		d3 * basis[0][2] + 2.0f * basis[1][2],
-		d3 * basis[0][3] + 2.0f * basis[1][3],
-		p0->z, p1->z, p2->z, p3->z);
+	d2 = 2.0f;
+	b->x = CURVATURE_WEIGHT(0) * p0->x + CURVATURE_WEIGHT(1) * p1->x + CURVATURE_WEIGHT(2) * p2->x + CURVATURE_WEIGHT(3) * p3->x;
+	b->y = CURVATURE_WEIGHT(0) * p0->y + CURVATURE_WEIGHT(1) * p1->y + CURVATURE_WEIGHT(2) * p2->y + CURVATURE_WEIGHT(3) * p3->y;
+	b->z = CURVATURE_WEIGHT(0) * p0->z + CURVATURE_WEIGHT(1) * p1->z + CURVATURE_WEIGHT(2) * p2->z + CURVATURE_WEIGHT(3) * p3->z;
 	FUN_00881810(b);
 }
 

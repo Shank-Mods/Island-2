@@ -18,7 +18,7 @@ Each has its best body in `src/`, and `docs/matching.md` has the rules learned w
 | `0x42c180` | 1,357 | `unk0042b6c0.cpp` | The stack slot of one variable |
 | `0x86b400` | 1,126 | `unk0086a6b0.cpp` | The stack slots of two pointers are swapped. Four products of it are approved assembly |
 | `0x8837e0` | 1,246 | `unk008825b0.cpp` | The order of the sums of a spline, see below |
-| `0x8833e0` | 1,011 | `unk008825b0.cpp` | The same |
+| `0x8833e0` | 1,011 | `unk008825b0.cpp` | The order of a few moves in the copy into the matrix (9 lines); the sums are right |
 | `0x883010` | 963 | `unk008825b0.cpp` | The same |
 | `0x42c730` | 513 | `unk0042b6c0.cpp` | The order of instructions at two places |
 
@@ -28,6 +28,11 @@ The stack slots go in the order of the weight of the variables, and only variabl
 the original the matrix of the second loop has the slot of `normals` of the first, so it is another variable than the matrix of the first loop. The
 order of the declarations has no effect. The nearest form (9 lines) stores the second matrix in `normals` and the source in `matrix`; that is not
 believable, so it is not in `src/`. Inline functions round the assembly are ruled out: they change the frame and the registers.
+
+With `vertex` and the matrix of the first loop used again in the second (as its vertex and its source) and a second matrix variable, all slots are right
+but two, `matrix` and `vertex`. A test with one more use of `matrix` in the second loop (or between the loops) gives every slot of the original, so the
+original uses that variable once more than we do, in a way that leaves no instruction. Which use that is, is open. Without effect on this form: 700 orders
+of the declarations, other uses of the source pointer in the loop (512 forms), every set of eleven splits of variables (1,350), pointers left out (1,269).
 
 ### The order of instructions in `0x42c730`
 
@@ -60,8 +65,15 @@ form has to fit all four.
 - The depth of the parentheses in the direction of `0x883010` brings it from 15 to 9 lines: for example 1 pair round each product, 3 round the third
   term, 1 round each weight, weighted point and sum. Then only rows 2 and 3 of the direction are added in the wrong order. With the 1 of row 2 in a
   variable (`d1 = 1.0f`) that order is right, but the points of the direction come in another order (28 lines). Both together were not found: 2,300
-  forms with up to four more variables, 9,000 with other parentheses. Not tested on the other three functions.
-- Ruled out, because fewer sums fit: the weights in variables (6 of 21), the four powers in variables that are set again for each derivative (7 of 21).
+  forms with up to four more variables, 9,000 with other parentheses.
+- `0x8833e0` has its sums right (9 lines) with: the last row left out of the direction, the 1 of the direction in a variable (`d1`), each product in
+  parentheses, the weighted points in parentheses in the position but not in the direction. This is in `src/`. The 9 lines are the moves of `front` and
+  `side` into the matrix. 7 lines are possible with the last row of the position times `1.0f` and the direction added from the last row to the first, and
+  5 with uneven parentheses. Without effect on the copy: parentheses round its values. Worse: other places and orders of the zeros.
+- `0x8837e0` with the same form and its 2 in a variable differs in 155 lines (274 before); 49 is possible with uneven parentheses that nobody would write.
+- `0x883010` stays at 9 lines with all of this (some 45,000 forms), and `0x883cc0` still needs the function `Sum`. So a common form is not found.
+- Ruled out in the form with `Sum`, because fewer sums fit: the weights in variables (6 of 21), the four powers in variables that are set again for each
+  derivative (7 of 21). In the new form setting the powers again gives no better score either.
 - Without effect: the types of `index`, `n`, `i` and `j`, and how `p0` to `p3` and `front.x` are written. In the form of `src/` unsigned types
   give 111 in place of 117.
 - Without effect: declarations, functions or constants in front of the functions, and in the direction of `0x883010` the order and grouping of the
