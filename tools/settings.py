@@ -26,6 +26,7 @@ DATA_END = 0x5DE4000  # .idata starts here
 SRC = ROOT / "src"
 INCLUDE = ROOT / "include"
 BUILD = ROOT / "build"
+RECCMP = "0.1.12"  # the version of the official count; another one counts differently, see docs/open.md
 # The last function of a file, where the place of its variables among those of the file shows it: docs/attribution.md.
 PLACED = {r"ms\graphics\c_src\newfont.c": 0x40F720}
 SOURCES = ROOT / "sources.txt"  # source files in link order

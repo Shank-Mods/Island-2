@@ -75,20 +75,19 @@ the x of each sum. Ruled out: `p0` to `p3` in an array, without pointers or as c
 
 ## Where reccmp counts less than match.py
 
-84 functions match in `tools/match.py` and not in reccmp 0.1.7. The instructions are the same; reccmp names an operand differently in the two programs.
+57 functions match in `tools/match.py` and not in reccmp 0.1.12. The instructions are the same; reccmp names an operand differently in the two programs.
 
 | Cause | Functions | What would settle it |
 | --- | --- | --- |
-| Part of a text: `iter_string` goes through a set of addresses without sorting it, so whether `"02"` inside `"!IFCPAPA02"` counts as a text of its own is chance (start-up functions of `Map.c`) | 27 | reccmp |
-| A plain number such as 0x1000000 that lies inside a variable counts as an address, although the relocations say it is none | 32 | reccmp; or `g_unk0x009d77c8`, `g_unk0x014c77d8` and `g_unk0x022d77d8` at their original addresses |
+| A plain number such as 0x1000000 that lies inside a variable counts as an address, although the relocations say it is none (reccmp issue 494) | 32 | reccmp; or `g_unk0x009d77c8`, `g_unk0x014c77d8` and `g_unk0x022d77d8` at their original addresses |
 | The address behind the end, or before the start, of an array: named after its neighbour | 23 | the original order of the variables |
 | A static variable inside a function (`0x7e7d56`, `0x7e8138`): reccmp finds no symbol for it in our PDB | 2 | reccmp |
 
-The first two were measured with that logic replaced in memory (27 and 30 more functions exact, none lost); 2 of the 32, comparisons, take another path in
-reccmp and were read by hand.
+The first was measured in 0.1.7 with that logic replaced in memory (30 more functions exact, none lost); the other 2 of the 32, comparisons, take another
+path in reccmp and were read by hand.
 
-reccmp 0.1.12, on the same build (2026-12-27): 4,561 exact (98.57%; 97.84% of code), none lost. It settles the 27 texts, because it sorts the addresses, and
-nothing else: the plain numbers (its issue 494, still open), the neighbours of arrays and the static variables stay as they are.
+The official count used reccmp 0.1.7 until 2026-12-27. On the same build that counted 4,534 and 0.1.12 counts 4,561, none lost: 0.1.7 went through the
+addresses of texts without sorting them, so whether `"02"` inside `"!IFCPAPA02"` counted as a text of its own was chance (27 start-up functions of `Map.c`).
 
 The order of the variables without a value cannot be reached: VC6 orders them within an object by a hash of their names. The order of the declarations and
 of the uses, `static` and the flags change nothing (measured). We do not have the original names, and choosing placeholders until the order fits is not allowed.

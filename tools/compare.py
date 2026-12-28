@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Compare the linked build with the original using reccmp: the official count. Run tools/build.py first.
 
-Needs a Python with reccmp 0.1.7 installed; any other Python will do for the rest of the tools.
+Needs a Python with the reccmp version of settings.py installed; any other Python will do for the rest of the tools.
 
 usage: compare.py                      totals, and every written function that differs
        compare.py --verbose 0x401000   passed on to reccmp: a diff
 """
 import csv
+from importlib.metadata import PackageNotFoundError, version
 import json
 import os
 import subprocess
@@ -18,6 +19,12 @@ OUT = s.BUILD / "link"
 
 
 def main():
+    try:
+        found = version("reccmp")
+    except PackageNotFoundError:
+        found = "none"
+    if found != s.RECCMP:
+        raise SystemExit(f"reccmp failed: this needs reccmp {s.RECCMP}, this Python has {found}")
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     base = [sys.executable, "-m", "reccmp.tools.asmcmp", "--target", s.TARGET]
     if sys.argv[1:]:

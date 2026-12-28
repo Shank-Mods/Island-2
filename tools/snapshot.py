@@ -6,7 +6,7 @@ build/snap/passed exists only after a check without errors: commit only then.
 
 reccmp reads the sources, so they must be the ones that were linked.
 
-usage: snapshot.py [python]    a Python that has reccmp 0.1.7, if this one has not
+usage: snapshot.py [python]    a Python that has the reccmp of settings.py, if this one has not
 """
 import os
 import re
