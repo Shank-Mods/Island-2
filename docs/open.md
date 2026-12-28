@@ -58,6 +58,11 @@ for the angles among themselves (720 forms: they trade places), but `start` stay
 slots (389 forms). Also without effect: the height in a variable of its own (1,824 forms), separate variables for each loop and part (about 2,600),
 inline functions for sine and cosine (610). Written out twice, any of the angles gives other code (141 forms).
 
+There are two forms with 5 lines, one on each side of the original: with two pairs round each product `direction->y` is loaded too early, and with an inline
+function that keeps the two products of the first cross product in variables `direction->x` is loaded too late. Nothing in between was found: the form of each of the six sums
+on its own (about 10,000 forms), of each of the three copies (1,520), the copy between the products (2,436), pointers to the vectors set at different places (5,200),
+small inline functions for a product, a difference or a component (5,580).
+
 ### The splines
 
 `0x8833e0` and `0x883cc0` match; `0x883010` and `0x8837e0` do not yet. All use one formula with four powers: `(t3, t2, t, 1)` for the position,
@@ -78,6 +83,10 @@ forms of the three sums it stays at 9, with one form for all sums at 15. The bod
 Also tried: one inline function for a whole point or value (768 forms and two climbs of 7,000; worse), the number of parentheses free at every statement
 (12,240 forms, stays 9), and with d1 = 1.0f in a variable: 13 lines, the rows of the direction in the right order, left are the order of the four index
 computations and one product of position.x. The order of the indices, `t` and `u` and the pointers does not change that (10,580 forms).
+
+All of the 13 lines follow from one place, the order of the sum in position.x: the pointer that is used first is computed first. Not the answer either: inline sums that
+keep their products or the total in variables, with the weights in shared variables or an array (11,700 forms), and the powers 1 and `u` of the position in
+variables like d1 (11,200 forms; 77 lines or more).
 
 `0x8837e0`: 63 lines in `src/` with the macro of `0x8833e0`; 41 with the products and sums written out (`((w) * p0->x) + ...`) and the 2 in a variable, 39
 with other forms for the position. More parentheses make it worse everywhere, so the form is probably right. What is left is the order of the points in
