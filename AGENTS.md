@@ -14,7 +14,7 @@ source, `docs/matching.md` before matching, `docs/attribution.md` for which file
 | 5 | No guessed names: a name comes from the exe's own text, or it is a placeholder (`FUN_00401000`, `unk0x14`, `cUnk434360`) | review |
 | 6 | A form chosen only because it matches is marked `// Unproven: <what>` directly above the annotation | review |
 | 7 | Never add game files, Microsoft tools or extracted assets | `.gitignore` |
-| 8 | Commit and push only when the owner asks | |
+| 8 | Commit only when the owner asks; push each commit to `origin main`. Nothing private and no game files in any commit | review |
 
 - `src/` has a stub for every function (`docs/source-tree.md`). Replace `STUB` by `FUNCTION` when it is written.
 - Annotate with `// FUNCTION: ISLAND2 0x...`, `// GLOBAL: ISLAND2 0x...`, `// VTABLE: ISLAND2 0x...`.
