@@ -364,8 +364,7 @@ inline float Sum(float w0, float w1, float w2, float w3, float a, float b, float
 	return w0 * a + w1 * b + w2 * c + w3 * d;
 }
 
-// Not matched yet: the order of the sums. It depends on how many variables the function has, also those of inline functions, not on the
-// order of the terms or of the arguments of Sum. So a variable or an inline function is still missing here, or one is too many.
+// Not matched yet: the order of the sums (docs/open.md)
 // STUB: ISLAND2 0x00883010
 void cUnk88da58::FUN_008833e0(struct Matrix4* a, float b)
 {
@@ -471,15 +470,43 @@ void cUnk88da58::FUN_008833e0(struct Matrix4* a, float b)
 	a->m[0][3] = 0.0f;
 }
 
-// The weight of point n: the powers of the place on the curve times column n of its matrix. The direction takes the first derivative of the
-// powers, the curvature the second.
-#define POSITION_WEIGHT(n) ((t3 * basis[0][n]) + (t2 * basis[1][n]) + (u * basis[2][n]) + (basis[3][n]))
-#define DIRECTION_WEIGHT(n) ((d3 * basis[0][n]) + (d2 * basis[1][n]) + (d1 * basis[2][n]))
-#define CURVATURE_WEIGHT(n) ((d3 * basis[0][n]) + (d2 * basis[1][n]))
+// The same with its products in parentheses.
+inline float SumOfProducts(float w0, float w1, float w2, float w3, float a, float b, float c, float d)
+{
+	return (w0 * a) + (w1 * b) + (w2 * c) + (w3 * d);
+}
+
+inline void CrossProduct(struct Vector3* out, struct Vector3* a, struct Vector3* b)
+{
+	out->x = (a->y * b->z) - (a->z * b->y);
+	out->y = (a->z * b->x) - (a->x * b->z);
+	out->z = (a->x * b->y) - (a->y * b->x);
+}
+
+// Copies three axes into the rows of a matrix.
+inline void SetAxes(struct Matrix4* matrix, struct Vector3* side, struct Vector3* up, struct Vector3* front)
+{
+	matrix->m[2][0] = front->x;
+	matrix->m[2][1] = front->y;
+	matrix->m[2][2] = front->z;
+	matrix->m[1][0] = up->x;
+	matrix->m[1][1] = up->y;
+	matrix->m[1][2] = up->z;
+	matrix->m[0][0] = side->x;
+	matrix->m[0][1] = side->y;
+	matrix->m[0][2] = side->z;
+}
+
+// One value of a point on the curve, or of its first or second derivative: the four powers of the place on the curve times the matrix of the curve
+// times the four points. The powers are (t3, t2, t, 1), then (3 t2, 2 t, 1, 0), then (6 t, 2, 0, 0).
+#define WEIGHT(a, b, c, d, n) (a * basis[0][n] + b * basis[1][n] + c * basis[2][n] + d * basis[3][n])
+#define CURVE(axis, a, b, c, d) \
+	SumOfProducts( \
+		WEIGHT(a, b, c, d, 0), WEIGHT(a, b, c, d, 1), WEIGHT(a, b, c, d, 2), WEIGHT(a, b, c, d, 3), p0->axis, p1->axis, p2->axis, p3->axis)
 
 // The position on a curve and its axes.
-// Not matched yet: 9 lines, all in the copy into the matrix (docs/open.md)
-// STUB: ISLAND2 0x008833e0
+// Unproven: the inline functions, the macros and d1
+// FUNCTION: ISLAND2 0x008833e0
 void cUnk88da4c::FUN_008833e0(struct Matrix4* a, float b)
 {
 	float basis[4][4] = {
@@ -526,32 +553,24 @@ void cUnk88da4c::FUN_008833e0(struct Matrix4* a, float b)
 	p1 = &unk0x18[index[1]];
 	p2 = &unk0x18[index[2]];
 	p3 = &unk0x18[index[3]];
-	position.x = (POSITION_WEIGHT(0) * p0->x) + (POSITION_WEIGHT(1) * p1->x) + (POSITION_WEIGHT(2) * p2->x) + (POSITION_WEIGHT(3) * p3->x);
-	position.y = (POSITION_WEIGHT(0) * p0->y) + (POSITION_WEIGHT(1) * p1->y) + (POSITION_WEIGHT(2) * p2->y) + (POSITION_WEIGHT(3) * p3->y);
-	position.z = (POSITION_WEIGHT(0) * p0->z) + (POSITION_WEIGHT(1) * p1->z) + (POSITION_WEIGHT(2) * p2->z) + (POSITION_WEIGHT(3) * p3->z);
+	position.x = CURVE(x, t3, t2, u, 1.0f);
+	position.y = CURVE(y, t3, t2, u, 1.0f);
+	position.z = CURVE(z, t3, t2, u, 1.0f);
 	d2 = 2.0f * u;
 	d3 = 3.0f * u * u;
 	d1 = 1.0f;
-	front.x = DIRECTION_WEIGHT(0) * p0->x + DIRECTION_WEIGHT(1) * p1->x + DIRECTION_WEIGHT(2) * p2->x + DIRECTION_WEIGHT(3) * p3->x;
-	front.y = DIRECTION_WEIGHT(0) * p0->y + DIRECTION_WEIGHT(1) * p1->y + DIRECTION_WEIGHT(2) * p2->y + DIRECTION_WEIGHT(3) * p3->y;
-	front.z = DIRECTION_WEIGHT(0) * p0->z + DIRECTION_WEIGHT(1) * p1->z + DIRECTION_WEIGHT(2) * p2->z + DIRECTION_WEIGHT(3) * p3->z;
+	front.x = CURVE(x, d3, d2, d1, 0.0f);
+	front.y = CURVE(y, d3, d2, d1, 0.0f);
+	front.z = CURVE(z, d3, d2, d1, 0.0f);
 	FUN_00881810(&front);
 	down.x = 0.0f;
 	down.y = -1.0f;
 	down.z = 0.0f;
-	CROSS_PRODUCT(side, front, down);
+	CrossProduct(&side, &front, &down);
 	FUN_00881810(&side);
-	CROSS_PRODUCT(up, front, side);
+	CrossProduct(&up, &front, &side);
 	FUN_00881810(&up);
-	a->m[2][0] = front.x;
-	a->m[2][1] = front.y;
-	a->m[2][2] = front.z;
-	a->m[1][0] = up.x;
-	a->m[1][1] = up.y;
-	a->m[1][2] = up.z;
-	a->m[0][0] = side.x;
-	a->m[0][1] = side.y;
-	a->m[0][2] = side.z;
+	SetAxes(a, &side, &up, &front);
 	COPY_VECTOR(*a, position);
 	a->m[2][3] = 0.0f;
 	a->m[1][3] = 0.0f;
@@ -607,32 +626,24 @@ void cUnk88da4c::FUN_008837e0(struct Matrix4* a, struct Vector3* b, float c)
 	p1 = &unk0x18[index[1]];
 	p2 = &unk0x18[index[2]];
 	p3 = &unk0x18[index[3]];
-	position.x = (POSITION_WEIGHT(0) * p0->x) + (POSITION_WEIGHT(1) * p1->x) + (POSITION_WEIGHT(2) * p2->x) + (POSITION_WEIGHT(3) * p3->x);
-	position.y = (POSITION_WEIGHT(0) * p0->y) + (POSITION_WEIGHT(1) * p1->y) + (POSITION_WEIGHT(2) * p2->y) + (POSITION_WEIGHT(3) * p3->y);
-	position.z = (POSITION_WEIGHT(0) * p0->z) + (POSITION_WEIGHT(1) * p1->z) + (POSITION_WEIGHT(2) * p2->z) + (POSITION_WEIGHT(3) * p3->z);
+	position.x = CURVE(x, t3, t2, u, 1.0f);
+	position.y = CURVE(y, t3, t2, u, 1.0f);
+	position.z = CURVE(z, t3, t2, u, 1.0f);
 	d2 = 2.0f * u;
 	d3 = 3.0f * u * u;
 	d1 = 1.0f;
-	front.x = DIRECTION_WEIGHT(0) * p0->x + DIRECTION_WEIGHT(1) * p1->x + DIRECTION_WEIGHT(2) * p2->x + DIRECTION_WEIGHT(3) * p3->x;
-	front.y = DIRECTION_WEIGHT(0) * p0->y + DIRECTION_WEIGHT(1) * p1->y + DIRECTION_WEIGHT(2) * p2->y + DIRECTION_WEIGHT(3) * p3->y;
-	front.z = DIRECTION_WEIGHT(0) * p0->z + DIRECTION_WEIGHT(1) * p1->z + DIRECTION_WEIGHT(2) * p2->z + DIRECTION_WEIGHT(3) * p3->z;
+	front.x = CURVE(x, d3, d2, d1, 0.0f);
+	front.y = CURVE(y, d3, d2, d1, 0.0f);
+	front.z = CURVE(z, d3, d2, d1, 0.0f);
 	FUN_00881810(&front);
 	down.x = 0.0f;
 	down.y = -1.0f;
 	down.z = 0.0f;
-	CROSS_PRODUCT(side, front, down);
+	CrossProduct(&side, &front, &down);
 	FUN_00881810(&side);
-	CROSS_PRODUCT(up, front, side);
+	CrossProduct(&up, &front, &side);
 	FUN_00881810(&up);
-	a->m[2][0] = front.x;
-	a->m[2][1] = front.y;
-	a->m[2][2] = front.z;
-	a->m[1][0] = up.x;
-	a->m[1][1] = up.y;
-	a->m[1][2] = up.z;
-	a->m[0][0] = side.x;
-	a->m[0][1] = side.y;
-	a->m[0][2] = side.z;
+	SetAxes(a, &side, &up, &front);
 	COPY_VECTOR(*a, position);
 	a->m[2][3] = 0.0f;
 	a->m[1][3] = 0.0f;
@@ -640,9 +651,9 @@ void cUnk88da4c::FUN_008837e0(struct Matrix4* a, struct Vector3* b, float c)
 	a->w = 1.0f;
 	d3 = 6.0f * u;
 	d2 = 2.0f;
-	b->x = CURVATURE_WEIGHT(0) * p0->x + CURVATURE_WEIGHT(1) * p1->x + CURVATURE_WEIGHT(2) * p2->x + CURVATURE_WEIGHT(3) * p3->x;
-	b->y = CURVATURE_WEIGHT(0) * p0->y + CURVATURE_WEIGHT(1) * p1->y + CURVATURE_WEIGHT(2) * p2->y + CURVATURE_WEIGHT(3) * p3->y;
-	b->z = CURVATURE_WEIGHT(0) * p0->z + CURVATURE_WEIGHT(1) * p1->z + CURVATURE_WEIGHT(2) * p2->z + CURVATURE_WEIGHT(3) * p3->z;
+	b->x = CURVE(x, d3, d2, 0.0f, 0.0f);
+	b->y = CURVE(y, d3, d2, 0.0f, 0.0f);
+	b->z = CURVE(z, d3, d2, 0.0f, 0.0f);
 	FUN_00881810(b);
 }
 

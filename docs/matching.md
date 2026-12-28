@@ -195,6 +195,9 @@ Names of locals do not matter here. Found on 215 of 226 functions around `ms/GSM
 - A wrong register can be decided far away. In 0x428ab0 a zero in the last `switch` came right when the first half was written without the helper
   variables `found` and `simple`: each case tests its own call and sets the global, and the compiler joins the equal ends. Look for helper variables
   that only our source has.
+- In /O2 the order of floating-point sums and of moves near them follows the number of parentheses, assigned variables and parameters of inline
+  functions before that place, wherever they are. A wrong order late in a function can come from a missing inline function earlier. First find a form
+  that gets worse with any added parentheses, then look at what is left (0x8833e0).
 - The number of parentheses round a floating-point sum matters, not only whether there are any (0x42c730, 0x883010).
 - `x++` where x is known to be 0 gives the same store as `x = 1`, but can change registers elsewhere (0x428ab0).
 - The listing shows a constant of the original as its value and ours as an address. Treat both as equal when counting lines.

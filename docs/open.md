@@ -18,7 +18,6 @@ Each has its best body in `src/`, and `docs/matching.md` has the rules learned w
 | `0x42c180` | 1,357 | `unk0042b6c0.cpp` | The stack slot of one variable |
 | `0x86b400` | 1,126 | `unk0086a6b0.cpp` | The stack slots of two pointers are swapped. Four products of it are approved assembly |
 | `0x8837e0` | 1,246 | `unk008825b0.cpp` | The order of the sums of a spline, see below |
-| `0x8833e0` | 1,011 | `unk008825b0.cpp` | The order of a few moves in the copy into the matrix (9 lines); the sums are right |
 | `0x883010` | 963 | `unk008825b0.cpp` | The same |
 | `0x42c730` | 513 | `unk0042b6c0.cpp` | The order of instructions at two places |
 
@@ -38,7 +37,8 @@ of the declarations, other uses of the source pointer in the loop (512 forms), e
 
 The number of parentheses round each sum of the two cross products moves instructions. With `(0, 0, 2, 2, 3, 0)` pairs round the six sums only one place
 is left (5 lines): the original loads `direction->x` between the first two products. Nobody writes that by hand, so nested macros are likely; `src/` has
-the simple form. 4,480 combinations with other ways to copy the direction, and 14,000 random forms, stay at 5.
+the simple form. The same 5 lines come with an inline cross product with two pairs round each product and no other change, or with a macro of that kind.
+Pairs elsewhere, the copy of `direction` at another place and one inline function for all of it are worse. 4,480 combinations with other ways to copy the direction, and 14,000 random forms, stay at 5.
 
 ### The slot of `angle2` in `0x42c180`
 
@@ -49,35 +49,24 @@ another sum, dead assignments. The angles are variables: writing the sums out tw
 
 ### The splines
 
-The three functions and `0x883cc0`, which matches, use one formula with four powers: `(t3, t2, t, 1)` for the position, `(3 t2, 2 t, 1, 0)` for the
-direction and `(6 t, 2, 0, 0)` for the curvature. `0x883010` adds the last row to the direction too, which looks like a 1 in place of the 0. One source
-form has to fit all four.
+`0x8833e0` and `0x883cc0` match; `0x883010` and `0x8837e0` do not yet. All use one formula with four powers: `(t3, t2, t, 1)` for the position,
+`(3 t2, 2 t, 1, 0)` for the direction and `(6 t, 2, 0, 0)` for the curvature. In `0x8833e0` that is literally so: one macro, with `1.0f` and `0.0f` as the
+last power; the compiler drops the row times 0. `0x883010` adds the last row to the direction too, so it has a 1 in place of the 0.
 
-- With each product and each weighted point in parentheses and `* 1.0f` on the third row, `0x883010` differs in 15 lines and its position is exact.
-  The body in `src/` differs in 117. That form breaks `0x883cc0` (15 lines), so it is not the right one yet and is not in `src/`.
-- The form in `src/` gives 0, 117, 130 and 272 lines for `0x883cc0`, `0x883010`, `0x8833e0` and `0x8837e0`. The best common form gives 15, 33, 65 and
-  151: inline functions for the weight and for the sum, the points in parentheses, `t2` and `t3` used again for the direction, and eight more variables.
-- The number of variables moves the order of the sums, with a period of about four. Which variables they are is what is missing.
-- Counted by the order of the four points in each sum (21 sums in the three functions), the best form gives 15: products and points in parentheses,
-  `* 1.0f` on the third row of the direction and on the last row of the position, a `0.0f` where a power is 0, `p0` to `p3` as pointers. Every sum of
-  `0x883010` then has its points in the right order, and it differs in 15 lines: row 3 is added before row 2 in the direction, and `front.x` is
-  copied later.
-- The depth of the parentheses in the direction of `0x883010` brings it from 15 to 9 lines: for example 1 pair round each product, 3 round the third
-  term, 1 round each weight, weighted point and sum. Then only rows 2 and 3 of the direction are added in the wrong order. With the 1 of row 2 in a
-  variable (`d1 = 1.0f`) that order is right, but the points of the direction come in another order (28 lines). Both together were not found: 2,300
-  forms with up to four more variables, 9,000 with other parentheses.
-- `0x8833e0` has its sums right (9 lines) with: the last row left out of the direction, the 1 of the direction in a variable (`d1`), each product in
-  parentheses, the weighted points in parentheses in the position but not in the direction. This is in `src/`. The 9 lines are the moves of `front` and
-  `side` into the matrix. 7 lines are possible with the last row of the position times `1.0f` and the direction added from the last row to the first, and
-  5 with uneven parentheses. Without effect on the copy: parentheses round its values. Worse: other places and orders of the zeros.
-- `0x8837e0` with the same form and its 2 in a variable differs in 155 lines (274 before); 49 is possible with uneven parentheses that nobody would write.
-- `0x883010` stays at 9 lines with all of this (some 45,000 forms), and `0x883cc0` still needs the function `Sum`. So a common form is not found.
-- Ruled out in the form with `Sum`, because fewer sums fit: the weights in variables (6 of 21), the four powers in variables that are set again for each
-  derivative (7 of 21). In the new form setting the powers again gives no better score either.
-- Without effect: the types of `index`, `n`, `i` and `j`, and how `p0` to `p3` and `front.x` are written. In the form of `src/` unsigned types
-  give 111 in place of 117.
-- Without effect: declarations, functions or constants in front of the functions, and in the direction of `0x883010` the order and grouping of the
-  terms. A search of 7,800 variants around the formula of `0x883010` (order of declarations and statements, extra variables, parentheses) stays at 15.
+What decides the order of the sums and of the moves (measured on `0x8833e0`):
+
+- Only the number of pairs of parentheses before a place counts, not where they are. Pairs round a single name do not count.
+- Assigned variables and the parameters of inline functions count too, variables that are never used do not.
+- So a form can be right and still look wrong because something before it is missing. Here that was the cross product and the copy of the axes, which
+  are inline functions in place of a macro and nine lines.
+- Without effect: how the matrix is written (members, pointers, casts), the order of the factors, parentheses round copied values.
+
+`0x883010`: 9 lines at best, the rows 2 and 3 of the direction are added in the other order. With the new inline functions and every combination of the
+forms of the three sums it stays at 9, with one form for all sums at 15. The body in `src/` is an older form.
+
+`0x8837e0`: 63 lines in `src/` with the macro of `0x8833e0`; 41 with the products and sums written out (`((w) * p0->x) + ...`) and the 2 in a variable, 39
+with other forms for the position. More parentheses make it worse everywhere, so the form is probably right. What is left is the order of the points in
+the x of each sum. Ruled out: `p0` to `p3` in an array, without pointers or as copies, other orders of their assignments, other ways to write the powers.
 
 ## Where reccmp counts less than match.py
 
